@@ -3,36 +3,128 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Convert an iPhone HEIC photo to JPG in your browser. Download your JPG or crop it for a GitHub profile picture.">
-    <meta name="theme-color" content="#f8f6f0">
-    <title>HEIC to JPG Converter | Profile Photo</title>
+    <meta name="description" content="Change a photo’s file type, make it smaller, or fit it to a profile picture. Your photo stays on this device.">
+    <meta name="theme-color" content="#f8f8f5">
+    <link rel="icon" href="/mark.svg" type="image/svg+xml">
+    <title>Prepare a photo · Profile Photo</title>
     <script type="module" src="/src/main.js"></script>
   </head>
-  <body data-tool="convert">
-    <header class="site-header">
-      <div class="shell header-inner">
-        <a class="brand" href="/" aria-label="Profile Photo home"><span class="brand-mark" aria-hidden="true"></span>Profile Photo</a>
-        <nav class="tool-nav" aria-label="Photo tools">
-          <a href="/" aria-current="page">HEIC to JPG</a>
-          <a href="/compress-image/">Compress image</a>
-        </nav>
-      </div>
+  <body>
+    <header class="app-bar">
+      <div class="shell app-bar-inner"><img src="/mark.svg" width="27" height="27" alt=""> <span>Profile Photo</span></div>
     </header>
-    <main class="shell workspace">
-      <section class="tool" aria-labelledby="page-title">
-        <h1 id="page-title">HEIC to <em>JPG.</em></h1>
-        <p class="intro">Turn an iPhone photo into a JPG you can use anywhere. Pick a photo to get started.</p>
-        <div id="editor"></div>
-        <noscript>Enable JavaScript to process photos in your browser.</noscript>
-      </section>
-      <figure class="photo-panel" id="photo-panel">
-        <div class="photo-frame">
-          <img src="/sample-portrait.jpg" width="1536" height="1024" alt="">
-          <div class="example-crop" aria-hidden="true"></div>
+
+    <main class="shell">
+      <h1>Prepare a photo</h1>
+      <noscript><p>Enable JavaScript to convert photos on this device.</p></noscript>
+      <div id="workspace">
+        <div class="empty-state" id="empty-state">
+          <span class="empty-icon" data-icon="image"></span>
+          <p>Change the file type, make a photo smaller, or fit it to a profile picture.</p>
+          <button class="button primary" id="choose" type="button">Choose a photo</button>
+          <span class="file-hint" id="file-hint">You can also drop or paste a photo here.</span>
+          <button class="text-button sample-button" id="sample" type="button">Try with an example</button>
         </div>
-        <figcaption class="photo-caption"><span>Example photo</span><span>Crop preview</span></figcaption>
-      </figure>
+
+        <div class="source" id="source" hidden>
+          <canvas id="thumbnail" width="96" height="96" aria-hidden="true"></canvas>
+          <div class="source-text">
+            <strong id="source-name"></strong>
+            <span id="source-info"></span>
+          </div>
+          <button type="button" class="button secondary" id="replace">Change photo</button>
+        </div>
+        <input type="file" id="file" aria-label="Choose a photo file" hidden>
+        <p class="message file-status" id="file-status" role="status"></p>
+
+        <form id="export-form" novalidate hidden>
+          <div class="actions">
+            <details class="action" id="format-action">
+              <summary><span data-icon="file"></span><span class="action-name">Change the file type</span><span class="action-value" id="format-summary"></span></summary>
+              <div class="action-body">
+                <label for="format">Save as</label>
+                <select id="format" aria-describedby="format-note"></select>
+                <p class="field-help" id="format-note"></p>
+              </div>
+            </details>
+
+            <details class="action" id="size-action">
+              <summary><span data-icon="compress"></span><span class="action-name">Make the file smaller</span><span class="action-value" id="size-summary"></span></summary>
+              <div class="action-body">
+                <p class="field-help">Pick a size or enter your own limit.</p>
+                <div class="size-choices" id="size-choices">
+                  <button type="button" class="button secondary" id="half-size" aria-pressed="false">About half the size</button>
+                  <button type="button" class="button secondary" data-limit="1000" aria-pressed="false">1 MB</button>
+                </div>
+                <label for="limit">File size limit</label>
+                <div class="input-unit"><input id="limit" type="number" step="1" min="1" max="50000" inputmode="numeric" placeholder="No limit" aria-describedby="size-unit"><span id="size-unit">KB</span></div>
+              </div>
+            </details>
+
+            <details class="action" id="profile-action">
+              <summary><span data-icon="profile"></span><span class="action-name">Fit a profile photo</span><span class="action-value" id="preset-summary"></span></summary>
+              <div class="action-body profile-options">
+                <fieldset>
+                  <legend>Where will you use it?</legend>
+                  <div class="presets" id="presets"></div>
+                </fieldset>
+                <p class="field-help preset-help"><span id="preset-note"></span><a id="preset-link" target="_blank" rel="noopener noreferrer" hidden>Requirements</a></p>
+              </div>
+            </details>
+          </div>
+
+          <details class="more" id="more-action">
+            <summary>More options</summary>
+            <div class="more-fields">
+              <div class="field">
+                <label for="ratio">Crop shape</label>
+                <select id="ratio">
+                  <option value="original">Original</option>
+                  <option value="square">Square · 1:1</option>
+                  <option value="4:5">Portrait · 4:5</option>
+                  <option value="9:16">Portrait · 9:16</option>
+                  <option value="4:3">Landscape · 4:3</option>
+                  <option value="16:9">Landscape · 16:9</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="edge">Longest edge</label>
+                <div class="input-unit"><input id="edge" type="number" step="1" min="1" max="4096" inputmode="numeric" placeholder="Auto" aria-describedby="pixels-unit"><span id="pixels-unit">px</span></div>
+              </div>
+
+              <div id="quality-field" class="quality-field">
+                <label for="quality">Image quality</label><output id="quality-value" for="quality"></output>
+                <input id="quality" type="range" min="10" max="100" step="1" value="90">
+              </div>
+            </div>
+          </details>
+
+          <section class="crop-preview" id="crop-preview" aria-labelledby="crop-title" hidden>
+            <h2 id="crop-title">Crop preview</h2>
+            <p class="field-help" id="crop-hint" hidden>Drag the photo to move it inside the frame.</p>
+            <div class="canvas-frame">
+              <canvas id="preview" role="img" aria-label="Crop preview" width="1" height="1"></canvas>
+              <div class="circle-guide" id="circle-guide" aria-hidden="true" hidden></div>
+            </div>
+            <details class="crop-controls" id="crop-controls">
+              <summary>Adjust crop</summary>
+              <div class="crop-fields">
+                <label>Zoom <input id="zoom" type="range" min="1" max="4" step="0.05" value="1"></label>
+                <label>Horizontal <input id="crop-x" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+                <label>Vertical <input id="crop-y" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+                <button type="button" class="text-button" id="reset-crop">Reset crop</button>
+              </div>
+            </details>
+          </section>
+
+          <div class="output" id="output">
+            <p class="message" id="export-status" role="status"></p>
+            <button class="button primary prepare" id="prepare" type="submit" disabled><span id="prepare-label">Prepare photo</span></button>
+            <a class="button primary prepare" id="download" download hidden><span data-icon="download"></span>Download photo</a>
+          </div>
+        </form>
+      </div>
+      <footer class="workspace-footer"><span data-icon="lock"></span> Your photo stays on this device.</footer>
     </main>
-    <footer class="site-footer shell"><span>Profile Photo</span><span>Photos are processed in your browser.</span></footer>
   </body>
 </html>

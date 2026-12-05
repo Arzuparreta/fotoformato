@@ -1,0 +1,20 @@
+export const MAX_INPUT_BYTES = 50_000_000;
+export const MAX_INPUT_PIXELS = 64_000_000;
+export const MAX_EXPORT_EDGE = 4096;
+
+export function assertImageSize(width, height) {
+  if (width < 1 || height < 1 || !Number.isInteger(width) || !Number.isInteger(height)) {
+    throw new Error('This image has invalid dimensions.');
+  }
+  if (width * height > MAX_INPUT_PIXELS) throw new Error('Choose an image of 64 megapixels or less.');
+}
+
+export const centeredCrop = Object.freeze({ x: 0.5, y: 0.5, zoom: 1 });
+
+export function cropArea(source, ratio, { x, y, zoom } = centeredCrop) {
+  if (!ratio) return { x: 0, y: 0, width: source.width, height: source.height };
+
+  const width = Math.min(source.width, source.height * ratio) / zoom;
+  const height = width / ratio;
+  return { x: (source.width - width) * x, y: (source.height - height) * y, width, height };
+}

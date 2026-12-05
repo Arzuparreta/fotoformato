@@ -1,8 +1,27 @@
 # Profile Photo
 
-Profile Photo is a mobile web tool for converting or compressing an image, with an optional crop for the site where you plan to upload it.
+Profile Photo converts, crops and compresses one image at a time in the browser. Choose or drop a file, paste an image, or open the example. Change the file type, make the photo smaller, or fit a profile photo. These actions can be combined. Prepare the photo to see the actual dimensions and size before downloading.
 
-## Try it locally
+## Formats and limits
+
+| Direction | Formats |
+| --- | --- |
+| Open | JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, HEIC / HEIF |
+| Save | JPG, PNG, WebP, AVIF, still GIF, BMP, TIFF |
+
+The workspace accepts files up to 50 MB and images up to 64 megapixels. The longest output edge is capped at 4096 px. Exports rasterize one still image and omit source metadata. JPG and BMP put white behind transparent pixels. GIF supports binary transparency and up to 256 colors. TIFF output is uncompressed. The optional size limit uses decimal KB (1,000 bytes). When needed, the engine reduces quality for lossy formats and then dimensions. It reports an error if it cannot meet the limit at a required minimum size.
+
+The recommended format keeps a supported source format or uses JPG for HEIC. With a custom size limit it prefers WebP for sources that may contain transparency. A profile preset chooses from its own supported formats.
+
+## Architecture
+
+- [Format registry](src/engine/formats.js) detects the file by its bytes and declares the available readers, writers and quality controls. Native browser APIs handle common formats. HEIF, TIFF, AVIF and WebP fallbacks load on demand.
+- [Image engine](src/engine/image-engine.js) opens a source and exports it from one request containing format, crop, quality, dimensions and byte limit. [Geometry](src/engine/geometry.js) provides the same crop to the preview and exporter. [Encoding](src/engine/encoding.js) handles resizing, alpha and byte limits for every request. Workers keep fallback decoding and repeated encodes off the main thread where supported. The same operations can run on a document canvas.
+- [Profile presets](src/presets.js) describe square framing, formats and size defaults for GitHub, Instagram, LinkedIn, Discord, X, Facebook, TikTok, YouTube, WhatsApp and Telegram. Published limits link to their sources. Other dimensions are labeled as suggestions. The engine receives the resulting generic export request.
+- [Workspace](src/main.js) coordinates the photo stage, export settings and download components in [src/ui](src/ui). A single column reveals the controls for each action on request. Starting a new job or editing a setting discards any stale export. Changing platforms keeps the same image and crop position. Returning to **Anywhere** restores the custom export settings.
+- The interface uses static HTML, CSS and JavaScript with system fonts. Vite bundles to static files and targets ES module browsers down to Chrome 87, Edge 88, Firefox 78 and Safari/iOS 14 at the syntax level. Canvas feature detection covers missing worker APIs. The original `/compress-image/` URL redirects to the workspace with a 200 KB starting limit.
+
+## Run locally
 
 Use Node.js 20.19+ on the Node 20 line, or Node.js 22.12 or later.
 
@@ -11,40 +30,27 @@ npm ci
 npm run dev
 ```
 
-Open the URL Vite prints, usually `http://localhost:5173`. Both tools offer **Try an example**.
+Open `http://localhost:5174`. The development server also listens on IPv4 LAN interfaces. Run `npm run build` to produce the static site in `dist/`.
 
-The `server.host` setting in `vite.config.js` is `0.0.0.0`, so Vite listens on the LAN and Tailscale IPv4 interfaces on the same TCP port.
-
-Vite starts at port 5173 by default. To choose another port for one run, use `npm run dev -- --port 5174 --strictPort`. To set it for every run, add `port: 5174` and `strictPort: true` to the `server` block in `vite.config.js`. Strict mode makes Vite exit if the requested port is already in use.
-
-- **HEIC to JPG** (`/`) opens HEIC, HEIF, JPG, PNG and WebP files and offers a JPG as soon as the conversion finishes. JPG exports use a white background for transparent pixels.
-- **Compress image** (`/compress-image/`) accepts the same inputs and targets a maximum size in KB (1 KB = 1,000 bytes). It adjusts quality and, when needed, dimensions. It keeps transparency for PNG and WebP inputs and offers the original JPG, PNG or WebP if it already fits and the compressed version would be larger.
-- **Prepare for GitHub** is available after selecting a photo in either tool. Adjust the square crop and download a separate JPG or PNG up to 500 × 500 px and below 1 MB. The editor links to the upload settings. [GitHub profile-picture requirements](https://docs.github.com/en/account-and-profile/reference/profile-reference#profile-picture-requirements)
-
-Image processing and downloads happen in the browser. The app accepts one file at a time, up to 50 MB. New exports cap the longest edge at 4096 px and save a single still image. This prototype targets modern browsers. An upload to a GitHub account and testing on a physical iPhone are part of the validation plan.
-
-## Build and test
+## Tests
 
 ```sh
-npm run build
-npm run preview
-```
-
-In another terminal, run the browser tests.
-
-```sh
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm test
 ```
 
-The build produces a static site in `dist/`. The browser tests build and serve it, then check HEIC decoding, exact file-size limits, crop adjustment, transparency, and recovery after an invalid file. Set `CHROMIUM_PATH` to use an installed Chromium binary for the tests.
+Playwright builds and serves the production output. The suite covers HEIC, format round-trips, exact file-size limits, crop adjustment, alpha handling, the canvas fallback, invalid file recovery and the legacy URL. Use `npm test -- --project=chromium` to run a single engine, or set `CHROMIUM_PATH` to use an installed Chromium binary. Mobile layout is exercised at a narrow viewport. Physical-device uploads are outside the automated suite.
 
 ## Project notes
 
-- [Positioning and validation plan](docs/positioning-and-validation.md)
+- [Original positioning and validation plan](docs/positioning-and-validation.md)
 - [Original research notes, translated into English](raw_initial_research.md)
-- [heic-to](https://github.com/hoppergee/heic-to/tree/v1.6.7) provides the browser fallback for HEIC decoding using libheif. The dependency is LGPL-3.0. [Source and license](https://github.com/hoppergee/heic-to)
+- [libheif-js](https://github.com/catdad-experiments/libheif-js) provides the LGPL-3.0 HEIF codec. [jSquash](https://github.com/jamsinclair/jSquash), [gifenc](https://github.com/mattdesl/gifenc) and [UTIF](https://github.com/photopea/UTIF.js) provide the optional AVIF, WebP, GIF and TIFF codecs. Brand icons come from [Simple Icons](https://simpleicons.org/) and the LinkedIn wordmark symbol is rendered locally.
+- The built-in image generation tool created the example portrait used in [JPG](public/sample-portrait.jpg) and [HEIC](public/sample-portrait.heic).
 
-The built-in image generation tool created the example portrait used in [JPG](public/sample-portrait.jpg) and [HEIC](public/sample-portrait.heic). This was the generation prompt.
+<details>
+<summary>Example image prompt</summary>
 
 > Photorealistic editorial sample portrait for a photo converter and square crop demo. Landscape 3:2 photograph of a young adult woman with short curly dark hair, small gold hoop earrings and an olive green work jacket. Chest-up, looking toward camera with a relaxed expression. Set the face just right of center with space above the head and on each side so the photo can also be cropped to a square. Warm terracotta stucco backdrop, soft natural sunlight from the left, subtle film grain. No text, graphics, logo, or watermark.
+
+</details>

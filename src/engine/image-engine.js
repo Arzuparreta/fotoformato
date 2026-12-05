@@ -1,0 +1,184 @@
+import { checkAbort } from './cancellation.js';
+import { formats, identify } from './formats.js';
+import { assertImageSize, MAX_EXPORT_EDGE, MAX_INPUT_BYTES } from './geometry.js';
+import { encodePhoto } from './encoding.js';
+
+function runWorker(createWorker, input, signal, transfer = []) {
+  return new Promise((resolve) => {
+    checkAbort(signal);
+    let worker;
+    try {
+      worker = createWorker();
+    } catch {
+      resolve({ unavailable: true });
+      return;
+    }
+
+    function finish(result) {
+      signal?.removeEventListener('abort', abort);
+      worker.terminate();
+      resolve(result);
+    }
+    function abort() {
+      finish({ unavailable: true });
+    }
+
+    worker.onmessage = ({ data }) => finish(data);
+    worker.onerror = (event) => {
+      event.preventDefault();
+      finish({ unavailable: true });
+    };
+    worker.onmessageerror = () => finish({ unavailable: true });
+    signal?.addEventListener('abort', abort, { once: true });
+    try {
+      worker.postMessage(input, transfer);
+    } catch {
+      finish({ unavailable: true });
+    }
+  }).then((result) => {
+    if (signal?.aborted) result.output?.close?.();
+    checkAbort(signal);
+    if (result.error) throw new Error(result.error);
+    return result;
+  });
+}
+
+function nativeImage(blob, signal) {
+  const url = URL.createObjectURL(blob);
+  const image = new Image();
+  return new Promise((resolve, reject) => {
+    function finish() {
+      image.onload = null;
+      image.onerror = null;
+      signal?.removeEventListener('abort', abort);
+    }
+    function abort() {
+      finish();
+      image.removeAttribute('src');
+      reject(new DOMException('The operation was cancelled.', 'AbortError'));
+    }
+
+    image.onload = () => {
+      finish();
+      resolve(image);
+    };
+    image.onerror = () => {
+      finish();
+      reject(new Error('The browser could not open this image.'));
+    };
+    signal?.addEventListener('abort', abort, { once: true });
+    image.src = url;
+  }).finally(() => URL.revokeObjectURL(url));
+}
+
+function pixelCanvas(pixels) {
+  const canvas = document.createElement('canvas');
+  canvas.width = pixels.width;
+  canvas.height = pixels.height;
+  canvas.getContext('2d').putImageData(pixels, 0, 0);
+  return canvas;
+}
+
+async function decodeFallback(file, decoder, signal) {
+  const result = await runWorker(
+    () => new Worker(new URL('./codec-worker.js', import.meta.url), { type: 'module' }),
+    { file, decoder }, signal,
+  );
+  let decoded = result.output;
+  if (result.unavailable) {
+    const { decoders } = await import('./codecs.js');
+    checkAbort(signal);
+    decoded = await decoders[decoder](file);
+  }
+
+  checkAbort(signal);
+  assertImageSize(decoded.width, decoded.height);
+  if (typeof createImageBitmap === 'function') {
+    const bitmap = await createImageBitmap(decoded).catch(() => null);
+    if (bitmap) return bitmap;
+  }
+  checkAbort(signal);
+  return pixelCanvas(decoded);
+}
+
+function release(image) {
+  if (image.close) image.close();
+  if (image instanceof HTMLCanvasElement) image.width = image.height = 0;
+}
+
+export class ImageEngine {
+  async open(file, signal) {
+    if (file.size > MAX_INPUT_BYTES) throw new Error('Choose an image of 50 MB or less.');
+    const id = await identify(file);
+    checkAbort(signal);
+    if (!id) throw new Error('Choose a JPG, PNG, WebP, AVIF, GIF, BMP, TIFF or HEIC / HEIF image.');
+
+    const format = formats[id];
+    let image;
+    try {
+      image = await nativeImage(file.slice(0, file.size, format.mime), signal);
+    } catch {
+      checkAbort(signal);
+      if (!format.decoder) throw new Error(`This ${format.label} image could not be opened.`);
+      try {
+        image = await decodeFallback(file, format.decoder, signal);
+      } catch (error) {
+        checkAbort(signal);
+        const detail = error instanceof Error ? error.message : 'Try another image.';
+        throw new Error(`This ${format.label} image could not be opened. ${detail}`);
+      }
+    }
+
+    try {
+      checkAbort(signal);
+      assertImageSize(image.naturalWidth ?? image.width, image.naturalHeight ?? image.height);
+      // Freeze animated formats once, so preview and export use the same frame.
+      if (format.freeze && image instanceof HTMLImageElement && typeof createImageBitmap === 'function') {
+        image = await createImageBitmap(image).catch(() => image);
+      }
+      checkAbort(signal);
+    } catch (error) {
+      release(image);
+      throw error;
+    }
+    return {
+      file, image, format: id, width: image.naturalWidth ?? image.width, height: image.naturalHeight ?? image.height,
+      close: () => release(image),
+    };
+  }
+
+  async export(source, request, signal) {
+    const settings = { edge: MAX_EXPORT_EDGE, minEdge: 1, limit: Infinity, quality: 0.9, ...request };
+    checkAbort(signal);
+    if (!Object.prototype.hasOwnProperty.call(formats, settings.format) || !formats[settings.format].encoder) {
+      throw new Error('Choose a supported export format.');
+    }
+    if (!Number.isInteger(settings.edge) || !Number.isInteger(settings.minEdge) ||
+        settings.edge > MAX_EXPORT_EDGE || settings.minEdge < 1 || settings.minEdge > settings.edge) {
+      throw new Error(`Choose dimensions between 1 and ${MAX_EXPORT_EDGE} pixels.`);
+    }
+    if (!(settings.limit > 0) || !(settings.quality >= 0.1 && settings.quality <= 1)) {
+      throw new Error('Choose a positive file-size limit and a quality between 10% and 100%.');
+    }
+    if (typeof OffscreenCanvas !== 'undefined' && OffscreenCanvas.prototype.convertToBlob &&
+        typeof createImageBitmap === 'function') {
+      const image = await createImageBitmap(source.image).catch(() => null);
+      if (signal?.aborted) image?.close();
+      checkAbort(signal);
+      if (image) {
+        try {
+          const { width, height } = source;
+          const result = await runWorker(
+            () => new Worker(new URL('./export-worker.js', import.meta.url), { type: 'module' }),
+            { image, width, height, settings }, signal, [image],
+          );
+          if (!result.unavailable) return result.output;
+        } finally {
+          image.close();
+        }
+      }
+    }
+
+    return encodePhoto(document.createElement('canvas'), source, settings, signal);
+  }
+}
