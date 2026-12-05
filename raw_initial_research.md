@@ -24,11 +24,19 @@ La promesa es que, en las plataformas compatibles, el archivo se pueda subir a l
 
 **Decisión pendiente:** elegir el nombre del producto y cómo presentarlo para que lo encuentre el mayor número posible de personas que necesitan preparar una foto para subirla.
 
-- **Qué busca la gente:** investigar cómo describe el problema en Google. Probar búsquedas como «mi foto pesa demasiado», «convertir HEIC para subir una foto de perfil» o «tamaño de foto de perfil para [plataforma]». Son ejemplos para investigar, no búsquedas ya validadas.
+- **Qué busca la gente:** partir de la operación que la persona cree que necesita: «convertir HEIC a JPG», «convertir JPG a PNG», «compresor de imagen» o «hacer que mi imagen pese menos». Puede tener un destino en mente sin escribirlo en Google. Son consultas para validar, no demanda ya medida.
 
-- **Dónde hay hueco:** revisar qué aparece en Google para esas búsquedas y si las herramientas existentes resuelven todo el problema o solo convierten, recortan o comprimen por separado.
+- **Dónde hay hueco:** competimos en esas búsquedas contra conversores y compresores genéricos. La diferencia es cumplir la tarea buscada y, si la persona va a subir la foto a algún sitio, ayudarle a prepararla para ese destino.
 
-- **Nombre y páginas de entrada:** comparar nombres fáciles de entender y recordar, comprobar el dominio y decidir si conviene que la gente llegue por la plataforma, por el tipo de foto o por el error que intenta resolver. El nombre de marca y el título que aparece en Google no tienen por qué ser iguales.
+- **Nombre y páginas de entrada:** separar la marca del título de cada herramienta. Empezar por páginas que cumplen una operación concreta; las páginas por plataforma pueden complementar esa entrada, no sustituirla.
+
+### Hipótesis de posicionamiento: entrar por la conversión, salir con la foto lista
+
+La página «Convertir HEIC a JPG» convierte a JPG directamente. Si la persona indica que la foto es para GitHub, la herramienta también ajusta peso y dimensiones, permite revisar el encuadre y muestra dónde subirla. Pregunta opcional: «¿Dónde la vas a subir?». Quien solo quiere convertir puede descargar sin responder ni pasar por pasos extra.
+
+**GitHub ilustra la diferencia entre el paso y el objetivo.** La persona busca «HEIC a JPG», no necesariamente «foto de perfil para GitHub». Convertir resuelve el formato; elegir GitHub permite comprobar también el peso y las dimensiones según sus [requisitos oficiales](https://docs.github.com/en/account-and-profile/reference/profile-reference#profile-picture-requirements).
+
+**Primera prueba de adquisición:** elegir una consulta de conversión y otra de compresión. Revisar la competencia en español y comprobar si hay una búsqueda más específica que también encaje, como «convertir HEIC a JPG en iPhone». Probar la herramienta directamente en las páginas y medir por separado impresiones y clics orgánicos, descargas y uso de la guía por destino. Que la guía sea mejor no demuestra que podamos conseguir tráfico.
 
 # Herramientas similares y qué queda por comprobar
 
