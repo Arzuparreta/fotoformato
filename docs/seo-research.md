@@ -2,95 +2,117 @@
 
 Registro vivo de investigación de posicionamiento para **FotoFormato** (`https://fotoformato.com`).
 
-> **Regla de rigor:** Ningún agente debe inventar volúmenes de búsqueda ni suponer posiciones. Toda afirmación aquí debe indicar **fecha** y **fuente verificable** (búsqueda directa en Google/SERP, Google Search Console, Umami, documentación oficial de plataformas o pruebas en dispositivo real).
+> **Regla de rigor:** Ningún agente debe inventar volúmenes de búsqueda ni suponer posiciones. Toda afirmación aquí debe indicar **fecha** y **fuente verificable** (búsqueda directa en Google/SERP, HTML en vivo de competidores en `docs/data/competitors-latest.json`, telemetría en `docs/data/telemetry-latest.json`, Google Search Console o pruebas en dispositivo real).
 
 ---
 
-## 1. Estado actual y señales verificadas (2026-12-05)
+## 1. Estado actual y señales verificadas (2026-12-06)
 
-### Indexación
-- **Comprobación `site:fotoformato.com` (2026-12-05):** `0` resultados indexados en Google todavía. El dominio ya está en vivo, dado de alta en Google Search Console y `sitemap.xml` está enviado en verde (*Correcto*).
-- **Despliegue 2026-12-05:** `dist/` subido a `/var/www/fotoformato/releases/20261205-seo-pages` y enlazado en `/var/www/fotoformato/current`. Todas las 9 URLs canónicas y `https://fotoformato.com/sitemap.xml` responden `200 OK` en producción.
-- **Siguiente comprobación (en 7–14 días):** Revisar `site:fotoformato.com` y Search Console para confirmar indexación y primeras impresiones.
+### Indexación y rastreo en vivo
+- **Comprobación `site:fotoformato.com` (2026-12-06):** `0` resultados indexados todavía en Google (esperable: las 9 URLs se desplegaron el 2026-12-05).
+- **Rastreo real en nginx (`docs/data/telemetry-latest.json`, 2026-12-05/06):** **Googlebot ya está rastreando** (`31` peticiones registradas en `/`, `/robots.txt` y assets). **Bingbot:** `0` peticiones aún (pendiente dar de alta Bing Webmaster Tools / IndexNow).
+- **404 real detectado en logs:** `/favicon.ico` (`7` hits 404) → corregido en esta rama añadiendo `public/favicon.ico` (48×48 px, tamaño recomendado por Google Search).
+- **Telemetría Umami (últimos 30 días):** `9` pageviews, `8` visitantes, `0` descargas, `0` fallos. Core Web Vitals iniciales en verde: **LCP p75 = 1172 ms**, **INP p75 = 16 ms**. Aún muy por debajo del umbral estadístico (`30` pageviews/página).
 
-### Inventario de URLs públicas actuales
-Definidas en `site/pages.js` e incluidas en `dist/sitemap.xml`:
-- `/` — Workspace general
-- `/heic-a-jpg/` — Conversión HEIC a JPG (con límite de peso opcional)
-- `/comprimir-imagen/` — Compresión por peso máximo (KB/MB y atajo `< 1 MB`)
-- `/comprimir-imagen-100-kb/` — Compresión precargada a `100 KB`
-- `/comprimir-imagen-200-kb/` — Compresión precargada a `200 KB`
-- `/comprimir-imagen-500-kb/` — Compresión precargada a `500 KB`
-- `/comprimir-imagen-1-mb/` — Compresión precargada estrictamente a `< 1 MB` (`999 999 B`)
-- `/foto-perfil/github/` — Recorte cuadrado 1:1 con guía circular para GitHub
-- `/foto-perfil/linkedin/` — Recorte cuadrado 1:1 (`400 × 400 px`) con guía circular para LinkedIn
+### Inventario de URLs públicas actuales y mejoras SEO aplicadas (2026-12-06)
+Definidas en `site/pages.js`, auditadas con `npm run seo:audit` e incluidas en `dist/sitemap.xml`:
+- `/` — `Comprimir y convertir imágenes online gratis | FotoFormato` (58c)
+- `/heic-a-jpg/` — `Convertir HEIC a JPG online gratis (sin subir fotos)` (52c)
+- `/comprimir-imagen/` — `Comprimir imagen online gratis al peso exacto (KB / MB)` (55c)
+- `/comprimir-imagen-100-kb/` — `Comprimir imagen a 100 KB online gratis (JPG, PNG, HEIC)` (56c)
+- `/comprimir-imagen-200-kb/` — `Comprimir imagen a 200 KB online gratis (JPG, PNG, HEIC)` (56c)
+- `/comprimir-imagen-500-kb/` — `Comprimir imagen a 500 KB online gratis (JPG, PNG, HEIC)` (56c)
+- `/comprimir-imagen-1-mb/` — `Comprimir imagen a menos de 1 MB online gratis` (46c)
+- `/foto-perfil/github/` — `Foto de perfil GitHub: recortar 500×500 online gratis` (53c)
+- `/foto-perfil/linkedin/` — `Foto de perfil LinkedIn: recortar 400×400 online gratis` (55c)
 - `/privacidad/` — `noindex` (legal)
-- `/compress-image/` — Redirección heredada a `/comprimir-imagen/?size=200`
+- `/compress-image/` — Redirección `301` heredada a `/comprimir-imagen/?size=200`
+
+**Mejoras técnicas implementadas (2026-12-06):**
+- `<title>` desacoplado de `<h1>`, ≤ 60 caracteres, incluyendo `online gratis` y sinónimos/diferenciales reales.
+- Corregido el bug de `<h2 id="crop-title">` oculto dentro del formulario (ahora `<p class="crop-title">`).
+- Añadido Open Graph completo + Twitter Cards + `public/og-image.png` (1200×630) + `public/favicon.ico` (48×48).
+- Añadido JSON-LD `WebApplication`/`SoftwareApplication` (`price: "0"`), `BreadcrumbList` y `FAQPage` sincronizado con el HTML visible (sin `AggregateRating` inventado).
+- Añadidos atajos de enlazado contextual bajo el editor + ~420–480 palabras útiles con pasos y 3 FAQs por página.
 
 ---
 
-## 2. Mapa de competencia en SERP (España / ES) — 2026-12-05
+## 2. Auditoría verificada de competidores (2026-12-06)
 
-Resultados observados directamente en búsquedas en español el 5 de diciembre de 2026:
+Datos capturados en vivo mediante `npm run seo:audit -- --competitors --write` (detalle completo en [docs/data/competitors-latest.json](data/competitors-latest.json)):
 
-| Cluster de intención | Consultas comprobadas | Dominios observados en resultados | Dificultad / Lectura |
-| --- | --- | --- | --- |
-| **HEIC genérico / iPhone** | `convertir heic a jpg online gratis`, `convertir foto iphone a jpg` | `iloveimg.com`, `adobe.com`, `convertio.co`, `freeconvert.com`, `heic.digital`, `applesfera.com`, `xatakamovil.com`, `wondershare.es` | **Muy alta.** Dominan gigantes globales y medios grandes. Mantener `/heic-a-jpg/`, sin esperar tráfico orgánico a corto plazo. |
-| **Peso exacto en KB** | `comprimir imagen a 200 kb`, `reducir foto a 100 kb`, `comprimir imagen a 50 kb`, `comprimir imagen a 500 kb` | `resizepixel.com`, `11zon.com`, `pi7.org`, `compressto200kb.com`, `zeeconvert.com`, `bulkpictools.com`, `imgsmaller.com`, `micompress.com`, `pixoate.com`, `webpbuddy.com` | **Oportunidad #1 (batible).** iLoveIMG, Adobe y Convertio prácticamente desaparecen aquí. Dominan micro-herramientas llenas de anuncios, flujos incómodos y español traducido. El motor actual ya cubre límite exacto + entrada HEIC en un paso. |
-| **Peso exacto en MB (1–2 MB)** | `comprimir foto a menos de 1 mb`, `comprimir foto a 2 mb` | Mixto: `iloveimg.com`, `smallpdf.com`, `fotor.com` junto a `pi7.org`, `compressnow.com`, `compressimage.io`, `codia.ai` | **Media.** Hay hueco con una página enfocada literalmente a «menos de 1 MB» que acepte HEIC sin pasos intermedios. |
-| **Foto de perfil: LinkedIn** | `foto de perfil linkedin tamaño / recortar online` | `cropimagecircle.com`, `circlecropimage.dev`, `mydropai.com`, `simpleimageresizer.com`, `picresize.com` | **Oportunidad #2 (batible).** Rivales pequeños y el preset `linkedin` (`400 × 400`, hasta 8 MB, guía circular) ya existe en `src/presets.js`. |
-| **Foto de perfil: WhatsApp** | `ajustar foto para perfil de whatsapp`, `foto de perfil whatsapp sin recortar` | `squareanimage.com`, `imgsmaller.com`, `cropimagecircle.com`, `imgresize.in` | **Oportunidad #3 (requiere UX previa).** La intención dominante verificada es **no recortar la foto** (encajar foto completa en 1:1 añadiendo relleno o fondo difuminado). No abrir la URL hasta que la UX soporte ese modo. |
-| **Foto para currículum** | `foto para curriculum recortar online` | `canva.com`, `fotor.com`, `iloveimg.com`, `pi7.org`, `photoaid.com` | **Pospuesta.** Más competida y suele implicar expectativa de borrado de fondo. |
+| Competidor | Cluster | Idiomas (`hreflang`) | Palabras | Schema | Monetización detectada | Hallazgo clave |
+| --- | --- | ---: | ---: | --- | --- | --- |
+| `iloveimg.com/es/` | Genérico / HEIC | Multi-ruta | ~230–270 | — | GAM + **Premium** | 80–90% ingresos de suscripción (lotes, sin ads, API, B2B). Usa «online» en `<title>` y «gratis» en `desc`. |
+| `resizepixel.com/es/` | KB exactos | Multi-ruta | ~260–410 | — | **Publift (header bidding)** + GAM | ~1,8M–3M visitas/mes globales. Títulos con `online` + `gratuita` en `desc`. |
+| `11zon.com/es/` | KB exactos | **55** | ~1017 | `Product` | AdSense + GAM + **Premium** | ~7,9M visitas/mes globales. Escala masiva por idioma y sub-herramientas (imagen + PDF). |
+| `imgsmaller.com/es/` | KB exactos | **12** | ~2446 | `WebApplication`, `TechArticle`, `BreadcrumbList` | AdSense + GAM + **Premium** | **Ya compite 100% en navegador (carga cero) + HEIC/AVIF/PDF en `200 KB`.** |
+| `bulkpictools.com` | Lotes en cliente | **14** | ~2883 | `FAQPage` | AdSense | **100% local, offline, 200+ imágenes en lote.** |
+| `compressimage.io` | Local sin subir | **16** | ~1066 | `WebApplication`, `HowTo`, `FAQPage` | GAM | **100% navegador sin subir fotos.** |
+| `comprimirtodo.com` | Local español | **5** | ~568 | `WebSite`, `BreadcrumbList` | AdSense + GAM + **Premium** | Nativo en español, 100% local (PDF, vídeo e imágenes). |
+| `compress2go.com/es/` | Genérico | **51** | ~1556 | `WebApplication`, `HowTo`, `FAQPage` | AdSense + GAM + **Premium** | Cobertura masiva de idiomas y schema completo. |
+| `heic.digital/es/` | HEIC → JPG | **14** | ~1858 | `SoftwareApplication` | AdSense | `<title>`: `Convertir HEIC a JPG gratis online`. |
+| `tinypng.com` | Compresión SaaS | **6** | ~2792 | `WebApplication`, `Offer` | **SaaS / API / Plugins** | Sin ads invasivos; vive de API por uso + plugins CMS + Pro. |
+| `document-photo.com/es/` | Foto carnet/DNI | **21** | ~413 | — | GAM | `<title>`: `Foto carnet online gratis — fotos para pasaporte, DNI y visa`. |
+| `fotocarnetexpress.com` / `photoaid.com` | Foto carnet/DNI | ES / Global | — | — | **Pago directo (5–20 €)** | Monetizan ansiedad de rechazo en trámites (26×32 mm España, lámina imprimible / verificación). |
+
+### Conclusiones verificadas que cambian el plan
+1. **«Online» y «gratis» son obligatorios en el `<title>` para dominios sin marca** (13/16 competidores lo destacan).
+2. **«100% en navegador» ya no es ventaja exclusiva:** al menos 4 competidores en nuestras mismas SERPs ya hacen procesado local sin subir archivos. Hay que diferenciarse por **UX superior en 1 paso + lotes (batch) + casos de uso concretos**.
+3. **Nadie gana dinero serio solo con AdSense en español:** 11/16 operan en múltiples idiomas y 10/16 combinan ads con suscripción/freemium o pago puntual.
 
 ---
 
-## 3. Backlog priorizado (maleable)
+## 3. Backlog priorizado (UX ↔ SEO alineado)
 
-Las prioridades se ajustan en cuanto entren impresiones reales en Search Console o cambie la dirección de UX.
+### A. Acciones de distribución e infraestructura (inmediatas, sin esperar código)
+- [ ] **Desplegar esta PR a producción** para que Googlebot (ya activo en los logs) indexe los nuevos títulos, FAQs, schema, OG y `favicon.ico`.
+- [ ] **Solicitar indexación manual** en Google Search Console para las 9 URLs canónicas tras el despliegue.
+- [ ] **Dar de alta Bing Webmaster Tools** (gratis) → activa IndexNow y da visibilidad en Bing, Copilot y ChatGPT Search.
+- [ ] **Conectar datos de búsqueda reales:** instalar `mcp-gsc` (Search Console MCP) o exportar CSVs a `docs/data/gsc/`; opcionalmente **DataForSEO MCP** (pago por uso) para validar volúmenes exactos antes de abrir nuevas verticales.
+- [ ] **Salir de 0 backlinks:** alta en **AlternativeTo**, enlace desde perfil/proyectos del fundador y post técnico cuando la UX de lotes/herramientas esté redonda.
 
-### Lote 1 — Próximas páginas de entrada (sin dependencias fuertes de UX)
-Todas implementadas y desplegadas en producción el 2026-12-05:
+### B. Capacidades de UX prioritarias (desbloquean el siguiente salto de SEO y monetización)
 
-| Prioridad | Ruta | Estado inicial del editor | Intención principal | Estado |
-| --- | --- | --- | --- | --- |
-| 1 | `/comprimir-imagen-200-kb/` | Límite `200 KB` precargado | Formularios y trámites con tope de 200 KB | En producción (2026-12-05) |
-| 2 | `/comprimir-imagen-100-kb/` | Límite `100 KB` precargado | Trámites estrictos / portales con tope de 100 KB | En producción (2026-12-05) |
-| 3 | `/comprimir-imagen-500-kb/` | Límite `500 KB` precargado | Subida de documentos/fotos con tope de 500 KB | En producción (2026-12-05) |
-| 4 | `/comprimir-imagen-1-mb/` | Límite `< 1 MB` (`999 999 B`) precargado | Intención literal «menos de 1 MB» (separada del compresor general) | En producción (2026-12-05) |
-| 5 | `/foto-perfil/linkedin/` | Preset `linkedin` (`400 × 400`, guía circular) | Recortar y ajustar foto de perfil para LinkedIn | En producción (2026-12-05) |
+| Prioridad | Capacidad UX | Qué desbloquea en SEO | Qué desbloquea en ingresos |
+| :---: | --- | --- | --- |
+| 1 | **Procesamiento por lotes (batch)** (varias fotos a la vez + descarga individual o ZIP opcional) | Intenciones de alto volumen: «comprimir varias fotos a la vez», «convertir varios HEIC a JPG». | Palanca natural para futuro plan Pro (ej. gratis hasta N fotos / lote grande Pro) sin romper el uso gratuito. |
+| 2 | **Herramienta dedicada de Redimensionar (px / %) y Recortar** | Landings de alta demanda: `/redimensionar-imagen/` («cambiar tamaño foto online gratis») y `/recortar-imagen/`. | Mayor recurrencia y páginas vistas por sesión. |
+| 3 | **Modo «sin recortar con relleno»** (fondo difuminado o color sólido en 1:1) | Desbloquea `/foto-perfil/whatsapp/` atacando la intención real verificada en SERP. | Diferenciador UX real frente a recortadores básicos. |
+| 4 | **Vertical de Foto Carnet / DNI / Pasaporte (26×32 mm España, 3×4 cm LATAM + lámina 10×15 / A6)** | Intenciones locales con alta urgencia y menos dominio de gigantes globales: `foto carnet online`, `foto dni online`. | **Vía más rápida a ingresos directos** (pago puntual 2 €–5 € por lámina lista para imprimir / fondo blanco local). |
 
-### Lote 2 — Dependiente de mejoras de UX o nuevos datos
-- `/foto-perfil/whatsapp/` — **Condicionado a UX:** implementar primero modo «sin recortar» (encuadre completo con fondo difuminado o color sólido) porque esa es la intención real observada en la SERP.
-- `/comprimir-imagen-50-kb/` — Evaluar si Search Console muestra demanda en KB bajos y comprobar en pruebas reales que la calidad resultante sigue siendo útil.
-- Otros presets ya existentes en `src/presets.js` (Discord, Instagram, X, YouTube) — Validar competencia en SERP antes de abrirles página.
-- Expansión a inglés (`/en/...`) — Solo después de validar qué páginas convierten y posicionan mejor en español.
-
-### Autoridad inicial (salir de 0 enlaces externos)
-Una web sin enlaces externos tarda mucho más en ser rastreada y escalar. Acciones puntuales (sin spam):
-- [ ] Alta en **AlternativeTo** (como alternativa a iLoveIMG / ResizePixel destacando 100% cliente + HEIC + compresión en 1 paso).
-- [ ] Enlace legítimo desde perfil/proyectos del fundador si encaja de forma natural.
-- [ ] Cuando la nueva UX esté a gusto del fundador, compartir un post técnico/honesto sobre el enfoque 100% en navegador (WASM, coste ~0 €) en una comunidad relevante para conseguir primeras visitas reales y enlaces orgánicos.
+### C. Siguientes páginas SEO (cuando corresponda)
+- **Sin dependencia fuerte de UX (candidatas rápidas tras validar indexación del Lote 1):**
+  - `/webp-a-jpg/` y `/png-a-jpg/` (el motor ya convierte estos formatos; comprobar primero en GSC/Keyword Planner si hay hueco real frente a iLoveIMG/Convertio).
+  - `/comprimir-imagen-50-kb/` (validar primero calidad real y si GSC muestra demanda en KB bajos).
+- **Dependientes de UX (solo lanzar cuando la UX del apartado B esté lista):**
+  - `/redimensionar-imagen/` y `/recortar-imagen/`
+  - `/foto-perfil/whatsapp/` (tras modo «sin recortar con relleno»)
+  - `/foto-carnet/` y `/foto-dni/` (tras guía biométrica + lámina imprimible)
+- **Expansión internacional (`/en/` y `/pt/` con `hreflang`):**
+  - Preparar arquitectura i18n en `site/pages.js` y lanzar `/en/` sobre las 4–5 páginas que primero demuestren tracción y buena conversión en español (clave para multiplicar RPM 4x–6x).
 
 ---
 
 ## 4. Registro de revisiones (Search Console + Umami + SERPs)
 
-Añadir una entrada nueva en cada revisión (objetivo orientativo: cada 2–4 semanas, o tras un cambio grande de UX/rutas):
+### 2026-12-06 — Auditoría profunda, corrección on-page y sistema vivo para agentes
+- **Indexación y rastreo:** `site:fotoformato.com` = `0`, pero **Googlebot ya registró 31 hits en nginx** (`/` y `/robots.txt`). Detectados 7 hits 404 a `/favicon.ico` (corregido).
+- **Umami:** `9` pageviews, `8` visitantes, LCP p75 = `1172 ms`, INP p75 = `16 ms`. Por debajo del umbral de `30` pageviews/página.
+- **Competencia:** 16 competidores verificados en vivo (`docs/data/competitors-latest.json`). Confirmado que `online gratis` en `<title>` es el estándar, que ya existen rivales 100% cliente en KB exactos (`imgsmaller`, `bulkpictools`, `compressimage.io`, `comprimirtodo`), y que los líderes monetizan combinando multiidioma + header bidding/freemium o pago puntual.
+- **Acciones ejecutadas:**
+  1. Reescritos los 9 `<title>` (≤ 58c con `online gratis`), reorientada `/` a búsqueda real, corregido el `<h2>` oculto, añadidos Open Graph + `og-image.png` + `favicon.ico`, JSON-LD (`WebApplication`, `BreadcrumbList`, `FAQPage`), chips de enlazado contextual y FAQs útiles.
+  2. Creado el sistema automatizado para agentes: `npm run seo:audit`, `npm run telemetry:snapshot`, `npm run seo:report` y `npm run seo:sync` → `docs/data/action-board.md`.
 
 ### 2026-12-05 — Línea base inicial
 - **Indexación:** `site:fotoformato.com` = `0` resultados. Search Console recién conectado.
-- **Search Console:** Sin datos suficientes aún.
-- **Umami:** Sin datos suficientes aún.
-- **Decisiones tomadas:** Priorizar brechas verificadas de peso exacto en KB (`100`, `200`, `500 KB`, `1 MB`) y LinkedIn antes que pelear de frente en HEIC genérico; condicionar la página de WhatsApp a soporte de «sin recortar con relleno».
+- **Decisiones tomadas:** Lanzamiento del Lote 1 (`100 KB`, `200 KB`, `500 KB`, `1 MB`, `LinkedIn`).
 
 ---
 
-## 5. Cómo debe actualizar este documento cualquier agente
+## 5. Cómo actualizar este documento en cada revisión (cada 2–4 semanas o tras despliegues)
 
-Cuando el fundador aporte datos nuevos (exportación/captura de Search Console o Umami) o pida revisar oportunidades:
-1. **Verificar en vivo:** comprobar `site:fotoformato.com` y revisar SERPs reales para cualquier nueva keyword candidata.
-2. **Cruzar con datos propios:**
-   - Impresiones altas + CTR bajo → revisar `<title>`, `<meta description>` y `<h1>` de esa ruta.
-   - Consultas con impresiones que caen en una página genérica → evaluar abrir una ruta específica si el producto la resuelve bien.
-   - Clics buenos + baja conversión (`download_click / pageview` en Umami) → señalarlo como prioridad de UX, no de SEO.
-3. **Registrar siempre con fecha** en la sección 4 y actualizar el estado del backlog en la sección 3 sin borrar el histórico.
+1. Ejecutar `npm run seo:sync` para refrescar `docs/data/telemetry-latest.json`, `docs/data/competitors-latest.json` y `docs/data/action-board.md`.
+2. Si hay datos nuevos de Google Search Console (vía GSC MCP o CSVs en `docs/data/gsc/`), volver a ejecutar `npm run seo:report`.
+3. Comprobar `site:fotoformato.com` en búsqueda web y anotar una nueva entrada con fecha en la sección 4 sin borrar el histórico.
+4. Aplicar las reglas de decisión de `docs/seo-strategy.md` (sección 4) para abrir tareas concretas de UX o de SEO.

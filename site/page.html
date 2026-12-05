@@ -5,10 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{description}}">
     <meta name="theme-color" content="#f8f8f5">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/mark.svg" type="image/svg+xml">
     <link rel="canonical" href="{{canonical}}">
     <title>{{title}}</title>
-    {{siteName}}
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="FotoFormato">
+    <meta property="og:title" content="{{titleAttr}}">
+    <meta property="og:description" content="{{descriptionAttr}}">
+    <meta property="og:url" content="{{canonical}}">
+    <meta property="og:image" content="https://fotoformato.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{titleAttr}}">
+    <meta name="twitter:description" content="{{descriptionAttr}}">
+    <meta name="twitter:image" content="https://fotoformato.com/og-image.png">
+    {{structuredData}}
     <script defer src="/m/script.js" data-website-id="{{websiteId}}" data-auto-track="true"></script>
     <script type="module" src="/src/main.js"></script>
   </head>
@@ -108,7 +122,7 @@
           </details>
 
           <section class="crop-preview" id="crop-preview" aria-labelledby="crop-title" hidden>
-            <h2 id="crop-title">Vista previa del recorte</h2>
+            <p id="crop-title" class="crop-title">Vista previa del recorte</p>
             <p class="field-help" id="crop-hint" hidden>Arrastra la foto para moverla dentro del marco.</p>
             <div class="canvas-frame">
               <canvas id="preview" role="img" aria-labelledby="crop-title" width="1" height="1"></canvas>
@@ -133,9 +147,11 @@
           </div>
         </form>
       </div>
-      <p class="workspace-footer"><span data-icon="lock"></span>Tu foto se procesa en este dispositivo.</p>
+      <p class="workspace-footer"><span data-icon="lock"></span>Tu foto se procesa en este dispositivo, gratis y sin subirla a ningún servidor.</p>
+      {{relatedTools}}
       <section class="tool-help">
         {{help}}
+        {{faqs}}
       </section>
       <footer class="site-footer">
         <nav aria-label="Herramientas de foto">
