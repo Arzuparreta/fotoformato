@@ -11,7 +11,11 @@ npm ci
 npm run dev
 ```
 
-Open the URL Vite prints, usually `http://localhost:5173`. Both tools offer **Try an example**. To try it from a phone on the same network, run `npm run dev -- --host` and open the network URL Vite prints.
+Open the URL Vite prints, usually `http://localhost:5173`. Both tools offer **Try an example**.
+
+The `server.host` setting in `vite.config.js` is `0.0.0.0`, so Vite listens on the LAN and Tailscale IPv4 interfaces on the same TCP port.
+
+Vite starts at port 5173 by default. To choose another port for one run, use `npm run dev -- --port 5174 --strictPort`. To set it for every run, add `port: 5174` and `strictPort: true` to the `server` block in `vite.config.js`. Strict mode makes Vite exit if the requested port is already in use.
 
 - **HEIC to JPG** (`/`) opens HEIC, HEIF, JPG, PNG and WebP files and offers a JPG as soon as the conversion finishes. JPG exports use a white background for transparent pixels.
 - **Compress image** (`/compress-image/`) accepts the same inputs and targets a maximum size in KB (1 KB = 1,000 bytes). It adjusts quality and, when needed, dimensions. It keeps transparency for PNG and WebP inputs and offers the original JPG, PNG or WebP if it already fits and the compressed version would be larger.
