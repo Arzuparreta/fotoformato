@@ -1,3 +1,5 @@
+> Historical notes from the start of the project. See the [current strategy](docs/seo-strategy.md) for positioning and monetization.
+
 A website that gives you a photo ready to upload to the platform you choose, without having to use several tools to convert, crop, or compress it.
 
 # Problem

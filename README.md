@@ -2,6 +2,8 @@
 
 FotoFormato converts, crops and compresses one image at a time in the browser. Choose or drop a file, paste an image, or open the example. The editor combines format, file size and crop in one export and shows the resulting format, dimensions and size before downloading.
 
+[Positioning and monetization strategy (Spanish)](docs/seo-strategy.md)
+
 | Page | Starting settings |
 | --- | --- |
 | `/` | General workspace |
@@ -48,17 +50,7 @@ npm test
 
 Playwright builds and serves the production output. The suite covers HEIC, format round-trips, exact file-size limits, crop adjustment, alpha handling, the canvas fallback, invalid file recovery and the legacy URL. Use `npm test -- --project=chromium` to run a single engine, or set `CHROMIUM_PATH` to use an installed Chromium binary. Mobile layout is exercised at a narrow viewport. Physical-device uploads are outside the automated suite.
 
-## Project notes
+## Credits
 
-- [SEO strategy and competitive audit (Spanish)](docs/seo-strategy.md)
-- [Original positioning and validation plan](docs/positioning-and-validation.md)
-- [Original research notes, translated into English](raw_initial_research.md)
 - [libheif-js](https://github.com/catdad-experiments/libheif-js) provides the LGPL-3.0 HEIF codec. [jSquash](https://github.com/jamsinclair/jSquash), [gifenc](https://github.com/mattdesl/gifenc) and [UTIF](https://github.com/photopea/UTIF.js) provide the optional AVIF, WebP, GIF and TIFF codecs. Brand icons come from [Simple Icons](https://simpleicons.org/) and the LinkedIn wordmark symbol is rendered locally.
-- The built-in image generation tool created the example portrait used in [JPG](public/sample-portrait.jpg) and [HEIC](public/sample-portrait.heic).
-
-<details>
-<summary>Example image prompt</summary>
-
-> Photorealistic editorial sample portrait for a photo converter and square crop demo. Landscape 3:2 photograph of a young adult woman with short curly dark hair, small gold hoop earrings and an olive green work jacket. Chest-up, looking toward camera with a relaxed expression. Set the face just right of center with space above the head and on each side so the photo can also be cropped to a square. Warm terracotta stucco backdrop, soft natural sunlight from the left, subtle film grain. No text, graphics, logo, or watermark.
-
-</details>
+- The generated example portrait is available as [JPG](public/sample-portrait.jpg) and [HEIC](public/sample-portrait.heic).
