@@ -1,57 +1,49 @@
-Una web que devuelve una foto lista para subir a la plataforma que elijas, sin tener que pasar por varias herramientas para convertirla, recortarla o comprimirla.
+A website that gives you a photo ready to upload to the platform you choose, without having to use several tools to convert, crop, or compress it.
 
-# Problema
+# Problem
 
-Al cambiar la foto de perfil, una imagen tomada con el móvil puede venir en HEIC, superar el peso máximo o no tener las dimensiones o la proporción que pide la plataforma.
+When you change your profile picture, a photo taken on your phone may be in HEIC, exceed the file-size limit, or have different dimensions or proportions from those the platform asks for.
 
-# Cómo funcionaría
+# How it would work
 
-1. Eliges la plataforma y el uso de la imagen, por ejemplo, foto de perfil.
+1. Choose the platform and what the image is for, such as a profile picture.
+2. Upload the original photo, including HEIC files.
+3. Download a version in an accepted format, with the right aspect ratio and pixel dimensions and a file size below the limit.
 
-2. Subes la foto original, incluso si está en HEIC.
+The promise is that the file can be uploaded on the first attempt to supported platforms, without any further conversion or adjustments. To deliver that, we would need to verify the output against each platform's requirements and keep them up to date.
 
-3. Descargas una versión con el formato admitido, la relación de aspecto y las dimensiones en píxeles correctas, y un peso por debajo del límite.
+# Open decisions
 
-La promesa es que, en las plataformas compatibles, el archivo se pueda subir a la primera sin volver a convertirlo ni ajustarlo. Para cumplirla, habría que verificar la salida con los requisitos de cada plataforma y mantenerlos al día.
+- **Hosting and processing.** Consider whether to self-host the service.
+- **Monetization.** The model is still open.
 
-# Por decidir
+## Name and positioning on Google
 
-- **Alojamiento y procesamiento:** valorar si alojar el servicio tú mismo.
+Choose the product name and how to present it so that as many people as possible can find it when they need to prepare a photo for upload.
 
-- **Monetización:** abierta, sin modelo elegido.
+- **What people search for.** Start with the operation they think they need, such as “HEIC to JPG,” “JPG to PNG,” “image compressor,” or “make my image smaller.” They may already have a destination in mind that they leave out of the search. These are queries to validate. Demand is still unmeasured.
+- **Where there may be room.** The tools competing for those searches are general converters and compressors. Complete the task the person searched for, then help them prepare the image for a destination if they intend to upload it somewhere.
+- **Name and entry pages.** Give the brand and each tool page separate names. Start with pages that complete a specific task. Platform pages can complement those entry pages.
 
-## Nombre y posicionamiento en Google
+### Positioning hypothesis
 
-**Decisión pendiente:** elegir el nombre del producto y cómo presentarlo para que lo encuentre el mayor número posible de personas que necesitan preparar una foto para subirla.
+The “HEIC to JPG” page converts the photo to JPG directly. If someone says the photo is for GitHub, the tool also adjusts the file size and dimensions, lets them review the crop, and shows them where to upload it. The optional question is “Where are you uploading it?” People who only want to convert can download the result immediately.
 
-- **Qué busca la gente:** partir de la operación que la persona cree que necesita: «convertir HEIC a JPG», «convertir JPG a PNG», «compresor de imagen» o «hacer que mi imagen pese menos». Puede tener un destino en mente sin escribirlo en Google. Son consultas para validar, no demanda ya medida.
+Someone may search for “HEIC to JPG” when their goal is to upload a GitHub profile picture. Conversion handles the format. Choosing GitHub also lets the tool check the file size and dimensions against its official rules. [GitHub profile-picture requirements](https://docs.github.com/en/account-and-profile/reference/profile-reference#profile-picture-requirements)
 
-- **Dónde hay hueco:** competimos en esas búsquedas contra conversores y compresores genéricos. La diferencia es cumplir la tarea buscada y, si la persona va a subir la foto a algún sitio, ayudarle a prepararla para ese destino.
+**First acquisition test.** Choose one conversion query and one compression query. Review the competition in Spanish and see whether a more specific query such as “convert HEIC to JPG on iPhone” also fits. Put the tool directly on those pages and measure organic impressions and clicks, downloads, and destination-guide use separately. Search acquisition needs its own test.
 
-- **Nombre y páginas de entrada:** separar la marca del título de cada herramienta. Empezar por páginas que cumplen una operación concreta; las páginas por plataforma pueden complementar esa entrada, no sustituirla.
+# Similar tools and what remains to be tested
 
-### Hipótesis de posicionamiento: entrar por la conversión, salir con la foto lista
+Several tools already handle this workflow. HEIC input, resizing, and compression are widely available together. The comparison below is based on what the tools document. Their output still needs to be tested on the destination platforms.
 
-La página «Convertir HEIC a JPG» convierte a JPG directamente. Si la persona indica que la foto es para GitHub, la herramienta también ajusta peso y dimensiones, permite revisar el encuadre y muestra dónde subirla. Pregunta opcional: «¿Dónde la vas a subir?». Quien solo quiere convertir puede descargar sin responder ni pasar por pasos extra.
+- **My Botsy** accepts HEIC, offers preset dimensions, and compresses JPG or WebP to a maximum file size in KB. The documented workflow leaves it to the user to enter any limit the destination requires. If the tool cannot reach it, it suggests reducing the dimensions. [My Botsy](https://mybotsy.com/image-resizer)
+- **Moob** automatically applies a file-size limit when the preset includes one. Users choose the output format. Moob asks them to check whether the destination accepts WebP and warns that it cannot compress a PNG to fit the limit. [Moob](https://moob.app/tools/image-resizer)
+- **PixelKit** accepts HEIC and combines output format, dimensions, and maximum file size in several presets. Its LinkedIn personal banner preset exports JPG up to 500 KB. LinkedIn accepts JPG or PNG up to 8 MB, so the lower cap can sacrifice quality on some inputs. [PixelKit](https://www.pixelkit.app/social-media-image-resizer/) · [LinkedIn banner requirements](https://www.linkedin.com/help/linkedin/answer/a568217/add-or-change-the-background-photo-on-your-profile)
+- **SnapToKB** combines HEIC conversion, compression, and destination presets. It can export several versions in a ZIP. It says it may switch to WebP or reduce the dimensions to get closer to some file-size targets with transparent images or flat-color PNGs. Test what each preset does when the destination requires keeping both. [SnapToKB](https://snaptokb.com/)
 
-**GitHub ilustra la diferencia entre el paso y el objetivo.** La persona busca «HEIC a JPG», no necesariamente «foto de perfil para GitHub». Convertir resuelve el formato; elegir GitHub permite comprobar también el peso y las dimensiones según sus [requisitos oficiales](https://docs.github.com/en/account-and-profile/reference/profile-reference#profile-picture-requirements).
+## What to test before deciding
 
-**Primera prueba de adquisición:** elegir una consulta de conversión y otra de compresión. Revisar la competencia en español y comprobar si hay una búsqueda más específica que también encaje, como «convertir HEIC a JPG en iPhone». Probar la herramienta directamente en las páginas y medir por separado impresiones y clics orgánicos, descargas y uso de la guía por destino. Que la guía sea mejor no demuestra que podamos conseguir tráfico.
+Compare the tools on an iPhone with a real HEIC photo, a large photo, and a transparent PNG. Pick two destinations, such as an X profile photo and a LinkedIn profile photo or banner. Record how many steps each tool needs, whether it asks for the limit or output format, how it frames the image, and the format, dimensions, and file size it delivers. Check the output against the official documentation and verify that the destination accepts it in an authorized test environment.
 
-# Herramientas similares y qué queda por comprobar
-
-**Primera conclusión:** el flujo ya existe en varias herramientas. Aceptar HEIC, redimensionar y comprimir en un solo sitio no basta para distinguir el producto. Esta revisión compara lo que documentan las herramientas; todavía no se han probado sus archivos en las plataformas de destino.
-
-- [**My Botsy**](https://mybotsy.com/image-resizer) acepta HEIC, ofrece tamaños predefinidos y comprime a un máximo de KB en JPG o WebP. Su flujo documentado deja al usuario introducir el límite cuando la web de destino lo exige; si no logra alcanzarlo, sugiere reducir las dimensiones.
-
-- [**Moob**](https://moob.app/tools/image-resizer) aplica automáticamente el límite en los ajustes que lo incluyen. Aun así, el usuario elige el formato: Moob le pide comprobar si el destino admite WebP y avisa de que no puede comprimir un PNG para que entre en el límite.
-
-- [**PixelKit**](https://www.pixelkit.app/social-media-image-resizer/) es un competidor directo: acepta HEIC y combina formato, píxeles y peso máximo en varios ajustes. Un ejemplo de la diferencia entre ajuste y requisito: su configuración para la portada de LinkedIn exporta JPG de hasta 500 KB, mientras que [LinkedIn admite JPG o PNG y publica un límite de 8 MB](https://www.linkedin.com/help/linkedin/answer/a568217/add-or-change-the-background-photo-on-your-profile?lang=es). No impide subir el archivo, pero limita más de lo necesario y puede sacrificar calidad.
-
-- [**SnapToKB**](https://snaptokb.com/) combina conversión HEIC, compresión y ajustes por destino, y puede exportar varias versiones en un ZIP. Advierte que, para acercarse a ciertos objetivos de peso con imágenes transparentes o PNG planos, puede cambiar a WebP o reducir las dimensiones. Queda por probar cómo se comporta cada ajuste cuando el destino exige conservar ambos.
-
-## Qué probar antes de decidir
-
-Comparar las herramientas desde un iPhone con una foto HEIC real, una foto pesada y un PNG transparente. Elegir dos destinos concretos, como foto de perfil de X y perfil o portada de LinkedIn. Anotar cuántos pasos requiere cada herramienta, si pide conocer el límite o elegir el formato, cómo encuadra la imagen y qué formato, píxeles y peso entrega. Contrastar la salida con la documentación oficial y verificar si el destino la acepta en un entorno de prueba autorizado.
-
-La oportunidad que merece probarse no es «otro conversor», sino resolver un destino concreto desde el móvil sin que la persona tenga que conocer ningún requisito ni repetir el proceso. Si las alternativas ya lo hacen igual de bien, buscar un caso de uso específico antes de construir.
+Test whether the tool can get a photo ready for a specific destination from a phone without requiring the person to learn the upload rules or repeat the process. If the alternatives already do this just as well, look for a more specific use case before building.
