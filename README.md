@@ -43,6 +43,7 @@ Playwright builds and serves the production output. The suite covers HEIC, forma
 
 ## Project notes
 
+- [SEO strategy and competitive audit (Spanish)](docs/seo-strategy.md)
 - [Original positioning and validation plan](docs/positioning-and-validation.md)
 - [Original research notes, translated into English](raw_initial_research.md)
 - [libheif-js](https://github.com/catdad-experiments/libheif-js) provides the LGPL-3.0 HEIF codec. [jSquash](https://github.com/jamsinclair/jSquash), [gifenc](https://github.com/mattdesl/gifenc) and [UTIF](https://github.com/photopea/UTIF.js) provide the optional AVIF, WebP, GIF and TIFF codecs. Brand icons come from [Simple Icons](https://simpleicons.org/) and the LinkedIn wordmark symbol is rendered locally.
