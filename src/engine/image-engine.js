@@ -55,7 +55,7 @@ function nativeImage(blob, signal) {
     function abort() {
       finish();
       image.removeAttribute('src');
-      reject(new DOMException('The operation was cancelled.', 'AbortError'));
+      reject(new DOMException('Se ha cancelado la operación.', 'AbortError'));
     }
 
     image.onload = () => {
@@ -64,7 +64,7 @@ function nativeImage(blob, signal) {
     };
     image.onerror = () => {
       finish();
-      reject(new Error('The browser could not open this image.'));
+      reject(new Error('El navegador no pudo abrir la imagen.'));
     };
     signal?.addEventListener('abort', abort, { once: true });
     image.src = url;
@@ -108,10 +108,10 @@ function release(image) {
 
 export class ImageEngine {
   async open(file, signal) {
-    if (file.size > MAX_INPUT_BYTES) throw new Error('Choose an image of 50 MB or less.');
+    if (file.size > MAX_INPUT_BYTES) throw new Error('Elige una imagen de hasta 50 MB.');
     const id = await identify(file);
     checkAbort(signal);
-    if (!id) throw new Error('Choose a JPG, PNG, WebP, AVIF, GIF, BMP, TIFF or HEIC / HEIF image.');
+    if (!id) throw new Error('Elige una imagen JPG, PNG, WebP, AVIF, GIF, BMP, TIFF o HEIC / HEIF.');
 
     const format = formats[id];
     let image;
@@ -119,13 +119,13 @@ export class ImageEngine {
       image = await nativeImage(file.slice(0, file.size, format.mime), signal);
     } catch {
       checkAbort(signal);
-      if (!format.decoder) throw new Error(`This ${format.label} image could not be opened.`);
+      if (!format.decoder) throw new Error(`No se pudo abrir la imagen ${format.label}.`);
       try {
         image = await decodeFallback(file, format.decoder, signal);
       } catch (error) {
         checkAbort(signal);
-        const detail = error instanceof Error ? error.message : 'Try another image.';
-        throw new Error(`This ${format.label} image could not be opened. ${detail}`);
+        const detail = error instanceof Error ? error.message : 'Prueba con otra imagen.';
+        throw new Error(`No se pudo abrir la imagen ${format.label}. ${detail}`);
       }
     }
 
@@ -151,14 +151,14 @@ export class ImageEngine {
     const settings = { edge: MAX_EXPORT_EDGE, minEdge: 1, limit: Infinity, quality: 0.9, ...request };
     checkAbort(signal);
     if (!Object.prototype.hasOwnProperty.call(formats, settings.format) || !formats[settings.format].encoder) {
-      throw new Error('Choose a supported export format.');
+      throw new Error('Elige un formato de salida compatible.');
     }
     if (!Number.isInteger(settings.edge) || !Number.isInteger(settings.minEdge) ||
         settings.edge > MAX_EXPORT_EDGE || settings.minEdge < 1 || settings.minEdge > settings.edge) {
-      throw new Error(`Choose dimensions between 1 and ${MAX_EXPORT_EDGE} pixels.`);
+      throw new Error(`Elige dimensiones entre 1 y ${MAX_EXPORT_EDGE} píxeles.`);
     }
     if (!(settings.limit > 0) || !(settings.quality >= 0.1 && settings.quality <= 1)) {
-      throw new Error('Choose a positive file-size limit and a quality between 10% and 100%.');
+      throw new Error('Indica un límite de peso positivo y una calidad entre el 10 % y el 100 %.');
     }
     if (typeof OffscreenCanvas !== 'undefined' && OffscreenCanvas.prototype.convertToBlob &&
         typeof createImageBitmap === 'function') {

@@ -5,32 +5,39 @@ import { icon } from './icons.js';
 import { formatSize } from './presentation.js';
 
 const formatCopy = {
-  jpeg: ['Works almost anywhere', 'Transparent areas become white.'],
-  png: ['Keeps transparency', 'Preserves sharp edges and transparent backgrounds.'],
-  webp: ['Smaller files for the web', 'Keeps transparency.'],
-  avif: ['Small files for newer browsers', 'It may take longer to save.'],
-  gif: ['Limited colors', 'Saves a still image with up to 256 colors.'],
-  bmp: ['Uncompressed', 'Transparent areas become white.'],
-  tiff: ['Uncompressed', 'Keeps transparency.'],
+  jpeg: ['Amplia compatibilidad', 'Las zonas transparentes quedan blancas.'],
+  png: ['Conserva la transparencia', 'Mantiene los bordes nítidos y los fondos transparentes.'],
+  webp: ['Archivos más ligeros para la web', 'Conserva la transparencia.'],
+  avif: ['Archivos ligeros para navegadores recientes', 'La exportación puede tardar un poco más.'],
+  gif: ['Hasta 256 colores', 'Guarda una imagen fija.'],
+  bmp: ['Sin compresión', 'Las zonas transparentes quedan blancas.'],
+  tiff: ['Sin compresión', 'Conserva la transparencia.'],
 };
 const alphaFormats = ['png', 'webp', 'avif', 'gif', 'tiff'];
+const bytesPerUnit = { KB: 1_000, MB: 1_000_000 };
+const underMegabyte = bytesPerUnit.MB - 1;
+const customFields = ['format', 'ratio', 'edge', 'limit', 'unit', 'quality'];
 
 export class ExportSettings {
   constructor(form, onChange) {
     this.form = form;
     this.onChange = onChange;
+    this.lockedFormat = form.dataset.format;
     for (const id of ['format', 'ratio', 'edge', 'limit', 'quality']) {
       this[id] = form.querySelector('#' + id);
     }
+    this.unit = form.querySelector('#size-unit');
+    this.halfButton = form.querySelector('#half-size');
+    this.underMegabyteButton = form.querySelector('#under-megabyte');
+    this.halfButton.addEventListener('click', () => {
+      const selected = this.limitBytes === this.halfLimit;
+      this.setLimit(selected ? '' : this.halfLimit / bytesPerUnit.KB, 'KB');
+    });
+    this.underMegabyteButton.addEventListener('click', () => {
+      this.setLimit(this.strictMegabyte ? '' : 1, 'MB', !this.strictMegabyte);
+    });
+
     const group = form.querySelector('#presets');
-    this.sizeChoices = Array.from(form.querySelectorAll('#size-choices button'));
-    for (const button of this.sizeChoices) {
-      button.addEventListener('click', () => {
-        this.limit.value = this.limit.value === button.dataset.limit ? '' : button.dataset.limit;
-        this.updateDetails();
-        this.onChange();
-      });
-    }
     this.buttons = presets.map((preset) => {
       const label = document.createElement('label');
       label.className = 'preset';
@@ -43,35 +50,46 @@ export class ExportSettings {
       return radio;
     });
 
-    this.custom = { format: 'auto', ratio: 'original', edge: '', limit: '', quality: '90' };
+    this.custom = { format: this.lockedFormat || 'auto', ratio: 'original', edge: '', limit: '', unit: 'KB', quality: '90' };
     const legacyLimit = new URLSearchParams(location.search).get('size');
     if (/^\d+$/.test(legacyLimit) && Number(legacyLimit) >= 1 && Number(legacyLimit) <= 50000) {
-      this.custom.limit = legacyLimit;
+      this.custom.limit = String(Number(legacyLimit));
       form.querySelector('#size-action').open = true;
     }
-    this.selectPreset(presets[0]);
+    this.selectPreset(presets.find(({ id }) => id === form.dataset.preset) ?? presets[0]);
     form.addEventListener('input', (event) => {
       if (event.target.name === 'preset') return;
+      if (event.target === this.limit || event.target === this.unit) this.strictMegabyte = false;
       this.updateDetails();
       this.onChange();
     });
   }
 
+  setLimit(value, unit, strictMegabyte = false) {
+    this.limit.value = value;
+    this.unit.value = unit;
+    this.strictMegabyte = strictMegabyte;
+    this.updateDetails();
+    this.onChange();
+  }
+
   selectPreset(preset) {
     if (this.preset?.id === 'custom') {
-      for (const name of Object.keys(this.custom)) this.custom[name] = this[name].value;
+      for (const name of customFields) this.custom[name] = this[name].value;
+      this.custom.strictMegabyte = this.strictMegabyte;
     }
 
     this.preset = preset;
     const custom = preset.id === 'custom';
     const currentFormat = this.format.value;
-    this.allowed = preset.formats ?? outputFormats;
+    this.allowed = this.lockedFormat ? [this.lockedFormat] : preset.formats ?? outputFormats;
     this.format.textContent = '';
-    this.format.add(new Option('Auto', 'auto'));
+    this.format.add(new Option('Automático', 'auto'));
     for (const id of this.allowed) {
       this.format.add(new Option(`${formats[id].label} · ${formatCopy[id][0]}`, id));
     }
     this.format.value = custom ? this.custom.format : this.allowed.includes(currentFormat) ? currentFormat : 'auto';
+    this.format.disabled = Boolean(this.lockedFormat);
     this.ratio.value = custom ? this.custom.ratio : 'square';
     this.ratio.disabled = !custom;
     this.edge.value = custom ? this.custom.edge : preset.edge;
@@ -80,8 +98,9 @@ export class ExportSettings {
     this.edge.placeholder = preset.edge ?? 'Auto';
     // Empty fields inherit preset limits. Smaller user limits still fit the same contract.
     this.limit.value = custom ? this.custom.limit : '';
-    this.limit.max = preset.limit ? Math.floor(preset.limit / 1000) : 50000;
-    this.limit.placeholder = preset.limit ? 'Profile limit' : 'No limit';
+    this.unit.value = custom ? this.custom.unit : 'KB';
+    this.strictMegabyte = custom && Boolean(this.custom.strictMegabyte);
+    this.limit.placeholder = preset.limit ? 'Límite del perfil' : 'Sin límite';
     this.quality.value = this.custom.quality;
     this.buttons.find((radio) => radio.value === preset.id).checked = true;
 
@@ -98,24 +117,25 @@ export class ExportSettings {
   }
 
   updateDetails() {
+    const bytes = bytesPerUnit[this.unit.value];
+    this.limit.min = 1 / bytes;
+    this.limit.step = 1 / bytes;
+    this.limit.max = this.maximumLimit / bytes;
+
     const format = this.selectedFormat;
-    this.format.options[0].text = `Recommended (${formats[this.autoFormat].label})`;
+    this.format.options[0].text = `Recomendado (${formats[this.autoFormat].label})`;
     this.form.querySelector('#format-summary').textContent = formats[format].label;
-    this.form.querySelector('#size-summary').textContent = this.limit.valueAsNumber > 0
-      ? formatSize(this.limit.valueAsNumber * 1000) : '';
+    const limit = this.limitBytes || this.preset.limit;
+    this.form.querySelector('#size-summary').textContent = limit === underMegabyte
+      ? 'Menos de 1 MB' : limit ? formatSize(limit) : '';
     this.form.querySelector('#format-note').textContent = formatCopy[format][1];
     this.form.querySelector('#quality-field').hidden = !formats[format].quality;
     this.form.querySelector('#quality-value').value = `${this.quality.value}%`;
-    const max = Number(this.limit.max);
-    for (const button of this.sizeChoices) {
-      if (button.id === 'half-size') {
-        button.dataset.limit = String(Math.min(max, Math.floor((this.sourceBytes ?? 0) / 2000)));
-      }
-      const limit = Number(button.dataset.limit);
-      button.hidden = limit > max;
-      button.disabled = limit < 1 || limit > max;
-      button.setAttribute('aria-pressed', String(!button.disabled && this.limit.value === button.dataset.limit));
-    }
+    const half = this.halfLimit;
+    this.halfButton.disabled = half === 0;
+    this.halfButton.setAttribute('aria-pressed', String(half > 0 && this.limitBytes === half));
+    this.underMegabyteButton.hidden = this.maximumLimit <= underMegabyte;
+    this.underMegabyteButton.setAttribute('aria-pressed', String(this.strictMegabyte));
   }
 
   setSource(source) {
@@ -125,8 +145,9 @@ export class ExportSettings {
   }
 
   get autoFormat() {
+    if (this.lockedFormat) return this.lockedFormat;
     if (this.preset.id === 'custom') {
-      if (this.limit.valueAsNumber && alphaFormats.includes(this.sourceFormat)) return 'webp';
+      if (this.limitBytes && alphaFormats.includes(this.sourceFormat)) return 'webp';
       return this.allowed.includes(this.sourceFormat) ? this.sourceFormat : 'jpeg';
     }
     if (alphaFormats.includes(this.sourceFormat) && this.allowed.includes('png')) return 'png';
@@ -134,7 +155,22 @@ export class ExportSettings {
   }
 
   get selectedFormat() {
+    if (this.lockedFormat) return this.lockedFormat;
     return this.format.value === 'auto' ? this.autoFormat : this.format.value;
+  }
+
+  get maximumLimit() {
+    return this.preset.limit ?? 50_000_000;
+  }
+
+  get halfLimit() {
+    return Math.floor(Math.min(this.maximumLimit, (this.sourceBytes ?? 0) / 2) / bytesPerUnit.KB) * bytesPerUnit.KB;
+  }
+
+  get limitBytes() {
+    if (!this.limit.validity.valid || !this.limit.value) return 0;
+    if (this.strictMegabyte) return underMegabyte;
+    return Math.round(this.limit.valueAsNumber * bytesPerUnit[this.unit.value]);
   }
 
   get framing() {
@@ -160,7 +196,7 @@ export class ExportSettings {
       crop,
       edge: this.edge.valueAsNumber || this.preset.edge || MAX_EXPORT_EDGE,
       minEdge: this.preset.minEdge ?? 1,
-      limit: this.limit.valueAsNumber * 1000 || this.preset.limit || Infinity,
+      limit: this.limitBytes || this.preset.limit || Infinity,
       quality: this.quality.valueAsNumber / 100,
     };
   }

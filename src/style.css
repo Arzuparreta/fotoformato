@@ -31,6 +31,8 @@ a { color: var(--primary); text-underline-offset: 0.18em; }
   align-items: center;
   font-weight: 665;
   letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
 }
 .app-bar img { margin-right: 0.6rem; }
 h1 {
@@ -152,9 +154,19 @@ details[open] > summary::after { margin-top: 0.25rem; transform: rotate(225deg);
 .action-body label, .more-fields label { font-size: 0.9375rem; font-weight: 625; }
 .action-body select, .action-body .input-unit { max-width: 19rem; }
 
-.size-choices { display: flex; flex-wrap: wrap; margin: 0.15rem 0 0.45rem; }
-.size-choices .button { min-height: 2.45rem; margin-right: 0.45rem; font-size: 0.9375rem; }
+.size-choices { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.15rem 0 0.45rem; }
+.size-choices .button { font-size: 0.9375rem; }
 .size-choices [aria-pressed="true"] { border-color: var(--primary); background: var(--tint); }
+.size-limit { display: grid; grid-template-columns: minmax(0, 1fr) 4.65rem; gap: 0.35rem; max-width: 19rem; }
+.size-amount {
+  min-width: 0;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--control-line);
+  border-radius: 0.4rem;
+  background: var(--white);
+  color: var(--text);
+}
+.size-amount::placeholder { color: var(--muted); opacity: 1; }
 
 .profile-options fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .profile-options legend { padding: 0; margin-bottom: 0.55rem; font-weight: 625; font-size: 0.9375rem; }
@@ -270,6 +282,10 @@ canvas.panning { cursor: grabbing; }
 }
 .workspace-footer [data-icon] { margin-right: 0.42rem; }
 .workspace-footer svg { width: 0.9rem; height: 0.9rem; }
+.tool-help, .site-footer { border-top: 1px solid var(--line); padding-block: 0.9rem; }
+.tool-help p { margin-top: 0.35rem; color: var(--muted); }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.55rem 1rem; font-size: 0.9375rem; }
+.site-footer [aria-current="page"] { color: var(--text); font-weight: 650; }
 
 @media (max-width: 34rem) {
   .shell { width: calc(100% - 2rem); }

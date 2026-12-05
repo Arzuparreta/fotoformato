@@ -11,7 +11,7 @@ class Workspace {
     this.engine = new ImageEngine();
     this.stage = new PhotoStage(root, {
       open: (file) => this.open(() => file),
-      sample: () => this.open(loadExample, true),
+      sample: () => this.open((signal) => loadExample(root.dataset.example, signal), true),
       adjust: () => this.settingsChanged(),
     });
     const form = this.form = root.querySelector('#export-form');
@@ -49,7 +49,7 @@ class Workspace {
     this.reset();
     this.fileRequest = new AbortController();
     const { signal } = this.fileRequest;
-    this.stage.status('Opening image…');
+    this.stage.status('Abriendo imagen…');
     try {
       const file = await selection(signal);
       checkAbort(signal);
@@ -93,11 +93,10 @@ class Workspace {
   }
 }
 
-async function loadExample(signal) {
-  const name = 'sample-portrait.heic';
-  const response = await fetch(new URL(name, document.baseURI), { signal });
-  if (!response.ok) throw new Error('The example could not be loaded. Choose an image to continue.');
-  return new File([await response.blob()], name);
+async function loadExample(url, signal) {
+  const response = await fetch(url, { signal });
+  if (!response.ok) throw new Error('No se pudo cargar el ejemplo. Elige una foto para continuar.');
+  return new File([await response.blob()], 'sample-portrait.heic');
 }
 
 mountIcons(document);
