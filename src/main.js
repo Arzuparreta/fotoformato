@@ -1,6 +1,7 @@
 import './style.css';
 import { ImageEngine } from './engine/image-engine.js';
 import { checkAbort } from './engine/cancellation.js';
+import { event, exportFailReason, initWebVitals, sizeBand } from './telemetry.js';
 import { mountIcons } from './ui/icons.js';
 import { OutputPanel } from './ui/output.js';
 import { ExportSettings } from './ui/settings.js';
@@ -10,8 +11,8 @@ class Workspace {
   constructor(root) {
     this.engine = new ImageEngine();
     this.stage = new PhotoStage(root, {
-      open: (file) => this.open(() => file),
-      sample: () => this.open((signal) => loadExample(root.dataset.example, signal), true),
+      open: (file, method) => this.open(() => file, false, method),
+      sample: () => this.open((signal) => loadExample(root.dataset.example, signal), true, 'sample'),
       adjust: () => this.settingsChanged(),
     });
     const form = this.form = root.querySelector('#export-form');
@@ -44,7 +45,7 @@ class Workspace {
     previous?.close();
   }
 
-  async open(selection, example = false) {
+  async open(selection, example = false, method = 'picker') {
     const focused = document.activeElement;
     this.reset();
     this.fileRequest = new AbortController();
@@ -59,6 +60,11 @@ class Workspace {
         return;
       }
       this.source = source;
+      event('file_selected', {
+        format: source.format,
+        size: sizeBand(source.file.size),
+        method,
+      });
       this.stage.setSource(source, example);
       if (document.activeElement === document.body ||
           focused === this.stage.find('choose') || focused === this.stage.find('sample')) {
@@ -68,7 +74,10 @@ class Workspace {
       this.settings.setSource(source);
       this.settingsChanged();
     } catch (error) {
-      if (!signal.aborted) this.stage.status(error.message, true);
+      if (!signal.aborted) {
+        this.stage.status(error.message, true);
+        event('file_fail', { reason: exportFailReason(error.message) });
+      }
     }
   }
 
@@ -82,13 +91,24 @@ class Workspace {
     this.exportRequest = new AbortController();
     const { signal } = this.exportRequest;
     this.output.working();
+    const started = performance.now();
 
     try {
       const output = await this.engine.export(source, request, signal);
       checkAbort(signal);
+      event('export_ok', {
+        format: request.format,
+        preset: preset.id,
+        size: sizeBand(output.blob.size),
+        limit: request.limit < Infinity,
+        ms: Math.round(performance.now() - started),
+      });
       this.output.done(output, source, request.format, preset, moveFocus);
     } catch (error) {
-      if (!signal.aborted) this.output.fail(error);
+      if (!signal.aborted) {
+        event('export_fail', { reason: exportFailReason(error.message) });
+        this.output.fail(error);
+      }
     }
   }
 }
@@ -101,3 +121,4 @@ async function loadExample(url, signal) {
 
 mountIcons(document);
 new Workspace(document.querySelector('#workspace'));
+initWebVitals();

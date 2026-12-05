@@ -1,4 +1,5 @@
 import { formats } from '../engine/formats.js';
+import { event } from '../telemetry.js';
 import { dimensions, formatSize, message } from './presentation.js';
 
 export class OutputPanel {
@@ -10,6 +11,9 @@ export class OutputPanel {
     this.link = panel.querySelector('#download');
     this.uploadSettings = panel.querySelector('#upload-settings');
     this.status = panel.querySelector('#export-status');
+    this.link.addEventListener('click', () => {
+      if (this.format) event('download_click', { format: this.format });
+    });
   }
 
   clear(hasSource) {
@@ -39,6 +43,7 @@ export class OutputPanel {
     const { blob } = output;
     const base = source.file.name.replace(/\.[^.]*$/, '') || 'image';
     const suffix = preset.id === 'custom' ? '' : '-' + preset.id;
+    this.format = format;
     this.link.href = URL.createObjectURL(blob);
     this.link.download = `${base}${suffix}.${formats[format].extensions[0]}`;
     message(this.status, `${formats[format].label} · ${formatSize(blob.size)} · ${dimensions(output)}`);

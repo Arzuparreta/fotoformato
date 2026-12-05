@@ -286,6 +286,12 @@ canvas.panning { cursor: grabbing; }
 .tool-help p { margin-top: 0.35rem; color: var(--muted); }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 0.55rem 1rem; font-size: 0.9375rem; }
 .site-footer [aria-current="page"] { color: var(--text); font-weight: 650; }
+.legal { max-width: 39rem; line-height: 1.6; }
+.legal h2 { margin: 1.5rem 0 0.5rem; }
+.legal p { margin: 0.5rem 0; color: var(--text); }
+.legal p, .legal li { color: var(--muted); }
+.legal ul { padding-left: 1.2rem; margin: 0.5rem 0; }
+.legal a { color: var(--primary); }
 
 @media (max-width: 34rem) {
   .shell { width: calc(100% - 2rem); }

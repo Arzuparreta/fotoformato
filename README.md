@@ -2,7 +2,8 @@
 
 FotoFormato converts, crops and compresses one image at a time in the browser. Choose or drop a file, paste an image, or open the example. The editor combines format, file size and crop in one export and shows the resulting format, dimensions and size before downloading.
 
-[Positioning and monetization strategy (Spanish)](docs/seo-strategy.md)
+[Positioning and monetization strategy (Spanish)](docs/seo-strategy.md) ·
+[Telemetry and metrics (Spanish)](docs/telemetry.md)
 
 | Page | Starting settings |
 | --- | --- |

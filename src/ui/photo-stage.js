@@ -15,7 +15,7 @@ export class PhotoStage {
     this.y = this.find('crop-y');
     this.file.accept = inputAccept;
     this.file.addEventListener('change', () => {
-      if (this.file.files[0]) open(this.file.files[0]);
+      if (this.file.files[0]) open(this.file.files[0], 'picker');
       this.file.value = '';
     });
     this.find('choose').onclick = () => this.file.click();
@@ -42,7 +42,7 @@ export class PhotoStage {
     this.root.addEventListener('drop', (event) => {
       event.preventDefault();
       this.root.classList.remove('dragging');
-      if (event.dataTransfer.files[0]) open(event.dataTransfer.files[0]);
+      if (event.dataTransfer.files[0]) open(event.dataTransfer.files[0], 'drop');
     });
     document.addEventListener('dragover', (event) => {
       if (isFileDrag(event)) event.preventDefault();
@@ -54,7 +54,7 @@ export class PhotoStage {
       const file = Array.from(event.clipboardData?.files ?? []).find((item) => item.type.startsWith('image/'));
       if (!file) return;
       event.preventDefault();
-      open(file);
+      open(file, 'paste');
     });
 
     this.preview.addEventListener('pointerdown', (event) => this.startDrag(event));

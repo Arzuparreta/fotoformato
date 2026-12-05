@@ -1,6 +1,7 @@
 import { formats, outputFormats } from '../engine/formats.js';
 import { MAX_EXPORT_EDGE } from '../engine/geometry.js';
 import { cropRatios, presets } from '../presets.js';
+import { event } from '../telemetry.js';
 import { icon } from './icons.js';
 import { formatSize } from './presentation.js';
 
@@ -46,7 +47,10 @@ export class ExportSettings {
         ${preset.name}</span>`;
       group.append(label);
       const radio = label.querySelector('input');
-      radio.addEventListener('change', () => this.selectPreset(preset));
+      radio.addEventListener('change', () => {
+        event('preset_selected', { preset: preset.id });
+        this.selectPreset(preset);
+      });
       return radio;
     });
 

@@ -1,10 +1,52 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { presets } from '../src/presets.js';
+import { WEBSITE_ID } from '../src/telemetry.js';
 
 const origin = 'https://fotoformato.com';
 const github = presets.find(({ id }) => id === 'github');
 const template = new URL('./page.html', import.meta.url);
+const plainTemplate = new URL('./page-plain.html', import.meta.url);
+
+const privacyContent = `
+  <h2>1. Qué hace FotoFormato</h2>
+  <p>FotoFormato convierte, comprime y ajusta una foto para subirla a otro sitio. Todo el
+  procesamiento ocurre en tu navegador. No enviamos, almacenamos ni podemos ver tus imágenes,
+  sus metadatos o los nombres de tus archivos.</p>
+
+  <h2>2. Registros del servidor</h2>
+  <p>Nuestro servidor guarda un registro técnico de cada petición: dirección IP, fecha y hora,
+  página solicitada, navegador y código de respuesta. Lo usamos para garantizar la seguridad y
+  calcular estadísticas agregadas de tráfico. Estos registros se conservan un máximo de 90 días.</p>
+
+  <h2>3. Analítica de tráfico</h2>
+  <p>Usamos Umami, una herramienta de analítica alojada en nuestro propio servidor. No usa cookies
+  ni guarda información en tu dispositivo. Recoge la página visitada, la página de origen, el tipo
+  de dispositivo y navegador, el idioma y el país o región aproximada. La dirección IP no se
+  almacena: se usa únicamente para crear un identificador de sesión con hash y para aproximar la
+  ubicación por país.</p>
+  <p>También registramos eventos de uso anónimos (elegir una foto, exportarla, descargarla o
+  cambiar el ajuste de perfil) y métricas de rendimiento. Estos eventos no incluyen nunca el
+  contenido de la imagen, los nombres de archivo ni tamaños exactos.</p>
+
+  <h2>4. Base jurídica</h2>
+  <p>El interés legítimo de operar y mejorar el servicio (artículo 6.1.f del RGPD) ampara el
+  registro técnico del servidor. La analítica, al ser anónima y no usar cookies, se basa en el
+  mismo interés y no permite identificarte.</p>
+
+  <h2>5. No compartimos tus datos</h2>
+  <p>No vendemos ni cedemos datos a terceros. No utilizamos publicidad ni píxeles de seguimiento
+  de terceros.</p>
+
+  <h2>6. Tus derechos</h2>
+  <p>Puedes solicitar el acceso, la rectificación, la supresión, la limitación o la oposición al
+  tratamiento de tus datos personales, así como la portabilidad, dirigiéndote al responsable del
+  tratamiento. Tienes derecho a reclamar ante la autoridad de control de protección de datos.</p>
+
+  <h2>7. Contacto</h2>
+  <p>Para cualquier cuestión sobre esta política o el ejercicio de tus derechos, escribe a
+  <a href="mailto:hola@fotoformato.com">hola@fotoformato.com</a>.</p>
+`;
 
 const pages = [
   {
@@ -48,6 +90,14 @@ const pages = [
       <p>GitHub admite JPG, PNG o GIF de menos de 1 MB y con ambos lados por debajo de 3000 px. Recomienda alrededor de 500 × 500 px. Si partes de un HEIC, la herramienta lo convierte a un formato compatible.</p>
       <p><a href="${github.help}">Consultar los requisitos de GitHub</a></p>`,
   },
+  {
+    path: '/privacidad/',
+    heading: 'Política de privacidad',
+    description: 'Cómo trata FotoFormato tus datos: las fotos se procesan en tu dispositivo y la analítica es anónima y sin cookies.',
+    plain: true,
+    noindex: true,
+    content: privacyContent,
+  },
 ];
 
 const entries = new Map(
@@ -72,6 +122,7 @@ export function sitePages() {
         const values = {
           ...page,
           root,
+          websiteId: WEBSITE_ID,
           title: `${page.heading} | FotoFormato`,
           canonical: origin + page.path,
           links: links.join('\n        '),
@@ -89,11 +140,14 @@ export function sitePages() {
             url: origin + '/',
           })}</script>` : '',
         };
-        return readFileSync(template, 'utf8').replace(/{{(\w+)}}/g, (_, key) => values[key]);
+        const source = page.plain ? plainTemplate : template;
+        return readFileSync(source, 'utf8').replace(/{{(\w+)}}/g, (_, key) => values[key]);
       },
     },
     generateBundle() {
-      const urls = pages.map(({ path }) => `  <url><loc>${origin}${path}</loc></url>`);
+      const urls = pages
+        .filter(({ noindex }) => !noindex)
+        .map(({ path }) => `  <url><loc>${origin}${path}</loc></url>`);
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',
