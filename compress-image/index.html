@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Compress a photo to a maximum file size in KB and see exactly how much smaller it gets. Your image stays in your browser.">
+    <meta name="theme-color" content="#f8f6f0">
+    <title>Compress an Image | Profile Photo</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body data-tool="compress">
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="/" aria-label="Profile Photo home"><span class="brand-mark" aria-hidden="true"></span>Profile Photo</a>
+        <nav class="tool-nav" aria-label="Photo tools">
+          <a href="/">HEIC to JPG</a>
+          <a href="/compress-image/" aria-current="page">Compress image</a>
+        </nav>
+      </div>
+    </header>
+    <main class="shell workspace">
+      <section class="tool" aria-labelledby="page-title">
+        <h1 id="page-title">Make it <em>smaller.</em></h1>
+        <p class="intro">Compress a JPG, PNG, WebP or iPhone photo to fit a file-size limit.</p>
+        <div id="editor"></div>
+        <noscript>Enable JavaScript to process photos in your browser.</noscript>
+      </section>
+      <figure class="photo-panel" id="photo-panel">
+        <div class="photo-frame">
+          <img src="/sample-portrait.jpg" width="1536" height="1024" alt="">
+          <div class="example-crop" aria-hidden="true"></div>
+        </div>
+        <figcaption class="photo-caption"><span>Example photo</span><span>Crop preview</span></figcaption>
+      </figure>
+    </main>
+    <footer class="site-footer shell"><span>Profile Photo</span><span>Photos are processed in your browser.</span></footer>
+  </body>
+</html>
