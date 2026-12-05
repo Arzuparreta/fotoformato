@@ -4,9 +4,9 @@ export const MAX_EXPORT_EDGE = 4096;
 
 export function assertImageSize(width, height) {
   if (width < 1 || height < 1 || !Number.isInteger(width) || !Number.isInteger(height)) {
-    throw new Error('This image has invalid dimensions.');
+    throw new Error('Las dimensiones de la imagen no son válidas.');
   }
-  if (width * height > MAX_INPUT_PIXELS) throw new Error('Choose an image of 64 megapixels or less.');
+  if (width * height > MAX_INPUT_PIXELS) throw new Error('Elige una imagen de hasta 64 megapíxeles.');
 }
 
 export const centeredCrop = Object.freeze({ x: 0.5, y: 0.5, zoom: 1 });

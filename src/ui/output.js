@@ -6,7 +6,9 @@ export class OutputPanel {
     this.panel = panel;
     this.button = panel.querySelector('#prepare');
     this.buttonLabel = panel.querySelector('#prepare-label');
+    this.action = this.buttonLabel.textContent;
     this.link = panel.querySelector('#download');
+    this.uploadSettings = panel.querySelector('#upload-settings');
     this.status = panel.querySelector('#export-status');
   }
 
@@ -14,16 +16,17 @@ export class OutputPanel {
     if (this.link.hasAttribute('href')) URL.revokeObjectURL(this.link.href);
     this.link.removeAttribute('href');
     this.link.hidden = true;
+    if (this.uploadSettings) this.uploadSettings.hidden = true;
     this.button.hidden = false;
     this.button.disabled = !hasSource;
-    this.buttonLabel.textContent = 'Prepare photo';
+    this.buttonLabel.textContent = this.action;
     this.panel.classList.remove('ready', 'busy');
     message(this.status);
   }
 
   working() {
     this.button.disabled = true;
-    this.buttonLabel.textContent = 'Preparing photo…';
+    this.buttonLabel.textContent = 'Preparando foto…';
     this.panel.classList.add('busy');
   }
 
@@ -42,6 +45,7 @@ export class OutputPanel {
     this.panel.classList.remove('busy');
     this.panel.classList.add('ready');
     this.link.hidden = false;
+    if (this.uploadSettings) this.uploadSettings.hidden = false;
     this.button.hidden = true;
     if (moveFocus && document.activeElement === document.body) this.link.focus();
   }

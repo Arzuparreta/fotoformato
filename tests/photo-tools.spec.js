@@ -2,9 +2,9 @@ import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 
 const input = (page) => page.locator('#file');
-const prepare = (page) => page.getByRole('button', { name: 'Prepare photo', exact: true });
-const download = (page) => page.getByRole('link', { name: 'Download photo', exact: true });
-const format = (page) => page.getByLabel('Save as', { exact: true });
+const prepare = (page, name = 'Preparar foto') => page.getByRole('button', { name, exact: true });
+const download = (page) => page.getByRole('link', { name: 'Descargar foto', exact: true });
+const format = (page) => page.getByLabel('Guardar como', { exact: true });
 
 async function expand(page, id) {
   const section = page.locator('#' + id);
@@ -55,10 +55,10 @@ async function transparentPng(page, width = 60) {
   return Buffer.from(png, 'base64');
 }
 
-async function openExample(page) {
-  await page.getByRole('button', { name: 'Try with an example' }).click();
-  await expect(page.getByText('Example photo', { exact: true })).toBeVisible();
-  await expect(prepare(page)).toBeEnabled();
+async function openExample(page, action) {
+  await page.getByRole('button', { name: 'Probar con un ejemplo' }).click();
+  await expect(page.getByText('Foto de ejemplo', { exact: true })).toBeVisible();
+  await expect(prepare(page, action)).toBeEnabled();
 }
 
 test('opens the example HEIC and downloads a real JPG in the same workspace', async ({ page }) => {
@@ -67,12 +67,12 @@ test('opens the example HEIC and downloads a real JPG in the same workspace', as
     if (/wasm$|heif-|portrait/.test(request.url())) initialCodecs.push(request.url());
   });
   await page.goto('/');
-  await expect(page.getByRole('button', { name: 'Choose a photo', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Elegir foto', exact: true })).toBeVisible();
   await expect(prepare(page)).toHaveCount(0);
   expect(initialCodecs).toEqual([]);
 
   await openExample(page);
-  await expect(page.getByRole('button', { name: 'Use my photo' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Usar mi foto' })).toBeVisible();
   await prepare(page).click();
   const jpg = await downloadFile(page);
   expect(jpg.filename).toBe('sample-portrait.jpg');
@@ -85,10 +85,10 @@ test('combines crop, dimensions, format and a byte limit in one export', async (
   await input(page).setInputFiles('public/sample-portrait.jpg');
   await selectFormat(page, 'jpeg');
   await expand(page, 'more-action');
-  await page.getByLabel('Crop shape').selectOption('square');
-  await page.getByLabel('Longest edge').fill('900');
+  await page.getByLabel('Proporción del recorte').selectOption('square');
+  await page.getByLabel('Lado más largo').fill('900');
   await expand(page, 'size-action');
-  await page.getByLabel('File size limit').fill('1');
+  await page.getByLabel('Límite de peso').fill('1');
   await prepare(page).click();
 
   const jpg = await downloadFile(page);
@@ -102,7 +102,7 @@ test('makes a photo smaller without requiring a number', async ({ page }) => {
   await page.goto('/');
   await input(page).setInputFiles('public/sample-portrait.jpg');
   await expand(page, 'size-action');
-  const half = page.getByRole('button', { name: 'About half the size' });
+  const half = page.getByRole('button', { name: 'Aproximadamente la mitad' });
   await half.click();
   await expect(half).toHaveAttribute('aria-pressed', 'true');
   await prepare(page).click();
@@ -117,29 +117,29 @@ test('adjusts a social crop on mobile and goes back to the same custom settings'
   await page.goto('/');
   await input(page).setInputFiles('public/sample-portrait.jpg');
   await expand(page, 'size-action');
-  await page.getByLabel('File size limit').fill('77');
+  await page.getByLabel('Límite de peso').fill('77');
   await selectFormat(page, 'webp');
   await selectPreset(page, 'GitHub');
-  await expect(page.getByRole('img', { name: 'Crop preview' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Requirements' })).toHaveAttribute('href', /github.com/);
+  await expect(page.getByRole('img', { name: 'Vista previa del recorte' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Requisitos' })).toHaveAttribute('href', /github.com/);
   await prepare(page).click();
   const before = await downloadFile(page);
   expect(before.filename).toBe('sample-portrait-github.jpg');
   expect(await pixels(page, before, 'image/jpeg')).toMatchObject({ width: 500, height: 500 });
   expect(before.bytes.length).toBeLessThan(1_000_000);
 
-  await page.getByText('Adjust crop', { exact: true }).click();
+  await page.getByText('Ajustar encuadre', { exact: true }).click();
   await page.getByLabel('Horizontal').fill('1');
   await expect(download(page)).toHaveCount(0);
   await prepare(page).click();
   const after = await downloadFile(page);
   expect(after.bytes.equals(before.bytes)).toBe(false);
 
-  await selectPreset(page, 'Anywhere');
+  await selectPreset(page, 'Personalizado');
   await expect(format(page)).toHaveValue('webp');
-  await expect(page.getByLabel('File size limit')).toHaveValue('77');
+  await expect(page.getByLabel('Límite de peso')).toHaveValue('77');
   await expand(page, 'more-action');
-  await expect(page.getByLabel('Crop shape')).toHaveValue('original');
+  await expect(page.getByLabel('Proporción del recorte')).toHaveValue('original');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
@@ -149,7 +149,7 @@ test('uses transparent formats automatically and honors a preset minimum edge', 
   await input(page).setInputFiles({ name: 'transparent.png', mimeType: 'image/png', buffer });
   await expect(page.locator('#format-summary')).toHaveText('PNG');
   await expand(page, 'size-action');
-  await page.getByLabel('File size limit').fill('1');
+  await page.getByLabel('Límite de peso').fill('1');
   await expect(page.locator('#format-summary')).toHaveText('WebP');
   await prepare(page).click();
   const small = await downloadFile(page);
@@ -212,7 +212,7 @@ test('uses the canvas and codec fallbacks when workers and native WebP encoding 
   await openExample(page);
   await selectFormat(page, 'webp');
   await expand(page, 'more-action');
-  await page.getByLabel('Longest edge').fill('200');
+  await page.getByLabel('Lado más largo').fill('200');
   await prepare(page).click();
   const webp = await downloadFile(page);
   expect(webp.bytes.toString('ascii', 8, 12)).toBe('WEBP');
@@ -224,12 +224,12 @@ test('the example can be replaced using the prominent file picker', async ({ pag
   await page.goto('/');
   await openExample(page);
   await expect(page.getByRole('radio', { name: 'GitHub' })).toHaveCount(0);
-  const chooseOwn = page.getByRole('button', { name: 'Use my photo', exact: true });
+  const chooseOwn = page.getByRole('button', { name: 'Usar mi foto', exact: true });
   await expect(chooseOwn).toBeInViewport();
 
   const [picker] = await Promise.all([page.waitForEvent('filechooser'), chooseOwn.click()]);
   await picker.setFiles('public/sample-portrait.jpg');
-  await expect(page.getByRole('button', { name: 'Change photo', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Cambiar foto', exact: true })).toBeVisible();
   await expect(page.getByText('sample-portrait.jpg', { exact: true })).toBeVisible();
 });
 
@@ -241,7 +241,7 @@ test('invalid input clears the prepared download and a later file recovers', asy
   await input(page).setInputFiles({
     name: 'invalid.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('not an image'),
   });
-  await expect(page.getByText('Choose a JPG, PNG, WebP, AVIF, GIF, BMP, TIFF or HEIC / HEIF image.')).toBeVisible();
+  await expect(page.getByText('Elige una imagen JPG, PNG, WebP, AVIF, GIF, BMP, TIFF o HEIC / HEIF.')).toBeVisible();
   await expect(download(page)).toHaveCount(0);
   await expect(prepare(page)).toHaveCount(0);
 
@@ -251,9 +251,104 @@ test('invalid input clears the prepared download and a later file recovers', asy
 
 test('the legacy compression URL opens the same workspace with a size limit', async ({ page }) => {
   await page.goto('/compress-image/');
-  await expect(page).toHaveURL(/\/\?size=200$/);
-  await expect(page.getByRole('heading', { name: 'Prepare a photo' })).toBeVisible();
+  await expect(page).toHaveURL('/comprimir-imagen/?size=200');
+  await expect(page.getByRole('heading', { name: 'Comprimir una imagen a un peso máximo' })).toBeVisible();
   await input(page).setInputFiles('public/sample-portrait.jpg');
-  await expect(page.getByLabel('File size limit')).toHaveValue('200');
+  await expect(page.getByLabel('Límite de peso')).toHaveValue('200');
   await expect(page.locator('#size-summary')).toHaveText('200 KB');
+});
+
+test('publishes the Spanish tool pages and only their canonical URLs in the sitemap', async ({ page }) => {
+  const pages = [
+    ['/', 'Prepara tu foto para subirla'],
+    ['/heic-a-jpg/', 'Convertir HEIC a JPG'],
+    ['/comprimir-imagen/', 'Comprimir una imagen a un peso máximo'],
+    ['/foto-perfil/github/', 'Ajustar una foto para el perfil de GitHub'],
+  ];
+  const sitemap = await (await page.request.get('/sitemap.xml')).text();
+  for (const [path, heading] of pages) {
+    const response = await page.request.get(path);
+    expect(response.ok()).toBe(true);
+    const html = await response.text();
+    const canonical = `https://fotoformato.com${path}`;
+    expect(html).toContain('<html lang="es">');
+    expect(html).toContain(`<h1>${heading}</h1>`);
+    expect(html).toContain(`<title>${heading} | FotoFormato</title>`);
+    expect(html).toContain(`<link rel="canonical" href="${canonical}">`);
+    expect(sitemap).toContain(`<loc>${canonical}</loc>`);
+  }
+  expect(sitemap.match(/<loc>/g)).toHaveLength(pages.length);
+  expect(await (await page.request.get('/robots.txt')).text()).toContain('Sitemap: https://fotoformato.com/sitemap.xml');
+  expect((await page.request.get('/ruta-inexistente/')).status()).toBe(404);
+});
+
+test('converts an HEIC to JPG under the chosen limit without switching tools', async ({ page }) => {
+  await page.goto('/heic-a-jpg/');
+  await openExample(page, 'Convertir a JPG');
+  await expect(page.locator('#format-action')).toBeHidden();
+  await expect(page.getByLabel('Límite de peso')).toBeVisible();
+  await page.getByLabel('Límite de peso').fill('35');
+  await prepare(page, 'Convertir a JPG').click();
+
+  const jpg = await downloadFile(page);
+  expect(jpg.filename).toBe('sample-portrait.jpg');
+  expect([...jpg.bytes.subarray(0, 3)]).toEqual([255, 216, 255]);
+  expect(jpg.bytes.length).toBeLessThanOrEqual(35_000);
+  await expect(page.locator('#export-status')).toContainText('JPG');
+  await expect(page).toHaveURL('/heic-a-jpg/');
+});
+
+test('compresses strictly below 1 MB and accepts a custom MB limit', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.OffscreenCanvas = undefined;
+    const toBlob = HTMLCanvasElement.prototype.toBlob;
+    let first = true;
+    HTMLCanvasElement.prototype.toBlob = function (callback, type, quality) {
+      toBlob.call(this, (blob) => {
+        if (first && blob?.type === 'image/jpeg' && blob.size < 1_000_000) {
+          first = false;
+          // A JPEG exactly at the boundary can be saved with an inclusive limit.
+          callback(new Blob([blob, new Uint8Array(1_000_000 - blob.size)], { type: blob.type }));
+        } else {
+          callback(blob);
+        }
+      }, type, quality);
+    };
+  });
+  await page.goto('/comprimir-imagen/');
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  const unit = page.getByLabel('Unidad del límite');
+  const limit = page.getByLabel('Límite de peso');
+  const shortcut = page.getByRole('button', { name: 'Menos de 1 MB' });
+  await expect(limit).toBeVisible();
+  await shortcut.click();
+  await expect(shortcut).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit).toHaveValue('MB');
+  await expect(limit).toHaveValue('1');
+  await prepare(page, 'Comprimir imagen').click();
+  expect((await downloadFile(page)).bytes.length).toBeLessThan(1_000_000);
+
+  await limit.fill('0.035');
+  await expect(shortcut).toHaveAttribute('aria-pressed', 'false');
+  await prepare(page, 'Comprimir imagen').click();
+  expect((await downloadFile(page)).bytes.length).toBeLessThanOrEqual(35_000);
+  await expect(page.locator('#export-status')).toContainText(/^JPG · .* KB · .* px$/);
+});
+
+test('starts with the GitHub crop and exports a compatible profile photo from HEIC', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/foto-perfil/github/');
+  await openExample(page, 'Preparar para GitHub');
+  await expect(page.getByRole('img', { name: 'Vista previa del recorte' })).toBeVisible();
+  await expect(page.locator('#circle-guide')).toBeVisible();
+  const settings = page.getByRole('link', { name: 'Ir a los ajustes de GitHub' });
+  await expect(settings).toHaveCount(0);
+  await prepare(page, 'Preparar para GitHub').click();
+
+  const jpg = await downloadFile(page);
+  expect(jpg.filename).toBe('sample-portrait-github.jpg');
+  expect(jpg.bytes.length).toBeLessThan(1_000_000);
+  expect(await pixels(page, jpg, 'image/jpeg')).toMatchObject({ width: 500, height: 500 });
+  await expect(settings).toHaveAttribute('href', 'https://github.com/settings/profile');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
 });
