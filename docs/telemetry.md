@@ -1,35 +1,29 @@
 # Telemetría de FotoFormato
 
-Este documento explica qué medimos, dónde viven los datos y cómo leerlos. El objetivo
-es poder tomar decisiones con datos fiables sin invadir la privacidad de quien usa la
-herramienta.
+Este documento explica qué medimos, dónde viven los datos y cómo los leen tanto el fundador como los agentes del repositorio. El objetivo es tomar decisiones basadas en hechos sin invadir la privacidad de quien usa la herramienta.
 
 ## Principios
 
-- **First-party y sin cookies.** La analítica se sirve desde `fotoformato.com/m/script.js`,
-  no desde un dominio de terceros. Umami no usa cookies ni escribe nada en el dispositivo.
-- **Sin contenido de imagen.** Nunca enviamos nombres de archivo, bytes exactos, dimensiones,
-  metadatos ni el contenido de la foto. Solo página, resultado y tramos de tamaño.
-- **La IP no se almacena.** Umami usa la IP para calcular un identificador de sesión con hash
-  y para aproximar el país; no la guarda en claro.
+- **First-party y sin cookies.** La analítica se sirve desde `fotoformato.com/m/script.js`, no desde un dominio de terceros. Umami no usa cookies ni escribe nada en el dispositivo.
+- **Sin contenido de imagen.** Nunca enviamos nombres de archivo, bytes exactos, dimensiones, metadatos ni el contenido de la foto. Solo página, resultado y tramos de tamaño.
+- **La IP no se almacena en Umami ni se exporta en snapshots.** Los scripts de telemetría solo extraen conteos agregados (nunca IPs, sesiones individuales ni PII).
 - **Mínimo y útil.** Cada evento existe para responder una pregunta concreta del embudo.
 
-## Componentes
+## Componentes y acceso para agentes
 
-| Capa | Herramienta | Qué responde | Dónde se lee |
+| Capa | Herramienta | Qué responde | Cómo la leen los agentes |
 | --- | --- | --- | --- |
-| L1 · Log del servidor | nginx (log dedicado, formato combinado + `request_time`) + GoAccess | Verdad del servidor: peticiones, errores, bots, IPs | Vía túnel SSH |
-| L2 · Analítica | Umami self-hosted | Visitantes, origen, dispositivo, país | Vía túnel SSH |
-| L3 · Embudo de uso | Eventos en `src/telemetry.js` | Elegir → exportar → descargar | Panel de Umami |
-| L4 · Posicionamiento | Google Search Console | Consultas, impresiones, clics, CTR, posición | search.google.com |
+| L1 · Log del servidor | nginx (`/var/log/nginx/fotoformato/access.log*`) + GoAccess | Rastreadores (`Googlebot`, `Bingbot`, IA), `404`s, códigos HTTP, tráfico real | `npm run telemetry:snapshot -- --write` → `docs/data/telemetry-latest.json` |
+| L2 · Analítica | Umami self-hosted (`umami-db-1` en el VPS) | Visitantes, origen, dispositivo, país (España vs LATAM vs Tier-1) | `npm run telemetry:snapshot -- --write` → `docs/data/telemetry-latest.json` |
+| L3 · Embudo de uso | Eventos en `src/telemetry.js` | `pageview` → `file_selected` → `export_ok` → `download_click` y errores | `npm run telemetry:snapshot -- --write` + `npm run seo:report` |
+| L4 · Posicionamiento | Google Search Console (+ Bing Webmaster Tools) | Consultas, impresiones, clics, CTR, posición | GSC MCP (`mcp-gsc`) o CSVs en `docs/data/gsc/` leídos por `npm run seo:report` |
+| L5 · Competencia y On-Page | `scripts/seo-audit.mjs` | Cumplimiento SEO de `dist/`, producción y benchmark en vivo de competidores | `npm run seo:audit` / `npm run seo:audit -- --competitors --write` |
 
-Search Console es el único componente que depende de una cuenta de Google y se configura a
-mano. El resto está desplegado en el VPS.
+> **Comando único para agentes:** `npm run seo:sync` refresca Umami + nginx + competidores y regenera `docs/data/action-board.md` con indicaciones concretas para UX y SEO.
 
 ## Esquema de eventos
 
-Todos los eventos llevan `page` (la ruta actual, p. ej. `/heic-a-jpg/`). Umami añade de
-forma automática la página, el referrer, el dispositivo, el navegador, el idioma y el país.
+Todos los eventos llevan `page` (la ruta actual, p. ej. `/heic-a-jpg/`). Umami añade de forma automática la página, el referrer, el dispositivo, el navegador, el idioma y el país.
 
 | Evento | Campos | Cuándo se envía |
 | --- | --- | --- |
@@ -43,14 +37,12 @@ forma automática la página, el referrer, el dispositivo, el navegador, el idio
 | `lcp` / `inp` / `cls` | `value` | Core Web Vitals (rendimiento) |
 
 **Bandas de tamaño** (`size`): `<100KB`, `100KB-1MB`, `1-5MB`, `5-50MB`, `>50MB`.
-Usamos tramos, no bytes exactos.
 
-**Motivos de fallo** (`reason`): `limit_unreachable`, `dimensions`, `format`, `decode`,
-`encode`, `other`. Son códigos estables; el mensaje en español queda en la UI.
+**Motivos de fallo** (`reason`): `limit_unreachable`, `dimensions`, `format`, `decode`, `encode`, `other`.
 
 ## El embudo (lo único que importa de verdad)
 
-```
+```text
 visita ──► file_selected ──► export_ok ──► download_click
                  │                └──► export_fail
                  └──► file_fail
@@ -58,14 +50,13 @@ visita ──► file_selected ──► export_ok ──► download_click
 
 La **conversión real es `download_click / visitas` por página**. Las tres preguntas en orden:
 
-1. **¿Me encuentran?** → Search Console → Impresiones sin marca por página.
-2. **¿Me eligen?** → CTR. Impresiones altas + CTR bajo = problema de título/intención.
-3. **¿Lo completan?** → `download_click / pageview`. Clics altos + pocas descargas =
-   problema en el flujo móvil, no en el SEO.
+1. **¿Me rastrean y me encuentran?** → Logs de bots en nginx + Search Console (impresiones sin marca por página).
+2. **¿Me eligen?** → CTR en Search Console. Impresiones altas + CTR bajo = problema de `<title>`/`meta description`/intención.
+3. **¿Lo completan?** → `download_click / pageview` en Umami. Clics altos + pocas descargas = problema en el flujo UX/móvil, no en el SEO.
 
-## Cómo ver los paneles
+## Acceso visual opcional (paneles web)
 
-Ambos paneles escuchan solo en local en el VPS. Se accede por túnel SSH desde tu máquina:
+Si quieres abrir los paneles visuales desde tu máquina, ambos escuchan solo en local en el VPS vía túnel SSH:
 
 ```sh
 # Umami (analítica y eventos)
@@ -74,37 +65,21 @@ ssh -N -L 3000:127.0.0.1:3001 root@84.247.161.82
 ssh -N -L 7890:127.0.0.1:7890 root@84.247.161.82
 ```
 
-Abre `http://localhost:3000` (Umami) o `http://localhost:7890` (GoAccess). Deja el terminal
-abierto mientras consultas; `Ctrl+C` cierra el túnel.
-
-La contraseña de administrador de Umami está en `/opt/umami/ADMIN_PASSWORD.txt` del VPS.
-Cámbiala desde *Settings → Profile* la primera vez que entres.
+Abre `http://localhost:3000` (Umami) o `http://localhost:7890` (GoAccess). La contraseña de administrador de Umami está en `/opt/umami/ADMIN_PASSWORD.txt` del VPS.
 
 ## Umbrales de lectura (evitar leer ruido)
 
-Con poco tráfico, la posición media y el CTR de Search Console engañan. No tomes ninguna
-decisión con menos de:
+Con poco tráfico, la posición media y el CTR engañan. No tomes decisiones de optimización sobre muestras por debajo de:
 
-- ~100 impresiones por consulta en Search Console.
-- ~30 eventos por página en Umami (p. ej. `download_click`).
+- **~100 impresiones** por consulta/página en Search Console.
+- **~30 pageviews o eventos** por página en Umami.
 
-Antes de esos umbrales, solo hay dos señales fiables: **¿aparece mi URL en Google?** y
-**¿se descarga un archivo correcto en un iPhone real?**
+Antes de esos umbrales, solo hay tres señales fiables: **¿rastrean los bots mis URLs (nginx)?**, **¿aparece mi URL en Google?** y **¿se descarga un archivo correcto en un iPhone real?**
 
 ## Operación y mantenimiento
 
-- **Log de nginx:** `/var/log/nginx/fotoformato/access.log` (formato combinado + `request_time`,
-  rotación diaria, 90 días).
-- **Umami:** `/opt/umami/docker-compose.yml` + `.env`. Actualizar:
-  ```sh
-  cd /opt/umami && docker compose pull && docker compose up -d
-  ```
-- **Backup:** el volumen de Postgres `umami_umami-db-data` contiene los datos de Umami.
+- **Log de nginx:** `/var/log/nginx/fotoformato/access.log` (formato combinado + `request_time` + host, rotación diaria, 90 días).
+- **Umami:** `/opt/umami/docker-compose.yml` + `.env`.
+- **Snapshot automatizado:** `scripts/telemetry-snapshot.mjs` usa SSH en modo solo lectura contra `FOTOFORMATO_VPS` (por defecto `root@84.247.161.82`).
 - **GoAccess:** cron diario escribe `/var/www/goaccess/report.html`.
-- **Sitio:** la lista de eventos está en `src/telemetry.js`. Para añadir un evento nuevo,
-  llama a `event('nombre', { ... })` desde el punto del flujo correspondiente.
-
-## Estado de configuración manual
-
-1. **Search Console.** La propiedad `https://fotoformato.com/` ya está registrada y activa. Comprobar que `https://fotoformato.com/sitemap.xml` está enviado y leído sin errores, y solicitar indexación de las rutas nuevas cuando se publiquen.
-2. **Correo de contacto.** Verificar que el correo configurado en `site/pages.js` (constante `privacyContent`) sigue siendo el deseado para la política de privacidad.
+- **Sitio:** la lista de eventos está en `src/telemetry.js`.

@@ -1,0 +1,435 @@
+{
+  "capturedAt": "2026-12-05T23:32:27.577Z",
+  "count": 16,
+  "competitors": [
+    {
+      "id": "iloveimg-compress",
+      "cluster": "compress-generic",
+      "url": "https://www.iloveimg.com/es/comprimir-imagen",
+      "status": 200,
+      "finalUrl": "https://www.iloveimg.com/es/comprimir-imagen",
+      "title": "Comprimir imágenes online. La mejor calidad y compresión",
+      "titleLen": 56,
+      "descLen": 129,
+      "h1": "Comprimir IMAGEN",
+      "hreflangCount": 0,
+      "ogCount": 7,
+      "words": 229,
+      "schemaTypes": [],
+      "monetization": [
+        "gam",
+        "pricing"
+      ],
+      "hasOnline": true,
+      "hasGratis": true
+    },
+    {
+      "id": "iloveimg-jpg",
+      "cluster": "heic-jpg",
+      "url": "https://www.iloveimg.com/es/convertir-a-jpg",
+      "status": 200,
+      "finalUrl": "https://www.iloveimg.com/es/convertir-a-jpg",
+      "title": "Convierte muchos formatos de imagen a JPG",
+      "titleLen": 41,
+      "descLen": 95,
+      "h1": "Convertir imágenes a JPG",
+      "hreflangCount": 0,
+      "ogCount": 7,
+      "words": 263,
+      "schemaTypes": [],
+      "monetization": [
+        "gam",
+        "pricing"
+      ],
+      "hasOnline": true,
+      "hasGratis": true
+    },
+    {
+      "id": "resizepixel-kb",
+      "cluster": "kb-exact",
+      "url": "https://www.resizepixel.com/es/reduce-image-in-kb/",
+      "status": 200,
+      "finalUrl": "https://www.resizepixel.com/es/reduce-image-in-kb/",
+      "title": "Reducir el tamaño de la imagen en KB/MB online - ResizePixel",
+      "titleLen": 60,
+      "descLen": 161,
+      "h1": "Reduce el tamaño de la imagen en KB/MB",
+      "hreflangCount": 0,
+      "ogCount": 9,
+      "words": 262,
+      "schemaTypes": [],
+      "monetization": [
+        "gam",
+        "publift"
+      ],
+      "hasOnline": true,
+      "hasGratis": false
+    },
+    {
+      "id": "11zon-200kb",
+      "cluster": "kb-exact",
+      "url": "https://imagecompressor.11zon.com/es/compress-jpeg/compress-jpeg-to-200kb",
+      "status": 200,
+      "finalUrl": "https://imagecompressor.11zon.com/es/compress-jpeg/compress-jpeg-to-200kb",
+      "title": "Comprimir JPEG a 200KB",
+      "titleLen": 22,
+      "descLen": 181,
+      "h1": "Comprimir JPEG a 200KB",
+      "hreflangCount": 55,
+      "ogCount": 3,
+      "words": 1017,
+      "schemaTypes": [
+        "Product",
+        "AggregateRating"
+      ],
+      "monetization": [
+        "adsense",
+        "gam",
+        "pricing"
+      ],
+      "hasOnline": true,
+      "hasGratis": false
+    },
+    {
+      "id": "imgsmaller-200kb",
+      "cluster": "kb-exact",
+      "url": "https://www.imgsmaller.com/es/compress-image-to-200kb",
+      "status": 200,
+      "finalUrl": "https://imgsmaller.com/es/compress-image-to-200kb",
+      "title": "Comprimir imagen a 200 KB – Herramienta gratuita y segura | ImgSmaller",
+      "titleLen": 70,
+      "descLen": 176,
+      "h1": "Comprimir imagen a 200KB",
+      "hreflangCount": 12,
+      "ogCount": 20,
+      "words": 2446,
+      "schemaTypes": [
+        "WebSite",
+        "Organization",
+        "ImageObject",
+        "WebApplication",
+        "Offer",
+        "BreadcrumbList",
+        "ListItem",
+        "TechArticle",
+        "WebPage"
+      ],
+      "monetization": [
+        "adsense",
+        "gam",
+        "pricing"
+      ],
+      "hasOnline": false,
+      "hasGratis": true
+    },
+    {
+      "id": "pi7-200kb",
+      "cluster": "kb-exact",
+      "url": "https://image.pi7.org/compress-image-to-200kb",
+      "status": 200,
+      "finalUrl": "https://image.pi7.org/compress-image-to-200kb",
+      "title": "Compress Image To 200kb | Pi7 Image Compressor",
+      "titleLen": 46,
+      "descLen": 127,
+      "h1": "Compress Image To 200kb",
+      "hreflangCount": 0,
+      "ogCount": 0,
+      "words": 973,
+      "schemaTypes": [],
+      "monetization": [
+        "ezoic",
+        "pricing"
+      ],
+      "hasOnline": false,
+      "hasGratis": false
+    },
+    {
+      "id": "bulkpictools",
+      "cluster": "client-batch",
+      "url": "https://bulkpictools.com/",
+      "status": 200,
+      "finalUrl": "https://bulkpictools.com/",
+      "title": "BulkPicTools — Bulk Image Processing & Bulk Image Editor | BulkPicTools",
+      "titleLen": 71,
+      "descLen": 162,
+      "h1": "Batch image processing, without the upload.",
+      "hreflangCount": 14,
+      "ogCount": 20,
+      "words": 2883,
+      "schemaTypes": [
+        "WebSite",
+        "WebPage",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ReadAction",
+        "Person",
+        "SearchAction",
+        "EntryPoint",
+        "ImageObject"
+      ],
+      "monetization": [
+        "adsense"
+      ],
+      "hasOnline": false,
+      "hasGratis": true
+    },
+    {
+      "id": "compressimage-io",
+      "cluster": "client-local",
+      "url": "https://compressimage.io/",
+      "status": 200,
+      "finalUrl": "https://compressimage.io/",
+      "title": "Free Image Compressor - Compress Images Online (No Upload)",
+      "titleLen": 58,
+      "descLen": 138,
+      "h1": "Compress Images Online",
+      "hreflangCount": 16,
+      "ogCount": 7,
+      "words": 1066,
+      "schemaTypes": [
+        "HowTo",
+        "HowToStep",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "WebApplication",
+        "Offer"
+      ],
+      "monetization": [
+        "gam"
+      ],
+      "hasOnline": true,
+      "hasGratis": true
+    },
+    {
+      "id": "comprimirtodo",
+      "cluster": "client-local-es",
+      "url": "https://comprimirtodo.com/",
+      "status": 200,
+      "finalUrl": "https://comprimirtodo.com/",
+      "title": "Comprimir Archivos Online: PDF, Video e Imagenes | ComprimirTodo",
+      "titleLen": 64,
+      "descLen": 135,
+      "h1": "Comprimir Archivos Online",
+      "hreflangCount": 5,
+      "ogCount": 10,
+      "words": 568,
+      "schemaTypes": [
+        "WebPage",
+        "ReadAction",
+        "ImageObject",
+        "BreadcrumbList",
+        "ListItem",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "PropertyValueSpecification",
+        "Organization",
+        "SoftwareApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ContactPoint"
+      ],
+      "monetization": [
+        "adsense",
+        "gam",
+        "pricing"
+      ],
+      "hasOnline": true,
+      "hasGratis": true
+    },
+    {
+      "id": "compress2go",
+      "cluster": "compress-generic",
+      "url": "https://www.compress2go.com/es/comprimir-imagen",
+      "status": 200,
+      "finalUrl": "https://www.compress2go.com/es/comprimir-imagen",
+      "title": "Comprimir imagen - Reducir el tamaño de archivo de imagen en línea",
+      "titleLen": 66,
+      "descLen": 152,
+      "h1": "Comprimir imágenes",
+      "hreflangCount": 51,
+      "ogCount": 10,
+      "words": 1556,
+      "schemaTypes": [
+        "Organization",
+        "ImageObject",
+        "BreadcrumbList",
+        "ListItem",
+        "WebApplication",
+        "Offer",
+        "AggregateRating",
+        "HowTo",
+        "HowToStep",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "monetization": [
+        "adsense",
+        "gam",
+        "pricing"
+      ],
+      "hasOnline": true,
+      "hasGratis": true
+    },
+    {
+      "id": "heic-digital",
+      "cluster": "heic-jpg",
+      "url": "https://heic.digital/es/",
+      "status": 200,
+      "finalUrl": "https://heic.digital/es/",
+      "title": "Convertir HEIC a JPG gratis online | Hasta fotos",
+      "titleLen": 48,
+      "descLen": 131,
+      "h1": "Convertir HEIC a JPG gratis online",
+      "hreflangCount": 14,
+      "ogCount": 7,
+      "words": 1858,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "ImageObject",
+        "SoftwareApplication",
+        "Offer",
+        "AggregateRating"
+      ],
+      "monetization": [
+        "adsense"
+      ],
+      "hasOnline": true,
+      "hasGratis": true
+    },
+    {
+      "id": "convertio-heic",
+      "cluster": "heic-jpg",
+      "url": "https://convertio.co/es/heic-jpg/",
+      "status": 200,
+      "finalUrl": "https://convertio.co/es/heic-jpg/",
+      "title": "Convertir HEIC a JPG en Línea — Convertio",
+      "titleLen": 41,
+      "descLen": 171,
+      "h1": "Convertidor de HEIC a JPG",
+      "hreflangCount": 41,
+      "ogCount": 0,
+      "words": 1580,
+      "schemaTypes": [
+        "Product",
+        "AggregateRating"
+      ],
+      "monetization": [
+        "adsense",
+        "gam",
+        "pricing"
+      ],
+      "hasOnline": true,
+      "hasGratis": true
+    },
+    {
+      "id": "tinypng",
+      "cluster": "compress-saas",
+      "url": "https://tinypng.com/",
+      "status": 200,
+      "finalUrl": "https://tinypng.com/",
+      "title": "TinyPNG – Image Compressor: AVIF, JPEG XL, WebP, PNG, JPEG",
+      "titleLen": 58,
+      "descLen": 154,
+      "h1": "Smart AVIF, JPEG XL, WebP, PNG and JPEG Compression for Faster Websites",
+      "hreflangCount": 6,
+      "ogCount": 9,
+      "words": 2792,
+      "schemaTypes": [
+        "Organization",
+        "ImageObject",
+        "ContactPoint",
+        "WebSite",
+        "WebApplication",
+        "Offer",
+        "PaymentMethod",
+        "UnitPriceSpecification",
+        "QuantitativeValue",
+        "AggregateRating"
+      ],
+      "monetization": [
+        "pricing"
+      ],
+      "hasOnline": true,
+      "hasGratis": true
+    },
+    {
+      "id": "imageresizer",
+      "cluster": "resize-generic",
+      "url": "https://imageresizer.com/",
+      "status": 200,
+      "finalUrl": "https://imageresizer.com/",
+      "title": "Image Resizer | Easily Resize Images Online for FREE",
+      "titleLen": 52,
+      "descLen": 118,
+      "h1": "Image Resizer",
+      "hreflangCount": 17,
+      "ogCount": 5,
+      "words": 358,
+      "schemaTypes": [],
+      "monetization": [
+        "pricing"
+      ],
+      "hasOnline": true,
+      "hasGratis": true
+    },
+    {
+      "id": "document-photo",
+      "cluster": "id-photo-es",
+      "url": "https://document-photo.com/es/",
+      "status": 200,
+      "finalUrl": "https://document-photo.com/es",
+      "title": "Foto carnet online gratis — fotos para pasaporte, DNI y visa",
+      "titleLen": 60,
+      "descLen": 144,
+      "h1": "Foto carnet y fotos para documentos online",
+      "hreflangCount": 21,
+      "ogCount": 16,
+      "words": 413,
+      "schemaTypes": [
+        "Organization",
+        "ImageObject",
+        "WebSite",
+        "WebApplication",
+        "Offer"
+      ],
+      "monetization": [
+        "gam"
+      ],
+      "hasOnline": true,
+      "hasGratis": true
+    },
+    {
+      "id": "reducirfotos",
+      "cluster": "resize-es",
+      "url": "https://www.reducirfotos.com/",
+      "status": 200,
+      "finalUrl": "https://www.reducirfotos.com/",
+      "title": "Cambia el tamaño y recorta tus fotos, imágenes y dibujos online",
+      "titleLen": 63,
+      "descLen": 175,
+      "h1": "Cambia el tamaño & recorta tus fotos online",
+      "hreflangCount": 4,
+      "ogCount": 6,
+      "words": 414,
+      "schemaTypes": [
+        "Organization",
+        "PostalAddress",
+        "contactPoint"
+      ],
+      "monetization": [
+        "adsense",
+        "gam"
+      ],
+      "hasOnline": true,
+      "hasGratis": true
+    }
+  ]
+}

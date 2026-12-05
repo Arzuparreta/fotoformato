@@ -1,0 +1,208 @@
+{
+  "capturedAt": "2026-12-05T23:30:16.857Z",
+  "windowDays": 30,
+  "source": {
+    "umamiWebsiteId": "bee79629-164b-4a12-9a91-75d3882f1d79",
+    "vpsHost": "84.247.161.82"
+  },
+  "umami": {
+    "totals": {
+      "pageviews": 9,
+      "visitors": 8,
+      "file_selected": 0,
+      "export_ok": 0,
+      "download_click": 0,
+      "file_fail": 0,
+      "export_fail": 0
+    },
+    "byPage": [
+      {
+        "path": "/",
+        "pageviews": 9,
+        "visitors": 8,
+        "file_selected": 0,
+        "export_ok": 0,
+        "download_click": 0,
+        "file_fail": 0,
+        "export_fail": 0,
+        "conversionRate": 0
+      }
+    ],
+    "countries": [
+      {
+        "country": "US",
+        "pageviews": 7,
+        "visitors": 7
+      },
+      {
+        "country": "ES",
+        "pageviews": 2,
+        "visitors": 1
+      }
+    ],
+    "devices": [
+      {
+        "device": "laptop",
+        "pageviews": 6,
+        "visitors": 5
+      },
+      {
+        "device": "mobile",
+        "pageviews": 3,
+        "visitors": 3
+      }
+    ],
+    "referrers": [
+      {
+        "referrer": "(direct)",
+        "pageviews": 9
+      }
+    ],
+    "failures": [],
+    "presets": [],
+    "webVitals": [
+      {
+        "metric": "inp",
+        "samples": 34,
+        "p50": 16,
+        "p75": 16
+      },
+      {
+        "metric": "lcp",
+        "samples": 9,
+        "p50": 1084,
+        "p75": 1172
+      }
+    ]
+  },
+  "nginx": {
+    "logFilesRead": 1,
+    "totalRequests": 776,
+    "statusBuckets": {
+      "3xx": 12,
+      "2xx": 173,
+      "4xx": 591
+    },
+    "topDocumentHits": [
+      {
+        "path": "/",
+        "hits": 36
+      },
+      {
+        "path": "/robots.txt",
+        "hits": 4
+      },
+      {
+        "path": "/sitemap.xml",
+        "hits": 4
+      },
+      {
+        "path": "/comprimir-imagen/",
+        "hits": 2
+      },
+      {
+        "path": "/comprimir-imagen-200-kb/",
+        "hits": 2
+      },
+      {
+        "path": "/heic-a-jpg/",
+        "hits": 1
+      },
+      {
+        "path": "/comprimir-imagen-100-kb/",
+        "hits": 1
+      },
+      {
+        "path": "/comprimir-imagen-500-kb/",
+        "hits": 1
+      },
+      {
+        "path": "/comprimir-imagen-1-mb/",
+        "hits": 1
+      },
+      {
+        "path": "/foto-perfil/github/",
+        "hits": 1
+      },
+      {
+        "path": "/foto-perfil/linkedin/",
+        "hits": 1
+      },
+      {
+        "path": "/privacidad/",
+        "hits": 1
+      }
+    ],
+    "top404s": [
+      {
+        "path": "/favicon.ico",
+        "hits": 7
+      },
+      {
+        "path": "/.git/config",
+        "hits": 3
+      },
+      {
+        "path": "/.well-known/passkey-endpoints",
+        "hits": 1
+      },
+      {
+        "path": "/ads.txt",
+        "hits": 1
+      },
+      {
+        "path": "/app-ads.txt",
+        "hits": 1
+      },
+      {
+        "path": "/.well-known/security.txt",
+        "hits": 1
+      },
+      {
+        "path": "/sellers.json",
+        "hits": 1
+      },
+      {
+        "path": "/.well-known/assetlinks.json",
+        "hits": 1
+      },
+      {
+        "path": "/.well-known/apple-app-site-association",
+        "hits": 1
+      },
+      {
+        "path": "/manifest.json",
+        "hits": 1
+      },
+      {
+        "path": "/.well-known/openid-configuration",
+        "hits": 1
+      },
+      {
+        "path": "/humans.txt",
+        "hits": 1
+      },
+      {
+        "path": "/favicon.png",
+        "hits": 1
+      },
+      {
+        "path": "/CVS/Root",
+        "hits": 1
+      },
+      {
+        "path": "/.env.local",
+        "hits": 1
+      }
+    ],
+    "crawlers": {
+      "Googlebot": {
+        "totalHits": 31,
+        "paths": {
+          "/": 8,
+          "/robots.txt": 3
+        }
+      }
+    }
+  }
+}

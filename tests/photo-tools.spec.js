@@ -252,37 +252,52 @@ test('invalid input clears the prepared download and a later file recovers', asy
 test('the legacy compression URL opens the same workspace with a size limit', async ({ page }) => {
   await page.goto('/compress-image/');
   await expect(page).toHaveURL('/comprimir-imagen/?size=200');
-  await expect(page.getByRole('heading', { name: 'Comprimir una imagen a un peso máximo' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Comprimir imagen a un peso máximo' })).toBeVisible();
   await input(page).setInputFiles('public/sample-portrait.jpg');
   await expect(page.getByLabel('Límite de peso')).toHaveValue('200');
   await expect(page.locator('#size-summary')).toHaveText('200 KB');
 });
 
-test('publishes the Spanish tool pages and only their canonical URLs in the sitemap', async ({ page }) => {
+test('publishes the Spanish tool pages with SEO metadata, structured data and valid sitemap', async ({ page }) => {
   const pages = [
-    ['/', 'Prepara tu foto para subirla'],
-    ['/heic-a-jpg/', 'Convertir HEIC a JPG'],
-    ['/comprimir-imagen/', 'Comprimir una imagen a un peso máximo'],
-    ['/comprimir-imagen-100-kb/', 'Comprimir imagen a 100 KB'],
-    ['/comprimir-imagen-200-kb/', 'Comprimir imagen a 200 KB'],
-    ['/comprimir-imagen-500-kb/', 'Comprimir imagen a 500 KB'],
-    ['/comprimir-imagen-1-mb/', 'Comprimir imagen a menos de 1 MB'],
-    ['/foto-perfil/github/', 'Ajustar una foto para el perfil de GitHub'],
-    ['/foto-perfil/linkedin/', 'Ajustar una foto para el perfil de LinkedIn'],
+    ['/', 'Comprimir, convertir y ajustar fotos online', 'Comprimir y convertir imágenes online gratis | FotoFormato'],
+    ['/heic-a-jpg/', 'Convertir HEIC a JPG', 'Convertir HEIC a JPG online gratis (sin subir fotos)'],
+    ['/comprimir-imagen/', 'Comprimir imagen a un peso máximo', 'Comprimir imagen online gratis al peso exacto (KB / MB)'],
+    ['/comprimir-imagen-100-kb/', 'Comprimir imagen a 100 KB', 'Comprimir imagen a 100 KB online gratis (JPG, PNG, HEIC)'],
+    ['/comprimir-imagen-200-kb/', 'Comprimir imagen a 200 KB', 'Comprimir imagen a 200 KB online gratis (JPG, PNG, HEIC)'],
+    ['/comprimir-imagen-500-kb/', 'Comprimir imagen a 500 KB', 'Comprimir imagen a 500 KB online gratis (JPG, PNG, HEIC)'],
+    ['/comprimir-imagen-1-mb/', 'Comprimir imagen a menos de 1 MB', 'Comprimir imagen a menos de 1 MB online gratis'],
+    ['/foto-perfil/github/', 'Ajustar foto de perfil para GitHub', 'Foto de perfil GitHub: recortar 500×500 online gratis'],
+    ['/foto-perfil/linkedin/', 'Ajustar foto de perfil para LinkedIn', 'Foto de perfil LinkedIn: recortar 400×400 online gratis'],
   ];
   const sitemap = await (await page.request.get('/sitemap.xml')).text();
-  for (const [path, heading] of pages) {
+  for (const [path, heading, title] of pages) {
     const response = await page.request.get(path);
     expect(response.ok()).toBe(true);
     const html = await response.text();
     const canonical = `https://fotoformato.com${path}`;
     expect(html).toContain('<html lang="es">');
     expect(html).toContain(`<h1>${heading}</h1>`);
-    expect(html).toContain(`<title>${heading} | FotoFormato</title>`);
+    expect(html).toContain(`<title>${title}</title>`);
+    expect(title.length).toBeLessThanOrEqual(60);
     expect(html).toContain(`<link rel="canonical" href="${canonical}">`);
+    expect(html).toContain('property="og:image" content="https://fotoformato.com/og-image.png"');
+    expect(html).not.toContain('<h2 id="crop-title">');
+    const jsonLdMatch = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/);
+    expect(jsonLdMatch).not.toBeNull();
+    const graph = JSON.parse(jsonLdMatch[1])['@graph'];
+    expect(graph.some((node) => Array.isArray(node['@type']) && node['@type'].includes('WebApplication'))).toBe(true);
+    expect(graph.some((node) => node['@type'] === 'FAQPage')).toBe(true);
+    if (path === '/') {
+      expect(graph.some((node) => node['@type'] === 'WebSite')).toBe(true);
+    } else {
+      expect(graph.some((node) => node['@type'] === 'BreadcrumbList')).toBe(true);
+    }
     expect(sitemap).toContain(`<loc>${canonical}</loc>`);
   }
   expect(sitemap.match(/<loc>/g)).toHaveLength(pages.length);
+  expect((await page.request.get('/og-image.png')).ok()).toBe(true);
+  expect((await page.request.get('/favicon.ico')).ok()).toBe(true);
   expect(await (await page.request.get('/robots.txt')).text()).toContain('Sitemap: https://fotoformato.com/sitemap.xml');
   expect((await page.request.get('/ruta-inexistente/')).status()).toBe(404);
 });
