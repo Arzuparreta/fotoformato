@@ -18,7 +18,7 @@ herramienta.
 
 | Capa | Herramienta | Qué responde | Dónde se lee |
 | --- | --- | --- | --- |
-| L1 · Log del servidor | nginx (JSON) + GoAccess | Verdad del servidor: peticiones, errores, bots, IPs | Vía túnel SSH |
+| L1 · Log del servidor | nginx (log dedicado, formato combinado + `request_time`) + GoAccess | Verdad del servidor: peticiones, errores, bots, IPs | Vía túnel SSH |
 | L2 · Analítica | Umami self-hosted | Visitantes, origen, dispositivo, país | Vía túnel SSH |
 | L3 · Embudo de uso | Eventos en `src/telemetry.js` | Elegir → exportar → descargar | Panel de Umami |
 | L4 · Posicionamiento | Google Search Console | Consultas, impresiones, clics, CTR, posición | search.google.com |
@@ -93,7 +93,8 @@ Antes de esos umbrales, solo hay dos señales fiables: **¿aparece mi URL en Goo
 
 ## Operación y mantenimiento
 
-- **Log de nginx:** `/var/log/nginx/fotoformato/access.log` (JSON, rotación diaria, 90 días).
+- **Log de nginx:** `/var/log/nginx/fotoformato/access.log` (formato combinado + `request_time`,
+  rotación diaria, 90 días).
 - **Umami:** `/opt/umami/docker-compose.yml` + `.env`. Actualizar:
   ```sh
   cd /opt/umami && docker compose pull && docker compose up -d
