@@ -45,7 +45,7 @@ const privacyContent = `
 
   <h2>7. Contacto</h2>
   <p>Para cualquier cuestión sobre esta política o el ejercicio de tus derechos, escribe a
-  <a href="mailto:hola@fotoformato.com">hola@fotoformato.com</a>.</p>
+  <a href="mailto:rubenpenarubio02@gmail.com">rubenpenarubio02@gmail.com</a>.</p>
 `;
 
 const pages = [
