@@ -1,38 +1,47 @@
 # Estrategia de FotoFormato
 
-## Posicionamiento
+Documento vivo de dirección de producto, posicionamiento y monetización. La dirección es **maleable**: puede evolucionar conforme mejore la UX o lleguen datos reales, siempre manteniendo coherencia entre lo que se construye en producto y cómo se capta demanda en Google.
 
-FotoFormato prepara una foto para subirla. Convierte el formato, ajusta el peso y encuadra la imagen en una sola exportación. La persona descarga el archivo listo desde el navegador, sin enviar la foto a un servidor ni crear una cuenta. El objetivo es que pueda subirlo a la primera y vuelva a usar FotoFormato la próxima vez.
+## 1. Propuesta de valor
 
-La adquisición empieza en Google, en español, con dos tipos de búsqueda. Quien conoce el requisito busca «convertir HEIC a JPG» o «comprimir una imagen a menos de 1 MB». Quien conoce el destino busca «ajustar foto para el perfil de GitHub» o «ajustar foto para perfil de WhatsApp». Cada página abre el editor con la tarea preparada. La comodidad se mide desde que se elige la foto hasta que se guarda un archivo que cumple el requisito.
+FotoFormato prepara una foto para subirla a otro sitio en **un solo paso** dentro del navegador: convierte el formato, ajusta el peso exacto y recorta/encuadra sin subir imágenes a ningún servidor, sin registro y sin devolver ZIPs innecesarios.
 
-## Monetización
+- **Ventaja práctica frente a iLoveIMG y similares:** evitar flujos multipaso y pesados (convertir HEIC en una herramienta, comprimir en otra, lidiar con anuncios intrusivos).
+- **Ventaja estructural del negocio:** todo el procesamiento ocurre en el cliente (WASM / Canvas), por lo que el coste marginal de servidor es prácticamente **0 €**. Eso permite iterar sin presión de costes fijos.
 
-El lanzamiento se centra en posicionar las herramientas gratuitas, conseguir descargas y comprobar que la gente vuelve. Convertir, comprimir y ajustar una foto seguirá disponible gratis y sin cuenta.
+## 2. Posicionamiento y adquisición
 
-La primera vía de ingresos que evaluaremos es la publicidad discreta cuando el tráfico sea suficiente para medir su efecto. Empezaremos con una referencia de uso sin anuncios. En la prueba, la publicidad quedará fuera del recorrido de selección, preparación y descarga. Compararemos el ingreso por mil páginas vistas con el porcentaje de visitas que acaba en descarga, el tiempo hasta guardar la foto y el uso recurrente. La mantendremos si aporta ingresos y el editor sigue funcionando igual de bien para quien llega desde Google.
+La adquisición inicial es orgánica en Google, empezando en español (España y LATAM):
 
-## Páginas de entrada
+- **Entrar por los flancos (long-tail), no de frente al inicio.** En búsquedas genéricas (`convertir heic a jpg`, `comprimir imagen`) compiten gigantes globales con años de autoridad. Las primeras visitas reales salen de necesidades concretas donde la competencia es más débil: límites exactos en KB/MB para formularios/trámites y destinos de perfil concretos.
+- **Cero páginas clónicas o vacías.** Cada URL pública existe porque resuelve una intención verificada: abre el editor preparado para esa tarea concreta y añade texto breve realmente útil para ese caso.
+- **El estado actual de competencia, indexación y backlog de URLs** vive en [docs/seo-research.md](seo-research.md) y se actualiza con datos verificables.
 
-| Página | Búsqueda que resuelve | Qué ofrece |
-| --- | --- | --- |
-| `/heic-a-jpg/` | «convertir HEIC a JPG», «convertir HEIC a JPG desde iPhone» | JPG con peso máximo opcional. Se convierte y ajusta en la misma exportación. |
-| `/comprimir-imagen/` | «comprimir imagen», «comprimir foto a menos de 1 MB» | Límite en KB o MB, acceso «Menos de 1 MB» y formato y peso del archivo antes de descargar. |
-| `/foto-perfil/github/` | «foto de perfil para GitHub», «ajustar foto para GitHub» | Recorte cuadrado con guía circular y salida dentro de los requisitos de GitHub. |
+## 3. Coherencia UX ↔ SEO (guía flexible, no contrato rígido)
 
-La portada enlaza a las tres tareas. Cada página tiene su propio título, encabezado y URL canónica e incluye el editor en el HTML inicial. El ajuste de 1 MB vive en el compresor general. Una página independiente tendría sentido si las consultas y los resultados de Google muestran una intención distinta. WhatsApp es el siguiente destino que merece validarse porque aparecen búsquedas de foto completa sin recortar. Esa página necesita ofrecer encuadre con relleno.
+La UX y el código del editor pueden rehacerse con libertad para eliminar deuda técnica o probar enfoques mejores. Para que el trabajo de UX y el de SEO remen siempre en la misma dirección, conviene cuidar estas ideas al iterar:
 
-## Qué sabemos
+1. **Una intención, una URL limpia.** Si el editor resuelve un problema concreto con búsqueda propia (p. ej. «comprimir a 200 KB» o «foto de perfil de LinkedIn»), merece su propia ruta con ese estado precargado.
+2. **Base legible en el HTML inicial.** Sea cual sea la arquitectura de UI que se elija, cada página pública debería servir en el HTML inicial su `<title>`, `<meta description>`, `<link rel="canonical">`, `<h1>`, un bloque corto útil para esa intención y enlaces internos al resto de herramientas, además de reflejarse en `sitemap.xml`.
+3. **Respetar rutas ya publicadas o redirigirlas.** Si una URL pública cambia de nombre o desaparece durante un refactor, dejar una redirección `301` para no perder indexación ni enlaces.
+4. **La buena UX también es SEO.** En herramientas web, si una persona entra desde Google, resuelve su foto en segundos en el móvil y no vuelve atrás a probar otro resultado, Google recibe una señal positiva. Cuando una oportunidad SEO requiera una capacidad de UX que aún no existe (p. ej. modo «sin recortar con relleno» para WhatsApp), se construye primero la UX y luego se lanza la página.
+5. **Medir el embudo.** Conservar la medición anónima del recorrido básico (`pageview` → `file_selected` → `export_ok` → `download_click`) para comprobar con hechos si un cambio de UX mejora la conversión.
 
-- La muestra de Google Autocomplete del 5 de diciembre de 2026 encontró búsquedas de HEIC, límites de peso y fotos de perfil en España y México. En ambos mercados aparecieron variantes de «comprimir imagen a 1 MB» y «ajustar foto para perfil de WhatsApp». Quedan por medir los volúmenes y las posiciones móviles en Google. [Google Autocomplete](https://support.google.com/websearch/answer/7368877?hl=es)
-- iLoveIMG permite encadenar la conversión y la compresión y elige el peso final automáticamente. FreeConvert y herramientas locales como OneClick Convert también permiten indicar un límite en la misma conversión. FotoFormato compite haciendo visible ese ajuste y abriendo cada página con lo que la persona ya ha buscado. [iLoveIMG](https://www.iloveimg.com/es/convertir-a-jpg/heic-a-jpg) · [FreeConvert](https://www.freeconvert.com/es/heic-to-jpg) · [OneClick Convert](https://oneclickconvert.app/es/heic-to-jpg)
-- Una prueba de escritorio con el mismo HEIC sintético produjo un JPG inferior a 1 MB en FotoFormato e iLoveIMG. FotoFormato permitió fijar el límite antes de exportar. El ajuste de GitHub produjo un JPG de 500 × 500 px y 49.154 bytes. Queda por comprobar el guardado en un iPhone real y la aceptación del archivo en GitHub. [Requisitos de GitHub](https://docs.github.com/en/account-and-profile/reference/profile-reference#profile-picture-requirements)
+## 4. Monetización
 
-## Cómo medimos si funciona
+El enfoque inicial es conseguir indexación, tráfico orgánico y descargas recurrentes manteniendo gratis el uso base sin cuenta.
 
-1. **Adquisición.** Usar Search Console para comprobar la indexación y seguir impresiones y clics sin marca por página, consulta, país y dispositivo. Empezar por España y México. [Informe de rendimiento](https://support.google.com/webmasters/answer/7576553?hl=es)
-2. **Uso.** Medir selección de archivo, exportación correcta y clic de descarga por página. Comparar el porcentaje de visitas que llega a descargar y el tiempo que tarda. Guardar métricas agregadas y mantener las fotos y los nombres de archivo fuera de la analítica.
-3. **Resultado.** En Safari de iPhone, preparar un HEIC para un formulario con límite de peso y para GitHub. Comprobar formato, peso, encuadre y si el archivo se acepta. El clic de descarga mide el uso del editor. La prueba en el destino mide si el archivo resuelve la tarea.
-4. **Prioridad.** Revisar estos datos antes de crear más páginas o probar anuncios. Si hay impresiones y pocos clics, revisar el título y la intención. Si hay clics y pocas descargas, comprobar el flujo móvil. Si un problema distinto atrae búsquedas y el editor lo resuelve, darle una página propia.
+- **Primera vía a validar:** publicidad discreta cuando exista tráfico suficiente para medir su impacto real sin estropear la UX.
+- **Referencia realista (español, utilidades):** RPM orientativo bajo (~1 €–3 € por cada 1.000 visitas). Antes de activar anuncios conviene tener una línea base limpia de conversión (`download_click / visitas`) y tiempo hasta descarga para verificar que los anuncios no rompen la experiencia.
+- **Futuras opciones (solo si el tráfico y el uso lo justifican):** funciones de volumen/lote (batch) o expansión a inglés (`/en/...`) de las páginas que ya demuestren tracción en español.
+
+## 5. Ritmo de trabajo y medición
+
+No hace falta producir contenido masivo ni dedicar horas semanales a SEO. Basta un bucle ligero y constante:
+
+1. **Adquisición (Google Search Console):** indexación, impresiones, clics, CTR y posición por consulta y página.
+2. **Uso (Umami):** `download_click / pageview` por página y errores de decodificación/exportación (ver detalles y umbrales en [docs/telemetry.md](telemetry.md)).
+3. **Validación real:** probar el flujo en un iPhone real (Safari + HEIC) y comprobar que el archivo descargado se acepta en el destino o formulario.
+4. **Ciclo de revisión (cada 2–4 semanas o tras cambios relevantes):** revisar datos reales, actualizar [docs/seo-research.md](seo-research.md), ajustar títulos/intenciones donde haya impresiones con bajo CTR, mejorar la UX donde haya clics con pocas descargas, y abrir nuevas URLs solo cuando haya hueco verificado.
 
 [Notas iniciales del producto (histórico)](../raw_initial_research.md)

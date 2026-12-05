@@ -54,10 +54,23 @@ export class ExportSettings {
       return radio;
     });
 
-    this.custom = { format: this.lockedFormat || 'auto', ratio: 'original', edge: '', limit: '', unit: 'KB', quality: '90' };
+    const initialLimit = form.dataset.limit || '';
+    const initialUnit = form.dataset.unit === 'MB' ? 'MB' : 'KB';
+    const initialStrictMb = form.dataset.strictMb === 'true';
+    this.custom = {
+      format: this.lockedFormat || 'auto',
+      ratio: 'original',
+      edge: '',
+      limit: initialLimit,
+      unit: initialUnit,
+      strictMegabyte: initialStrictMb,
+      quality: '90',
+    };
     const legacyLimit = new URLSearchParams(location.search).get('size');
     if (/^\d+$/.test(legacyLimit) && Number(legacyLimit) >= 1 && Number(legacyLimit) <= 50000) {
       this.custom.limit = String(Number(legacyLimit));
+      this.custom.unit = 'KB';
+      this.custom.strictMegabyte = false;
       form.querySelector('#size-action').open = true;
     }
     this.selectPreset(presets.find(({ id }) => id === form.dataset.preset) ?? presets[0]);
