@@ -4,7 +4,7 @@ import { cropArea } from './geometry.js';
 
 export function paint(canvas, image, area, background) {
   const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('The browser could not draw this image.');
+  if (!ctx) throw new Error('El navegador no pudo dibujar la imagen.');
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   if (background) {
     ctx.fillStyle = background;
@@ -21,7 +21,7 @@ async function encode(canvas, format, quality) {
       ? await canvas.convertToBlob({ type: mime, quality })
       : await new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
     if (blob?.size && blob.type === mime) return blob;
-    if (!fallbackEncoder) throw new Error(`The browser could not save this image as ${format.label}.`);
+    if (!fallbackEncoder) throw new Error(`El navegador no pudo guardar la imagen en formato ${format.label}.`);
   }
 
   const { encoders } = await import('./codecs.js');
@@ -72,7 +72,7 @@ export async function encodePhoto(canvas, source, settings, signal) {
       checkAbort(signal);
       if (blob.size <= limit) return { blob, width: canvas.width, height: canvas.height };
       if (scale === minimum || (canvas.width === 1 && canvas.height === 1)) {
-        throw new Error('The image cannot fit this file-size limit at the required dimensions. Increase the limit or change the format.');
+        throw new Error('La imagen supera el peso máximo con las dimensiones requeridas. Aumenta el límite o cambia el formato.');
       }
 
       const reduction = Math.max(0.5, Math.min(0.85, Math.sqrt(limit / blob.size)));

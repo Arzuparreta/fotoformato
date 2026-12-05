@@ -50,10 +50,10 @@ async function decodeTiff(buffer) {
   const { default: tiff } = await import('utif');
   const pages = tiff.decode(buffer);
   const page = pages.find((directory) => directory.t256 && directory.t257);
-  if (!page) throw new Error('This TIFF does not contain a readable image.');
+  if (!page) throw new Error('El TIFF no contiene una imagen que se pueda abrir.');
   assertImageSize(page.t256[0], page.t257[0]);
   tiff.decodeImage(buffer, page, pages);
-  if (!page.data) throw new Error('This TIFF compression could not be decoded.');
+  if (!page.data) throw new Error('No se pudo leer la compresión de este TIFF.');
   return new ImageData(new Uint8ClampedArray(tiff.toRGBA8(page)), page.width, page.height);
 }
 

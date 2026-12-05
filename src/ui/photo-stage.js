@@ -75,12 +75,12 @@ export class PhotoStage {
     this.find('crop-controls').open = false;
     this.find('source').hidden = !source;
     this.find('source').classList.toggle('example', example);
-    this.find('replace').textContent = example ? 'Use my photo' : 'Change photo';
+    this.find('replace').textContent = example ? 'Usar mi foto' : 'Cambiar foto';
     this.find('empty-state').hidden = Boolean(source);
     this.find('crop-hint').hidden = true;
     if (source) {
       const { name, size } = source.file;
-      this.find('source-name').textContent = example ? 'Example photo' : name;
+      this.find('source-name').textContent = example ? 'Foto de ejemplo' : name;
       this.find('source-name').title = name;
       this.find('source-info').textContent = formatSize(size);
       paint(this.thumbnail, source.image, cropArea(source, 1));

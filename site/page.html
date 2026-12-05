@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{description}}">
+    <meta name="theme-color" content="#f8f8f5">
+    <link rel="icon" href="/mark.svg" type="image/svg+xml">
+    <link rel="canonical" href="{{canonical}}">
+    <title>{{title}}</title>
+    {{siteName}}
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="app-bar">
+      <a class="shell app-bar-inner" href="{{root}}"><img src="/mark.svg" width="27" height="27" alt="">FotoFormato</a>
+    </header>
+
+    <main class="shell">
+      <h1>{{heading}}</h1>
+      <noscript><p>Activa JavaScript para preparar la foto en este dispositivo.</p></noscript>
+      <div id="workspace" data-example="{{root}}sample-portrait.heic">
+        <div class="empty-state" id="empty-state">
+          <span class="empty-icon" data-icon="image"></span>
+          <p>{{intro}}</p>
+          <button class="button primary" id="choose" type="button">Elegir foto</button>
+          <span class="file-hint" id="file-hint">También puedes arrastrar o pegar una foto aquí.</span>
+          <button class="text-button sample-button" id="sample" type="button">Probar con un ejemplo</button>
+        </div>
+
+        <div class="source" id="source" hidden>
+          <canvas id="thumbnail" width="96" height="96" aria-hidden="true"></canvas>
+          <div class="source-text">
+            <strong id="source-name"></strong>
+            <span id="source-info"></span>
+          </div>
+          <button type="button" class="button secondary" id="replace">Cambiar foto</button>
+        </div>
+        <input type="file" id="file" aria-label="Elegir archivo de imagen" hidden>
+        <p class="message file-status" id="file-status" role="status"></p>
+
+        <form id="export-form" data-format="{{format}}" data-preset="{{preset}}" novalidate hidden>
+          <div class="actions">
+            <details class="action" id="format-action" {{formatHidden}}>
+              <summary><span data-icon="file"></span><span class="action-name">Cambiar formato</span><span class="action-value" id="format-summary"></span></summary>
+              <div class="action-body">
+                <label for="format">Guardar como</label>
+                <select id="format" aria-describedby="format-note"></select>
+                <p class="field-help" id="format-note"></p>
+              </div>
+            </details>
+
+            <details class="action" id="size-action" {{sizeOpen}}>
+              <summary><span data-icon="compress"></span><span class="action-name">Peso máximo</span><span class="action-value" id="size-summary"></span></summary>
+              <div class="action-body">
+                <div class="size-choices">
+                  <button type="button" class="button secondary" id="half-size" aria-pressed="false">Aproximadamente la mitad</button>
+                  <button type="button" class="button secondary" id="under-megabyte" aria-pressed="false">Menos de 1 MB</button>
+                </div>
+                <label for="limit">Límite de peso</label>
+                <div class="size-limit">
+                  <input id="limit" class="size-amount" type="number" inputmode="decimal" placeholder="Sin límite">
+                  <select id="size-unit" aria-label="Unidad del límite">
+                    <option value="KB">KB</option>
+                    <option value="MB">MB</option>
+                  </select>
+                </div>
+              </div>
+            </details>
+
+            <details class="action" id="profile-action" {{profileHidden}}>
+              <summary><span data-icon="profile"></span><span class="action-name">Ajustar foto de perfil</span><span class="action-value" id="preset-summary"></span></summary>
+              <div class="action-body profile-options">
+                <fieldset>
+                  <legend>¿Dónde vas a subirla?</legend>
+                  <div class="presets" id="presets"></div>
+                </fieldset>
+                <p class="field-help preset-help"><span id="preset-note"></span><a id="preset-link" target="_blank" rel="noopener noreferrer" hidden>Requisitos</a></p>
+              </div>
+            </details>
+          </div>
+
+          <details class="more" id="more-action">
+            <summary>Más opciones</summary>
+            <div class="more-fields">
+              <div class="field">
+                <label for="ratio">Proporción del recorte</label>
+                <select id="ratio">
+                  <option value="original">Original</option>
+                  <option value="square">Cuadrada · 1:1</option>
+                  <option value="4:5">Vertical · 4:5</option>
+                  <option value="9:16">Vertical · 9:16</option>
+                  <option value="4:3">Horizontal · 4:3</option>
+                  <option value="16:9">Horizontal · 16:9</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="edge">Lado más largo</label>
+                <div class="input-unit"><input id="edge" type="number" step="1" min="1" max="4096" inputmode="numeric" placeholder="Auto" aria-describedby="pixels-unit"><span id="pixels-unit">px</span></div>
+              </div>
+
+              <div id="quality-field" class="quality-field">
+                <label for="quality">Calidad de imagen</label><output id="quality-value" for="quality"></output>
+                <input id="quality" type="range" min="10" max="100" step="1" value="90">
+              </div>
+            </div>
+          </details>
+
+          <section class="crop-preview" id="crop-preview" aria-labelledby="crop-title" hidden>
+            <h2 id="crop-title">Vista previa del recorte</h2>
+            <p class="field-help" id="crop-hint" hidden>Arrastra la foto para moverla dentro del marco.</p>
+            <div class="canvas-frame">
+              <canvas id="preview" role="img" aria-labelledby="crop-title" width="1" height="1"></canvas>
+              <div class="circle-guide" id="circle-guide" aria-hidden="true" hidden></div>
+            </div>
+            <details class="crop-controls" id="crop-controls">
+              <summary>Ajustar encuadre</summary>
+              <div class="crop-fields">
+                <label>Acercar <input id="zoom" type="range" min="1" max="4" step="0.05" value="1"></label>
+                <label>Horizontal <input id="crop-x" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+                <label>Vertical <input id="crop-y" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+                <button type="button" class="text-button" id="reset-crop">Restablecer encuadre</button>
+              </div>
+            </details>
+          </section>
+
+          <div class="output" id="output">
+            <p class="message" id="export-status" role="status"></p>
+            <button class="button primary prepare" id="prepare" type="submit" disabled><span id="prepare-label">{{action}}</span></button>
+            <a class="button primary prepare" id="download" download hidden><span data-icon="download"></span>Descargar foto</a>
+            {{uploadLink}}
+          </div>
+        </form>
+      </div>
+      <p class="workspace-footer"><span data-icon="lock"></span>Tu foto se procesa en este dispositivo.</p>
+      <section class="tool-help">
+        {{help}}
+      </section>
+      <footer class="site-footer">
+        <nav aria-label="Herramientas de foto">
+          {{links}}
+        </nav>
+      </footer>
+    </main>
+  </body>
+</html>

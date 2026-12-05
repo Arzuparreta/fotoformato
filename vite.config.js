@@ -1,8 +1,11 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import { pageEntries, sitePages } from './site/pages.js';
 
 export default defineConfig({
   base: './',
+  appType: 'mpa',
+  plugins: [sitePages()],
   server: {
     host: '0.0.0.0',
     port: 5174,
@@ -14,7 +17,7 @@ export default defineConfig({
     license: true,
     rollupOptions: {
       input: [
-        fileURLToPath(new URL('./index.html', import.meta.url)),
+        ...pageEntries,
         fileURLToPath(new URL('./compress-image/index.html', import.meta.url)),
       ],
     },

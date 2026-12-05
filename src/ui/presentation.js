@@ -1,4 +1,4 @@
-const number = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
+const number = new Intl.NumberFormat('es', { maximumFractionDigits: 2 });
 
 export function dimensions({ width, height }) {
   return `${width} × ${height} px`;
