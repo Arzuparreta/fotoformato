@@ -10,7 +10,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "playwright test"
+    "test": "playwright test",
+    "worktree:clean": "node scripts/cleanup-worktrees.mjs"
   },
   "dependencies": {
     "@jsquash/avif": "^2.1.1",

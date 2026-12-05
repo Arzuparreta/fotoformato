@@ -263,7 +263,12 @@ test('publishes the Spanish tool pages and only their canonical URLs in the site
     ['/', 'Prepara tu foto para subirla'],
     ['/heic-a-jpg/', 'Convertir HEIC a JPG'],
     ['/comprimir-imagen/', 'Comprimir una imagen a un peso máximo'],
+    ['/comprimir-imagen-100-kb/', 'Comprimir imagen a 100 KB'],
+    ['/comprimir-imagen-200-kb/', 'Comprimir imagen a 200 KB'],
+    ['/comprimir-imagen-500-kb/', 'Comprimir imagen a 500 KB'],
+    ['/comprimir-imagen-1-mb/', 'Comprimir imagen a menos de 1 MB'],
     ['/foto-perfil/github/', 'Ajustar una foto para el perfil de GitHub'],
+    ['/foto-perfil/linkedin/', 'Ajustar una foto para el perfil de LinkedIn'],
   ];
   const sitemap = await (await page.request.get('/sitemap.xml')).text();
   for (const [path, heading] of pages) {
@@ -350,5 +355,39 @@ test('starts with the GitHub crop and exports a compatible profile photo from HE
   expect(jpg.bytes.length).toBeLessThan(1_000_000);
   expect(await pixels(page, jpg, 'image/jpeg')).toMatchObject({ width: 500, height: 500 });
   await expect(settings).toHaveAttribute('href', 'https://github.com/settings/profile');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});
+
+test('preloads exact byte limits on dedicated compression pages and exports within them', async ({ page }) => {
+  const cases = [
+    ['/comprimir-imagen-100-kb/', 'Comprimir a 100 KB', '100', 'KB', '100 KB', 100_000],
+    ['/comprimir-imagen-200-kb/', 'Comprimir a 200 KB', '200', 'KB', '200 KB', 200_000],
+    ['/comprimir-imagen-500-kb/', 'Comprimir a 500 KB', '500', 'KB', '500 KB', 500_000],
+    ['/comprimir-imagen-1-mb/', 'Comprimir a menos de 1 MB', '1', 'MB', 'Menos de 1 MB', 999_999],
+  ];
+  for (const [path, action, value, unit, summary, maxBytes] of cases) {
+    await page.goto(path);
+    await input(page).setInputFiles('public/sample-portrait.jpg');
+    await expect(page.getByLabel('Límite de peso')).toHaveValue(value);
+    await expect(page.getByLabel('Unidad del límite')).toHaveValue(unit);
+    await expect(page.locator('#size-summary')).toHaveText(summary);
+    await prepare(page, action).click();
+    const result = await downloadFile(page);
+    expect(result.bytes.length).toBeLessThanOrEqual(maxBytes);
+  }
+});
+
+test('starts with the LinkedIn crop and exports a 400x400 profile photo from HEIC', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/foto-perfil/linkedin/');
+  await openExample(page, 'Preparar para LinkedIn');
+  await expect(page.getByRole('img', { name: 'Vista previa del recorte' })).toBeVisible();
+  await expect(page.locator('#circle-guide')).toBeVisible();
+  await prepare(page, 'Preparar para LinkedIn').click();
+
+  const jpg = await downloadFile(page);
+  expect(jpg.filename).toBe('sample-portrait-linkedin.jpg');
+  expect(jpg.bytes.length).toBeLessThanOrEqual(8_000_000);
+  expect(await pixels(page, jpg, 'image/jpeg')).toMatchObject({ width: 400, height: 400 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
 });

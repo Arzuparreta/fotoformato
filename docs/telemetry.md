@@ -104,9 +104,7 @@ Antes de esos umbrales, solo hay dos señales fiables: **¿aparece mi URL en Goo
 - **Sitio:** la lista de eventos está en `src/telemetry.js`. Para añadir un evento nuevo,
   llama a `event('nombre', { ... })` desde el punto del flujo correspondiente.
 
-## Qué falta por hacer (manual)
+## Estado de configuración manual
 
-1. **Search Console.** Añade la propiedad `https://fotoformato.com/` (opción *URL prefix*)
-   y verifícala. Envía `https://fotoformato.com/sitemap.xml`. Es la única fuente de consultas.
-2. **Correo de contacto.** La política de privacidad usa `hola@fotoformato.com` como
-   marcador; sustituye el correo en `site/pages.js` (constante `privacyContent`) si no es real.
+1. **Search Console.** La propiedad `https://fotoformato.com/` ya está registrada y activa. Comprobar que `https://fotoformato.com/sitemap.xml` está enviado y leído sin errores, y solicitar indexación de las rutas nuevas cuando se publiquen.
+2. **Correo de contacto.** Verificar que el correo configurado en `site/pages.js` (constante `privacyContent`) sigue siendo el deseado para la política de privacidad.

@@ -3,6 +3,7 @@
 FotoFormato converts, crops and compresses one image at a time in the browser. Choose or drop a file, paste an image, or open the example. The editor combines format, file size and crop in one export and shows the resulting format, dimensions and size before downloading.
 
 [Positioning and monetization strategy (Spanish)](docs/seo-strategy.md) ·
+[Verifiable SEO research & backlog (Spanish)](docs/seo-research.md) ·
 [Telemetry and metrics (Spanish)](docs/telemetry.md)
 
 | Page | Starting settings |
@@ -10,7 +11,12 @@ FotoFormato converts, crops and compresses one image at a time in the browser. C
 | `/` | General workspace |
 | `/heic-a-jpg/` | JPG output with an optional size limit |
 | `/comprimir-imagen/` | Custom KB or MB limit, with a shortcut for strictly under 1 MB |
+| `/comprimir-imagen-100-kb/` | Preloaded `100 KB` limit |
+| `/comprimir-imagen-200-kb/` | Preloaded `200 KB` limit |
+| `/comprimir-imagen-500-kb/` | Preloaded `500 KB` limit |
+| `/comprimir-imagen-1-mb/` | Preloaded strictly under 1 MB (`999,999` bytes) limit |
 | `/foto-perfil/github/` | Square crop with a circular guide and a GitHub-compatible output |
+| `/foto-perfil/linkedin/` | Square crop (`400 × 400 px`) with a circular guide and a LinkedIn-compatible output |
 
 ## Formats and limits
 

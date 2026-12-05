@@ -40,7 +40,7 @@
         <input type="file" id="file" aria-label="Elegir archivo de imagen" hidden>
         <p class="message file-status" id="file-status" role="status"></p>
 
-        <form id="export-form" data-format="{{format}}" data-preset="{{preset}}" novalidate hidden>
+        <form id="export-form" data-format="{{format}}" data-preset="{{preset}}" data-limit="{{limit}}" data-unit="{{unit}}" data-strict-mb="{{strictMb}}" novalidate hidden>
           <div class="actions">
             <details class="action" id="format-action" {{formatHidden}}>
               <summary><span data-icon="file"></span><span class="action-name">Cambiar formato</span><span class="action-value" id="format-summary"></span></summary>

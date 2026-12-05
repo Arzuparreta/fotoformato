@@ -5,6 +5,7 @@ import { WEBSITE_ID } from '../src/telemetry.js';
 
 const origin = 'https://fotoformato.com';
 const github = presets.find(({ id }) => id === 'github');
+const linkedin = presets.find(({ id }) => id === 'linkedin');
 const template = new URL('./page.html', import.meta.url);
 const plainTemplate = new URL('./page-plain.html', import.meta.url);
 
@@ -76,7 +77,61 @@ const pages = [
     intro: 'Elige el límite que te pide el formulario. Funciona con JPG, PNG y fotos HEIC del iPhone.',
     action: 'Comprimir imagen',
     openSize: true,
-    help: '<h2>Cómo dejar una foto en menos de 1 MB</h2><p>Elige tu foto y pulsa «Menos de 1 MB». Si el formulario también exige JPG, selecciónalo en «Cambiar formato». La herramienta ajusta la calidad y, si hace falta, reduce las dimensiones. Verás el formato y el peso del resultado antes de descargarlo.</p>',
+    help: (root) => `<h2>Cómo reducir el peso de una foto sin pasarte del límite</h2>
+      <p>Escribe el máximo que exige el formulario o usa un atajo rápido como <a href="${root}comprimir-imagen-100-kb/">100 KB</a>, <a href="${root}comprimir-imagen-200-kb/">200 KB</a>, <a href="${root}comprimir-imagen-500-kb/">500 KB</a> o <a href="${root}comprimir-imagen-1-mb/">menos de 1 MB</a>. Si el destino exige JPG, selecciónalo en «Cambiar formato» y verás el peso exacto antes de descargar.</p>`,
+  },
+  {
+    path: '/comprimir-imagen-100-kb/',
+    name: 'Comprimir a 100 KB',
+    heading: 'Comprimir imagen a 100 KB',
+    description: 'Reduce una foto a 100 KB o menos en tu navegador sin subir archivos. Compatible con JPG, PNG y fotos HEIC del iPhone.',
+    intro: 'El límite ya está fijado en 100 KB. Elige tu foto en JPG, PNG o HEIC del iPhone y descárgala lista para subir.',
+    action: 'Comprimir a 100 KB',
+    openSize: true,
+    limit: 100,
+    unit: 'KB',
+    help: (root) => `<h2>Cómo bajar una foto de varios MB a 100 KB</h2>
+      <p>Muchos portales de trámites, oposiciones y solicitudes fijan un tope estricto de 100 KB. Para llegar sin que la imagen quede inutilizable, la herramienta reduce primero la calidad y, si hace falta, ajusta las dimensiones de forma automática. Si partes de un PNG pesado o un HEIC del iPhone, guardar como JPG suele conservar mejor la nitidez. Si el formulario te permite algo más de margen, también puedes <a href="${root}comprimir-imagen-200-kb/">comprimir a 200 KB</a>.</p>`,
+  },
+  {
+    path: '/comprimir-imagen-200-kb/',
+    name: 'Comprimir a 200 KB',
+    heading: 'Comprimir imagen a 200 KB',
+    description: 'Reduce una imagen a 200 KB o menos en un solo paso en tu navegador. Admite JPG, PNG y fotos HEIC del iPhone sin subirlas a ningún servidor.',
+    intro: 'El límite ya viene fijado en 200 KB. Funciona con JPG, PNG y fotos HEIC del iPhone en una sola descarga.',
+    action: 'Comprimir a 200 KB',
+    openSize: true,
+    limit: 200,
+    unit: 'KB',
+    help: (root) => `<h2>Fotos de hasta 200 KB para formularios y trámites</h2>
+      <p>200 KB es uno de los topes más habituales en portales de empleo, matrículas y registros online. Aquí puedes convertir una foto HEIC del iPhone a JPG y ajustarla a 200 KB en el mismo paso, sin pasar por dos herramientas ni descargar archivos ZIP. Si necesitas otro tope, prueba <a href="${root}comprimir-imagen-100-kb/">100 KB</a>, <a href="${root}comprimir-imagen-500-kb/">500 KB</a> o el <a href="${root}comprimir-imagen/">compresor libre</a>.</p>`,
+  },
+  {
+    path: '/comprimir-imagen-500-kb/',
+    name: 'Comprimir a 500 KB',
+    heading: 'Comprimir imagen a 500 KB',
+    description: 'Comprime una foto a 500 KB o menos manteniendo buena nitidez. Acepta JPG, PNG y HEIC del iPhone directamente en tu navegador.',
+    intro: 'El límite ya está fijado en 500 KB para mantener buena nitidez sin superar el máximo del formulario.',
+    action: 'Comprimir a 500 KB',
+    openSize: true,
+    limit: 500,
+    unit: 'KB',
+    help: (root) => `<h2>Equilibrio entre nitidez y peso en 500 KB</h2>
+      <p>Con un límite de 500 KB una fotografía conserva buen detalle para documentos, plataformas educativas o webs que rechazan archivos pesados de móvil. Antes de descargar verás el formato, las dimensiones en píxeles y el peso final confirmado. Si te piden otro límite, cambia el número arriba o pasa a <a href="${root}comprimir-imagen-200-kb/">200 KB</a> o <a href="${root}comprimir-imagen-1-mb/">menos de 1 MB</a>.</p>`,
+  },
+  {
+    path: '/comprimir-imagen-1-mb/',
+    name: 'Menos de 1 MB',
+    heading: 'Comprimir imagen a menos de 1 MB',
+    description: 'Deja una foto estrictamente por debajo de 1 MB en tu navegador. Convierte fotos HEIC del iPhone y comprueba el peso exacto antes de descargar.',
+    intro: 'Tu foto quedará estrictamente por debajo de 1 MB (máximo 999.999 bytes). Si es un HEIC del iPhone, se convierte a JPG en el mismo paso.',
+    action: 'Comprimir a menos de 1 MB',
+    openSize: true,
+    limit: 1,
+    unit: 'MB',
+    strictMb: true,
+    help: (root) => `<h2>Por qué a veces fallan las fotos de «1 MB» exacto</h2>
+      <p>Algunas webs rechazan archivos que llegan justo a 1,00 MB por la diferencia entre megabytes decimales y binarios. Por eso este ajuste apunta siempre por debajo de 1.000.000 bytes, evitando rechazos al subirla. Si además necesitas que el archivo sea más ligero, puedes <a href="${root}comprimir-imagen-500-kb/">reducirlo a 500 KB</a> o convertirlo directamente desde <a href="${root}heic-a-jpg/">HEIC a JPG</a>.</p>`,
   },
   {
     path: '/foto-perfil/github/',
@@ -89,6 +144,18 @@ const pages = [
     help: `<h2>Tamaño y formato de la foto de GitHub</h2>
       <p>GitHub admite JPG, PNG o GIF de menos de 1 MB y con ambos lados por debajo de 3000 px. Recomienda alrededor de 500 × 500 px. Si partes de un HEIC, la herramienta lo convierte a un formato compatible.</p>
       <p><a href="${github.help}">Consultar los requisitos de GitHub</a></p>`,
+  },
+  {
+    path: '/foto-perfil/linkedin/',
+    name: 'Foto para LinkedIn',
+    heading: 'Ajustar una foto para el perfil de LinkedIn',
+    description: 'Recorta y ajusta tu foto de perfil para LinkedIn en formato cuadrado de 400 × 400 px y menos de 8 MB con guía circular. Acepta HEIC del iPhone.',
+    intro: 'Centra tu rostro dentro de la guía circular. La foto se exportará cuadrada en 400 × 400 px y lista para LinkedIn.',
+    action: 'Preparar para LinkedIn',
+    preset: 'linkedin',
+    help: `<h2>Tamaño y formato de la foto de LinkedIn</h2>
+      <p>LinkedIn recomienda una foto cuadrada de al menos 400 × 400 px en formato JPG o PNG con un peso máximo de 8 MB, y la muestra recortada en círculo. La guía circular te permite comprobar que la cabeza y los hombros quedan bien centrados antes de descargar, incluso si partes de una foto HEIC del iPhone.</p>
+      <p><a href="${linkedin.help}">Consultar los requisitos de LinkedIn</a></p>`,
   },
   {
     path: '/privacidad/',
@@ -126,8 +193,12 @@ export function sitePages() {
           title: `${page.heading} | FotoFormato`,
           canonical: origin + page.path,
           links: links.join('\n        '),
+          help: typeof page.help === 'function' ? page.help(root) : (page.help ?? ''),
           format: page.format ?? '',
           preset: page.preset ?? '',
+          limit: page.limit ? String(page.limit) : '',
+          unit: page.unit ?? '',
+          strictMb: page.strictMb ? 'true' : '',
           sizeOpen: page.openSize ? 'open' : '',
           formatHidden: page.format ? 'hidden' : '',
           profileHidden: page.format || page.preset ? 'hidden' : '',
