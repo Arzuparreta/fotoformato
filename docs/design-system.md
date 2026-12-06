@@ -1,18 +1,22 @@
-# Sistema de Diseño — Taller Claro
+# Sistema de Diseño — Revelado
 
 Guía viva de identidad visual, primitivos CSS y lenguaje de **FotoFormato** (`https://fotoformato.com`). Cualquier agente o desarrollador que añada nuevas capacidades (procesamiento por lotes, redimensionado, modo relleno para WhatsApp, foto carnet/DNI o nuevos idiomas) debe construir sobre estas piezas manteniendo una aplicación de utilidad pura en una sola pantalla.
 
 ---
 
-## 1. Principios de identidad («Taller Claro»)
+## 1. Principios de identidad («Revelado»)
 
-1. **Solo modo claro (`color-scheme: light`):** Superficie base gris papel neutro (`#F6F6F4`), tarjetas blancas (`#FFFFFF`) con borde sutil (`#E3E3DD`), pocillos rebajados (`#EFEFEC`) y tinta casi negra (`#161614`).
-2. **Acentos funcionales mínimos:** La fotografía aporta todo el color. El negro tinta (`#161614`) marca controles activos y acción de preparar; el verde esmeralda (`#117A4B` / `#E8F5EE`) se reserva para descarga lista y ahorro «Antes → Después»; el carmesí (`#C42B23`) queda solo para errores.
-3. **Utilidad en una pantalla, cero cajas anidadas:** Sin subtítulos redundantes, sin bloques explicativos ni paredes de FAQ debajo de la herramienta. La dropzone (`.dropzone`) y el escenario (`.stage-panel`) son superficies únicas directas (sin tarjeta dentro de tarjeta).
-4. **Silencio por defecto:** Sin repetir valores que el usuario ya ve en el control activo ni añadir notas explicativas obvias; solo se muestran avisos cuando hay una consecuencia real (p. ej., pérdida de transparencia al exportar a JPG/BMP o codificación más lenta en AVIF).
-5. **Rendimiento sin fricción:** CSS nativo en 3 capas servido por Vite, fuentes del sistema sin descargas externas y carga diferida de decodificadores WASM y fotos de ejemplo hasta que el usuario interactúa.
+La identidad toma como referencia el cuarto oscuro de fotografía: **papel fotográfico cálido + naranja de revelado**. Se eligió así (2026-12-06) porque los competidores directos en español usan azul (iLoveIMG, Convertio, ImgSmaller), verde (ResizePixel, TinyPNG) o rosa/coral con ilustración (compressimage.io); el naranja sobre papel cálido no lo usa ninguno de los 16 analizados en `docs/data/competitors-latest.json`.
 
----
+1. **Solo modo claro (`color-scheme: light`):** fondo papel cálido (`#FBF8F3`) con un halo naranja muy suave en la parte superior, tarjetas blancas (`#FFFFFF`) con borde cálido (`#E9E2D6`), pocillos (`#F4EFE7`) y tinta cálida (`#1F1A17`).
+2. **Un color de marca con un solo trabajo:** el naranja (`#E4502A` en logotipo, `#C93F1A` en botones, `#A8350F` en texto) marca **la acción que hace avanzar** («Elegir foto», «Preparar foto») y el **estado seleccionado** (chips, segmentos, plataformas, navegación activa, en tinte `#FFF3EE`). El verde (`#0E7A4B` / `#E9F6EF`) se reserva para «Descargar foto», el ahorro «Antes → Después» y los checks de garantía; el carmesí (`#C42B23`) solo para errores. Contraste AA verificado: `#C93F1A` sobre blanco 4,99:1; `#A8350F` sobre `#FFF3EE` 6,4:1; `#7A716A` sobre papel 4,51:1.
+3. **Logotipo («marco desplazado»):** cuadrado naranja con un marco blanco tenue (la foto original) y una tarjeta de foto blanca desplazada abajo a la derecha (la foto ya formateada). Se lee a 16 px en la pestaña y en los resultados de Google. Fuente única: `public/mark.svg`; derivados: `favicon.ico` (16/32/48), `apple-touch-icon.png` (180, a sangre), `icon-192.png` / `icon-512.png` (manifiesto, `maskable`), `logo.png` (512, Organization en JSON-LD) y `og-image.jpg` (1200×630).
+4. **Logotipo tipográfico bicolor:** «Foto» en tinta + «Formato» en naranja (`.brand-word`), peso 760, tracking −0,035em. Sin fuentes web: se usa la fuente del sistema para no penalizar LCP.
+5. **Etiqueta de formato (`.format-ticket`):** elemento firma de la página de inicio de cada herramienta. Muestra qué entra y qué sale en esa URL concreta (`JPG · PNG · HEIC → Máx. 200 KB`, `HEIC → JPG`, `Tu foto → 400 × 400 px`). Se define por página en `site/pages.js` (`ticket: [entrada, salida]`). Confirma en un segundo que la página resuelve la búsqueda con la que llegó el usuario.
+6. **Fila de garantías (`#trust-row`):** exactamente tres promesas verificables bajo la zona de subida: «Tus fotos no salen de tu dispositivo», «Gratis y sin registro», «Sin marca de agua». Se oculta al cargar una foto. No añadir promesas que puedan dejar de ser ciertas (p. ej. «sin anuncios» o «sin cookies», ya que la fase 3 de monetización puede introducirlos).
+7. **Utilidad en una pantalla, cero cajas anidadas:** sin subtítulos redundantes, sin bloques explicativos ni paredes de FAQ debajo de la herramienta. La zona de subida (`.dropzone`) y el escenario (`.stage-panel`) son superficies únicas directas.
+8. **Silencio por defecto:** solo se muestran avisos cuando hay una consecuencia real (pérdida de transparencia en JPG/BMP, AVIF lento).
+9. **Rendimiento sin fricción:** CSS nativo en 3 capas, fuentes del sistema y carga diferida de decodificadores WASM y fotos de ejemplo hasta que el usuario interactúa.
 
 ## 2. Arquitectura en capas (`src/styles/`)
 
@@ -25,9 +29,9 @@ Guía viva de identidad visual, primitivos CSS y lenguaje de **FotoFormato** (`h
 ```
 
 ### Capa 1 — `src/styles/tokens.css`
-- **Paleta:** `--ff-p-white`, `--ff-p-canvas`, `--ff-p-well`, `--ff-p-hover`, `--ff-p-border`, `--ff-p-border-strong`, tintas `--ff-p-ink-950` a `--ff-p-ink-400`, verde `--ff-p-emerald-*` y rojo `--ff-p-red-*`.
+- **Paleta:** `--ff-p-white`, `--ff-p-paper`, `--ff-p-well`, `--ff-p-hover`, `--ff-p-border`, `--ff-p-border-strong`, tintas `--ff-p-ink-950` a `--ff-p-ink-400`, marca `--ff-p-brand-*`, verde `--ff-p-emerald-*` y rojo `--ff-p-red-*`.
 - **Escala tipográfica y radios:** `--ff-text-xs` (`0.75rem`) a `--ff-text-title`, radios utilitarios (`6px`, `10px`, `14px`) y elevación mínima.
-- **Tokens semánticos:** `--surface-*`, `--ink-*`, `--border-*`, `--action-primary-*`, `--action-success-*`, `--status-success-*`, `--status-error-*`, `--focus-ring`.
+- **Tokens semánticos:** `--surface-*`, `--ink-*`, `--border-*`, `--brand*`, `--action-primary-*` (naranja), `--selected-*` (tinte naranja para estados elegidos), `--action-success-*`, `--status-success-*`, `--status-error-*`, `--focus-ring` (naranja).
 
 ### Capa 2 — `src/styles/primitives.css` (10 primitivos explícitos)
 1. **Contenedores:** `.ff-container` (`64rem`) y `.ff-container-narrow` (`46rem`).
@@ -42,7 +46,7 @@ Guía viva de identidad visual, primitivos CSS y lenguaje de **FotoFormato** (`h
 10. **Alertas:** `.ff-alert` (`.ff-alert-error`), oculto automáticamente cuando está vacío.
 
 ### Capa 3 — `src/styles/workspace.css`
-Compone el taller de una sola pantalla sobre los 10 primitivos: barra superior (`.app-bar` con `.app-nav` siempre visible en móvil y escritorio), zona de trabajo centrada en la primera pantalla (`.workbench`, `.dropzone`, `.quick-links`), mesa de edición en 2 columnas en escritorio y 1 en móvil (`.editor-grid`, `.stage-panel`, `.crop-bar`, `.inspector`, `.preset-spec`, `.preset-banner`, `.result-card`) y pie compacto (`.site-footer`).
+Compone el taller de una sola pantalla sobre los 10 primitivos: barra superior (`.app-bar` con `.app-nav` siempre visible en móvil y escritorio), zona de trabajo centrada en la primera pantalla (`.workbench`, `.dropzone` con `.format-ticket`, `.trust-row`, `.quick-links`), mesa de edición en 2 columnas en escritorio y 1 en móvil (`.editor-grid`, `.stage-panel`, `.crop-bar`, `.inspector`, `.preset-spec`, `.preset-banner`, `.result-card`) y pie compacto con marca (`.site-footer`, `.footer-brand`).
 
 ---
 
@@ -50,5 +54,7 @@ Compone el taller de una sola pantalla sobre los 10 primitivos: barra superior (
 
 - Conservar un único `<h1>` por página (sin `<h2>` dentro del editor oculto).
 - No cargar imágenes de ejemplo ni codecs WASM hasta que el usuario pulse «Probar ejemplo» o elija un archivo.
+- Cada página de herramienta define su `ticket` en `site/pages.js`; la fila de garantías mantiene 3 elementos.
+- Cualquier cambio del logotipo se hace en `public/mark.svg` y se regeneran todos sus derivados (favicon, iconos, `logo.png`, `og-image.jpg`).
 - Mantener los IDs y etiquetas accesibles estables (`#choose`, `#sample`, `#replace`, `#prepare`, `#download`, `#export-status`, `#limit`, `#size-unit`, etc.).
 - Verificar siempre `npm run build`, `npm run seo:audit` y `npm test -- --project=chromium` tras cualquier cambio.

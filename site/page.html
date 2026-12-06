@@ -4,9 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{description}}">
-    <meta name="theme-color" content="#f6f6f4">
+    <meta name="theme-color" content="#fbf8f3">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/mark.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
     <link rel="canonical" href="{{canonical}}">
     <title>{{title}}</title>
     <meta property="og:type" content="website">
@@ -15,13 +17,15 @@
     <meta property="og:title" content="{{titleAttr}}">
     <meta property="og:description" content="{{descriptionAttr}}">
     <meta property="og:url" content="{{canonical}}">
-    <meta property="og:image" content="https://fotoformato.com/og-image.png">
+    <meta property="og:image" content="https://fotoformato.com/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="FotoFormato: comprime, convierte y recorta tus fotos sin subirlas">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{titleAttr}}">
     <meta name="twitter:description" content="{{descriptionAttr}}">
-    <meta name="twitter:image" content="https://fotoformato.com/og-image.png">
+    <meta name="twitter:image" content="https://fotoformato.com/og-image.jpg">
     {{structuredData}}
     <script defer src="/m/script.js" data-website-id="{{websiteId}}" data-auto-track="true"></script>
     <script type="module" src="/src/main.js"></script>
@@ -29,7 +33,7 @@
   <body>
     <header class="app-bar">
       <div class="ff-container app-bar-inner">
-        <a class="brand" href="{{root}}"><img src="/mark.svg" width="24" height="24" alt=""><span>FotoFormato</span></a>
+        <a class="brand" href="{{root}}"><img src="/mark.svg" width="28" height="28" alt=""><span class="brand-word">Foto<span>Formato</span></span></a>
         <nav class="app-nav" aria-label="Herramientas">
           {{navLinks}}
         </nav>
@@ -44,12 +48,21 @@
 
       <div id="workspace" data-example="{{root}}sample-portrait.heic">
         <div class="dropzone" id="empty-state">
-          <span class="dropzone-icon" data-icon="upload"></span>
-          <button class="ff-btn ff-btn-primary" id="choose" type="button">Elegir foto</button>
-          <p class="dropzone-hint">o suelta una imagen aquí</p>
-          <button class="ff-btn ff-btn-ghost ff-btn-sm" id="sample" type="button">Probar ejemplo</button>
-          <p class="dropzone-trust"><span data-icon="lock"></span>Sin subir archivos</p>
+          <p class="format-ticket">
+            <span class="ticket-from"><span data-icon="image"></span>{{ticketFrom}}</span>
+            <span class="ticket-arrow"><span data-icon="arrow"></span><span class="sr-only">a</span></span>
+            <span class="ticket-to">{{ticketTo}}</span>
+          </p>
+          <button class="ff-btn ff-btn-primary ff-btn-lg" id="choose" type="button"><span data-icon="upload"></span>Elegir foto</button>
+          <p class="dropzone-hint"><span class="hint-pointer">o arrástrala aquí</span><span class="hint-touch">De tu galería, la cámara o tus archivos</span></p>
+          <button class="ff-btn ff-btn-ghost ff-btn-sm dropzone-sample" id="sample" type="button">Probar ejemplo</button>
         </div>
+
+        <ul class="trust-row" id="trust-row" aria-label="Garantías">
+          <li><span data-icon="lock"></span>Tus fotos no salen de tu dispositivo</li>
+          <li><span data-icon="check"></span>Gratis y sin registro</li>
+          <li><span data-icon="check"></span>Sin marca de agua</li>
+        </ul>
 
         {{relatedTools}}
 
@@ -222,7 +235,8 @@
     </main>
 
     <footer class="site-footer">
-      <div class="ff-container">
+      <div class="ff-container footer-inner">
+        <a class="footer-brand" href="{{root}}"><img src="/mark.svg" width="20" height="20" alt="">FotoFormato</a>
         <nav aria-label="Herramientas de foto">
           {{links}}
           <a href="{{root}}privacidad/">Privacidad</a>

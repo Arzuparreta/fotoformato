@@ -312,7 +312,10 @@ async function verifyStaticAndInfra(errors) {
   const coreFiles = [
     '/favicon.ico',
     '/mark.svg',
-    '/og-image.png',
+    '/og-image.jpg',
+    '/apple-touch-icon.png',
+    '/logo.png',
+    '/manifest.webmanifest',
     '/sample-portrait.heic',
     '/sample-portrait.jpg',
   ];

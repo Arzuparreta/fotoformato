@@ -96,6 +96,28 @@ Datos capturados en vivo mediante `npm run seo:audit -- --competitors --write` (
 
 ## 4. Registro de revisiones (Search Console + Umami + SERPs)
 
+### 2026-12-06 — Identidad de marca «Revelado» y señales de confianza en la primera pantalla
+- **Search Console (MCP `google-search-console`, propiedad `sc-domain:fotoformato.com`, 2026-11-08 → 2026-12-06):** `0` clics, `0` impresiones, sin consultas. Muestra insuficiente → según la sección 4 de `docs/seo-strategy.md` **no se tocan `<title>` ni `meta description`**; el trabajo se centra en UX y en señales que afectan al clic y a la vuelta atrás desde Google.
+- **Umami (instantánea 2026-12-05):** `9` pageviews, `0` `file_selected`. Por debajo del umbral de `30`; no se optimiza conversión por ruido.
+- **Auditoría visual de competidores (capturas 1280×800, locale `es-ES`, 2026-12-06):**
+  | Competidor | Primera pantalla |
+  | --- | --- |
+  | `iloveimg.com/es/comprimir-imagen` | Banner de consentimiento TCF («153 proveedores») sobre la esquina inferior; CTA azul. |
+  | `imgsmaller.com/es/compress-image-to-200kb` | **Modal bloqueante** de consentimiento («210 partners») encima de la herramienta. |
+  | `resizepixel.com/es/reduce-image-in-kb/` | Banner de cookies que ocupa ~1/3 inferior de la pantalla. |
+  | `heic.digital/es/` | **Modal bloqueante** («mostramos anuncios personalizados») encima de la herramienta. |
+  | `compressimage.io` | Sin banner; ilustración grande (cohete + mascota), solo en inglés en la raíz. |
+  - **Conclusión verificable:** 4/5 interrumpen la primera interacción con un muro de consentimiento. FotoFormato no necesita ninguno (Umami sin cookies, sin anuncios todavía) pero **no lo comunicaba**: la primera pantalla era monocroma, con un icono genérico y una sola línea «Sin subir archivos».
+  - **Colores de marca en el nicho:** azul (iLoveIMG, ImgSmaller, Convertio), verde (ResizePixel), coral/rosa con ilustración (compressimage.io). Ninguno de los 16 usa naranja sobre papel cálido.
+- **Acciones ejecutadas (rama `ux/brand-identity-trust`):**
+  1. Nueva identidad «Revelado» (ver `docs/design-system.md`): paleta papel cálido + naranja `#C93F1A` (AA), logotipo «marco desplazado» en `public/mark.svg`, logotipo tipográfico bicolor «Foto**Formato**».
+  2. Favicon regenerado en 16/32/48 px (Google muestra el favicon en los resultados móviles; un icono naranja y sólido se distingue de los azules y verdes de la competencia), `apple-touch-icon.png`, `manifest.webmanifest` (había un 404 a `/manifest.json` en nginx) e iconos 192/512.
+  3. JSON-LD de `/`: `WebSite` con `alternateName` y nuevo nodo `Organization` con `logo` (`/logo.png`, 512×512) para ayudar a Google a mostrar el nombre del sitio y el logotipo.
+  4. Open Graph: `og-image.png` (106 KB, monocromo) sustituida por `og-image.jpg` (84 KB, 1200×630, con marca y foto de ejemplo) + `og:image:type` y `og:image:alt`. Por debajo de 300 KB para que WhatsApp muestre la vista previa.
+  5. Primera pantalla: «etiqueta de formato» por página (`JPG · PNG · HEIC → Máx. 200 KB`, `HEIC → JPG`, `Tu foto → 400 × 400 px`) que confirma la intención de búsqueda sin añadir párrafos, botón principal naranja con icono, texto de ayuda distinto en móvil táctil («De tu galería, la cámara o tus archivos») y fila de tres garantías verificables bajo la zona de subida.
+  6. Editor: estados seleccionados en tinte naranja (antes negro sólido), segmentos de formato en una sola fila en móvil, chips de peso en rejilla 3 columnas en móvil, resultado «Antes → Después» más grande con animación de aparición, corregido el hueco entre secciones del inspector cuando hay desplegables ocultos.
+- **Qué medir cuando haya muestra (≥ 30 pageviews/página):** `file_selected / pageview` (efecto de la primera pantalla) y `download_click / pageview`. Comparar contra la línea base que se capture tras el despliegue; no hay línea base previa válida (0 `file_selected` con 9 pageviews).
+
 ### 2026-12-06 — Auditoría profunda, corrección on-page y sistema vivo para agentes
 - **Indexación y rastreo:** `site:fotoformato.com` = `0`, pero **Googlebot ya registró 31 hits en nginx** (`/` y `/robots.txt`). Detectados 7 hits 404 a `/favicon.ico` (corregido).
 - **Umami:** `9` pageviews, `8` visitantes, LCP p75 = `1172 ms`, INP p75 = `16 ms`. Por debajo del umbral de `30` pageviews/página.
