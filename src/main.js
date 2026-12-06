@@ -4,6 +4,7 @@ import { formats } from './engine/formats.js';
 import { checkAbort } from './engine/cancellation.js';
 import { centeredCrop, fitZoom } from './engine/geometry.js';
 import { event, exportFailReason, initWebVitals, sizeBand } from './telemetry.js';
+import { translateLive } from './i18n.js';
 import { mountIcons } from './ui/icons.js';
 import { OutputPanel } from './ui/output.js';
 import { ExportSettings } from './ui/settings.js';
@@ -237,5 +238,8 @@ async function loadExample(url, signal) {
 }
 
 mountIcons(document);
-new Workspace(document.querySelector('#workspace'));
+const workspace = document.querySelector('#workspace');
+// /pt/ pages: the editor writes Spanish text; translate it as it appears.
+if (document.documentElement.lang !== 'es') translateLive(workspace);
+new Workspace(workspace);
 initWebVitals();

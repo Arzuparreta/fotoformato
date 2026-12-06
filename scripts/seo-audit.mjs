@@ -175,7 +175,7 @@ function analyzeHtml(html) {
     words,
     monetization,
     hasOnline: /\b(online|en línea)\b/i.test(`${title} ${description}`),
-    hasGratis: /\b(gratis|gratuit|free)\b/i.test(`${title} ${description}`),
+    hasGratis: /(gr[aá]tis|gratuit|free)/i.test(`${title} ${description}`),
   };
 }
 
@@ -215,7 +215,7 @@ function auditLocalBuild() {
     if (!info.title) errors.push(`${def.path}: missing <title>`);
     if (info.titleLen > 62) warnings.push(`${def.path}: <title> length ${info.titleLen}c (> 62c risks Google rewrite)`);
     if (info.titleLen < 25) warnings.push(`${def.path}: <title> length ${info.titleLen}c (too short)`);
-    if (!/\b(online|gratis)\b/i.test(info.title)) warnings.push(`${def.path}: <title> lacks "online" or "gratis"`);
+    if (!/(online|gr[aá]tis)/i.test(info.title)) warnings.push(`${def.path}: <title> lacks "online" or "gratis"`);
     if (info.descLen < 110 || info.descLen > 165) {
       warnings.push(`${def.path}: meta description length ${info.descLen}c (ideal 120–160c)`);
     }
@@ -229,7 +229,16 @@ function auditLocalBuild() {
     if (info.ogCount < 5) errors.push(`${def.path}: missing Open Graph tags (${info.ogCount})`);
     if (info.schemaTypes.includes('JSON_LD_PARSE_ERROR')) errors.push(`${def.path}: invalid JSON-LD`);
     if (!info.schemaTypes.includes('WebApplication')) errors.push(`${def.path}: missing WebApplication schema`);
-    if (def.path !== '/' && !info.schemaTypes.includes('BreadcrumbList')) {
+    const lang = def.lang === 'pt' ? 'pt-BR' : 'es';
+    const isHome = def.path === (def.lang === 'pt' ? '/pt/' : '/');
+    if (!new RegExp(`<html lang="${lang}"`).test(html)) errors.push(`${def.path}: <html lang> is not "${lang}"`);
+    for (const [hreflang, path] of Object.entries(def.versions ?? {})) {
+      const code = hreflang === 'pt' ? 'pt-BR' : hreflang;
+      if (!html.includes(`<link rel="alternate" hreflang="${code}" href="${ORIGIN}${path}">`)) {
+        errors.push(`${def.path}: missing hreflang ${code} → ${path}`);
+      }
+    }
+    if (!isHome && !info.schemaTypes.includes('BreadcrumbList')) {
       errors.push(`${def.path}: missing BreadcrumbList schema`);
     }
     if (!sitemapLocs.includes(expectedCanonical)) errors.push(`${def.path}: missing from sitemap.xml`);

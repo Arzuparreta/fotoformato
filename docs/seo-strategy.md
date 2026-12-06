@@ -48,8 +48,13 @@ Sin enlaces, el resto rinde poco. Acciones, en este orden:
 
 ### 2.4 Idiomas
 
-- **Primero portugués de Brasil (`/pt/`), después inglés.** El autocompletado muestra búsquedas muy concretas en Brasil («comprimir imagem para 70k», «para lattes», «foto 3x4 online grátis») y la competencia en inglés es la más fuerte. Antes de lanzar, validar volúmenes (Keyword Planner o DataForSEO) y montar la arquitectura i18n con `hreflang`.
-- Solo se traducen páginas que ya funcionen en español (impresiones y descargas reales).
+- **Primero portugués de Brasil (`/pt/`), después inglés.** El autocompletado muestra búsquedas muy concretas en Brasil («comprimir imagem para 70k», «para lattes», «foto 3x4 online grátis») y la competencia en inglés es la más fuerte.
+- **`/pt/` está lanzado (D-2026-12-06-13)** con 7 páginas, `hreflang` en las dos direcciones y la interfaz traducida por `src/i18n.js`. Se lanzó sin validar volúmenes, por petición del fundador.
+- **Para ampliar `/pt/` o abrir `/en/`:**
+  - validar volúmenes (Keyword Planner o DataForSEO);
+  - que las páginas `/pt/` existentes tengan impresiones;
+  - cada página nueva lleva `lang`, `alternate` (si tiene versión en español) y guía propia en su idioma;
+  - todo texto nuevo de la interfaz necesita su traducción en `src/i18n.js` (el test «shows the editor in Portuguese» falla si queda español visible).
 
 ---
 
@@ -66,7 +71,7 @@ Sin enlaces, el resto rinde poco. Acciones, en este orden:
    2. ✅ Exportar a PDF de una página → «foto a PDF», «HEIC a PDF» (D-2026-12-06-10).
    3. ✅ Redimensionar en px/% + modo con relleno para WhatsApp (D-2026-12-06-11).
    4. ✅ Procesamiento por lotes (base del futuro plan Pro): hasta 30 fotos, ZIP o PDF de varias páginas (D-2026-12-06-12).
-   5. `/pt/` cuando haya páginas españolas con tracción.
+   5. ✅ `/pt/` con 7 páginas y `hreflang` (D-2026-12-06-13).
 3. **Fase 3 — Monetización medida (solo con tracción verificada):** pago puntual por lámina/foto de documento lista para imprimir; publicidad solo con línea base limpia de conversión y tráfico relevante, priorizando mercados Tier-1 cuando existan; plan Pro sobre lotes.
 
 ---

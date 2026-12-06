@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { presets } from '../src/presets.js';
 import { WEBSITE_ID } from '../src/telemetry.js';
+import { translate } from '../src/i18n.js';
 import { guides } from './content.js';
 
 const origin = 'https://fotoformato.com';
@@ -14,6 +15,29 @@ const escapeHtml = (value) => String(value ?? '')
   .replace(/</g, '&lt;')
   .replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;');
+
+// Every page is in Spanish unless it sets `lang`. Portuguese pages set
+// `alternate` to their Spanish equivalent (hreflang), when there is one.
+const languages = {
+  es: {
+    htmlLang: 'es', locale: 'es_ES', home: '/', homeName: 'Inicio', currency: 'EUR',
+    faqTitle: 'Preguntas frecuentes', relatedLabel: 'Atajos relacionados', name: 'Español',
+    nav: [
+      ['/comprimir-imagen/', 'Comprimir', '/comprimir-imagen'],
+      ['/heic-a-jpg/', 'iPhone a JPG', '/heic-a-jpg/'],
+      ['/foto-perfil/linkedin/', 'Foto de perfil', '/foto-perfil/'],
+    ],
+  },
+  pt: {
+    htmlLang: 'pt-BR', locale: 'pt_BR', home: '/pt/', homeName: 'Início', currency: 'BRL',
+    faqTitle: 'Perguntas frequentes', relatedLabel: 'Atalhos relacionados', name: 'Português',
+    nav: [
+      ['/pt/comprimir-imagem/', 'Comprimir', '/pt/comprimir-imagem'],
+      ['/pt/converter-heic-para-jpg/', 'iPhone para JPG', '/pt/converter-heic-para-jpg/'],
+      ['/pt/foto-3x4/', 'Foto 3x4', '/pt/foto-3x4/'],
+    ],
+  },
+};
 
 const privacyContent = `
   <h2>1. Qué hace FotoFormato</h2>
@@ -294,6 +318,107 @@ const pages = [
     related: ['/foto-carnet/', '/foto-visa-estados-unidos/'],
   },
   {
+    path: '/pt/',
+    lang: 'pt',
+    alternate: '/',
+    title: 'Comprimir e converter imagem online grátis | FotoFormato',
+    heading: 'Comprimir e converter fotos',
+    description: 'Reduza o tamanho de uma foto para os KB exatos, converta HEIC do iPhone para JPG ou PDF e faça foto 3x4. Online, grátis e sem enviar arquivos.',
+    action: 'Preparar foto',
+    ticket: ['JPG · PNG · HEIC', 'Pronta para enviar'],
+    related: [],
+  },
+  {
+    path: '/pt/comprimir-imagem/',
+    lang: 'pt',
+    alternate: '/comprimir-imagen/',
+    name: 'Reduzir tamanho de foto',
+    shortName: 'Comprimir',
+    footerName: 'Comprimir',
+    title: 'Reduzir tamanho de foto online grátis (KB ou MB exato)',
+    heading: 'Reduzir o tamanho da foto',
+    description: 'Reduza o tamanho de uma foto JPG, PNG ou do iPhone para os KB ou MB exatos que o formulário pede. Grátis, online e sem enviar a foto para servidores.',
+    action: 'Comprimir foto',
+    ticket: ['JPG · PNG · HEIC', 'Tamanho exato'],
+    related: ['/pt/comprimir-imagem-70-kb/', '/pt/foto-para-pdf/', '/pt/foto-perfil-whatsapp/'],
+  },
+  {
+    path: '/pt/comprimir-imagem-70-kb/',
+    lang: 'pt',
+    name: 'Comprimir para 70 KB',
+    shortName: '70 KB',
+    footerName: '70 KB',
+    title: 'Comprimir imagem para 70 KB online grátis (JPG, PNG, HEIC)',
+    heading: 'Comprimir imagem para 70 KB',
+    description: 'Deixe uma foto com 70 KB ou menos online e grátis, sem enviá-la a nenhum servidor. Converte fotos do iPhone para JPG e ajusta o tamanho em um só passo.',
+    action: 'Comprimir para 70 KB',
+    ticket: ['JPG · PNG · HEIC', 'Máx. 70 KB'],
+    limit: 70,
+    unit: 'KB',
+    related: ['/pt/comprimir-imagem/', '/pt/foto-3x4/'],
+  },
+  {
+    path: '/pt/converter-heic-para-jpg/',
+    lang: 'pt',
+    alternate: '/heic-a-jpg/',
+    name: 'HEIC para JPG',
+    shortName: 'HEIC para JPG',
+    footerName: 'HEIC para JPG',
+    title: 'Converter HEIC para JPG online grátis (sem enviar fotos)',
+    heading: 'Converter HEIC para JPG',
+    description: 'Converta fotos HEIC ou HEIF do iPhone para JPG online e grátis, sem enviar arquivos. Você também pode reduzir o tamanho da foto no mesmo passo.',
+    action: 'Converter para JPG',
+    ticket: ['HEIC', 'JPG'],
+    format: 'jpeg',
+    related: ['/pt/foto-para-pdf/', '/pt/comprimir-imagem-70-kb/'],
+  },
+  {
+    path: '/pt/foto-para-pdf/',
+    lang: 'pt',
+    alternate: '/foto-a-pdf/',
+    name: 'Foto para PDF',
+    shortName: 'Foto para PDF',
+    footerName: 'Foto para PDF',
+    title: 'Converter foto para PDF online grátis (JPG, PNG, HEIC)',
+    heading: 'Converter foto para PDF',
+    description: 'Transforme uma ou várias fotos JPG, PNG ou HEIC em PDF A4 ou Carta online e grátis, sem enviar arquivos. Dá para fixar um tamanho máximo em KB ou MB.',
+    action: 'Converter para PDF',
+    ticket: ['JPG · PNG · HEIC', 'PDF'],
+    format: 'pdf',
+    related: ['/pt/converter-heic-para-jpg/', '/pt/comprimir-imagem/'],
+  },
+  {
+    path: '/pt/foto-3x4/',
+    lang: 'pt',
+    alternate: '/foto-3x4/',
+    name: 'Foto 3x4',
+    shortName: 'Foto 3x4',
+    footerName: 'Foto 3x4',
+    title: 'Foto 3x4 online grátis: recorte e imprima em 10×15',
+    heading: 'Foto 3x4',
+    description: 'Recorte sua foto em 3 × 4 cm (354 × 472 px) e baixe uma folha 10 × 15 cm com 8 cópias pronta para imprimir. Online, grátis e sem enviar a foto.',
+    action: 'Preparar foto 3x4',
+    ticket: ['Sua foto', '3 × 4 cm'],
+    preset: 'foto-3x4',
+    related: ['/pt/comprimir-imagem-70-kb/', '/pt/foto-perfil-whatsapp/'],
+  },
+  {
+    path: '/pt/foto-perfil-whatsapp/',
+    lang: 'pt',
+    alternate: '/foto-perfil/whatsapp/',
+    name: 'Foto de perfil do WhatsApp',
+    shortName: 'WhatsApp',
+    footerName: 'WhatsApp',
+    title: 'Foto de perfil do WhatsApp online grátis, sem cortar',
+    heading: 'Foto de perfil do WhatsApp',
+    description: 'Ajuste a foto de perfil do WhatsApp sem cortar: a foto inteira em um quadrado de 640 × 640 px com fundo desfocado, branco ou preto. Grátis e sem enviá-la.',
+    action: 'Preparar para WhatsApp',
+    ticket: ['Sua foto', 'Inteira · 640 × 640 px'],
+    preset: 'whatsapp',
+    whole: true,
+    related: ['/pt/foto-3x4/', '/pt/comprimir-imagem/'],
+  },
+  {
     path: '/privacidad/',
     title: 'Política de privacidad | FotoFormato',
     heading: 'Política de privacidad',
@@ -305,10 +430,47 @@ const pages = [
 ];
 
 for (const page of pages) {
+  page.lang ??= 'es';
   if (!page.plain) page.guide = guides[page.path] ?? null;
 }
 
 const pagesByPath = new Map(pages.map((page) => [page.path, page]));
+
+// Language versions of the same page: { es: '/foto-3x4/', pt: '/pt/foto-3x4/' }.
+for (const page of pages) {
+  if (!page.alternate) continue;
+  const spanish = pagesByPath.get(page.alternate);
+  if (!spanish) throw new Error(`${page.path}: alternate ${page.alternate} does not exist`);
+  const versions = { es: spanish.path, [page.lang]: page.path };
+  page.versions = versions;
+  spanish.versions = { ...spanish.versions, ...versions };
+}
+
+const relativeHref = (root, path) => (path === '/' ? root : `${root}${path.slice(1)}`);
+
+function renderAlternates(page) {
+  if (!page.versions) return '';
+  const links = Object.entries(page.versions).map(([lang, path]) => (
+    `<link rel="alternate" hreflang="${languages[lang].htmlLang}" href="${origin}${path}">`
+  ));
+  links.push(`<link rel="alternate" hreflang="x-default" href="${origin}${page.versions.es}">`);
+  return links.join('\n    ');
+}
+
+// Footer link to the same page in the other language, or to its home page.
+function renderLanguageLink(page, root) {
+  const other = page.lang === 'es' ? 'pt' : 'es';
+  const path = page.versions?.[other] ?? languages[other].home;
+  const { htmlLang, name } = languages[other];
+  return `<a href="${relativeHref(root, path)}" hreflang="${htmlLang}" lang="${htmlLang}">${name}</a>`;
+}
+
+// Spanish template text → page language (static HTML, read by search engines).
+function translateTemplate(html) {
+  return html
+    .replace(/>([^<>]+)</g, (_, text) => `>${translate(text)}<`)
+    .replace(/\b(aria-label|placeholder|alt|content)="([^"{}]*)"/g, (_, name, value) => `${name}="${escapeHtml(translate(value))}"`);
+}
 
 const rootLinks = (html, root) => html.replace(/href="\/([^"]*)"/g, (_, rest) => `href="${root}${rest}"`);
 
@@ -320,7 +482,7 @@ function renderGuide(page, root) {
           ${rootLinks(body, root)}
         </section>`);
   const faqs = guide.faqs?.length ? `<section class="guide-section guide-faq">
-          <h2>Preguntas frecuentes</h2>
+          <h2>${languages[page.lang].faqTitle}</h2>
           ${guide.faqs.map(({ q, a }) => `<details class="faq-item"><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('\n          ')}
         </section>` : '';
   return `<article class="ff-container-narrow page-guide" id="guide">
@@ -335,23 +497,16 @@ function renderRelatedTools(page, root) {
     .filter(Boolean)
     .map((target) => {
       const label = target.shortName ?? target.name;
-      const href = target.path === '/' ? root : `${root}${target.path.slice(1)}`;
-      return `<a class="ff-chip-link" href="${href}">${escapeHtml(label)}</a>`;
+      return `<a class="ff-chip-link" href="${relativeHref(root, target.path)}">${escapeHtml(label)}</a>`;
     })
     .join('\n          ');
-  return `<nav class="quick-links" id="quick-links" aria-label="Atajos relacionados">
+  return `<nav class="quick-links" id="quick-links" aria-label="${languages[page.lang].relatedLabel}">
           ${chips}
         </nav>`;
 }
 
-const navTargets = [
-  ['/comprimir-imagen/', 'Comprimir', '/comprimir-imagen'],
-  ['/heic-a-jpg/', 'iPhone a JPG', '/heic-a-jpg/'],
-  ['/foto-perfil/linkedin/', 'Foto de perfil', '/foto-perfil/'],
-];
-
 function renderNavLinks(page, root) {
-  return navTargets
+  return languages[page.lang].nav
     .map(([targetPath, label, prefix]) => {
       const current = page.path === targetPath ? ' aria-current="page"' : '';
       const active = page.path.startsWith(prefix) ? ' data-active="true"' : '';
@@ -362,14 +517,16 @@ function renderNavLinks(page, root) {
 
 function renderStructuredData(page, canonical) {
   if (page.noindex) return '';
+  const language = languages[page.lang];
+  const isHome = page.path === language.home;
   const graph = [];
-  if (page.path === '/') {
+  if (isHome) {
     graph.push({
       '@type': 'WebSite',
       name: 'FotoFormato',
       alternateName: 'Foto Formato',
-      url: `${origin}/`,
-      inLanguage: 'es',
+      url: canonical,
+      inLanguage: language.htmlLang,
     }, {
       '@type': 'Organization',
       name: 'FotoFormato',
@@ -383,8 +540,8 @@ function renderStructuredData(page, canonical) {
         {
           '@type': 'ListItem',
           position: 1,
-          name: 'Inicio',
-          item: `${origin}/`,
+          name: language.homeName,
+          item: `${origin}${language.home}`,
         },
         {
           '@type': 'ListItem',
@@ -398,18 +555,18 @@ function renderStructuredData(page, canonical) {
 
   graph.push({
     '@type': ['WebApplication', 'SoftwareApplication'],
-    name: page.path === '/' ? 'FotoFormato' : `${page.name ?? page.heading} — FotoFormato`,
+    name: isHome ? 'FotoFormato' : `${page.name ?? page.heading} — FotoFormato`,
     url: canonical,
     description: page.description,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Any',
     browserRequirements: 'Requires JavaScript and HTML5 Canvas',
-    inLanguage: 'es',
+    inLanguage: language.htmlLang,
     isAccessibleForFree: true,
     offers: {
       '@type': 'Offer',
       price: '0',
-      priceCurrency: 'EUR',
+      priceCurrency: language.currency,
     },
   });
 
@@ -445,18 +602,25 @@ export function sitePages() {
         const page = entries.get(filename);
         if (!page) return html;
         const root = '../'.repeat(page.path.split('/').filter(Boolean).length) || './';
-        const links = pages.filter(({ footerName, name }) => footerName || name).map((item) => {
+        const language = languages[page.lang];
+        const links = pages.filter(({ footerName, name, lang }) => (footerName || name) && lang === page.lang).map((item) => {
           const current = item.path === page.path ? ' aria-current="page"' : '';
           return `<a href="${root}${item.path.slice(1)}"${current}>${escapeHtml(item.footerName ?? item.name)}</a>`;
         });
         const title = page.title ?? `${page.heading} | FotoFormato`;
         const canonical = origin + page.path;
         const isPresetPage = Boolean(page.preset);
+        const tr = (text) => (page.lang === 'es' ? text : translate(text));
         // On the resize page the weight limit is secondary: it starts collapsed.
         const sizeCollapsed = isPresetPage || page.resize;
         const values = {
           ...page,
           root,
+          home: relativeHref(root, language.home),
+          htmlLang: language.htmlLang,
+          locale: language.locale,
+          alternates: renderAlternates(page),
+          languageLink: renderLanguageLink(page, root),
           websiteId: WEBSITE_ID,
           title,
           titleAttr: escapeHtml(title),
@@ -477,7 +641,7 @@ export function sitePages() {
           sizeOpen: sizeCollapsed ? '' : 'open',
           sizeAlwaysOpen: sizeCollapsed ? 'false' : 'true',
           sizeDisclosureClass: sizeCollapsed ? 'ff-disclosure inspector-disclosure' : 'inspector-section-open',
-          sizeHeading: isPresetPage ? 'Límite de peso' : 'Peso máximo',
+          sizeHeading: tr(isPresetPage ? 'Límite de peso' : 'Peso máximo'),
           sizeSummaryHidden: sizeCollapsed ? '' : 'hidden',
           resizeOpen: page.resize ? 'open' : '',
           whole: page.whole ? 'true' : '',
@@ -485,8 +649,9 @@ export function sitePages() {
           uploadLink: page.preset === github.id
             ? `<a id="upload-settings" class="ff-btn ff-btn-secondary ff-btn-sm upload-link" href="${github.upload}" hidden>Ir a los ajustes de GitHub</a>` : '',
         };
-        const source = page.plain ? plainTemplate : template;
-        return readFileSync(source, 'utf8').replace(/{{(\w+)}}/g, (_, key) => values[key] ?? '');
+        const source = readFileSync(page.plain ? plainTemplate : template, 'utf8');
+        const localized = page.lang === 'es' ? source : translateTemplate(source);
+        return localized.replace(/{{(\w+)}}/g, (_, key) => values[key] ?? '');
       },
     },
     generateBundle() {

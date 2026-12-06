@@ -35,6 +35,13 @@ Registro vivo de investigación de posicionamiento para **FotoFormato** (`https:
 | `/foto-visa-estados-unidos/` (nueva, D-2026-12-06-09) | Foto para visa de Estados Unidos online gratis (DS-160) | 311 |
 | `/foto-carnet/` (nueva, D-2026-12-06-09) | Foto carnet online gratis: 26×32 mm para DNI e imprimir | 296 |
 | `/foto-3x4/` (nueva, D-2026-12-06-09) | Foto 3x4 online gratis: recorta e imprime en 10×15 | 265 |
+| `/pt/` (nueva, D-2026-12-06-13) | Comprimir e converter imagem online grátis \| FotoFormato | 300 |
+| `/pt/comprimir-imagem/` (nueva) | Reduzir tamanho de foto online grátis (KB ou MB exato) | 285 |
+| `/pt/comprimir-imagem-70-kb/` (nueva) | Comprimir imagem para 70 KB online grátis (JPG, PNG, HEIC) | 275 |
+| `/pt/converter-heic-para-jpg/` (nueva) | Converter HEIC para JPG online grátis (sem enviar fotos) | 244 |
+| `/pt/foto-para-pdf/` (nueva) | Converter foto para PDF online grátis (JPG, PNG, HEIC) | 290 |
+| `/pt/foto-3x4/` (nueva) | Foto 3x4 online grátis: recorte e imprima em 10×15 | 255 |
+| `/pt/foto-perfil-whatsapp/` (nueva) | Foto de perfil do WhatsApp online grátis, sem cortar | 307 |
 
 Además: `/privacidad/` (`noindex`) y `/compress-image/` (301 a `/comprimir-imagen/?size=200`).
 
@@ -50,6 +57,7 @@ Medido el 2026-12-06 en Chromium con una foto de cámara de 3712 × 2474 px (9 M
 | 500 KB | 499 KB | 3023 × 2015 px |
 | 1 MB | 975 KB | 3712 × 2474 px |
 | 2 MB | 1,98 MB | 3712 × 2474 px |
+| 70 KB (`/pt/comprimir-imagem-70-kb/`, D-2026-12-06-13) | 69,6 KB | 946 × 631 px |
 
 Si cambia el motor, repetir la medición y actualizar `site/content.js` (`benchmark`) y esta tabla.
 
@@ -122,7 +130,7 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 - [ ] **Fundador:** alta en Bing Webmaster Tools (importar desde Search Console).
 - [ ] **Fundador:** decidir si el repositorio puede ser público (enlaces desde GitHub y comunidades técnicas).
 - [ ] Enlaces: AlternativeTo, perfil de GitHub del fundador; Product Hunt cuando salga la foto de documento.
-- [ ] Volúmenes reales: Keyword Planner (gratis con cuenta de Google Ads) o DataForSEO MCP antes de abrir `/pt/`.
+- [ ] Volúmenes reales: Keyword Planner (gratis con cuenta de Google Ads) o DataForSEO MCP. `/pt/` se lanzó sin ellos por petición expresa del fundador (D-2026-12-06-13); hacen falta antes de ampliar `/pt/` o abrir `/en/`.
 
 ### B. Capacidades de producto (en este orden)
 
@@ -132,7 +140,7 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 | 2 ✅ | `pdf-export` | Exportar a PDF de una página | «convertir foto a pdf», «heic a pdf», «foto a pdf» | Más usos por visita. **Hecho (D-2026-12-06-10):** `/foto-a-pdf/` y `/heic-a-pdf/`, A4 o Carta, con peso máximo. Varias fotos en un PDF: hecho con D-2026-12-06-12. |
 | 3 ✅ | `resize-whatsapp` | Redimensionar en px/% + modo con relleno (fondo difuminado o color) | «cambiar tamaño foto», «redimensionar imagen», «cambiar tamaño foto para perfil de whatsapp» | Recurrencia. **Hecho (D-2026-12-06-11):** `/redimensionar-imagen/` (px, %, sin deformar) y `/foto-perfil/whatsapp/` (foto completa con relleno). |
 | 4 ✅ | `batch` | Varias fotos a la vez | «comprimir varias fotos» (sin evidencia en autocompletado todavía) | Base del plan Pro. **Hecho (D-2026-12-06-12):** hasta 30 fotos, ZIP o PDF de varias páginas, en todas las páginas. |
-| 5 | `i18n-pt-BR` | `/pt/` con `hreflang` | «comprimir imagem para 70k / 200kb / lattes», «foto 3x4 online grátis» | Más mercado; Brasil antes que inglés |
+| 5 ✅ | `i18n-pt-BR` | `/pt/` con `hreflang` | «comprimir imagem para 70k / 200kb / lattes», «foto 3x4 online grátis» | Más mercado; Brasil antes que inglés. **Hecho (D-2026-12-06-13):** 7 páginas. Pendiente (`i18n-pt …` y `size-page /pt/…` en el tablero): más tamaños, HEIC para PDF y redimensionar, solo si las 7 primeras consiguen impresiones. |
 | — | `i18n-en-US` | `/en/` | «compress image to 50kb…», «photo for passport» | RPM Tier-1; competencia más fuerte |
 
 ### C. Páginas candidatas sin trabajo de motor
@@ -144,6 +152,12 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 ---
 
 ## 4. Registro de revisiones (Search Console + Umami + SERPs)
+
+### 2026-12-06 — Portugués de Brasil (D-2026-12-06-13)
+
+- **Qué se lanza:** 7 páginas `/pt/` con `hreflang` a sus versiones en español, interfaz traducida (`src/i18n.js`) y guías propias en portugués.
+- **Demanda cubierta:** 29 de las 50 sugerencias de Brasil (12 planificadas, 9 fuera de alcance) (`comprimir imagem para 70k`, `reduzir tamanho de foto…`, `foto 3x4…`, `foto para pdf`, `foto para perfil do whatsapp`, `converter heic para jpg`). Volúmenes **sin validar** (petición expresa del fundador).
+- **Qué medir:** en GSC, impresiones de `/pt/` filtradas por país `BRA` y si Google elige la versión correcta en cada país; en Umami, visitas orgánicas a rutas `/pt/`.
 
 ### 2026-12-06 — Varias fotos a la vez (D-2026-12-06-12)
 

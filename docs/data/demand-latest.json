@@ -1,52 +1,56 @@
 {
-  "capturedAt": "2026-12-06T17:35:31.511Z",
+  "capturedAt": "2026-12-06T17:54:41.794Z",
   "source": "Google Autocomplete (suggestqueries.google.com, client=firefox)",
   "note": "Autocomplete proves a query exists; it is not a search volume.",
   "summary": {
     "suggestions": 344,
-    "covered": 140,
-    "planned": 164,
+    "covered": 168,
+    "planned": 127,
     "gap": 0,
-    "offTopic": 40,
+    "offTopic": 49,
     "byTarget": {
-      "planned:document-photos": 51,
-      "planned:i18n-pt-BR": 50,
+      "planned:document-photos": 53,
       "planned:i18n-en-US": 40,
       "covered:/comprimir-imagen/": 35,
-      "covered:/foto-carnet/": 22,
+      "covered:/foto-carnet/": 21,
+      "planned:size-pages": 19,
       "covered:/redimensionar-imagen/": 16,
       "covered:/comprimir-imagen-1-mb/": 13,
-      "planned:size-pages": 13,
       "covered:/foto-perfil/whatsapp/": 13,
       "covered:/foto-3x4/": 10,
+      "covered:/pt/foto-3x4/": 8,
+      "covered:/pt/comprimir-imagem/": 8,
       "covered:/foto-a-pdf/": 7,
+      "planned:format-pages": 6,
+      "covered:/pt/converter-heic-para-jpg/": 6,
       "covered:/comprimir-imagen-2-mb/": 5,
       "covered:/comprimir-imagen-100-kb/": 5,
-      "planned:format-pages": 5,
+      "planned:profile-hub": 5,
       "covered:/heic-a-jpg/": 4,
+      "covered:/pt/comprimir-imagem-70-kb/": 4,
       "covered:/comprimir-imagen-50-kb/": 3,
       "covered:/heic-a-pdf/": 3,
-      "planned:profile-hub": 3,
       "covered:/foto-visa-estados-unidos/": 2,
+      "covered:/pt/foto-perfil-whatsapp/": 2,
+      "planned:i18n-pt /heic-a-pdf/": 2,
       "planned:pdf-export": 1,
-      "covered:/comprimir-imagen-500-kb/": 1
+      "covered:/comprimir-imagen-500-kb/": 1,
+      "covered:/pt/foto-para-pdf/": 1
     }
   },
   "changes": {
-    "since": "2026-12-06T16:45:32.875Z",
+    "since": "2026-12-06T17:35:31.511Z",
     "added": [
-      "es-ES|reducir tamaño foto a 50 kb",
-      "es-ES|heic a jpg online",
-      "es-ES|heic a jpg gratis",
-      "es-ES|heic a pdf gratis",
-      "es-ES|heic a png gratis"
+      "es-ES|foto para describir b1",
+      "es-ES|foto para imprimir",
+      "es-ES|foto carnet torremolinos",
+      "en-US|photo for indian passport renewal in usa"
     ],
     "removed": [
-      "es-ES|reducir tamaño fotos en google fotos",
-      "es-ES|heic a webp",
-      "es-ES|heic a jpg windows",
-      "es-ES|heic a jpg en iphone",
-      "es-ES|heic a jpg gratis sin limite"
+      "es-ES|foto para describir",
+      "es-ES|foto para nie",
+      "es-ES|foto carnet tamaño",
+      "en-US|photo for green card"
     ]
   },
   "markets": [
@@ -341,40 +345,40 @@
               "target": "document-photos"
             },
             {
-              "query": "foto para describir",
-              "rank": 5,
-              "status": "off-topic",
-              "target": null
-            },
-            {
               "query": "foto para cv",
-              "rank": 6,
+              "rank": 5,
               "status": "planned",
               "target": "document-photos"
             },
             {
               "query": "foto para dni como debe ser",
-              "rank": 7,
-              "status": "covered",
-              "target": "/foto-carnet/"
-            },
-            {
-              "query": "foto para nie",
-              "rank": 8,
+              "rank": 6,
               "status": "covered",
               "target": "/foto-carnet/"
             },
             {
               "query": "foto para la tie",
-              "rank": 9,
+              "rank": 7,
               "status": "covered",
               "target": "/foto-carnet/"
             },
             {
               "query": "foto para nie como debe ser",
-              "rank": 10,
+              "rank": 8,
               "status": "covered",
               "target": "/foto-carnet/"
+            },
+            {
+              "query": "foto para describir b1",
+              "rank": 9,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto para imprimir",
+              "rank": 10,
+              "status": "planned",
+              "target": "document-photos"
             }
           ]
         },
@@ -713,28 +717,28 @@
           "error": null,
           "suggestions": [
             {
-              "query": "foto carnet cerca de mi",
+              "query": "foto carnet",
               "rank": 1,
-              "status": "off-topic",
-              "target": null
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
-              "query": "foto carnet sevilla",
+              "query": "foto carnet cerca de mi",
               "rank": 2,
               "status": "off-topic",
               "target": null
             },
             {
-              "query": "foto carnet dos hermanas",
+              "query": "foto carnet sevilla",
               "rank": 3,
               "status": "off-topic",
               "target": null
             },
             {
-              "query": "foto carnet",
+              "query": "foto carnet dos hermanas",
               "rank": 4,
-              "status": "covered",
-              "target": "/foto-carnet/"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto carnet malaga",
@@ -743,34 +747,34 @@
               "target": null
             },
             {
-              "query": "foto carnet tamaño",
-              "rank": 6,
-              "status": "covered",
-              "target": "/foto-carnet/"
-            },
-            {
               "query": "foto carnet nervión sevilla",
-              "rank": 7,
+              "rank": 6,
               "status": "off-topic",
               "target": null
             },
             {
               "query": "foto carnet granada",
-              "rank": 8,
+              "rank": 7,
               "status": "off-topic",
               "target": null
             },
             {
               "query": "foto carnet huelva",
-              "rank": 9,
+              "rank": 8,
               "status": "off-topic",
               "target": null
             },
             {
               "query": "foto carnet sevilla este",
-              "rank": 10,
+              "rank": 9,
               "status": "off-topic",
               "target": null
+            },
+            {
+              "query": "foto carnet torremolinos",
+              "rank": 10,
+              "status": "covered",
+              "target": "/foto-carnet/"
             }
           ]
         },
@@ -1756,7 +1760,7 @@
     },
     {
       "id": "pt-BR",
-      "live": false,
+      "live": true,
       "seeds": [
         {
           "seed": "comprimir imagem para",
@@ -1765,62 +1769,62 @@
             {
               "query": "comprimir imagem para 70k",
               "rank": 1,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/comprimir-imagem-70-kb/"
             },
             {
               "query": "comprimir imagem para 1mb grátis",
               "rank": 2,
               "status": "planned",
-              "target": "i18n-pt-BR"
+              "target": "size-page /pt/comprimir-imagem-1-mb/"
             },
             {
               "query": "comprimir imagem para 70k grátis",
               "rank": 3,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/comprimir-imagem-70-kb/"
             },
             {
               "query": "comprimir imagem para lattes",
               "rank": 4,
               "status": "planned",
-              "target": "i18n-pt-BR"
+              "target": "document-photos"
             },
             {
               "query": "comprimir imagem para 1mb",
               "rank": 5,
               "status": "planned",
-              "target": "i18n-pt-BR"
+              "target": "size-page /pt/comprimir-imagem-1-mb/"
             },
             {
               "query": "comprimir imagem para 2mb",
               "rank": 6,
               "status": "planned",
-              "target": "i18n-pt-BR"
+              "target": "size-page /pt/comprimir-imagem-2-mb/"
             },
             {
               "query": "comprimir imagem para 10mb",
               "rank": 7,
               "status": "planned",
-              "target": "i18n-pt-BR"
+              "target": "size-page /pt/comprimir-imagem-10-mb/"
             },
             {
               "query": "comprimir imagem para 200kb",
               "rank": 8,
               "status": "planned",
-              "target": "i18n-pt-BR"
+              "target": "size-page /pt/comprimir-imagem-200-kb/"
             },
             {
               "query": "comprimir imagem para 70kb",
               "rank": 9,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/comprimir-imagem-70-kb/"
             },
             {
               "query": "comprimir imagem para 500kb",
               "rank": 10,
               "status": "planned",
-              "target": "i18n-pt-BR"
+              "target": "size-page /pt/comprimir-imagem-500-kb/"
             }
           ]
         },
@@ -1831,62 +1835,62 @@
             {
               "query": "foto 3x4",
               "rank": 1,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/foto-3x4/"
             },
             {
               "query": "foto 3x4 perto de mim",
               "rank": 2,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto 3x4 online grátis",
               "rank": 3,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/foto-3x4/"
             },
             {
               "query": "foto 3x4 gratis",
               "rank": 4,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/foto-3x4/"
             },
             {
               "query": "foto 3x4 no celular",
               "rank": 5,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/foto-3x4/"
             },
             {
               "query": "foto 3x4 digital",
               "rank": 6,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/foto-3x4/"
             },
             {
               "query": "foto 3x4 tamanho",
               "rank": 7,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/foto-3x4/"
             },
             {
               "query": "foto 3x4 online fundo branco grátis",
               "rank": 8,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/foto-3x4/"
             },
             {
               "query": "foto 3x4 canva",
               "rank": 9,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/foto-3x4/"
             },
             {
               "query": "foto 3x4 valor",
               "rank": 10,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "off-topic",
+              "target": null
             }
           ]
         },
@@ -1897,62 +1901,62 @@
             {
               "query": "reduzir tamanho de foto",
               "rank": 1,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/comprimir-imagem/"
             },
             {
               "query": "reduzir tamanho de foto online grátis",
               "rank": 2,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/comprimir-imagem/"
             },
             {
               "query": "reduzir tamanho de foto online",
               "rank": 3,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/comprimir-imagem/"
             },
             {
               "query": "reduzir tamanho de foto gratis",
               "rank": 4,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/comprimir-imagem/"
             },
             {
               "query": "reduzir tamanho de foto sem perder qualidade",
               "rank": 5,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/comprimir-imagem/"
             },
             {
               "query": "reduzir tamanho de foto ilovepdf",
               "rank": 6,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/comprimir-imagem/"
             },
             {
               "query": "reduzir tamanho de foto jpg",
               "rank": 7,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/comprimir-imagem/"
             },
             {
               "query": "reduzir tamanho de foto grátis",
               "rank": 8,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/comprimir-imagem/"
             },
             {
               "query": "reduzir tamanho de foto para 70k",
               "rank": 9,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/comprimir-imagem-70-kb/"
             },
             {
               "query": "reduzir tamanho de foto para whatsapp",
               "rank": 10,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/foto-perfil-whatsapp/"
             }
           ]
         },
@@ -1963,62 +1967,62 @@
             {
               "query": "foto para pdf",
               "rank": 1,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/foto-para-pdf/"
             },
             {
               "query": "foto para perfil",
               "rank": 2,
               "status": "planned",
-              "target": "i18n-pt-BR"
+              "target": "profile-hub"
             },
             {
               "query": "foto para perfil do whatsapp",
               "rank": 3,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/foto-perfil-whatsapp/"
             },
             {
               "query": "foto para papel de parede",
               "rank": 4,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto para colocar no perfil",
               "rank": 5,
               "status": "planned",
-              "target": "i18n-pt-BR"
+              "target": "profile-hub"
             },
             {
               "query": "foto para perfil do instagram",
               "rank": 6,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto para grupo de amigos",
               "rank": 7,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto para desenhar",
               "rank": 8,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto para grupo",
               "rank": 9,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto para destaque do instagram",
               "rank": 10,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "off-topic",
+              "target": null
             }
           ]
         },
@@ -2029,62 +2033,62 @@
             {
               "query": "converter heic para jpg",
               "rank": 1,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/converter-heic-para-jpg/"
             },
             {
               "query": "converter heic em png",
               "rank": 2,
               "status": "planned",
-              "target": "i18n-pt-BR"
+              "target": "format-pages"
             },
             {
               "query": "converter heic para pdf",
               "rank": 3,
               "status": "planned",
-              "target": "i18n-pt-BR"
+              "target": "i18n-pt /heic-a-pdf/"
             },
             {
               "query": "converter heic jpg",
               "rank": 4,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/converter-heic-para-jpg/"
             },
             {
               "query": "converter heic para jpg grátis",
               "rank": 5,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/converter-heic-para-jpg/"
             },
             {
               "query": "converter heic",
               "rank": 6,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/converter-heic-para-jpg/"
             },
             {
               "query": "converter heic para jpg sem perder qualidade",
               "rank": 7,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/converter-heic-para-jpg/"
             },
             {
               "query": "converter heic para mp4",
               "rank": 8,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "converter heic em pdf grátis",
               "rank": 9,
               "status": "planned",
-              "target": "i18n-pt-BR"
+              "target": "i18n-pt /heic-a-pdf/"
             },
             {
               "query": "converter heic para jpg online",
               "rank": 10,
-              "status": "planned",
-              "target": "i18n-pt-BR"
+              "status": "covered",
+              "target": "/pt/converter-heic-para-jpg/"
             }
           ]
         }
@@ -2267,25 +2271,25 @@
               "target": "i18n-en-US"
             },
             {
-              "query": "photo for passport renewal",
+              "query": "photo for indian passport renewal in usa",
               "rank": 7,
               "status": "planned",
               "target": "i18n-en-US"
             },
             {
-              "query": "photo for passport requirements",
+              "query": "photo for passport renewal",
               "rank": 8,
               "status": "planned",
               "target": "i18n-en-US"
             },
             {
-              "query": "photo for locket",
+              "query": "photo for passport requirements",
               "rank": 9,
               "status": "planned",
               "target": "i18n-en-US"
             },
             {
-              "query": "photo for green card",
+              "query": "photo for locket",
               "rank": 10,
               "status": "planned",
               "target": "i18n-en-US"

@@ -523,4 +523,216 @@ export const guides = {
       },
     ],
   },
+
+  // Portuguese (Brazil). Same measurements as the Spanish guides, written for
+  // the Brazilian searches (docs/decisions.md, D-2026-12-06-13).
+  '/pt/': {
+    sections: [
+      {
+        title: 'O que dá para fazer no FotoFormato',
+        body: `<p>O FotoFormato prepara uma foto para enviar a outro site em um só passo: muda o formato, ajusta o tamanho do arquivo e recorta a imagem na mesma tela. Serve para formulários com limite de KB, fotos do iPhone que um site não aceita e fotos com medida fixa.</p>
+<ul>
+<li><a href="/pt/comprimir-imagem/">Reduzir o tamanho de uma foto</a> para os KB ou MB que o formulário pede, por exemplo <a href="/pt/comprimir-imagem-70-kb/">70 KB</a>.</li>
+<li><a href="/pt/converter-heic-para-jpg/">Converter HEIC do iPhone para JPG</a> e <a href="/pt/foto-para-pdf/">foto para PDF</a>, inclusive várias fotos em um único PDF.</li>
+<li><a href="/pt/foto-3x4/">Foto 3x4</a> com folha 10 × 15 cm para imprimir e <a href="/pt/foto-perfil-whatsapp/">foto de perfil do WhatsApp</a> sem cortar.</li>
+</ul>`,
+      },
+      {
+        title: 'Como ele reduz o tamanho sem estragar a foto',
+        body: `<p>Quando a foto não cabe no limite, o FotoFormato primeiro diminui os pixels e mantém a qualidade de compressão acima de um mínimo: uma foto um pouco menor e limpa fica melhor na tela do que uma foto enorme cheia de blocos. Depois ajusta a qualidade para aproveitar quase todo o limite; nos nossos testes, o arquivo final usa entre 97 % e 99 % dos KB permitidos.</p>
+<p>Tudo acontece no seu navegador. A foto não é enviada para nenhum servidor, não precisa de cadastro e o download não tem marca d’água.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'Quais formatos ele aceita?',
+        a: 'JPG, PNG, HEIC e HEIF do iPhone, WebP, AVIF, GIF, BMP e TIFF. Você pode baixar em JPG, PNG, WebP, AVIF, GIF, BMP, TIFF ou PDF.',
+      },
+      {
+        q: 'Funciona no celular?',
+        a: 'Sim. No celular você pode escolher a foto da galeria, tirar com a câmera ou abrir dos seus arquivos, e baixar já pronta.',
+      },
+      {
+        q: 'Minhas fotos são enviadas para a internet?',
+        a: 'Não. O FotoFormato processa a imagem dentro do seu navegador. A foto não sai do seu dispositivo e nós não conseguimos vê-la.',
+      },
+    ],
+  },
+
+  '/pt/comprimir-imagem/': {
+    sections: [
+      {
+        title: 'Qual resolução sobra em cada limite',
+        body: `<p>Medimos com uma foto de câmera de 3712 × 2474 px (9 megapixels, 4 MB) salva em JPG:</p>
+<ul>
+<li>50 KB: ${benchmark.results[50].pixels}</li>
+<li><a href="/pt/comprimir-imagem-70-kb/">70 KB</a>: 946 × 631 px</li>
+<li>100 KB: ${benchmark.results[100].pixels}</li>
+<li>200 KB: ${benchmark.results[200].pixels}</li>
+<li>500 KB: ${benchmark.results[500].pixels}</li>
+<li>1 MB: tamanho original (${benchmark.results[1000].pixels})</li>
+</ul>
+<p>Uma foto com muitos detalhes (folhas, areia, texto pequeno) pesa mais do que uma foto lisa com a mesma resolução, então seus números podem variar um pouco.</p>`,
+      },
+      {
+        title: 'Sem perder qualidade: até onde dá',
+        body: `<p>Até cerca de 1 MB, uma foto de celular mantém a resolução inteira e a diferença não aparece na tela. Abaixo disso, algo precisa ceder: o FotoFormato reduz os pixels antes de baixar a qualidade de compressão abaixo de 60 %, porque os blocos e as manchas de cor de uma compressão forte se notam mais do que uma foto menor.</p>
+<p>Se não tiver um número exato, o botão «A metade» deixa a foto com metade do tamanho atual.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'Ele conta 1 KB como 1000 ou como 1024 bytes?',
+        a: 'Conta 1 KB = 1000 bytes. Assim o arquivo fica abaixo do limite tanto se o formulário medir em 1000 quanto em 1024 bytes.',
+      },
+      {
+        q: 'Dá para comprimir várias fotos de uma vez?',
+        a: 'Sim, até 30: escolha ou arraste todas juntas. Os mesmos ajustes valem para todas, o limite vale para cada foto e elas são baixadas juntas em um ZIP.',
+      },
+      {
+        q: 'Qual formato é melhor para comprimir?',
+        a: 'Para fotos, JPG: é o que qualquer formulário aceita. Se a imagem tiver transparência, o FotoFormato usa WebP para mantê-la. PNG só compensa em capturas de tela ou gráficos com cores chapadas.',
+      },
+    ],
+  },
+
+  '/pt/comprimir-imagem-70-kb/': {
+    sections: [
+      {
+        title: 'O que cabe em 70 KB',
+        body: `<p>«Comprimir imagem para 70k» está entre as primeiras sugestões do Google no Brasil. Medimos com uma foto de câmera de 3712 × 2474 px (9 megapixels, 4 MB): o FotoFormato a deixou com 69,6 KB e 946 × 631 px em JPG. Com a foto de exemplo do site (1536 × 1024 px), saiu com 69,1 KB e 976 × 651 px.</p>
+<p>Cerca de 950 px no lado maior é suficiente para um rosto ou um documento ser lido em uma tela, mas não para imprimir em tamanho grande.</p>`,
+      },
+      {
+        title: 'Se a foto for para um documento',
+        body: `<p>Quando o formulário também pede uma proporção, como 3 × 4, recorte antes de comprimir: em «Recorte e qualidade» escolha a proporção, ou use a página de <a href="/pt/foto-3x4/">foto 3x4</a>, que já sai com 354 × 472 px e cerca de 50 a 60 KB, abaixo de 70 KB sem precisar comprimir mais. Uma foto recortada só no rosto tem menos pixels para guardar e fica mais nítida no mesmo limite.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'O formulário diz 70 KB: o arquivo vai passar?',
+        a: 'Sim. O FotoFormato conta 1 KB = 1000 bytes e o arquivo fica um pouco abaixo de 70 000 bytes, então passa também nos formulários que contam 1 KB = 1024 bytes.',
+      },
+      {
+        q: 'Funciona com foto do iPhone em HEIC?',
+        a: 'Sim. O HEIC é aberto no navegador e salvo em JPG já com 70 KB ou menos, no mesmo passo.',
+      },
+      {
+        q: 'E se o limite for outro, como 50 ou 100 KB?',
+        a: 'Escreva o número em «Limite exato» ou use os botões de 50 KB e 100 KB. A página continua funcionando igual.',
+      },
+    ],
+  },
+
+  '/pt/converter-heic-para-jpg/': {
+    sections: [
+      {
+        title: 'Por que o iPhone salva as fotos em HEIC',
+        body: `<p>Desde o iOS 11, a câmera do iPhone salva as fotos em HEIC (formato HEIF) quando a opção «Alta Eficiência» está ativada. O HEIC ocupa menos que o JPG com a mesma qualidade, mas muitos sites, formulários e programas do Windows não abrem esse formato ou o recusam no envio.</p>
+<p>Esta página converte o arquivo para JPG no seu navegador. Se o formulário também tiver limite de tamanho, dá para fixá-lo no mesmo passo, por exemplo <a href="/pt/comprimir-imagem-70-kb/">70 KB</a>.</p>`,
+      },
+      {
+        title: 'Como fazer o iPhone tirar fotos em JPG',
+        body: '<p>Para não precisar converter toda vez, vá em Ajustes → Câmera → Formatos e escolha «Mais Compatível». A partir daí as fotos novas são salvas em JPG; as que você já tem continuam em HEIC. Ao enviar uma foto pelo WhatsApp ou por e-mail, o iPhone costuma convertê-la para JPG sozinho, mas também a comprime.</p>',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Perde qualidade ao passar de HEIC para JPG?',
+        a: 'Muito pouca: o JPG é salvo com qualidade alta. Só diminui mais se você definir um limite de tamanho que obrigue a comprimir.',
+      },
+      {
+        q: 'Dá para converter HEIC para JPG no Windows sem instalar nada?',
+        a: 'Sim. Abra esta página no navegador, escolha o arquivo HEIC e baixe o JPG. Não precisa instalar extensões nem programas.',
+      },
+      {
+        q: 'O JPG mantém a localização e os dados EXIF?',
+        a: 'Não. O JPG baixado não guarda os metadados da foto original, como a localização GPS ou o modelo do celular.',
+      },
+    ],
+  },
+
+  '/pt/foto-para-pdf/': {
+    sections: [
+      {
+        title: 'O que vai dentro do PDF',
+        body: `<p>Uma página A4 ou Carta por foto, com a foto centralizada, margem de 1 cm e a orientação da própria foto (retrato ou paisagem). Dentro vai a foto em JPG, então o PDF pesa quase o mesmo que esse JPG: menos de 1 KB a mais. É uma imagem: o texto que aparece na foto (por exemplo, de um papel fotografado) não pode ser selecionado nem pesquisado.</p>
+<p>No Brasil o papel comum é o A4 (210 × 297 mm). Escolha Carta (216 × 279 mm) só se o documento for impresso nos Estados Unidos ou em outro país que use esse padrão.</p>`,
+      },
+      {
+        title: 'PDF com tamanho máximo',
+        body: `<p>Muitos sistemas só aceitam anexos PDF de 1 MB, 500 KB ou menos. Escreva esse limite em «Tamanho máximo do arquivo» e o PDF sai abaixo dele. Com uma foto de câmera de 9 megapixels (4 MB), o PDF ficou com 1,98 MB sem limite, 975 KB com 1 MB e 197 KB com 200 KB, a 1720 × 1146 px: ainda legível em uma folha impressa.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'Dá para juntar várias fotos em um único PDF?',
+        a: 'Sim: escolha até 30 fotos de uma vez e elas são salvas em um só PDF, uma por página. Se você definir um tamanho máximo, ele vale para o PDF inteiro.',
+      },
+      {
+        q: 'O PDF guarda a localização ou os dados da foto?',
+        a: 'Não. O PDF contém só a imagem: não leva dados EXIF, localização GPS, modelo do celular nem nome do autor.',
+      },
+      {
+        q: 'A foto perde qualidade ao virar PDF?',
+        a: 'A foto é salva dentro do PDF como JPG com qualidade de 90 %. Só diminui mais se você definir um tamanho máximo que obrigue a comprimir.',
+      },
+    ],
+  },
+
+  '/pt/foto-3x4/': {
+    sections: [
+      {
+        title: 'Foto 3x4 em pixels',
+        body: `<p>3 × 4 cm (3 de largura por 4 de altura) é a medida de foto de documento mais procurada no Brasil: «foto 3x4» aparece entre as primeiras sugestões do Google. A 300 dpi, a resolução de uma cópia fotográfica, são 354 × 472 px, que é o que esta página baixa.</p>
+<p>O recorte já está nessa proporção. Mova e amplie a foto até a cabeça preencher o oval tracejado, centralizada e com um pouco de espaço acima.</p>`,
+      },
+      {
+        title: 'Folha para imprimir',
+        body: `<p>O botão «Folha 10 × 15 cm para imprimir» gera uma folha de 10 × 15 cm com 8 cópias de 3 × 4 cm em tamanho real e uma linha fina de corte. Ela é impressa como uma foto 10 × 15 comum em qualquer loja ou máquina de revelação. Para as cópias saírem com 3 × 4 cm, imprima sem «ajustar à página» e sem «sem bordas».</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'Dá para colocar fundo branco?',
+        a: 'O FotoFormato não troca o fundo. Tire a foto na frente de uma parede clara e lisa, com luz de frente e sem sombras.',
+      },
+      {
+        q: 'Qual o tamanho do arquivo?',
+        a: 'Nos nossos testes, entre 47 e 61 KB em JPG, então também serve para formulários com limite de 70 ou 100 KB.',
+      },
+      {
+        q: 'Posso tirar a foto com o celular?',
+        a: 'Sim. A câmera de qualquer celular atual tem muito mais resolução do que os 354 × 472 px de uma foto 3x4. Peça para outra pessoa tirar a foto a alguns passos de distância: numa selfie de perto o nariz parece maior.',
+      },
+    ],
+  },
+
+  '/pt/foto-perfil-whatsapp/': {
+    sections: [
+      {
+        title: 'Por que o WhatsApp corta a sua foto',
+        body: `<p>O WhatsApp guarda a foto de perfil quadrada e a mostra dentro de um círculo nas conversas, nos contatos e nos grupos. Se você escolhe uma foto em pé ou deitada, o app obriga a encaixá-la em um quadrado e corta o que sobra: numa foto de grupo deitada, as pessoas das pontas.</p>
+<p>Esta página abre o editor com «Foto inteira» marcada: a foto cabe inteira em um quadrado de 640 × 640 px e o espaço livre é preenchido com a própria foto desfocada, branco ou preto. Ao enviar esse quadrado, o recorte do WhatsApp já coincide com a foto e nada se perde.</p>`,
+      },
+      {
+        title: 'O que aparece dentro do círculo',
+        body: `<p>O círculo da prévia é o que os seus contatos veem nas conversas; os cantos só aparecem quando alguém abre a sua foto. Uma foto deitada 3:2 ocupa a faixa central do quadrado, 427 dos 640 px de altura, e o círculo corta os cantos: se alguém ficar na borda, aumente um pouco o zoom ou mova a foto. O WhatsApp não publica uma medida oficial; com uma foto de câmera de 9 megapixels, o arquivo final ficou com 640 × 640 px e 81 KB.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'Por que a minha foto de perfil fica borrada no WhatsApp?',
+        a: 'Quase sempre porque a foto de partida já era pequena: um print da tela, uma foto recebida pelo WhatsApp (que as comprime ao enviar) ou um recorte pequeno de uma foto de grupo. Use a foto original da câmera.',
+      },
+      {
+        q: 'Serve para a foto de um grupo do WhatsApp?',
+        a: 'Sim. A foto do grupo também é quadrada e aparece em um círculo, então funciona igual.',
+      },
+      {
+        q: 'E se eu preferir recortar a foto?',
+        a: 'Desmarque «Foto inteira» e use o zoom para enquadrar só a parte que você quer dentro do círculo.',
+      },
+    ],
+  },
 };
