@@ -84,7 +84,8 @@ La codebase se desarrolla principalmente con agentes y **las Pull Requests son e
 
 ## 6. Estado actual de producción
 
-- **Sitio en vivo:** `https://fotoformato.com` desplegado en VPS propio (`root@84.247.161.82`) con `nginx`. Los despliegues siguen releases atómicos en `/var/www/fotoformato/releases/<release>` apuntados por el symlink `/var/www/fotoformato/current`.
+- **Sitio en vivo:** `https://fotoformato.com` desplegado en VPS propio (`84.247.161.82`) con `nginx`. Los despliegues siguen releases atómicos en `/var/www/fotoformato/releases/<release>` apuntados por el symlink `/var/www/fotoformato/current`.
+- **Despliegue automático (CI/CD):** `.github/workflows/deploy.yml` ejecuta `build + seo:audit + Playwright (Chromium)` en cada PR y en cada push a `main` (directo o al mergear PR). Al llegar a `main`, despliega de forma atómica con el usuario dedicado `fotoformato` (`VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS`) y ejecuta `scripts/verify-deploy.mjs` contra `https://fotoformato.com` (comprobando `release.json` exacto del commit, todas las rutas/SEO, bundles JS/CSS, redirecciones, 404 y proxy de Umami). El check solo pasa a verde tras superar la verificación en vivo; si falla, hace rollback automático al release anterior y falla el check.
 - **Google Search Console:** Registrado y activo para `https://fotoformato.com/` (`sitemap.xml` enviado en verde).
 - **Analítica:** Umami self-hosted first-party (`fotoformato.com/m/script.js`), sin cookies + logs de nginx (`/var/log/nginx/fotoformato/access.log`) + GoAccess.
 
@@ -99,6 +100,7 @@ La codebase se desarrolla principalmente con agentes y **las Pull Requests son e
 - `src/ui/` y `src/main.js`: Interfaz del editor y flujo de descarga.
 - `src/telemetry.js`: Eventos de Umami y Web Vitals.
 - `scripts/seo-audit.mjs`, `scripts/telemetry-snapshot.mjs`, `scripts/seo-report.mjs`: Sistema de auditoría SEO, telemetría en vivo y tablero UX ↔ SEO.
+- `scripts/verify-deploy.mjs` y `.github/workflows/deploy.yml`: Despliegue automático a la VPS en push a `main` con verificación estricta en vivo y rollback automático.
 - `scripts/cleanup-worktrees.mjs`: Limpieza segura de worktrees locales ya mergeados.
 - `tests/photo-tools.spec.js`: Suite E2E con Playwright.
 
@@ -114,6 +116,7 @@ npm run seo:audit               # Auditoría SEO de dist/ (-- --live / -- --comp
 npm run telemetry:snapshot      # Telemetría en vivo de Umami + bots nginx (-- --write)
 npm run seo:report              # Regenera docs/data/action-board.md
 npm run seo:sync                # Ejecuta snapshot + competidores + tablero de golpe
+npm run deploy:verify           # Verifica producción en vivo (páginas, SEO, assets, redirects, 404, Umami)
 npm run worktree:clean          # Limpia worktrees locales ya mergeados (-- --dry-run)
 ```
 
