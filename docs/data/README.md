@@ -44,7 +44,7 @@ npm run perf:audit -- --write
    - **Pedir la indexación de una URL:** solo a mano en Search Console → *Inspección de URLs* (ninguna API lo permite para estas páginas).
    - **Opción manual (sin configuración):** en Search Console → *Rendimiento* → *Exportar (CSV)* y copiar los archivos (`Consultas.csv` / `Páginas.csv` o `Queries.csv` / `Pages.csv`) dentro de `docs/data/gsc/`, luego ejecutar `npm run seo:report`.
 2. **Bing Webmaster Tools (gratis, prioridad #2):**
-   - Dar de alta `https://fotoformato.com/` (importando desde Search Console) para obtener datos reales de búsqueda en Bing/ChatGPT/Copilot. Su API (`GetKeywordStats`, `GetQueryStats`) da **impresiones reales de Bing** por consulta: es el siguiente script a añadir (`bing:snapshot`) cuando exista la clave.
+   - Dado de alta el 2026-12-06 (importado desde Search Console). Las URLs nuevas llegan a Bing por IndexNow en cada despliegue (`scripts/indexnow.mjs`), sin reenviar el sitemap. Su API (`GetKeywordStats`, `GetQueryStats`) da **impresiones reales de Bing** por consulta: es el siguiente script a añadir (`bing:snapshot`) cuando exista la clave.
 3. **Volúmenes exactos y dificultad de keywords (cuando se quiera escalar a nuevas verticales/idiomas):**
    - **DataForSEO MCP** (pago por uso, sin suscripción fija) o exportación CSV de **Google Keyword Planner** (gratis).
    - Google Trends y el autocompletado **no dan volúmenes**: Trends da interés relativo 0–100 y el autocompletado solo prueba que la búsqueda existe. Ninguna cifra derivada de ellos (multiplicadores, «volúmenes estimados») cuenta como volumen en este repositorio.
