@@ -65,7 +65,7 @@ Sin enlaces, el resto rinde poco. Acciones, en este orden:
    1. ✅ Presets de documento (proporción no cuadrada, mm → px, peso, formato) + lámina imprimible 10 × 15 → páginas de visa EE. UU., 26 × 32 mm, 3 × 4 (D-2026-12-06-09).
    2. ✅ Exportar a PDF de una página → «foto a PDF», «HEIC a PDF» (D-2026-12-06-10).
    3. ✅ Redimensionar en px/% + modo con relleno para WhatsApp (D-2026-12-06-11).
-   4. Procesamiento por lotes (base del futuro plan Pro).
+   4. ✅ Procesamiento por lotes (base del futuro plan Pro): hasta 30 fotos, ZIP o PDF de varias páginas (D-2026-12-06-12).
    5. `/pt/` cuando haya páginas españolas con tracción.
 3. **Fase 3 — Monetización medida (solo con tracción verificada):** pago puntual por lámina/foto de documento lista para imprimir; publicidad solo con línea base limpia de conversión y tráfico relevante, priorizando mercados Tier-1 cuando existan; plan Pro sobre lotes.
 

@@ -56,7 +56,7 @@
             <span class="ticket-to">{{ticketTo}}</span>
           </p>
           <button class="ff-btn ff-btn-primary ff-btn-lg" id="choose" type="button"><span data-icon="upload"></span>Elegir foto</button>
-          <p class="dropzone-hint"><span class="hint-pointer">o arrástrala aquí</span><span class="hint-touch">De tu galería, la cámara o tus archivos</span></p>
+          <p class="dropzone-hint"><span class="hint-pointer">o arrastra aquí una o varias</span><span class="hint-touch">De tu galería, la cámara o tus archivos</span></p>
           <button class="ff-btn ff-btn-ghost ff-btn-sm dropzone-sample" id="sample" type="button">Probar ejemplo</button>
         </div>
 
@@ -68,7 +68,7 @@
 
         {{relatedTools}}
 
-        <input type="file" id="file" aria-label="Elegir archivo de imagen" hidden>
+        <input type="file" id="file" aria-label="Elegir archivo de imagen" multiple hidden>
         <p class="ff-alert ff-alert-error file-status" id="file-status" role="status"></p>
 
         <div class="editor-grid" id="editor-grid" hidden>
@@ -80,6 +80,7 @@
               </div>
               <button type="button" class="ff-btn ff-btn-secondary ff-btn-sm" id="replace">Cambiar foto</button>
             </div>
+            <p class="batch-note" id="batch-note" role="status" hidden></p>
 
             <div class="ff-well stage-surface">
               <div class="stage-photo" id="stage-photo" hidden>
@@ -279,7 +280,7 @@
                 <p class="result-meta ff-tabular" id="export-status" role="status"></p>
               </div>
               <button class="ff-btn ff-btn-primary prepare" id="prepare" type="submit" disabled><span class="spinner" aria-hidden="true"></span><span id="prepare-label">{{action}}</span></button>
-              <a class="ff-btn ff-btn-success prepare" id="download" download hidden><span data-icon="download"></span>Descargar foto</a>
+              <a class="ff-btn ff-btn-success prepare" id="download" download hidden><span data-icon="download"></span><span id="download-label">Descargar foto</span></a>
               <button type="button" class="ff-btn ff-btn-secondary prepare" id="print-sheet" hidden><span data-icon="download"></span>Lámina 10 × 15 cm para imprimir</button>
               {{uploadLink}}
             </div>

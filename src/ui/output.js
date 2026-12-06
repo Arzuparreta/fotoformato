@@ -10,6 +10,7 @@ export class OutputPanel {
     this.buttonLabel = panel.querySelector('#prepare-label');
     this.action = this.buttonLabel.textContent;
     this.link = panel.querySelector('#download');
+    this.linkLabel = panel.querySelector('#download-label');
     this.uploadSettings = panel.querySelector('#upload-settings');
     this.error = panel.querySelector('#export-error');
     this.result = panel.querySelector('#export-result');
@@ -41,9 +42,42 @@ export class OutputPanel {
     }
     this.button.hidden = false;
     this.button.disabled = !hasSource;
-    this.buttonLabel.textContent = this.action;
+    this.buttonLabel.textContent = this.batchCount ? `Preparar ${this.batchCount} fotos` : this.action;
+    this.linkLabel.textContent = 'Descargar foto';
     this.panel.classList.remove('ready', 'busy');
     message(this.status);
+  }
+
+  setBatch(count) {
+    this.batchCount = count;
+  }
+
+  progress(done, total) {
+    this.buttonLabel.textContent = `Procesando ${done} de ${total}…`;
+  }
+
+  // Several photos: one ZIP, or one PDF with a page per photo.
+  doneBatch({ blob, kind, count, inputBytes, failed }, moveFocus) {
+    this.format = kind;
+    this.link.href = URL.createObjectURL(blob);
+    this.link.download = `fotoformato-${count}-${kind === 'pdf' ? 'paginas.pdf' : 'fotos.zip'}`;
+    this.linkLabel.textContent = kind === 'pdf' ? `Descargar PDF (${count} páginas)` : `Descargar ZIP (${count} fotos)`;
+    this.error.textContent = failed.length
+      ? `No se pudieron preparar ${failed.length}: ${failed.join(', ')}.` : '';
+    this.before.textContent = formatSize(inputBytes);
+    this.after.textContent = formatSize(blob.size);
+    message(this.status, kind === 'pdf' ? `PDF · ${count} páginas` : `ZIP · ${count} fotos`);
+    if (this.savings) {
+      const pct = inputBytes > 0 ? Math.round((1 - blob.size / inputBytes) * 100) : 0;
+      this.savings.textContent = pct >= 1 ? `−${pct}%` : '';
+      this.savings.hidden = pct < 1;
+    }
+    this.result.hidden = false;
+    this.panel.classList.remove('busy');
+    this.panel.classList.add('ready');
+    this.link.hidden = false;
+    this.button.hidden = true;
+    if (moveFocus && document.activeElement === document.body) this.link.focus();
   }
 
   working() {

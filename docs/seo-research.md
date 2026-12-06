@@ -129,9 +129,9 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 | # | Id | Capacidad | Qué desbloquea en SEO | Qué desbloquea en ingresos |
 | :---: | --- | --- | --- | --- |
 | 1 ✅ | `document-photos` | Presets de documento: proporción no cuadrada, mm → px, peso y formato a la vez + lámina imprimible 10 × 15 | «foto para visa americana» (600 × 600 px, ≤ 240 KB JPG), «foto 26x32» / «foto para la tie» / «foto para nie», «foto 3x4 online gratis», «foto para cv / hoja de vida», «foto tamaño carnet» | Pago puntual por lámina o foto verificada (vía más rápida a ingresos directos). **Hecho (D-2026-12-06-09):** visa EE. UU., carnet 26 × 32 mm y 3 × 4 cm con lámina. Pendiente: TIE/NIE, pasaporte y CV si GSC lo justifica. |
-| 2 ✅ | `pdf-export` | Exportar a PDF de una página | «convertir foto a pdf», «heic a pdf», «foto a pdf» | Más usos por visita. **Hecho (D-2026-12-06-10):** `/foto-a-pdf/` y `/heic-a-pdf/`, A4 o Carta, con peso máximo. Pendiente: varias fotos en un PDF (depende de lotes). |
+| 2 ✅ | `pdf-export` | Exportar a PDF de una página | «convertir foto a pdf», «heic a pdf», «foto a pdf» | Más usos por visita. **Hecho (D-2026-12-06-10):** `/foto-a-pdf/` y `/heic-a-pdf/`, A4 o Carta, con peso máximo. Varias fotos en un PDF: hecho con D-2026-12-06-12. |
 | 3 ✅ | `resize-whatsapp` | Redimensionar en px/% + modo con relleno (fondo difuminado o color) | «cambiar tamaño foto», «redimensionar imagen», «cambiar tamaño foto para perfil de whatsapp» | Recurrencia. **Hecho (D-2026-12-06-11):** `/redimensionar-imagen/` (px, %, sin deformar) y `/foto-perfil/whatsapp/` (foto completa con relleno). |
-| 4 | `batch` | Varias fotos a la vez | «comprimir varias fotos» (sin evidencia en autocompletado todavía) | Base del plan Pro |
+| 4 ✅ | `batch` | Varias fotos a la vez | «comprimir varias fotos» (sin evidencia en autocompletado todavía) | Base del plan Pro. **Hecho (D-2026-12-06-12):** hasta 30 fotos, ZIP o PDF de varias páginas, en todas las páginas. |
 | 5 | `i18n-pt-BR` | `/pt/` con `hreflang` | «comprimir imagem para 70k / 200kb / lattes», «foto 3x4 online grátis» | Más mercado; Brasil antes que inglés |
 | — | `i18n-en-US` | `/en/` | «compress image to 50kb…», «photo for passport» | RPM Tier-1; competencia más fuerte |
 
@@ -144,6 +144,11 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 ---
 
 ## 4. Registro de revisiones (Search Console + Umami + SERPs)
+
+### 2026-12-06 — Varias fotos a la vez (D-2026-12-06-12)
+
+- **Qué se lanza:** selección de hasta 30 fotos con los mismos ajustes; descarga en ZIP o, con PDF, un solo PDF con una página por foto. Sin página propia (no hay demanda de lotes en el autocompletado revisado).
+- **Qué medir:** `batch_selected`, `export_ok` con `batch` y `failed`.
 
 ### 2026-12-06 — Cambiar tamaño y foto de perfil de WhatsApp (D-2026-12-06-11)
 

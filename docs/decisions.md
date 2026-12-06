@@ -140,3 +140,21 @@ Cada decisión importante queda aquí con **la evidencia que la justificó, la h
 - **Métrica de éxito:** (1) ≥ 100 impresiones en GSC por página en 90 días; (2) con ≥ 30 `export_ok` en `/foto-perfil/whatsapp/`, ≥ 50 % con `fill` (la gente usa la foto completa, no solo el recorte); (3) con ≥ 30 `export_ok` con `resize: true`, `download_click / export_ok` ≥ 70 %.
 - **Resultado:** —
 
+### D-2026-12-06-12 · Varias fotos a la vez (hasta 30): ZIP o un PDF con una página por foto
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-03-06
+- **Decisión:** cuarto elemento del backlog de D-2026-12-06-07, pedido por el fundador el 2026-12-06. El selector de archivo y la zona de arrastre aceptan varias fotos (máximo 30). La primera se muestra en el editor como referencia y los ajustes (peso máximo, formato, cambiar tamaño, preset, foto completa) se aplican a todas:
+  - el recorte de la primera es el que deje el usuario; en las demás se centra (con «Foto completa», ajustado a cada foto);
+  - el formato automático y los porcentajes se calculan por foto; con «Mantener proporción», el lado escrito se mantiene y el otro sigue a cada foto;
+  - el peso máximo vale **para cada foto** en el ZIP y **para el PDF entero** cuando el formato es PDF (se reparte entre páginas);
+  - las fotos que no se pueden abrir o preparar se descartan y se listan; las demás se descargan;
+  - salida: ZIP sin recompresión (`src/engine/zip.js`, nombres únicos, fecha fija 2020-01-01 para no guardar cuándo se hizo) o PDF de varias páginas (`jpegsToPdf` en `src/engine/pdf.js`);
+  - «La mitad» se oculta con varias fotos, porque depende del peso de una sola.
+  No se abre página propia: no hay búsquedas de lotes en el autocompletado revisado; la capacidad está en todas las páginas y se menciona en las guías de comprimir imagen y foto a PDF.
+- **Evidencia:** el autocompletado no muestra «varias fotos» ni «en lote» en las semillas revisadas (`docs/data/demand-latest.json`). Competidores: `bulkpictools.com` basa su propuesta en lotes en cliente (`docs/seo-research.md` §2) e iLoveIMG cobra los lotes grandes en Premium.
+- **Medición (2026-12-06, Chromium):** 3 fotos (JPG 1536 × 1024, HEIC 1536 × 1024, JPG de 9 MP) → ZIP de 2,56 MB y PDF A4 de 3 páginas de 2,57 MB, cada uno en ~0,35 s en un ordenador de escritorio. `unzip -t` y `pdfinfo` validan los archivos.
+- **Hipótesis:** quien prepara fotos para un trámite o una web suele tener varias; hacerlas de una vez evita que vuelva a Google a buscar otra herramienta. Es también la base de un futuro plan de pago (lotes grandes).
+- **Métrica de éxito:** con ≥ 30 `export_ok`, ≥ 10 % llevan `batch`; `batch_selected` → `export_ok` con `batch` ≥ 70 %; `failed` en < 5 % de los lotes.
+- **Resultado:** —
+
