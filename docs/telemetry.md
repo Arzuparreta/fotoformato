@@ -36,9 +36,10 @@ Todos los eventos llevan `page` (la ruta actual, p. ej. `/heic-a-jpg/`). Umami a
 | `pageview` | (automático) | Al cargar cada página |
 | `file_selected` | `format`, `size`, `method` | Se abre una foto correctamente. `method`: `picker`, `drop`, `paste`, `sample` |
 | `file_fail` | `reason` | No se pudo abrir la foto (formato no soportado, corrupta, >50 MB) |
-| `export_ok` | `format`, `preset`, `size`, `limit`, `ms` y, cuando aplica, `page` (`a4` / `letter`, solo PDF), `resize: true` (medidas exactas) y `fill` (`blur` / `white` / `black`, foto completa) | La exportación termina y muestra la descarga |
+| `export_ok` | `format`, `preset`, `size`, `limit`, `ms` y, cuando aplica, `batch` (`2-5` / `6-10` / `11+`, con `format` `zip` o `pdf`) y `failed` (fotos descartadas), `page` (`a4` / `letter`, solo PDF), `resize: true` (medidas exactas) y `fill` (`blur` / `white` / `black`, foto completa) | La exportación termina y muestra la descarga |
 | `export_fail` | `reason` | La exportación falla |
 | `download_click` | `format` | Se pulsa «Descargar foto» |
+| `batch_selected` | `count` (`2-5`, `6-10`, `11+`) | Se eligen varias fotos a la vez |
 | `print_sheet` | `preset`, `count` | Se descarga la lámina 10 × 15 cm de una foto de documento (`count` = copias en la lámina). Señal de interés para el futuro pago puntual por lámina. |
 | `preset_selected` | `preset` | Se elige un destino de perfil (GitHub, LinkedIn…) |
 | `lcp` / `inp` / `cls` | `value` | Core Web Vitals (rendimiento) |

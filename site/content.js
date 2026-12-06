@@ -153,7 +153,7 @@ export const guides = {
     faqs: [
       {
         q: '¿Puedo juntar varias fotos en un mismo PDF?',
-        a: 'Todavía no. Cada conversión crea un PDF de una página con una foto.',
+        a: 'Sí: elige hasta 30 fotos a la vez y se guardan en un solo PDF, una por página. Si fijas un peso máximo, vale para el PDF entero.',
       },
       {
         q: '¿El PDF guarda la ubicación o los datos de la foto?',
@@ -251,7 +251,7 @@ export const guides = {
       kbFaq,
       {
         q: '¿Puedo comprimir varias fotos a la vez?',
-        a: 'Ahora mismo FotoFormato prepara una foto cada vez. Al descargar una, pulsa «Cambiar foto» para preparar la siguiente con los mismos ajustes.',
+        a: 'Sí, hasta 30 a la vez: elígelas o arrástralas juntas. Se aplican los mismos ajustes a todas, el peso máximo vale para cada foto y se descargan juntas en un ZIP.',
       },
     ],
   },

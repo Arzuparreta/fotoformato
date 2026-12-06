@@ -675,3 +675,57 @@ test('resizes by percentage or exact pixels, crops or pads a new proportion and 
   await prepare(page, 'Cambiar tamaño').click();
   expect(await pixels(page, await downloadFile(page), 'image/jpeg')).toMatchObject({ width: 3000, height: 2000 });
 });
+
+function zipEntries(bytes) {
+  const entries = [];
+  let offset = 0;
+  while (bytes.readUInt32LE(offset) === 0x04034b50) {
+    const size = bytes.readUInt32LE(offset + 18);
+    const nameLength = bytes.readUInt16LE(offset + 26);
+    const name = bytes.subarray(offset + 30, offset + 30 + nameLength).toString('utf8');
+    const start = offset + 30 + nameLength;
+    entries.push({ name, data: bytes.subarray(start, start + size) });
+    offset = start + size;
+  }
+  return entries;
+}
+
+test('prepares several photos at once into a ZIP, or into one multi-page PDF', async ({ page }) => {
+  await page.goto('/comprimir-imagen-100-kb/');
+  const png = await transparentPng(page, 120);
+  await input(page).setInputFiles([
+    { name: 'sample-portrait.jpg', mimeType: 'image/jpeg', buffer: await readFile('public/sample-portrait.jpg') },
+    { name: 'sample-portrait.heic', mimeType: 'image/heic', buffer: await readFile('public/sample-portrait.heic') },
+    { name: 'logo.png', mimeType: 'image/png', buffer: png },
+    { name: 'roto.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('no es una imagen') },
+  ]);
+  await expect(page.locator('#batch-note')).toContainText('4 fotos seleccionadas');
+  await expect(page.getByRole('button', { name: 'La mitad' })).toBeHidden();
+  await prepare(page, 'Preparar 4 fotos').click();
+  const zipLink = page.getByRole('link', { name: 'Descargar ZIP (3 fotos)' });
+  await expect(zipLink).toBeVisible();
+  await expect(page.locator('#export-error')).toContainText('roto.jpg');
+  const [zipFile] = await Promise.all([page.waitForEvent('download'), zipLink.click()]);
+  expect(zipFile.suggestedFilename()).toBe('fotoformato-3-fotos.zip');
+  const entries = zipEntries(await readFile(await zipFile.path()));
+  expect(entries.map(({ name }) => name)).toEqual(['sample-portrait.jpg', 'sample-portrait-2.jpg', 'logo.webp']);
+  for (const { data } of entries) expect(data.length).toBeLessThanOrEqual(100_000);
+  expect([...entries[1].data.subarray(0, 3)]).toEqual([255, 216, 255]);
+  expect(entries[2].data.subarray(8, 12).toString('latin1')).toBe('WEBP');
+
+  await page.goto('/foto-a-pdf/');
+  await input(page).setInputFiles(['public/sample-portrait.jpg', 'public/sample-portrait.heic']);
+  await expand(page, 'size-action');
+  await page.getByLabel('Límite de peso').fill('300');
+  await prepare(page, 'Preparar 2 fotos').click();
+  const pdfLink = page.getByRole('link', { name: 'Descargar PDF (2 páginas)' });
+  const [pdfFile] = await Promise.all([page.waitForEvent('download'), pdfLink.click()]);
+  const pdf = await readFile(await pdfFile.path());
+  expect(pdf.length).toBeLessThanOrEqual(300_000);
+  expect(pdfInfo(pdf)).toMatchObject({ header: '%PDF-1.4', pages: 2, eof: true });
+
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await expect(page.locator('#batch-note')).toBeHidden();
+  await prepare(page, 'Convertir a PDF').click();
+  await expect(download(page)).toBeVisible();
+});

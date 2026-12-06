@@ -26,22 +26,32 @@ export function pagePlacement(width, height, page = 'a4') {
 }
 
 export function jpegToPdf(jpeg, width, height, page) {
-  const place = pagePlacement(width, height, page);
+  return jpegsToPdf([{ jpeg, width, height }], page);
+}
+
+// One page per photo, each oriented like its photo.
+export function jpegsToPdf(photos, page) {
   const encoder = new TextEncoder();
-  const content = `q ${number(place.drawWidth)} 0 0 ${number(place.drawHeight)} ${number(place.x)} ${number(place.y)} cm /Im0 Do Q`;
-  const objects = [
-    '<< /Type /Catalog /Pages 2 0 R >>',
-    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${number(place.pageWidth)} ${number(place.pageHeight)}] ` +
-      '/Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>',
-    `<< /Length ${content.length} >>\nstream\n${content}\nendstream`,
-    [
-      `<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} /ColorSpace /DeviceRGB ` +
-        `/BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`,
-      jpeg,
-      '\nendstream',
-    ],
-  ];
+  const objects = ['<< /Type /Catalog /Pages 2 0 R >>', null];
+  const kids = [];
+  for (const { jpeg, width, height } of photos) {
+    const place = pagePlacement(width, height, page);
+    const pageId = objects.length + 1;
+    const content = `q ${number(place.drawWidth)} 0 0 ${number(place.drawHeight)} ${number(place.x)} ${number(place.y)} cm /Im0 Do Q`;
+    kids.push(`${pageId} 0 R`);
+    objects.push(
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${number(place.pageWidth)} ${number(place.pageHeight)}] ` +
+        `/Resources << /XObject << /Im0 ${pageId + 2} 0 R >> >> /Contents ${pageId + 1} 0 R >>`,
+      `<< /Length ${content.length} >>\nstream\n${content}\nendstream`,
+      [
+        `<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} /ColorSpace /DeviceRGB ` +
+          `/BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`,
+        jpeg,
+        '\nendstream',
+      ],
+    );
+  }
+  objects[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${photos.length} >>`;
 
   const parts = [];
   let length = 0;

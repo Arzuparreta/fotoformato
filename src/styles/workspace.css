@@ -362,6 +362,16 @@ body.has-source .trust-row {
   padding: 0.35rem 0.5rem;
 }
 
+.batch-note {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--ff-radius-md);
+  background: var(--selected-bg);
+  color: var(--ink-secondary);
+  font-size: var(--ff-text-sm);
+  line-height: 1.45;
+}
+
 .source-meta {
   display: grid;
   gap: 0.08rem;

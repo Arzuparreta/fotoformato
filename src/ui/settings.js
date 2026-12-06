@@ -173,8 +173,12 @@ export class ExportSettings {
 
   // Size of the crop (or the whole photo) before zooming, the 100 % reference.
   get baseSize() {
-    if (!this.sourceSize) return null;
-    const { width, height } = this.sourceSize;
+    return this.baseSizeFor(this.sourceSize);
+  }
+
+  baseSizeFor(size) {
+    if (!size) return null;
+    const { width, height } = size;
     const ratio = this.cropRatio;
     if (!ratio) return { width, height };
     const cropWidth = Math.min(width, height * ratio);
@@ -203,6 +207,21 @@ export class ExportSettings {
     const sides = [this.resizeWidth, this.resizeHeight];
     if (!sides.every((input) => input.value && input.validity.valid)) return null;
     return { width: this.resizeWidth.valueAsNumber, height: this.resizeHeight.valueAsNumber };
+  }
+
+  // The same "Cambiar tamaño" settings applied to another photo of a batch:
+  // percentages and a kept proportion follow that photo's own size.
+  exactSizeFor(size) {
+    const exact = this.exactSize;
+    if (!exact || !size || size === this.sourceSize) return exact;
+    const base = this.baseSizeFor(size);
+    const side = (value) => Math.min(MAX_EXPORT_EDGE, Math.max(1, Math.round(value)));
+    if (this.scale) return { width: side(base.width * this.scale / 100), height: side(base.height * this.scale / 100) };
+    if (!this.keepRatio.checked) return exact;
+    const ratio = base.width / base.height;
+    return this.resizeLead === 'width'
+      ? { width: exact.width, height: side(exact.width / ratio) }
+      : { width: side(exact.height * ratio), height: exact.height };
   }
 
   setLimit(value, unit, strictMegabyte = false) {
@@ -363,6 +382,8 @@ export class ExportSettings {
 
     const half = this.halfLimit;
     this.halfButton.disabled = half === 0;
+    // "La mitad" depends on one photo's weight; with several photos it would mislead.
+    this.halfButton.hidden = Boolean(this.batch);
     this.halfButton.setAttribute('aria-pressed', String(half > 0 && this.limitBytes === half));
     for (const button of this.kbButtons) {
       const kbBytes = Number(button.dataset.limitKb) * bytesPerUnit.KB;
@@ -418,20 +439,28 @@ export class ExportSettings {
   }
 
   get autoFormat() {
+    return this.autoFormatFor(this.sourceFormat, this.sourceAlpha);
+  }
+
+  autoFormatFor(sourceFormat, sourceAlpha) {
     if (this.lockedFormat) return this.lockedFormat;
     if (this.preset.id === 'custom') {
-      if (this.limitBytes && this.sourceAlpha) return 'webp';
-      if (this.limitBytes && alphaFormats.includes(this.sourceFormat)) return 'jpeg';
-      return this.allowed.includes(this.sourceFormat) ? this.sourceFormat : 'jpeg';
+      if (this.limitBytes && sourceAlpha) return 'webp';
+      if (this.limitBytes && alphaFormats.includes(sourceFormat)) return 'jpeg';
+      return this.allowed.includes(sourceFormat) ? sourceFormat : 'jpeg';
     }
-    if (this.sourceAlpha && this.allowed.includes('png')) return 'png';
+    if (sourceAlpha && this.allowed.includes('png')) return 'png';
     return this.allowed[0];
   }
 
   get selectedFormat() {
+    return this.selectedFormatFor(this.sourceFormat, this.sourceAlpha);
+  }
+
+  selectedFormatFor(sourceFormat, sourceAlpha) {
     if (this.lockedFormat) return this.lockedFormat;
     return this.formatChoice === 'auto' || !this.allowed.includes(this.formatChoice)
-      ? this.autoFormat
+      ? this.autoFormatFor(sourceFormat, sourceAlpha)
       : this.formatChoice;
   }
 
@@ -460,7 +489,8 @@ export class ExportSettings {
     };
   }
 
-  request(crop, fill) {
+  // `source` is another photo of a batch; without it, the photo on screen.
+  request(crop, fill, source) {
     const invalid = this.form.querySelector('input:invalid');
     if (invalid) {
       const section = invalid.closest('details');
@@ -469,16 +499,20 @@ export class ExportSettings {
       return null;
     }
 
+    const format = source
+      ? this.selectedFormatFor(source.format, source.hasAlpha ?? alphaFormats.includes(source.format))
+      : this.selectedFormat;
+    const exact = source ? this.exactSizeFor({ width: source.width, height: source.height }) : this.exactSize;
     return {
-      format: this.selectedFormat,
+      format,
       ratio: this.framing.ratio,
       crop,
       edge: this.edge.valueAsNumber || this.preset.edge || MAX_EXPORT_EDGE,
       minEdge: this.preset.minEdge ?? 1,
       limit: this.limitBytes || this.preset.limit || Infinity,
       quality: this.quality.valueAsNumber / 100,
-      ...(this.selectedFormat === 'pdf' ? { page: this.pdfPage.value } : {}),
-      ...(this.exactSize ?? {}),
+      ...(format === 'pdf' ? { page: this.pdfPage.value } : {}),
+      ...(exact ?? {}),
       ...(fill ? { fill } : {}),
     };
   }

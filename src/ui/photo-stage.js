@@ -30,7 +30,7 @@ export class PhotoStage {
     this.fillSelect.addEventListener('change', () => this.adjust());
     this.file.accept = inputAccept;
     this.file.addEventListener('change', () => {
-      if (this.file.files[0]) open(this.file.files[0], 'picker');
+      if (this.file.files.length) open([...this.file.files], 'picker');
       this.file.value = '';
     });
     this.find('choose').onclick = () => this.file.click();
@@ -61,7 +61,7 @@ export class PhotoStage {
     this.root.addEventListener('drop', (event) => {
       event.preventDefault();
       this.root.classList.remove('dragging');
-      if (event.dataTransfer.files[0]) open(event.dataTransfer.files[0], 'drop');
+      if (event.dataTransfer.files.length) open([...event.dataTransfer.files], 'drop');
     });
     document.addEventListener('dragover', (event) => {
       if (isFileDrag(event)) event.preventDefault();
@@ -73,7 +73,7 @@ export class PhotoStage {
       const file = Array.from(event.clipboardData?.files ?? []).find((item) => item.type.startsWith('image/'));
       if (!file) return;
       event.preventDefault();
-      open(file, 'paste');
+      open([file], 'paste');
     });
 
     this.preview.addEventListener('pointerdown', (event) => this.startDrag(event));
@@ -140,6 +140,16 @@ export class PhotoStage {
       this.region = this.lastPaint = null;
       this.drag = null;
     }
+  }
+
+  setBatch(count, skipped) {
+    const note = this.find('batch-note');
+    note.hidden = !count;
+    note.textContent = count
+      ? `${count} fotos seleccionadas. Los ajustes se aplican a todas; en las demás, el recorte se centra.` +
+        (skipped ? ` Se usarán las ${count} primeras.` : '')
+      : '';
+    if (count) this.find('source-info').textContent += ` · 1 de ${count}`;
   }
 
   status(text, error) {
