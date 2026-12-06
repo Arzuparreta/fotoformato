@@ -1,4 +1,5 @@
 import { checkAbort } from './cancellation.js';
+import { PAGE_SIZES } from './pdf.js';
 import { formats, identify } from './formats.js';
 import { assertImageSize, MAX_EXPORT_EDGE, MAX_INPUT_BYTES } from './geometry.js';
 import { encodePhoto } from './encoding.js';
@@ -183,6 +184,9 @@ export class ImageEngine {
     if (!Number.isInteger(settings.edge) || !Number.isInteger(settings.minEdge) ||
         settings.edge > MAX_EXPORT_EDGE || settings.minEdge < 1 || settings.minEdge > settings.edge) {
       throw new Error(`Elige dimensiones entre 1 y ${MAX_EXPORT_EDGE} píxeles.`);
+    }
+    if (settings.page !== undefined && !Object.prototype.hasOwnProperty.call(PAGE_SIZES, settings.page)) {
+      throw new Error('Elige un tamaño de página A4 o Carta.');
     }
     if (!(settings.limit > 0) || !(settings.quality >= 0.1 && settings.quality <= 1)) {
       throw new Error('Indica un límite de peso positivo y una calidad entre el 10 % y el 100 %.');

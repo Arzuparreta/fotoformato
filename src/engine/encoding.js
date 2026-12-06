@@ -1,6 +1,7 @@
 import { checkAbort } from './cancellation.js';
 import { formats } from './formats.js';
 import { cropArea } from './geometry.js';
+import { jpegToPdf } from './pdf.js';
 
 export function paint(canvas, image, area, background) {
   const ctx = canvas.getContext('2d');
@@ -14,8 +15,13 @@ export function paint(canvas, image, area, background) {
   ctx.drawImage(image, area.x, area.y, area.width, area.height, 0, 0, canvas.width, canvas.height);
 }
 
-async function encode(canvas, format, quality) {
+async function encode(canvas, format, quality, page) {
   const { mime, encoder, fallbackEncoder } = format;
+  if (encoder === 'pdf') {
+    const jpeg = await encode(canvas, formats.jpeg, quality);
+    const bytes = new Uint8Array(await jpeg.arrayBuffer());
+    return new Blob([jpegToPdf(bytes, canvas.width, canvas.height, page)], { type: mime });
+  }
   if (encoder === 'canvas') {
     const blob = canvas.convertToBlob
       ? await canvas.convertToBlob({ type: mime, quality })
@@ -38,20 +44,20 @@ async function encode(canvas, format, quality) {
 export const QUALITY_FLOOR = 0.6;
 const SEARCH_STEPS = 5;
 
-async function fitQuality(canvas, format, { limit, quality, floor, signal }) {
+async function fitQuality(canvas, format, { limit, quality, floor, page, signal }) {
   checkAbort(signal);
-  const full = await encode(canvas, format, quality);
+  const full = await encode(canvas, format, quality, page);
   if (full.size <= limit || !format.quality || quality <= floor) return full;
 
   let low = floor;
   let high = quality;
-  let best = await encode(canvas, format, low);
+  let best = await encode(canvas, format, low, page);
   if (best.size > limit) return best;
 
   for (let attempt = 0; attempt < SEARCH_STEPS; attempt += 1) {
     checkAbort(signal);
     const candidateQuality = (low + high) / 2;
-    const candidate = await encode(canvas, format, candidateQuality);
+    const candidate = await encode(canvas, format, candidateQuality, page);
     if (candidate.size <= limit) {
       best = candidate;
       low = candidateQuality;
@@ -63,7 +69,7 @@ async function fitQuality(canvas, format, { limit, quality, floor, signal }) {
 }
 
 export async function encodePhoto(canvas, source, settings, signal) {
-  const { format, edge, minEdge, limit, quality, ratio, crop } = settings;
+  const { format, edge, minEdge, limit, quality, ratio, crop, page } = settings;
   const region = cropArea(source, ratio, crop);
   const longest = Math.max(region.width, region.height);
   const minimum = minEdge / longest;
@@ -80,7 +86,7 @@ export async function encodePhoto(canvas, source, settings, signal) {
 
       const smallest = scale === minimum || (canvas.width === 1 && canvas.height === 1);
       const blob = await fitQuality(canvas, formats[format], {
-        limit, quality, floor: smallest ? 0.1 : floor, signal,
+        limit, quality, floor: smallest ? 0.1 : floor, page, signal,
       });
       checkAbort(signal);
       if (blob.size <= limit) return { blob, width: canvas.width, height: canvas.height };

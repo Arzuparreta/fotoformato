@@ -36,7 +36,7 @@ Todos los eventos llevan `page` (la ruta actual, p. ej. `/heic-a-jpg/`). Umami a
 | `pageview` | (automático) | Al cargar cada página |
 | `file_selected` | `format`, `size`, `method` | Se abre una foto correctamente. `method`: `picker`, `drop`, `paste`, `sample` |
 | `file_fail` | `reason` | No se pudo abrir la foto (formato no soportado, corrupta, >50 MB) |
-| `export_ok` | `format`, `preset`, `size`, `limit`, `ms` | La exportación termina y muestra la descarga |
+| `export_ok` | `format`, `preset`, `size`, `limit`, `ms` y, solo en PDF, `page` (`a4` / `letter`) | La exportación termina y muestra la descarga |
 | `export_fail` | `reason` | La exportación falla |
 | `download_click` | `format` | Se pulsa «Descargar foto» |
 | `print_sheet` | `preset`, `count` | Se descarga la lámina 10 × 15 cm de una foto de documento (`count` = copias en la lámina). Señal de interés para el futuro pago puntual por lámina. |

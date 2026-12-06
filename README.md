@@ -12,6 +12,8 @@ FotoFormato converts, crops and compresses one image at a time in the browser. C
 | --- | --- |
 | `/` | General workspace |
 | `/heic-a-jpg/` | JPG output with an optional size limit |
+| `/foto-a-pdf/` | One-page PDF (A4 or Letter) from any supported photo, with an optional size limit |
+| `/heic-a-pdf/` | One-page PDF (A4 or Letter) from an iPhone HEIC, with an optional size limit |
 | `/comprimir-imagen/` | Custom KB or MB limit, with a shortcut for strictly under 1 MB |
 | `/comprimir-imagen-50-kb/` | Preloaded `50 KB` limit |
 | `/comprimir-imagen-100-kb/` | Preloaded `100 KB` limit |
@@ -30,9 +32,9 @@ FotoFormato converts, crops and compresses one image at a time in the browser. C
 | Direction | Formats |
 | --- | --- |
 | Open | JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, HEIC / HEIF |
-| Save | JPG, PNG, WebP, AVIF, still GIF, BMP, TIFF |
+| Save | JPG, PNG, WebP, AVIF, still GIF, BMP, TIFF, PDF (one page) |
 
-The workspace accepts files up to 50 MB and images up to 64 megapixels. The longest output edge is capped at 4096 px. Exports rasterize one still image and omit source metadata. JPG and BMP put white behind transparent pixels. GIF supports binary transparency and up to 256 colors. TIFF output is uncompressed. Size limits use decimal KB and MB (1,000 and 1,000,000 bytes). The «Menos de 1 MB» shortcut sets a maximum of 999,999 bytes. When needed, the engine lowers quality for lossy formats down to 0.6, then reduces dimensions while keeping that quality, and binary-searches the quality that uses most of the limit (97–99 % in measurements). It only goes below 0.6 when a preset's minimum size prevents shrinking further, and reports an error if it still cannot meet the limit.
+The workspace accepts files up to 50 MB and images up to 64 megapixels. The longest output edge is capped at 4096 px. Exports rasterize one still image and omit source metadata. JPG, BMP and PDF put white behind transparent pixels. GIF supports binary transparency and up to 256 colors. TIFF output is uncompressed. PDF output is one A4 or Letter page, oriented like the photo, with the photo centred inside a 10 mm margin; the photo is embedded as the engine's JPG without re-encoding ([pdf.js](src/engine/pdf.js)), so byte limits work as for JPG and the PDF carries no metadata. Size limits use decimal KB and MB (1,000 and 1,000,000 bytes). The «Menos de 1 MB» shortcut sets a maximum of 999,999 bytes. When needed, the engine lowers quality for lossy formats down to 0.6, then reduces dimensions while keeping that quality, and binary-searches the quality that uses most of the limit (97–99 % in measurements). It only goes below 0.6 when a preset's minimum size prevents shrinking further, and reports an error if it still cannot meet the limit.
 
 The recommended format keeps a supported source format or uses JPG for HEIC. With a custom size limit it uses WebP only for sources that actually contain transparent pixels; opaque PNG, WebP, AVIF, GIF or TIFF sources are saved as JPG. A profile preset chooses from its own supported formats.
 

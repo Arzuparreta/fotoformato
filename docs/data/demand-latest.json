@@ -1,59 +1,67 @@
 {
-  "capturedAt": "2026-12-06T15:23:11.286Z",
+  "capturedAt": "2026-12-06T16:45:32.875Z",
   "source": "Google Autocomplete (suggestqueries.google.com, client=firefox)",
   "note": "Autocomplete proves a query exists; it is not a search volume.",
   "summary": {
     "suggestions": 344,
-    "covered": 100,
-    "planned": 209,
+    "covered": 111,
+    "planned": 198,
     "gap": 0,
     "offTopic": 35,
     "byTarget": {
-      "planned:document-photos": 52,
+      "planned:document-photos": 51,
       "planned:i18n-pt-BR": 50,
       "planned:i18n-en-US": 40,
-      "covered:/comprimir-imagen/": 35,
+      "covered:/comprimir-imagen/": 36,
       "planned:resize-whatsapp": 34,
-      "covered:/foto-carnet/": 21,
+      "covered:/foto-carnet/": 22,
+      "covered:/comprimir-imagen-1-mb/": 13,
       "planned:size-pages": 13,
-      "covered:/comprimir-imagen-1-mb/": 12,
-      "planned:pdf-export": 11,
       "covered:/foto-3x4/": 10,
-      "covered:/comprimir-imagen-100-kb/": 6,
+      "covered:/foto-a-pdf/": 7,
       "covered:/comprimir-imagen-2-mb/": 5,
+      "covered:/comprimir-imagen-100-kb/": 5,
+      "covered:/heic-a-jpg/": 5,
       "planned:format-pages": 5,
-      "covered:/heic-a-jpg/": 4,
-      "covered:/comprimir-imagen-50-kb/": 3,
       "planned:profile-hub": 3,
+      "covered:/comprimir-imagen-50-kb/": 2,
+      "covered:/heic-a-pdf/": 2,
       "covered:/foto-visa-estados-unidos/": 2,
+      "planned:pdf-export": 1,
       "covered:/comprimir-imagen-500-kb/": 1
     }
   },
   "changes": {
-    "since": "2026-12-06T15:05:11.857Z",
+    "since": "2026-12-06T15:23:11.286Z",
     "added": [
-      "es-ES|reducir tamaño foto a 50 kb",
-      "es-ES|foto dni como tiene que ser",
-      "es-CO|comprimir imagen a 1gb",
-      "es-CO|comprimir imagen a 5mb",
-      "pt-BR|converter heic jpg",
-      "pt-BR|converter heic para jpg grátis",
-      "pt-BR|converter heic",
-      "pt-BR|converter heic para jpg sem perder qualidade",
-      "pt-BR|converter heic em pdf grátis",
-      "pt-BR|converter heic para jpg online"
-    ],
-    "removed": [
       "es-ES|reducir tamaño fotos en google fotos",
+      "es-ES|foto para describir",
+      "es-ES|foto para dni como debe ser",
+      "es-ES|foto para nie como debe ser",
+      "es-ES|heic a webp",
+      "es-ES|heic a jpg windows",
+      "es-ES|heic a jpg en iphone",
+      "es-ES|heic a jpg gratis sin limite",
       "es-ES|foto dni sevilla",
+      "es-MX|reducir peso de imagen en word",
       "es-CO|comprimir imagen a 10 mb gratis",
       "es-CO|comprimir imagen a 1mb online gratis",
-      "pt-BR|converter heic para png sem perder qualidade",
-      "pt-BR|converter heic para png gratuito",
-      "pt-BR|converter heic para pdf ilovepdf",
-      "pt-BR|converter heic para jpg windows",
-      "pt-BR|converter heic para webp",
-      "pt-BR|converter heic para jpg ilovepdf"
+      "en-US|photo for green card"
+    ],
+    "removed": [
+      "es-ES|reducir tamaño foto a 50 kb",
+      "es-ES|foto para describir b1",
+      "es-ES|foto para imprimir",
+      "es-ES|foto para dni cerca de mi",
+      "es-ES|heic a jpg online",
+      "es-ES|heic a jpg gratis",
+      "es-ES|heic a pdf gratis",
+      "es-ES|heic a png gratis",
+      "es-ES|foto dni como tiene que ser",
+      "es-MX|reducir peso de imagen a 100kb",
+      "es-CO|comprimir imagen a 1gb",
+      "es-CO|comprimir imagen a 5mb",
+      "en-US|photo for indian passport renewal in usa"
     ]
   },
   "markets": [
@@ -92,8 +100,8 @@
             {
               "query": "comprimir imagen a pdf",
               "rank": 5,
-              "status": "planned",
-              "target": "pdf-export"
+              "status": "covered",
+              "target": "/foto-a-pdf/"
             },
             {
               "query": "comprimir imagen a 100 kb",
@@ -246,16 +254,16 @@
               "target": "/comprimir-imagen/"
             },
             {
-              "query": "reducir tamaño fotos automáticamente",
+              "query": "reducir tamaño fotos en google fotos",
               "rank": 9,
               "status": "covered",
               "target": "/comprimir-imagen/"
             },
             {
-              "query": "reducir tamaño foto a 50 kb",
+              "query": "reducir tamaño fotos automáticamente",
               "rank": 10,
               "status": "covered",
-              "target": "/comprimir-imagen-50-kb/"
+              "target": "/comprimir-imagen/"
             }
           ]
         },
@@ -348,37 +356,37 @@
               "target": "document-photos"
             },
             {
-              "query": "foto para cv",
+              "query": "foto para describir",
               "rank": 5,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto para cv",
+              "rank": 6,
               "status": "planned",
               "target": "document-photos"
             },
             {
-              "query": "foto para la tie",
-              "rank": 6,
+              "query": "foto para dni como debe ser",
+              "rank": 7,
               "status": "covered",
               "target": "/foto-carnet/"
             },
             {
-              "query": "foto para describir b1",
-              "rank": 7,
-              "status": "off-topic",
-              "target": null
-            },
-            {
-              "query": "foto para imprimir",
-              "rank": 8,
-              "status": "planned",
-              "target": "document-photos"
-            },
-            {
-              "query": "foto para dni cerca de mi",
-              "rank": 9,
-              "status": "off-topic",
-              "target": null
-            },
-            {
               "query": "foto para nie",
+              "rank": 8,
+              "status": "covered",
+              "target": "/foto-carnet/"
+            },
+            {
+              "query": "foto para la tie",
+              "rank": 9,
+              "status": "covered",
+              "target": "/foto-carnet/"
+            },
+            {
+              "query": "foto para nie como debe ser",
               "rank": 10,
               "status": "covered",
               "target": "/foto-carnet/"
@@ -596,8 +604,8 @@
             {
               "query": "heic a pdf",
               "rank": 2,
-              "status": "planned",
-              "target": "pdf-export"
+              "status": "covered",
+              "target": "/heic-a-pdf/"
             },
             {
               "query": "heic a png",
@@ -612,40 +620,40 @@
               "target": "/heic-a-jpg/"
             },
             {
-              "query": "heic a jpg online",
+              "query": "heic a pdf i love pdf",
               "rank": 5,
               "status": "covered",
-              "target": "/heic-a-jpg/"
-            },
-            {
-              "query": "heic a pdf i love pdf",
-              "rank": 6,
-              "status": "planned",
-              "target": "pdf-export"
-            },
-            {
-              "query": "heic a jpg gratis",
-              "rank": 7,
-              "status": "covered",
-              "target": "/heic-a-jpg/"
-            },
-            {
-              "query": "heic a pdf gratis",
-              "rank": 8,
-              "status": "planned",
-              "target": "pdf-export"
+              "target": "/heic-a-pdf/"
             },
             {
               "query": "heic a mp4",
-              "rank": 9,
+              "rank": 6,
               "status": "off-topic",
               "target": null
             },
             {
-              "query": "heic a png gratis",
-              "rank": 10,
+              "query": "heic a webp",
+              "rank": 7,
               "status": "planned",
               "target": "format-pages"
+            },
+            {
+              "query": "heic a jpg windows",
+              "rank": 8,
+              "status": "covered",
+              "target": "/heic-a-jpg/"
+            },
+            {
+              "query": "heic a jpg en iphone",
+              "rank": 9,
+              "status": "covered",
+              "target": "/heic-a-jpg/"
+            },
+            {
+              "query": "heic a jpg gratis sin limite",
+              "rank": 10,
+              "status": "covered",
+              "target": "/heic-a-jpg/"
             }
           ]
         },
@@ -656,8 +664,8 @@
             {
               "query": "convertir foto a pdf",
               "rank": 1,
-              "status": "planned",
-              "target": "pdf-export"
+              "status": "covered",
+              "target": "/foto-a-pdf/"
             },
             {
               "query": "convertir foto a jpg",
@@ -668,8 +676,8 @@
             {
               "query": "convertir foto a pdf gratis",
               "rank": 3,
-              "status": "planned",
-              "target": "pdf-export"
+              "status": "covered",
+              "target": "/foto-a-pdf/"
             },
             {
               "query": "convertir foto a png",
@@ -686,8 +694,8 @@
             {
               "query": "convertir foto a pdf iphone",
               "rank": 6,
-              "status": "planned",
-              "target": "pdf-export"
+              "status": "covered",
+              "target": "/foto-a-pdf/"
             },
             {
               "query": "convertir foto a jpg gratis",
@@ -704,8 +712,8 @@
             {
               "query": "convertir foto a pdf gratis online",
               "rank": 9,
-              "status": "planned",
-              "target": "pdf-export"
+              "status": "covered",
+              "target": "/foto-a-pdf/"
             },
             {
               "query": "convertir foto a texto",
@@ -900,49 +908,49 @@
               "target": null
             },
             {
-              "query": "foto dni con gafas o sin gafas",
+              "query": "foto dni tamaño",
               "rank": 3,
               "status": "covered",
               "target": "/foto-carnet/"
             },
             {
-              "query": "foto dni tamaño",
-              "rank": 4,
-              "status": "covered",
-              "target": "/foto-carnet/"
-            },
-            {
               "query": "foto dni requisitos",
-              "rank": 5,
+              "rank": 4,
               "status": "off-topic",
               "target": null
             },
             {
               "query": "foto dni malaga",
-              "rank": 6,
+              "rank": 5,
               "status": "off-topic",
               "target": null
             },
             {
               "query": "foto dni granada",
-              "rank": 7,
+              "rank": 6,
               "status": "off-topic",
               "target": null
             },
             {
               "query": "foto dni huelva",
-              "rank": 8,
+              "rank": 7,
               "status": "off-topic",
               "target": null
             },
             {
               "query": "foto dni tablada",
+              "rank": 8,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto dni sevilla",
               "rank": 9,
               "status": "off-topic",
               "target": null
             },
             {
-              "query": "foto dni como tiene que ser",
+              "query": "foto dni con gafas o sin gafas",
               "rank": 10,
               "status": "covered",
               "target": "/foto-carnet/"
@@ -1134,19 +1142,19 @@
               "target": "/comprimir-imagen/"
             },
             {
-              "query": "reducir peso de imagen png gratis",
+              "query": "reducir peso de imagen en word",
               "rank": 8,
               "status": "covered",
               "target": "/comprimir-imagen/"
             },
             {
-              "query": "reducir peso de imagen jpg a 100 kb",
+              "query": "reducir peso de imagen png gratis",
               "rank": 9,
               "status": "covered",
-              "target": "/comprimir-imagen-100-kb/"
+              "target": "/comprimir-imagen/"
             },
             {
-              "query": "reducir peso de imagen a 100kb",
+              "query": "reducir peso de imagen jpg a 100 kb",
               "rank": 10,
               "status": "covered",
               "target": "/comprimir-imagen-100-kb/"
@@ -1190,8 +1198,8 @@
             {
               "query": "comprimir imagen a pdf",
               "rank": 6,
-              "status": "planned",
-              "target": "pdf-export"
+              "status": "covered",
+              "target": "/foto-a-pdf/"
             },
             {
               "query": "comprimir imagen a 2mb",
@@ -1440,40 +1448,40 @@
               "target": "/comprimir-imagen-1-mb/"
             },
             {
-              "query": "comprimir imagen a 1mb gratis",
+              "query": "comprimir imagen a 10 mb gratis",
               "rank": 3,
-              "status": "covered",
-              "target": "/comprimir-imagen-1-mb/"
+              "status": "planned",
+              "target": "size-page /comprimir-imagen-10-mb/"
             },
             {
               "query": "comprimir imagen a pdf",
               "rank": 4,
-              "status": "planned",
-              "target": "pdf-export"
+              "status": "covered",
+              "target": "/foto-a-pdf/"
+            },
+            {
+              "query": "comprimir imagen a 1mb gratis",
+              "rank": 5,
+              "status": "covered",
+              "target": "/comprimir-imagen-1-mb/"
             },
             {
               "query": "comprimir imagen a 100 mb gratis",
-              "rank": 5,
+              "rank": 6,
               "status": "planned",
               "target": "size-page /comprimir-imagen-100-mb/"
             },
             {
               "query": "comprimir imagen a 2mb",
-              "rank": 6,
+              "rank": 7,
               "status": "covered",
               "target": "/comprimir-imagen-2-mb/"
             },
             {
-              "query": "comprimir imagen a 100 kb",
-              "rank": 7,
-              "status": "covered",
-              "target": "/comprimir-imagen-100-kb/"
-            },
-            {
-              "query": "comprimir imagen a 1gb",
+              "query": "comprimir imagen a 1mb online gratis",
               "rank": 8,
               "status": "covered",
-              "target": "/comprimir-imagen/"
+              "target": "/comprimir-imagen-1-mb/"
             },
             {
               "query": "comprimir imagen a 50 kb",
@@ -1482,10 +1490,10 @@
               "target": "/comprimir-imagen-50-kb/"
             },
             {
-              "query": "comprimir imagen a 5mb",
+              "query": "comprimir imagen a 100 kb",
               "rank": 10,
-              "status": "planned",
-              "target": "size-page /comprimir-imagen-5-mb/"
+              "status": "covered",
+              "target": "/comprimir-imagen-100-kb/"
             }
           ]
         },
@@ -2274,25 +2282,25 @@
               "target": "i18n-en-US"
             },
             {
-              "query": "photo for indian passport renewal in usa",
+              "query": "photo for passport renewal",
               "rank": 7,
               "status": "planned",
               "target": "i18n-en-US"
             },
             {
-              "query": "photo for passport renewal",
+              "query": "photo for passport requirements",
               "rank": 8,
               "status": "planned",
               "target": "i18n-en-US"
             },
             {
-              "query": "photo for passport requirements",
+              "query": "photo for locket",
               "rank": 9,
               "status": "planned",
               "target": "i18n-en-US"
             },
             {
-              "query": "photo for locket",
+              "query": "photo for green card",
               "rank": 10,
               "status": "planned",
               "target": "i18n-en-US"

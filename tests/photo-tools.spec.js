@@ -266,6 +266,8 @@ test('publishes the Spanish tool pages with SEO metadata, structured data and va
   const pages = [
     ['/', 'Comprimir y convertir fotos', 'Comprimir y convertir imágenes online gratis | FotoFormato'],
     ['/heic-a-jpg/', 'Convertir HEIC a JPG', 'Convertir HEIC a JPG online gratis (sin subir fotos)'],
+    ['/foto-a-pdf/', 'Convertir foto a PDF', 'Convertir foto a PDF online gratis (JPG, PNG, HEIC)'],
+    ['/heic-a-pdf/', 'Convertir HEIC a PDF', 'Convertir HEIC a PDF online gratis (fotos del iPhone)'],
     ['/comprimir-imagen/', 'Comprimir imagen', 'Comprimir imagen online gratis al peso exacto (KB / MB)'],
     ['/comprimir-imagen-50-kb/', 'Comprimir a 50 KB', 'Comprimir imagen a 50 KB online gratis (JPG, PNG, HEIC)'],
     ['/comprimir-imagen-100-kb/', 'Comprimir a 100 KB', 'Comprimir imagen a 100 KB online gratis (JPG, PNG, HEIC)'],
@@ -555,4 +557,50 @@ test('prepares document photos with exact size, weight and a printable 10x15 she
   await prepare(page).click();
   await expect(download(page)).toBeVisible();
   await expect(page.locator('#print-sheet')).toBeHidden();
+});
+
+function pdfInfo(bytes) {
+  const text = bytes.toString('latin1');
+  return {
+    header: text.slice(0, 8),
+    pages: (text.match(/\/Type \/Page\b/g) ?? []).length,
+    mediaBox: text.match(/\/MediaBox \[([^\]]+)\]/)?.[1],
+    image: text.match(/\/Width (\d+) \/Height (\d+)/)?.slice(1).map(Number),
+    eof: text.trimEnd().endsWith('%%EOF'),
+  };
+}
+
+test('converts a photo or an iPhone HEIC to a one-page A4 or Letter PDF within a size limit', async ({ page }) => {
+  await page.goto('/foto-a-pdf/');
+  await expect(page.locator('#file')).not.toHaveAttribute('accept', /pdf/);
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await expect(page.locator('#format-locked')).toHaveText('PDF');
+  await expect(page.getByLabel('Página')).toHaveValue('a4');
+  await prepare(page, 'Convertir a PDF').click();
+  let pdf = await downloadFile(page);
+  expect(pdf.filename).toBe('sample-portrait.pdf');
+  expect(pdfInfo(pdf.bytes)).toEqual({
+    header: '%PDF-1.4', pages: 1, mediaBox: '0 0 841.89 595.28', image: [1536, 1024], eof: true,
+  });
+
+  await page.getByLabel('Página').selectOption('letter');
+  await expand(page, 'size-action');
+  await page.getByLabel('Límite de peso').fill('100');
+  await prepare(page, 'Convertir a PDF').click();
+  pdf = await downloadFile(page);
+  expect(pdf.bytes.length).toBeLessThanOrEqual(100_000);
+  expect(pdfInfo(pdf.bytes)).toMatchObject({ pages: 1, mediaBox: '0 0 792 612', eof: true });
+
+  await page.goto('/heic-a-pdf/');
+  await openExample(page, 'Convertir a PDF');
+  await prepare(page, 'Convertir a PDF').click();
+  pdf = await downloadFile(page);
+  expect(pdf.filename).toBe('sample-portrait.pdf');
+  expect(pdfInfo(pdf.bytes)).toMatchObject({ header: '%PDF-1.4', pages: 1, image: [1536, 1024] });
+
+  await page.goto('/');
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await expect(page.getByLabel('Página')).toBeHidden();
+  await selectFormat(page, 'pdf');
+  await expect(page.getByLabel('Página')).toBeVisible();
 });

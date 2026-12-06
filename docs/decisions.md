@@ -113,3 +113,15 @@ Cada decisión importante queda aquí con **la evidencia que la justificó, la h
 - **Siguiente paso si funciona:** los siguientes presets se eligen por ese recuento y por GSC: tamaño infantil (MX), 4 × 4 (AR), pasaporte y CV. TIE/NIE ya están en `/foto-carnet/` (misma medida); página propia solo si GSC muestra consultas separadas.
 - **Resultado:** —
 
+### D-2026-12-06-10 · Exportar a PDF de una página y páginas «foto a PDF» y «HEIC a PDF»
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-03-06
+- **Decisión:** segundo elemento del backlog de D-2026-12-06-07. Nuevo formato de salida PDF (`src/engine/pdf.js`): una página A4 o Carta, orientada como la foto, con la foto centrada y 1 cm de margen. La foto va dentro como JPG sin recodificar (`DCTDecode`), así que el ajuste a un peso máximo funciona igual que con JPG y el PDF pesa el JPG más ~0,7 KB. Sin metadatos (ni EXIF, ni GPS, ni autor). El selector «Página» (`#pdf-page`, A4 por defecto) solo aparece con PDF. PDF también está en «Otros» formatos del editor general. Páginas nuevas `/foto-a-pdf/` y `/heic-a-pdf/` con el formato fijado. `export_ok` añade `page` (`a4` / `letter`) cuando el formato es PDF.
+- **Evidencia (autocompletado, 2026-12-06, `docs/data/demand-latest.json`):** «convertir foto a pdf» es la **primera** sugerencia de su semilla en España y «heic a pdf» la segunda de la suya; también «convertir foto a pdf gratis / iphone / online» y «comprimir imagen a pdf» (ES, MX, CO). En Brasil y EE. UU., «foto para pdf», «converter heic para pdf» y «heic to pdf» (mercados aún sin lanzar). Tras el lanzamiento, 9 sugerencias de España, México y Colombia pasan a `covered`.
+- **Medición del motor (2026-12-06, Chromium):** foto de 9 MP (3712 × 2474 px, 4 MB) → PDF A4 de 1,98 MB sin límite; 975 KB a resolución completa con 1 MB; 500 KB a 3021 × 2013 px con 500 KB; 197 KB a 1720 × 1146 px con 200 KB (Carta). HEIC de ejemplo (1536 × 1024 px, 308 KB) → PDF de 298 KB. `pdfinfo` (poppler) lo lee como PDF 1.4 de 1 página, sin metadatos, y `pdftoppm` lo renderiza bien.
+- **Hipótesis:** «convertir foto a pdf» y «heic a pdf» tienen la competencia de iLovePDF y Smallpdf, pero ninguno de los dos combina conversión y peso máximo en un paso sin subir el archivo; esa combinación (adjuntar un PDF de ≤ 1 MB a un trámite) es la ventaja de FotoFormato.
+- **Métrica de éxito:** (1) ≥ 100 impresiones en GSC por página en 90 días; (2) con ≥ 30 `export_ok` con `format=pdf`, `download_click / export_ok` ≥ 70 %; (3) la proporción `page=letter` dice si conviene precargar Carta para visitas de México y Colombia.
+- **Siguiente paso:** varias fotos en un mismo PDF, que depende de lotes (elemento 4 del backlog). Solo si GSC muestra consultas tipo «juntar fotos en pdf» o «varias fotos en un pdf».
+- **Resultado:** —
+

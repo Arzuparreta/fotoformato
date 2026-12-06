@@ -51,6 +51,12 @@ export const formats = {
     decoder: 'tiff', encoder: 'tiff',
     matches: (header) => ['II*\0', 'MM\0*'].includes(textAt(header, 0)),
   },
+  // Output only: a one-page PDF that wraps the JPG encoding (src/engine/pdf.js).
+  pdf: {
+    label: 'PDF', mime: 'application/pdf', extensions: ['pdf'],
+    encoder: 'pdf', quality: true, background: '#fff', outputOnly: true,
+    matches: () => false,
+  },
   heic: {
     label: 'HEIC / HEIF', mime: 'image/heic', extensions: ['heic', 'heif', 'heics', 'heifs'],
     decoder: 'heic', freeze: true,
@@ -59,7 +65,7 @@ export const formats = {
 };
 
 export const outputFormats = Object.keys(formats).filter((id) => formats[id].encoder);
-export const inputAccept = Object.values(formats).flatMap(({ extensions, mime }) =>
+export const inputAccept = Object.values(formats).filter(({ outputOnly }) => !outputOnly).flatMap(({ extensions, mime }) =>
   [...extensions.map((extension) => '.' + extension), mime]).concat('image/heif').join(',');
 
 export async function identify(file) {

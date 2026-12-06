@@ -11,7 +11,7 @@ const bytesPerUnit = { KB: 1_000, MB: 1_000_000 };
 const underMegabyte = bytesPerUnit.MB - 1;
 
 function formatCaveat(id, hasAlpha) {
-  if (hasAlpha && (id === 'jpeg' || id === 'bmp')) {
+  if (hasAlpha && (id === 'jpeg' || id === 'bmp' || id === 'pdf')) {
     return 'El fondo transparente quedará blanco.';
   }
   if (id === 'avif') {
@@ -40,6 +40,8 @@ export class ExportSettings {
     this.formatPicker = form.querySelector('#format-picker');
     this.formatPrimary = form.querySelector('#format-primary');
     this.formatExtra = form.querySelector('#format-extra');
+    this.pdfPageField = form.querySelector('#pdf-page-field');
+    this.pdfPage = form.querySelector('#pdf-page');
     this.presetSpec = form.querySelector('#preset-spec');
     this.presetSpecNote = form.querySelector('#preset-spec-note');
     this.presetSpecLink = form.querySelector('#preset-spec-link');
@@ -289,6 +291,7 @@ export class ExportSettings {
     this.clearLimitButton.hidden = !this.limit.value;
 
     this.form.querySelector('#quality-field').hidden = !formats[format].quality;
+    this.pdfPageField.hidden = format !== 'pdf';
     this.form.querySelector('#quality-value').value = `${this.quality.value}%`;
 
     const half = this.halfLimit;
@@ -383,6 +386,7 @@ export class ExportSettings {
       minEdge: this.preset.minEdge ?? 1,
       limit: this.limitBytes || this.preset.limit || Infinity,
       quality: this.quality.valueAsNumber / 100,
+      ...(this.selectedFormat === 'pdf' ? { page: this.pdfPage.value } : {}),
     };
   }
 }
