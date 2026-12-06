@@ -53,7 +53,7 @@ Para cada decisión listada en la sección 2 del tablero (`Evaluar` ≤ hoy y es
 
 Revisar, en este orden, y convertir cada hallazgo en una decisión nueva en `docs/decisions.md` o en una línea del backlog de `docs/seo-research.md` §3:
 
-1. **Indexación:** URLs no indexadas o que pierden la indexación (`indexing.notIndexed`), canónicas elegidas por Google distintas de la nuestra (`indexing.canonicalMismatches`), errores del sitemap o sitemap sin releer (`sitemaps`).
+1. **Indexación:** URLs no indexadas o que pierden la indexación (`indexing.notIndexed`), canónicas elegidas por Google distintas de la nuestra (`indexing.canonicalMismatches`), errores del sitemap o sitemap sin releer (`sitemaps`). Ejecutar siempre `npm run gsc:sitemap -- --if-stale`: reenvía el sitemap solo si la copia de Google no coincide con el sitemap en vivo o lleva más de 7 días sin leerse. Las URLs que sigan sin indexar en dos revisiones seguidas se listan en la descripción de la PR para que el fundador pida su indexación a mano (no hay API para eso).
 2. **Rendimiento de laboratorio:** rutas con Lighthouse móvil por debajo de los umbrales (`docs/data/lighthouse-latest.json`, tablero §10) o con auditorías SEO fallidas.
 3. **Canibalización:** consultas con dos URLs nuestras con ≥ 10 impresiones (el tablero las lista).
 4. **CTR bajo:** páginas con ≥ 100 impresiones, posición ≤ 15 y CTR < 2,5 % → proponer nuevo `<title>`/`meta description` comparando con `docs/data/competitors-latest.json`.

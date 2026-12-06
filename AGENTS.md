@@ -41,6 +41,9 @@ npm run seo:sync
 # Solo Search Console (API con el token del MCP google-search-console)
 npm run gsc:snapshot -- --write
 
+# Reenviar sitemap.xml a Search Console si la copia de Google está desfasada (token de escritura aparte)
+npm run gsc:sitemap -- --if-stale
+
 # Solo Lighthouse móvil sobre producción (o --local contra vite preview de dist/)
 npm run perf:audit -- --write
 
@@ -60,7 +63,7 @@ npm run seo:audit -- --live
 npm run seo:report
 ```
 
-- **Google Search Console:** `npm run gsc:snapshot -- --write` escribe `docs/data/gsc-latest.json` usando el token OAuth del MCP `google-search-console` (propiedad `sc-domain:fotoformato.com`). Para consultas puntuales (p. ej. página × país), usar el MCP directamente. Sin token: CSVs en `docs/data/gsc/`.
+- **Google Search Console:** `npm run gsc:snapshot -- --write` escribe `docs/data/gsc-latest.json` usando el token OAuth del MCP `google-search-console` (propiedad `sc-domain:fotoformato.com`). Para consultas puntuales (p. ej. página × país), usar el MCP directamente. Sin token: CSVs en `docs/data/gsc/`. El MCP es de solo lectura a propósito; la única escritura automatizada es `npm run gsc:sitemap` con su propio token (`docs/data/README.md`). Pedir la indexación de URLs concretas no tiene API: se lista para el fundador.
 - **Visitar producción sin ensuciar la analítica:** abrir primero `https://fotoformato.com/?notrack` en ese navegador (también con `preview_*` o Playwright). Las visitas a previews y `localhost` ya no cuentan (`data-domains`).
 - **La métrica de SEO en Umami son las visitas desde buscadores** (`totals.organic_pageviews`, `organicByPage`), no el total de pageviews.
 - **Volúmenes de búsqueda / competencia profunda:** si está configurado **DataForSEO MCP** (o **Ahrefs MCP**), usarlo para validar volúmenes reales antes de abrir nuevas verticales o idiomas.
@@ -125,7 +128,7 @@ La codebase se desarrolla principalmente con agentes y **las Pull Requests son e
 - `src/styles/` y `src/style.css`: Sistema de diseño «Revelado» (`tokens.css`, `primitives.css`, `workspace.css`).
 - `src/ui/` y `src/main.js`: Interfaz del editor y flujo de descarga.
 - `src/telemetry.js`: Eventos de Umami y Web Vitals.
-- `scripts/seo-audit.mjs`, `scripts/telemetry-snapshot.mjs`, `scripts/demand-snapshot.mjs`, `scripts/gsc-snapshot.mjs`, `scripts/lighthouse-audit.mjs`, `scripts/seo-report.mjs`: auditoría SEO (incluidas guías, FAQs y duplicados), telemetría en vivo, demanda del autocompletado, Search Console, Lighthouse móvil y tablero UX ↔ SEO.
+- `scripts/seo-audit.mjs`, `scripts/telemetry-snapshot.mjs`, `scripts/demand-snapshot.mjs`, `scripts/gsc-snapshot.mjs`, `scripts/gsc-sitemap.mjs`, `scripts/lighthouse-audit.mjs`, `scripts/seo-report.mjs`: auditoría SEO (incluidas guías, FAQs y duplicados), telemetría en vivo, demanda del autocompletado, Search Console (lectura y reenvío del sitemap), Lighthouse móvil y tablero UX ↔ SEO.
 - `scripts/indexnow.mjs`: aviso de URLs a Bing/IndexNow tras cada despliegue.
 - `.github/workflows/ci.yml`: checks de cada PR (reutilizable). `scripts/verify-deploy.mjs` y `.github/workflows/deploy.yml`: despliegue a la VPS solo en push a `main`, con verificación estricta en vivo y rollback automático.
 - `scripts/cleanup-worktrees.mjs`: Limpieza segura de worktrees locales ya mergeados.
@@ -144,6 +147,7 @@ npm run telemetry:snapshot      # Telemetría en vivo de Umami + bots nginx (-- 
 npm run seo:report              # Regenera docs/data/action-board.md
 npm run demand:snapshot         # Autocompletado de Google por mercado (-- --write)
 npm run gsc:snapshot            # Search Console: rendimiento, países, indexación por URL (-- --write)
+npm run gsc:sitemap             # Reenvía sitemap.xml a Search Console (-- --if-stale / --dry-run / --authorize)
 npm run perf:audit              # Lighthouse móvil de las rutas indexables (-- --write / --local / --routes)
 npm run seo:sync                # Ejecuta telemetría + demanda + competidores + Search Console + Lighthouse + tablero
 npm run indexnow                # Avisa a Bing/IndexNow de las URLs indexables (-- --dry-run)

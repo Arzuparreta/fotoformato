@@ -130,7 +130,8 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 - [x] Revisión automática cada 14 días (D-2026-12-06-08, `docs/review-protocol.md`).
 - [x] Search Console y Lighthouse móvil automáticos en `npm run seo:sync` (D-2026-12-06-14).
 - [ ] **Fundador:** alta en Bing Webmaster Tools (importar desde Search Console) y crear una clave en *Configuración → Acceso a la API*. Con la clave: script `bing:snapshot` que llame directamente a `GetQueryStats` / `GetKeywordStats` (impresiones reales de Bing por consulta), sin instalar free-seo-mcp (D-2026-12-06-14).
-- [ ] **Fundador:** si `gsc-latest.json` sigue con URLs «Google no reconoce esta URL» en la próxima revisión, pedir la indexación de esas URLs en Search Console → *Inspección de URLs* (la API no permite pedirla).
+- [ ] **Fundador:** publicar la app OAuth de Google Cloud (En producción) para que los tokens no caduquen a los 7 días, reautorizar el MCP (`reauthenticate`) y crear el token de escritura con `npm run gsc:sitemap -- --authorize` (D-2026-12-06-14).
+- [ ] **Fundador:** si `gsc-latest.json` sigue con URLs «Google no reconoce esta URL» en la próxima revisión, pedir la indexación de esas URLs en Search Console → *Inspección de URLs* (ninguna API lo permite).
 - [ ] **Fundador:** decidir si el repositorio puede ser público (enlaces desde GitHub y comunidades técnicas).
 - [ ] Enlaces: AlternativeTo, perfil de GitHub del fundador; Product Hunt cuando salga la foto de documento.
 - [ ] Volúmenes reales: Keyword Planner (gratis con cuenta de Google Ads) o DataForSEO MCP. `/pt/` se lanzó sin ellos por petición expresa del fundador (D-2026-12-06-13); hacen falta antes de ampliar `/pt/` o abrir `/en/`.
