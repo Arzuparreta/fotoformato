@@ -1,67 +1,52 @@
 {
-  "capturedAt": "2026-12-06T16:45:32.875Z",
+  "capturedAt": "2026-12-06T17:35:31.511Z",
   "source": "Google Autocomplete (suggestqueries.google.com, client=firefox)",
   "note": "Autocomplete proves a query exists; it is not a search volume.",
   "summary": {
     "suggestions": 344,
-    "covered": 111,
-    "planned": 198,
+    "covered": 140,
+    "planned": 164,
     "gap": 0,
-    "offTopic": 35,
+    "offTopic": 40,
     "byTarget": {
       "planned:document-photos": 51,
       "planned:i18n-pt-BR": 50,
       "planned:i18n-en-US": 40,
-      "covered:/comprimir-imagen/": 36,
-      "planned:resize-whatsapp": 34,
+      "covered:/comprimir-imagen/": 35,
       "covered:/foto-carnet/": 22,
+      "covered:/redimensionar-imagen/": 16,
       "covered:/comprimir-imagen-1-mb/": 13,
       "planned:size-pages": 13,
+      "covered:/foto-perfil/whatsapp/": 13,
       "covered:/foto-3x4/": 10,
       "covered:/foto-a-pdf/": 7,
       "covered:/comprimir-imagen-2-mb/": 5,
       "covered:/comprimir-imagen-100-kb/": 5,
-      "covered:/heic-a-jpg/": 5,
       "planned:format-pages": 5,
+      "covered:/heic-a-jpg/": 4,
+      "covered:/comprimir-imagen-50-kb/": 3,
+      "covered:/heic-a-pdf/": 3,
       "planned:profile-hub": 3,
-      "covered:/comprimir-imagen-50-kb/": 2,
-      "covered:/heic-a-pdf/": 2,
       "covered:/foto-visa-estados-unidos/": 2,
       "planned:pdf-export": 1,
       "covered:/comprimir-imagen-500-kb/": 1
     }
   },
   "changes": {
-    "since": "2026-12-06T15:23:11.286Z",
+    "since": "2026-12-06T16:45:32.875Z",
     "added": [
-      "es-ES|reducir tamaño fotos en google fotos",
-      "es-ES|foto para describir",
-      "es-ES|foto para dni como debe ser",
-      "es-ES|foto para nie como debe ser",
-      "es-ES|heic a webp",
-      "es-ES|heic a jpg windows",
-      "es-ES|heic a jpg en iphone",
-      "es-ES|heic a jpg gratis sin limite",
-      "es-ES|foto dni sevilla",
-      "es-MX|reducir peso de imagen en word",
-      "es-CO|comprimir imagen a 10 mb gratis",
-      "es-CO|comprimir imagen a 1mb online gratis",
-      "en-US|photo for green card"
-    ],
-    "removed": [
       "es-ES|reducir tamaño foto a 50 kb",
-      "es-ES|foto para describir b1",
-      "es-ES|foto para imprimir",
-      "es-ES|foto para dni cerca de mi",
       "es-ES|heic a jpg online",
       "es-ES|heic a jpg gratis",
       "es-ES|heic a pdf gratis",
-      "es-ES|heic a png gratis",
-      "es-ES|foto dni como tiene que ser",
-      "es-MX|reducir peso de imagen a 100kb",
-      "es-CO|comprimir imagen a 1gb",
-      "es-CO|comprimir imagen a 5mb",
-      "en-US|photo for indian passport renewal in usa"
+      "es-ES|heic a png gratis"
+    ],
+    "removed": [
+      "es-ES|reducir tamaño fotos en google fotos",
+      "es-ES|heic a webp",
+      "es-ES|heic a jpg windows",
+      "es-ES|heic a jpg en iphone",
+      "es-ES|heic a jpg gratis sin limite"
     ]
   },
   "markets": [
@@ -254,16 +239,16 @@
               "target": "/comprimir-imagen/"
             },
             {
-              "query": "reducir tamaño fotos en google fotos",
+              "query": "reducir tamaño fotos automáticamente",
               "rank": 9,
               "status": "covered",
               "target": "/comprimir-imagen/"
             },
             {
-              "query": "reducir tamaño fotos automáticamente",
+              "query": "reducir tamaño foto a 50 kb",
               "rank": 10,
               "status": "covered",
-              "target": "/comprimir-imagen/"
+              "target": "/comprimir-imagen-50-kb/"
             }
           ]
         },
@@ -346,8 +331,8 @@
             {
               "query": "foto para perfil whatsapp",
               "rank": 3,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/foto-perfil/whatsapp/"
             },
             {
               "query": "foto para curriculum",
@@ -466,20 +451,20 @@
             {
               "query": "cambiar tamaño foto",
               "rank": 1,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/redimensionar-imagen/"
             },
             {
               "query": "cambiar tamaño foto online",
               "rank": 2,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/redimensionar-imagen/"
             },
             {
               "query": "cambiar tamaño foto iphone",
               "rank": 3,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/redimensionar-imagen/"
             },
             {
               "query": "cambiar tamaño foto para instagram",
@@ -490,38 +475,38 @@
             {
               "query": "cambiar tamaño foto para perfil de whatsapp",
               "rank": 5,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/foto-perfil/whatsapp/"
             },
             {
               "query": "cambiar tamaño foto online gratis",
               "rank": 6,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/redimensionar-imagen/"
             },
             {
               "query": "cambiar tamaño foto android",
               "rank": 7,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/redimensionar-imagen/"
             },
             {
               "query": "cambiar tamaño foto gratis",
               "rank": 8,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/redimensionar-imagen/"
             },
             {
               "query": "cambiar tamaño foto para whatsapp",
               "rank": 9,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/foto-perfil/whatsapp/"
             },
             {
               "query": "cambiar tamaño foto jpg",
               "rank": 10,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/redimensionar-imagen/"
             }
           ]
         },
@@ -532,44 +517,44 @@
             {
               "query": "redimensionar imagen",
               "rank": 1,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/redimensionar-imagen/"
             },
             {
               "query": "redimensionar imagenes",
               "rank": 2,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/redimensionar-imagen/"
             },
             {
               "query": "redimensionar imagen online",
               "rank": 3,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/redimensionar-imagen/"
             },
             {
               "query": "redimensionar imagen sin perder calidad",
               "rank": 4,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/redimensionar-imagen/"
             },
             {
               "query": "redimensionar imagen gratis",
               "rank": 5,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/redimensionar-imagen/"
             },
             {
               "query": "redimensionar imagenes online gratis",
               "rank": 6,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/redimensionar-imagen/"
             },
             {
               "query": "redimensionar imagen en cm",
               "rank": 7,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/redimensionar-imagen/"
             },
             {
               "query": "redimensionar imagen para instagram",
@@ -580,14 +565,14 @@
             {
               "query": "redimensionar imagen ia",
               "rank": 9,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/redimensionar-imagen/"
             },
             {
               "query": "redimensionar imagen canva",
               "rank": 10,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/redimensionar-imagen/"
             }
           ]
         },
@@ -620,40 +605,40 @@
               "target": "/heic-a-jpg/"
             },
             {
-              "query": "heic a pdf i love pdf",
+              "query": "heic a jpg online",
               "rank": 5,
+              "status": "covered",
+              "target": "/heic-a-jpg/"
+            },
+            {
+              "query": "heic a pdf i love pdf",
+              "rank": 6,
+              "status": "covered",
+              "target": "/heic-a-pdf/"
+            },
+            {
+              "query": "heic a jpg gratis",
+              "rank": 7,
+              "status": "covered",
+              "target": "/heic-a-jpg/"
+            },
+            {
+              "query": "heic a pdf gratis",
+              "rank": 8,
               "status": "covered",
               "target": "/heic-a-pdf/"
             },
             {
               "query": "heic a mp4",
-              "rank": 6,
+              "rank": 9,
               "status": "off-topic",
               "target": null
             },
             {
-              "query": "heic a webp",
-              "rank": 7,
+              "query": "heic a png gratis",
+              "rank": 10,
               "status": "planned",
               "target": "format-pages"
-            },
-            {
-              "query": "heic a jpg windows",
-              "rank": 8,
-              "status": "covered",
-              "target": "/heic-a-jpg/"
-            },
-            {
-              "query": "heic a jpg en iphone",
-              "rank": 9,
-              "status": "covered",
-              "target": "/heic-a-jpg/"
-            },
-            {
-              "query": "heic a jpg gratis sin limite",
-              "rank": 10,
-              "status": "covered",
-              "target": "/heic-a-jpg/"
             }
           ]
         },
@@ -832,62 +817,62 @@
             {
               "query": "foto perfil whatsapp",
               "rank": 1,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/foto-perfil/whatsapp/"
             },
             {
               "query": "foto perfil whatsapp descargar",
               "rank": 2,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto perfil whatsapp tamaño",
               "rank": 3,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/foto-perfil/whatsapp/"
             },
             {
               "query": "foto perfil whatsapp bloqueado",
               "rank": 4,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto perfil whatsapp otoño",
               "rank": 5,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto perfil whatsapp pierde calidad",
               "rank": 6,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/foto-perfil/whatsapp/"
             },
             {
               "query": "foto perfil whatsapp borrosa",
               "rank": 7,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/foto-perfil/whatsapp/"
             },
             {
               "query": "foto perfil whatsapp sin foto",
               "rank": 8,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto perfil whatsapp vacaciones",
               "rank": 9,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto perfil whatsapp cambiar",
               "rank": 10,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/foto-perfil/whatsapp/"
             }
           ]
         },
@@ -970,8 +955,8 @@
             {
               "query": "foto para perfil de whatsapp",
               "rank": 1,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/foto-perfil/whatsapp/"
             },
             {
               "query": "foto para compartir",
@@ -1018,8 +1003,8 @@
             {
               "query": "foto para whatsapp",
               "rank": 9,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/foto-perfil/whatsapp/"
             },
             {
               "query": "foto para grupo de whatsapp",
@@ -1312,8 +1297,8 @@
             {
               "query": "foto para perfil de whatsapp",
               "rank": 2,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/foto-perfil/whatsapp/"
             },
             {
               "query": "foto para visa americana",
@@ -1576,8 +1561,8 @@
             {
               "query": "foto para perfil de whatsapp",
               "rank": 1,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/foto-perfil/whatsapp/"
             },
             {
               "query": "foto para cv",
@@ -1630,8 +1615,8 @@
             {
               "query": "foto para whatsapp",
               "rank": 10,
-              "status": "planned",
-              "target": "resize-whatsapp"
+              "status": "covered",
+              "target": "/foto-perfil/whatsapp/"
             }
           ]
         },

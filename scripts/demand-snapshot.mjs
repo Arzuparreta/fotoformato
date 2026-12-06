@@ -75,8 +75,10 @@ const RULES = [
   { re: /(foto|imagen|imagem|jpe?g|png)s? (a|para|to) pdf/, page: '/foto-a-pdf/' },
   // Other PDF searches (several photos in one PDF, compressing an existing PDF) stay planned.
   { re: /\bpdf\b/, plan: 'pdf-export' },
-  { re: /whats ?app/, plan: 'resize-whatsapp' },
-  { re: /redimensionar|cambiar (el )?tamaño|resize|tamanho|redimensionar/, plan: 'resize-whatsapp' },
+  // WhatsApp searches about something other than the photo itself.
+  { re: /whats ?app.*(bloquead|oto[nñ]o|vacaciones|sin foto|descargar|frases|estado)/, off: true },
+  { re: /whats ?app/, page: '/foto-perfil/whatsapp/' },
+  { re: /redimensionar|cambiar (el )?tamaño|resize|tamanho/, page: '/redimensionar-imagen/' },
   { re: /visa (americana|de estados unidos|estados unidos|usa|eeuu|ee\.? ?uu)|ds-?160/, page: '/foto-visa-estados-unidos/' },
   { re: /3 ?x ?4/, page: '/foto-3x4/' },
   { re: /4 ?x ?4/, plan: 'document-photos' },

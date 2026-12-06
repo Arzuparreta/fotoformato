@@ -18,6 +18,7 @@ const paths = {
   file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 17l3-3 2 2 2-2 2 3"/>',
   image: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.25"/><path d="m3 17 4-4 3 3 4-5 7 7"/>',
   lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
+  resize: '<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>',
   profile: '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="9.3" r="2.65"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/>',
   upload: '<path d="M12 15V4m-4 4 4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
 };

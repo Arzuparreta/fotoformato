@@ -83,7 +83,7 @@ class Workspace {
 
   async prepare() {
     if (!this.source || this.output.button.disabled || this.output.button.hidden) return;
-    const request = this.settings.request(this.stage.crop);
+    const request = this.settings.request(this.stage.crop, this.stage.fill);
     if (!request) return;
     const moveFocus = document.activeElement === this.output.button;
     const { source } = this;
@@ -103,6 +103,8 @@ class Workspace {
         limit: request.limit < Infinity,
         ms: Math.round(performance.now() - started),
         ...(request.page ? { page: request.page } : {}),
+        ...(request.width ? { resize: true } : {}),
+        ...(request.fill ? { fill: { blur: 'blur', '#ffffff': 'white', '#000000': 'black' }[request.fill] } : {}),
       });
       this.output.done(output, source, request.format, preset, moveFocus);
     } catch (error) {

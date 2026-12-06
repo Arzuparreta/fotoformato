@@ -11,6 +11,14 @@ export function assertImageSize(width, height) {
 
 export const centeredCrop = Object.freeze({ x: 0.5, y: 0.5, zoom: 1 });
 
+// Zoom at which the crop frame contains the whole photo. Below 1 the frame is
+// larger than the photo and the empty space is filled (see `paint`).
+export function fitZoom(source, ratio) {
+  if (!ratio) return 1;
+  const side = source.height * ratio;
+  return Math.min(source.width, side) / Math.max(source.width, side);
+}
+
 export function cropArea(source, ratio, { x, y, zoom } = centeredCrop) {
   if (!ratio) return { x: 0, y: 0, width: source.width, height: source.height };
 

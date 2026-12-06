@@ -51,6 +51,34 @@ export class ExportSettings {
     this.presetBannerNote = form.querySelector('#preset-banner-note');
     this.presetBannerLink = form.querySelector('#preset-banner-link');
     this.clearPresetButton = form.querySelector('#clear-preset');
+    this.resizeAction = form.querySelector('#resize-action');
+    this.resizeWidth = form.querySelector('#resize-width');
+    this.resizeHeight = form.querySelector('#resize-height');
+    this.keepRatio = form.querySelector('#keep-ratio');
+    this.scaleButtons = [...form.querySelectorAll('[data-scale]')];
+    this.resizeLead = 'width';
+
+    // "Cambiar tamaño": with the proportion kept, the other side follows the
+    // crop (or the photo). Without it, both sides set a new crop proportion.
+    for (const [input, lead] of [[this.resizeWidth, 'width'], [this.resizeHeight, 'height']]) {
+      input.addEventListener('input', () => {
+        this.resizeLead = lead;
+        this.scale = null;
+        this.syncResize();
+      });
+    }
+    this.keepRatio.addEventListener('change', () => this.syncResize());
+    for (const button of this.scaleButtons) {
+      button.addEventListener('click', () => {
+        const scale = Number(button.dataset.scale);
+        this.scale = this.scale === scale ? null : scale;
+        this.keepRatio.checked = true;
+        if (!this.scale) this.resizeWidth.value = this.resizeHeight.value = '';
+        this.syncResize();
+        this.updateDetails();
+        this.onChange();
+      });
+    }
 
     this.sizeAction.querySelector('summary').addEventListener('click', (clickEvent) => {
       if (this.sizeAction.dataset.alwaysOpen === 'true') clickEvent.preventDefault();
@@ -133,9 +161,48 @@ export class ExportSettings {
     form.addEventListener('input', (inputEvent) => {
       if (inputEvent.target.name === 'preset') return;
       if (inputEvent.target === this.limit || inputEvent.target === this.unit) this.strictMegabyte = false;
+      if (inputEvent.target === this.ratio) this.syncResize();
       this.updateDetails();
       this.onChange();
     });
+  }
+
+  get cropRatio() {
+    return this.ratio.value === 'preset' ? this.preset.ratio : cropRatios[this.ratio.value];
+  }
+
+  // Size of the crop (or the whole photo) before zooming, the 100 % reference.
+  get baseSize() {
+    if (!this.sourceSize) return null;
+    const { width, height } = this.sourceSize;
+    const ratio = this.cropRatio;
+    if (!ratio) return { width, height };
+    const cropWidth = Math.min(width, height * ratio);
+    return { width: cropWidth, height: cropWidth / ratio };
+  }
+
+  syncResize() {
+    const base = this.baseSize;
+    if (!base) return;
+    if (this.scale) {
+      this.resizeWidth.value = Math.max(1, Math.round(base.width * this.scale / 100));
+      this.resizeHeight.value = Math.max(1, Math.round(base.height * this.scale / 100));
+      return;
+    }
+    if (!this.keepRatio.checked) return;
+    const ratio = base.width / base.height;
+    const [lead, follow, convert] = this.resizeLead === 'width'
+      ? [this.resizeWidth, this.resizeHeight, (value) => value / ratio]
+      : [this.resizeHeight, this.resizeWidth, (value) => value * ratio];
+    if (!lead.value) follow.value = '';
+    else if (lead.validity.valid) follow.value = Math.min(MAX_EXPORT_EDGE, Math.max(1, Math.round(convert(lead.valueAsNumber))));
+  }
+
+  get exactSize() {
+    if (this.preset.id !== 'custom') return null;
+    const sides = [this.resizeWidth, this.resizeHeight];
+    if (!sides.every((input) => input.value && input.validity.valid)) return null;
+    return { width: this.resizeWidth.valueAsNumber, height: this.resizeHeight.valueAsNumber };
   }
 
   setLimit(value, unit, strictMegabyte = false) {
@@ -305,6 +372,27 @@ export class ExportSettings {
     this.underMegabyteButton.hidden = this.maximumLimit <= underMegabyte;
     this.underMegabyteButton.setAttribute('aria-pressed', String(this.strictMegabyte));
 
+    const custom = this.preset.id === 'custom';
+    const exact = this.exactSize;
+    this.resizeAction.hidden = !custom;
+    this.edge.disabled = !custom ? false : Boolean(exact);
+    for (const button of this.scaleButtons) {
+      button.setAttribute('aria-pressed', String(this.scale === Number(button.dataset.scale)));
+    }
+    this.form.querySelector('#resize-summary').textContent = exact
+      ? (this.scale ? `${this.scale} %` : `${exact.width} × ${exact.height} px`) : '';
+    const base = this.baseSize;
+    this.resizeWidth.placeholder = base ? String(Math.round(base.width)) : '';
+    this.resizeHeight.placeholder = base ? String(Math.round(base.height)) : '';
+    const notes = [];
+    if (exact && !this.keepRatio.checked) {
+      notes.push('La foto se recorta a esta proporción. Para no recortar nada, marca «Foto completa» en la vista previa.');
+    }
+    if (exact && base && exact.width > Math.round(base.width) + 1) {
+      notes.push('Ampliar no añade detalle: la foto se verá más suave que la original.');
+    }
+    this.form.querySelector('#resize-note').textContent = notes.join(' ');
+
     const moreParts = [];
     if (this.ratio.value === 'preset') {
       moreParts.push(this.preset.ratioLabel);
@@ -321,6 +409,8 @@ export class ExportSettings {
   }
 
   setSource(source) {
+    this.sourceSize = source ? { width: source.width, height: source.height } : null;
+    this.syncResize();
     this.sourceFormat = source?.format;
     this.sourceAlpha = source ? (source.hasAlpha ?? alphaFormats.includes(source.format)) : false;
     this.sourceBytes = source?.file.size;
@@ -361,15 +451,16 @@ export class ExportSettings {
 
   get framing() {
     const custom = this.preset.id === 'custom';
+    const exact = this.exactSize;
     return {
-      ratio: this.ratio.value === 'preset' ? this.preset.ratio : cropRatios[this.ratio.value],
+      ratio: exact && !this.keepRatio.checked ? exact.width / exact.height : this.cropRatio,
       guide: custom ? null : this.preset.document ? 'face' : 'circle',
       face: this.preset.face,
       background: formats[this.selectedFormat].background,
     };
   }
 
-  request(crop) {
+  request(crop, fill) {
     const invalid = this.form.querySelector('input:invalid');
     if (invalid) {
       const section = invalid.closest('details');
@@ -387,6 +478,8 @@ export class ExportSettings {
       limit: this.limitBytes || this.preset.limit || Infinity,
       quality: this.quality.valueAsNumber / 100,
       ...(this.selectedFormat === 'pdf' ? { page: this.pdfPage.value } : {}),
+      ...(this.exactSize ?? {}),
+      ...(fill ? { fill } : {}),
     };
   }
 }
