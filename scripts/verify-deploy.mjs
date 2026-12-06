@@ -319,10 +319,14 @@ async function verifyStaticAndInfra(errors) {
     '/sample-portrait.heic',
     '/sample-portrait.jpg',
   ];
+  // nginx 1.24 on Ubuntu has no mime type for .webmanifest; the site config sets it explicitly.
+  const expectedTypes = { '/manifest.webmanifest': /application\/manifest\+json/i };
   for (const filePath of coreFiles) {
     const res = await fetchRaw(`${ORIGIN}${filePath}`);
     if (res.status !== 200 || res.bytes === 0) {
       errors.push(`Static file ${filePath}: expected HTTP 200 non-empty, got HTTP ${res.status} (${res.bytes} B)`);
+    } else if (expectedTypes[filePath] && !expectedTypes[filePath].test(res.contentType)) {
+      errors.push(`Static file ${filePath}: unexpected Content-Type "${res.contentType}"`);
     } else {
       console.log(`  OK   ${filePath.padEnd(32)} HTTP 200 (${res.bytes} B)`);
     }
