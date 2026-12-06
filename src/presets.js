@@ -51,6 +51,36 @@ export const presets = [
   },
 ];
 
+// Document photos: exact print size at 300 ppi, byte limit and format at once.
+// `print` (mm) enables the 10 × 15 cm print sheet. `face` is the approximate
+// share of the photo height for the head (chin to crown), drawn as a guide.
+const ppi300 = (mm) => Math.round((mm / 25.4) * 300);
+
+export const documentPresets = [
+  {
+    id: 'visa-us', name: 'Visa de Estados Unidos', document: true,
+    ratio: 1, ratioLabel: 'Cuadrada (1:1)', edge: 1200, minEdge: 600, limit: 240_000, formats: ['jpeg'],
+    face: 0.6, print: { width: 51, height: 51 },
+    notes: 'Cuadrada de 600 a 1200 px · JPG · Máx. 240 KB',
+    help: 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html',
+  },
+  {
+    id: 'carnet-es', name: 'Foto carnet 26 × 32 mm', document: true,
+    ratio: 26 / 32, ratioLabel: '26 × 32 mm', edge: ppi300(32), minEdge: ppi300(32), formats: ['jpeg'],
+    face: 0.75, print: { width: 26, height: 32 },
+    notes: `26 × 32 mm · ${ppi300(26)} × ${ppi300(32)} px a 300 ppp`,
+    help: 'https://www.boe.es/eli/es/rd/2025/04/01/255',
+  },
+  {
+    id: 'foto-3x4', name: 'Foto 3 × 4 cm', document: true,
+    ratio: 3 / 4, ratioLabel: '3 × 4 cm', edge: ppi300(40), minEdge: ppi300(40), formats: ['jpeg'],
+    face: 0.7, print: { width: 30, height: 40 },
+    notes: `3 × 4 cm · ${ppi300(30)} × ${ppi300(40)} px a 300 ppp`,
+  },
+];
+
+export const allPresets = [...presets, ...documentPresets];
+
 export const cropRatios = {
   original: null,
   square: 1,

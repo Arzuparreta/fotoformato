@@ -59,9 +59,9 @@ Sin enlaces, el resto rinde poco. Acciones, en este orden:
 
 ### Fases
 
-1. **Fase 1 — Base técnica e indexación (hecha, 2026-12-06):** 11 URLs indexables con contenido propio, schema, IndexNow, medición limpia y revisión automática.
+1. **Fase 1 — Base técnica e indexación (hecha, 2026-12-06):** 11 URLs indexables (14 con las de documento) con contenido propio, schema, IndexNow, medición limpia y revisión automática.
 2. **Fase 2 — Capacidades que abren demanda (en curso), orden de D-2026-12-06-07:**
-   1. Presets de documento (proporción no cuadrada, mm → px, peso, formato) + lámina imprimible 10 × 15 → páginas de visa EE. UU., 26 × 32 mm, 3 × 4.
+   1. ✅ Presets de documento (proporción no cuadrada, mm → px, peso, formato) + lámina imprimible 10 × 15 → páginas de visa EE. UU., 26 × 32 mm, 3 × 4 (D-2026-12-06-09).
    2. Exportar a PDF de una página → «foto a PDF», «HEIC a PDF».
    3. Redimensionar en px/% + modo con relleno para WhatsApp.
    4. Procesamiento por lotes (base del futuro plan Pro).

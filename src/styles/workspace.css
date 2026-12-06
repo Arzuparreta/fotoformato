@@ -455,6 +455,19 @@ canvas.panning {
   pointer-events: none;
 }
 
+.face-guide {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: var(--face-w, 50%);
+  height: var(--face-h, 70%);
+  transform: translate(-50%, -50%);
+  border: 1.5px dashed rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(15, 15, 14, 0.35);
+  pointer-events: none;
+}
+
 .crop-bar {
   width: 100%;
   max-width: 24rem;

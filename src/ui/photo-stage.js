@@ -131,7 +131,14 @@ export class PhotoStage {
     const hasCrop = Boolean(this.source && framing.ratio);
     this.find('crop-preview').hidden = !hasCrop;
     this.stagePhoto.hidden = !this.source || hasCrop;
-    this.find('circle-guide').hidden = !framing.circle;
+    this.find('circle-guide').hidden = framing.guide !== 'circle';
+    const faceGuide = this.find('face-guide');
+    faceGuide.hidden = framing.guide !== 'face';
+    if (framing.guide === 'face' && framing.ratio) {
+      // Oval for the head: `face` of the photo height, about 0.74 as wide as tall.
+      faceGuide.style.setProperty('--face-h', `${framing.face * 100}%`);
+      faceGuide.style.setProperty('--face-w', `${(framing.face * 0.74 / framing.ratio) * 100}%`);
+    }
     cancelAnimationFrame(this.frame);
     if (!hasCrop) return;
     this.frame = requestAnimationFrame(() => this.draw());
