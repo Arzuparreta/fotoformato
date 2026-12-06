@@ -30,7 +30,7 @@ Un dominio nuevo sin enlaces no gana búsquedas genéricas («comprimir imagen»
   2. **Requisito de documento o trámite** (foto visa EE. UU., 26 × 32 mm para DNI/TIE/NIE, 3 × 4 cm, foto para CV): medidas + proporción + peso + formato a la vez. Es donde está la mayor demanda detectada (D-2026-12-06-07) y la vía de ingresos directa.
   3. **Plataforma** (LinkedIn, GitHub, WhatsApp…): recorte y tamaño exactos con guía circular.
   4. **Conversión de formato** (HEIC a JPG; futuro: foto a PDF, HEIC a PDF, PNG/WebP a JPG).
-- **Contenido bajo la herramienta (D-2026-12-06-01):** la herramienta ocupa siempre la primera pantalla. Debajo, 200–400 palabras **específicas de esa búsqueda**: para qué se usa ese requisito, qué resultado real da el motor (medido, no supuesto), pasos y 2–3 FAQs visibles. Nada de relleno ni de párrafos intercambiables entre páginas: `npm run seo:audit` falla si dos guías comparten > 35 % del texto.
+- **Contenido bajo la herramienta (D-2026-12-06-01):** la herramienta ocupa siempre la primera pantalla. Debajo, un texto corto (≈ 120–300 palabras) **con solo lo que no es evidente para esa búsqueda**: para qué se usa ese requisito, qué resultado real da el motor (medido, no supuesto) y 2–3 FAQs visibles. Nada de pasos obvios, relleno ni párrafos intercambiables entre páginas: `npm run seo:audit` falla si dos guías comparten > 35 % del texto. Lo que diferencia las páginas ante Google es que cada una diga algo propio, no la cantidad de palabras.
 
 ### 2.2 Autoridad: conseguir enlaces reales
 
@@ -75,7 +75,7 @@ Sin enlaces, el resto rinde poco. Acciones, en este orden:
 1. **Una intención verificada, una URL limpia y precargada.** Nada de páginas clónicas ni páginas para tareas que la UX aún no resuelve bien (se anotan como prerequisito en el backlog).
 2. **`<title>` orientado a clic, `<h1>` orientado a claridad:** `<title>` ≤ 60 caracteres con `online` y `gratis`; `<h1>` único y directo.
 3. **HTML estático completo:** `<title>`, `meta description` (120–160c), `canonical`, Open Graph + `og:image`, un `<h1>`, sin `<h2>` ocultos dentro del editor, JSON-LD `WebApplication` + `BreadcrumbList` (subpáginas) + `FAQPage` idéntico a las FAQs visibles. Nunca `AggregateRating` sin reseñas reales. (Google ya no muestra FAQ como resultado enriquecido salvo en webs oficiales de gobierno y salud desde 2023; `FAQPage` se mantiene porque describe contenido visible y lo leen buscadores con IA, no por el resultado enriquecido.)
-4. **La herramienta en la primera pantalla; la guía, debajo** (§2.1). Mínimo 180 palabras de guía, máximo 35 % de texto compartido entre guías.
+4. **La herramienta en la primera pantalla; la guía, debajo** (§2.1). Mínimo 120 palabras de guía sin pasos obvios, máximo 35 % de texto compartido entre guías.
 5. **Resistencia a AI Overviews:** priorizar intenciones transaccionales (transformar un archivo del usuario) frente a artículos informativos.
 6. **URLs y privacidad:** cualquier cambio de URL lleva `301`, `sitemap.xml` y anotación en `docs/seo-research.md`. Nunca subir fotos ni enviar nombres de archivo, metadatos o bytes exactos.
 7. **Datos honestos:** cifras de la guía medidas con el motor real (`site/content.js` → `benchmark`); volúmenes de búsqueda solo de herramientas de volumen, nunca del autocompletado.

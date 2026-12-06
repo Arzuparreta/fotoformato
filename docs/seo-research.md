@@ -18,16 +18,16 @@ Registro vivo de investigación de posicionamiento para **FotoFormato** (`https:
 | URL | `<title>` | Guía (palabras) |
 | --- | --- | ---: |
 | `/` | Comprimir y convertir imágenes online gratis \| FotoFormato | 303 |
-| `/heic-a-jpg/` | Convertir HEIC a JPG online gratis (sin subir fotos) | 309 |
+| `/heic-a-jpg/` | Convertir HEIC a JPG online gratis (sin subir fotos) | 256 |
 | `/comprimir-imagen/` | Comprimir imagen online gratis al peso exacto (KB / MB) | 272 |
-| `/comprimir-imagen-50-kb/` (nueva) | Comprimir imagen a 50 KB online gratis (JPG, PNG, HEIC) | 302 |
-| `/comprimir-imagen-100-kb/` | Comprimir imagen a 100 KB online gratis (JPG, PNG, HEIC) | 289 |
-| `/comprimir-imagen-200-kb/` | Comprimir imagen a 200 KB online gratis (JPG, PNG, HEIC) | 271 |
-| `/comprimir-imagen-500-kb/` | Comprimir imagen a 500 KB online gratis (JPG, PNG, HEIC) | 255 |
-| `/comprimir-imagen-1-mb/` | Comprimir imagen a menos de 1 MB online gratis | 248 |
-| `/comprimir-imagen-2-mb/` (nueva) | Comprimir imagen a 2 MB online gratis (JPG, PNG, HEIC) | 204 |
-| `/foto-perfil/github/` | Foto de perfil GitHub: recortar 500×500 online gratis | 208 |
-| `/foto-perfil/linkedin/` | Foto de perfil LinkedIn: recortar 400×400 online gratis | 243 |
+| `/comprimir-imagen-50-kb/` (nueva) | Comprimir imagen a 50 KB online gratis (JPG, PNG, HEIC) | 262 |
+| `/comprimir-imagen-100-kb/` | Comprimir imagen a 100 KB online gratis (JPG, PNG, HEIC) | 239 |
+| `/comprimir-imagen-200-kb/` | Comprimir imagen a 200 KB online gratis (JPG, PNG, HEIC) | 228 |
+| `/comprimir-imagen-500-kb/` | Comprimir imagen a 500 KB online gratis (JPG, PNG, HEIC) | 229 |
+| `/comprimir-imagen-1-mb/` | Comprimir imagen a menos de 1 MB online gratis | 217 |
+| `/comprimir-imagen-2-mb/` (nueva) | Comprimir imagen a 2 MB online gratis (JPG, PNG, HEIC) | 178 |
+| `/foto-perfil/github/` | Foto de perfil GitHub: recortar 500×500 online gratis | 180 |
+| `/foto-perfil/linkedin/` | Foto de perfil LinkedIn: recortar 400×400 online gratis | 200 |
 
 Además: `/privacidad/` (`noindex`) y `/compress-image/` (301 a `/comprimir-imagen/?size=200`).
 

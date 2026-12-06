@@ -104,7 +104,7 @@ function extractSchemaTypes(html) {
   return [...new Set(types)];
 }
 
-const MIN_GUIDE_WORDS = 180;
+const MIN_GUIDE_WORDS = 120;
 const MAX_GUIDE_SIMILARITY = 0.35;
 
 function extractGuide(html) {

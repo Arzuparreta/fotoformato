@@ -17,11 +17,11 @@ Cada decisión importante queda aquí con **la evidencia que la justificó, la h
 
 - **Estado:** pendiente
 - **Evaluar:** 2027-01-15
-- **Decisión:** cada página indexable lleva bajo la herramienta 200–400 palabras específicas de su búsqueda (para qué sirve ese límite, qué resultado real da el motor, pasos y 2–3 FAQs visibles con `FAQPage` idéntico). Sustituye a la regla anterior «cero texto y cero FAQs», que copiaba a iLoveIMG.
+- **Decisión:** cada página indexable lleva bajo la herramienta un texto corto (≈ 120–300 palabras) específico de su búsqueda: para qué sirve ese requisito, qué resultado real da el motor y 2–3 FAQs visibles con `FAQPage` idéntico. **Solo información que no es evidente:** nada de pasos tipo «elige la foto, pulsa el botón, descarga» (ajuste pedido por el fundador el 2026-12-06: el texto obvio no ayuda al usuario ni a Google). Sustituye a la regla anterior «cero texto y cero FAQs», que copiaba a iLoveIMG.
 - **Evidencia (2026-12-06):** producción tenía ~150–160 palabras por página y las 4 páginas de KB solo se diferenciaban en el número. Los competidores que ganan en búsquedas de KB exactos tienen texto: `imgsmaller` ~2.446 palabras, `11zon` ~1.017, `compress2go` ~1.556 (`docs/data/competitors-latest.json`). iLoveIMG posiciona con ~230 palabras gracias a una autoridad de dominio que FotoFormato no tiene.
 - **Hipótesis:** con contenido distinto, Google muestra cada URL para su propia consulta (p. ej. `/comprimir-imagen-100-kb/` para «comprimir imagen a 100 kb») en lugar de agruparlas o no mostrar ninguna.
 - **Métrica de éxito:** en Search Console, cada página de KB recibe impresiones de consultas que contienen su número, y ninguna consulta de KB se reparte entre dos URLs nuestras. La herramienta sigue ocupando la primera pantalla (test E2E).
-- **Guardarraíl automático:** `npm run seo:audit` falla si una guía baja de 180 palabras, si las FAQs visibles no coinciden con `FAQPage` o si dos guías comparten más del 35 % del texto.
+- **Guardarraíl automático:** `npm run seo:audit` falla si una guía baja de 120 palabras, si las FAQs visibles no coinciden con `FAQPage` o si dos guías comparten más del 35 % del texto.
 - **Resultado:** —
 
 ### D-2026-12-06-02 · El motor reduce píxeles antes de bajar la calidad por debajo de 0,6
