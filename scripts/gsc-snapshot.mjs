@@ -89,7 +89,7 @@ async function accessToken() {
   });
   const body = await response.json().catch(() => ({}));
   if (!response.ok || !body.access_token) {
-    bail(`Token refresh failed (HTTP ${response.status} ${body.error ?? ''} ${body.error_description ?? ''}). Re-authorize the google-search-console MCP (tool "reauthenticate").`);
+    bail(`Token refresh failed (HTTP ${response.status} ${body.error ?? ''} ${body.error_description ?? ''}). Renew it with: npm run gsc:authorize -- --readonly`);
   }
   return body.access_token;
 }

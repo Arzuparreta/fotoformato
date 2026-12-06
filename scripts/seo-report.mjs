@@ -234,7 +234,7 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lig
     // Indexing (URL Inspection API) and sitemap freshness.
     const notIndexed = gsc.indexing?.notIndexed ?? [];
     if (notIndexed.length) {
-      seoActions.push(`**${notIndexed.length}/${gsc.indexing.inspected} URLs indexables sin indexar en Google:** ${notIndexed.map((r) => `\`${shortUrl(r.url)}\` (${r.coverageState || r.verdict})`).join(', ')}. Si son páginas recién publicadas, es normal durante unos días; si siguen igual en la próxima revisión, pedir la indexación en Search Console → *Inspección de URLs*.`);
+      seoActions.push(`**${notIndexed.length}/${gsc.indexing.inspected} URLs indexables sin indexar en Google:** ${notIndexed.map((r) => `\`${shortUrl(r.url)}\` (${r.coverageState || r.verdict})`).join(', ')}. Si son páginas recién publicadas, es normal durante unos días; si siguen igual en la próxima revisión, pedir la indexación en Search Console → *Inspección de URLs* (tarea del fundador: ninguna API lo permite para estas páginas).`);
     }
     for (const m of gsc.indexing?.canonicalMismatches ?? []) {
       seoActions.push(`**Canónica distinta en \`${shortUrl(m.url)}\`:** Google elige \`${m.googleCanonical}\`. Revisar contenido duplicado con esa URL.`);
@@ -244,7 +244,7 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lig
       if (sm.errors > 0) {
         seoActions.push(`**Sitemap con errores:** \`${sm.path}\` tiene ${sm.errors} errores en Search Console.`);
       } else if (indexableCount && sm.submitted < indexableCount) {
-        seoActions.push(`**Google aún no ha releído el sitemap:** \`${sm.path}\` figura con ${sm.submitted} URLs (última lectura ${sm.lastDownloaded?.slice(0, 10) ?? '—'}) y \`site/pages.js\` tiene ${indexableCount} indexables. Se actualiza solo; si pasan más de 7 días, reenviarlo en Search Console → *Sitemaps*.`);
+        seoActions.push(`**Google aún no ha releído el sitemap:** \`${sm.path}\` figura con ${sm.submitted} URLs (última lectura ${sm.lastDownloaded?.slice(0, 10) ?? '—'}) y \`site/pages.js\` tiene ${indexableCount} indexables. Ejecutar \`npm run gsc:sitemap -- --if-stale\` para reenviarlo (necesita el token de escritura, ver \`docs/data/README.md\`).`);
       }
     }
     if (gsc.totals && gsc.totals.impressions < MIN_GSC_IMPRESSIONS) {

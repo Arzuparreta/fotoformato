@@ -13,7 +13,7 @@ Una revisión **no implementa funcionalidades**. Refresca datos, evalúa, regist
 ## 1. Refrescar datos
 
 1. `npm run seo:sync` (Umami + nginx + autocompletado + competidores + Search Console + Lighthouse + tablero). Requiere acceso SSH a la VPS y el token OAuth del MCP `google-search-console` (`~/.config/mcp-gsc/token.json`); si falla un paso, anotar cuál y seguir con el resto (`npm run telemetry:snapshot -- --write`, `npm run demand:snapshot -- --write`, `npm run seo:audit -- --competitors --write`, `npm run gsc:snapshot -- --write`, `npm run perf:audit -- --write`).
-2. **Search Console** lo captura `npm run gsc:snapshot -- --write` (API de Search Console con el token del MCP, últimos 28 días terminando 3 días antes de hoy, inspección de todas las URLs indexables y sitemaps). Si el token ha caducado, el script avisa sin escribir: reautorizar con la herramienta `reauthenticate` del MCP y repetir. **Solo si el script no puede usarse**, escribir el archivo a mano con el MCP `google-search-console`, propiedad `sc-domain:fotoformato.com`:
+2. **Search Console** lo captura `npm run gsc:snapshot -- --write` (API de Search Console con el token del MCP, últimos 28 días terminando 3 días antes de hoy, inspección de todas las URLs indexables y sitemaps). Si el token ha caducado, el script avisa sin escribir: el fundador ejecuta `npm run gsc:authorize -- --readonly` y se repite. **Solo si el script no puede usarse**, escribir el archivo a mano con el MCP `google-search-console`, propiedad `sc-domain:fotoformato.com`:
    - `get_performance_overview` → `totals`.
    - `get_search_analytics` con `dimensions=query` (`row_limit` 200) → `queries`.
    - `get_search_analytics` con `dimensions=page` → `pages`.
@@ -53,7 +53,7 @@ Para cada decisión listada en la sección 2 del tablero (`Evaluar` ≤ hoy y es
 
 Revisar, en este orden, y convertir cada hallazgo en una decisión nueva en `docs/decisions.md` o en una línea del backlog de `docs/seo-research.md` §3:
 
-1. **Indexación:** URLs no indexadas o que pierden la indexación (`indexing.notIndexed`), canónicas elegidas por Google distintas de la nuestra (`indexing.canonicalMismatches`), errores del sitemap o sitemap sin releer (`sitemaps`).
+1. **Indexación:** URLs no indexadas o que pierden la indexación (`indexing.notIndexed`), canónicas elegidas por Google distintas de la nuestra (`indexing.canonicalMismatches`), errores del sitemap o sitemap sin releer (`sitemaps`). Ejecutar siempre `npm run gsc:sitemap -- --if-stale`: reenvía el sitemap solo si la copia de Google no coincide con el sitemap en vivo o lleva más de 7 días sin leerse. Las URLs que sigan sin indexar en dos revisiones seguidas se listan en la descripción de la PR para que el fundador pida su indexación a mano (no hay API para eso).
 2. **Rendimiento de laboratorio:** rutas con Lighthouse móvil por debajo de los umbrales (`docs/data/lighthouse-latest.json`, tablero §10) o con auditorías SEO fallidas.
 3. **Canibalización:** consultas con dos URLs nuestras con ≥ 10 impresiones (el tablero las lista).
 4. **CTR bajo:** páginas con ≥ 100 impresiones, posición ≤ 15 y CTR < 2,5 % → proponer nuevo `<title>`/`meta description` comparando con `docs/data/competitors-latest.json`.
