@@ -32,7 +32,7 @@ const GSC_DIR = join(DATA_DIR, 'gsc');
 const MIN_GSC_IMPRESSIONS = 100;
 const MIN_UMAMI_PAGEVIEWS = 30;
 const LOW_CTR_THRESHOLD = 0.025; // 2.5%
-const LOW_CONVERSION_THRESHOLD = 25; // 25% download_click / pageview
+const LOW_CONVERSION_THRESHOLD = 25; // 25% (download_click + share_click) / pageview
 const HIGH_ERROR_RATE_THRESHOLD = 5; // 5%
 // Lighthouse lab thresholds (Google's "good" limits for Core Web Vitals).
 const LAB_LCP_GOOD_MS = 2500;
@@ -191,7 +191,7 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lig
     const organicTotal = Number(totals?.organic_pageviews ?? 0);
     for (const row of organicTotal >= MIN_UMAMI_PAGEVIEWS ? byPage || [] : []) {
       if (row.pageviews >= MIN_UMAMI_PAGEVIEWS && row.conversionRate !== null && row.conversionRate < LOW_CONVERSION_THRESHOLD) {
-        uxActions.push(`**Baja conversión UX en \`${row.path}\`:** ${row.pageviews} vistas pero solo ${row.conversionRate}% de descargas (\`download_click / pageview\`). Revisar flujo móvil, claridad del botón principal y tiempos de exportación antes de tocar SEO.`);
+        uxActions.push(`**Baja conversión UX en \`${row.path}\`:** ${row.pageviews} vistas pero solo ${row.conversionRate}% de descargas (\`(download_click + share_click) / pageview\`). Revisar flujo móvil, claridad del botón principal y tiempos de exportación antes de tocar SEO.`);
       }
     }
 

@@ -41,6 +41,7 @@ Todos los eventos llevan `page` (la ruta actual, p. ej. `/heic-a-jpg/`). Umami a
 | `export_ok` | `format`, `preset`, `size`, `limit`, `ms` y, cuando aplica, `batch` (`2-5` / `6-10` / `11+`, con `format` `zip` o `pdf`) y `failed` (fotos descartadas), `page` (`a4` / `letter`, solo PDF), `resize: true` (medidas exactas) y `fill` (`blur` / `white` / `black`, foto completa) | La exportación termina y muestra la descarga |
 | `export_fail` | `reason` | La exportación falla |
 | `download_click` | `format` | Se pulsa «Descargar foto» |
+| `share_click` | `format` | Se comparte la foto exportada desde «Compartir» (Web Share API: AirDrop, Quick Share, «Guardar imagen», apps). Solo se envía si el usuario completa el envío; cancelar el menú no cuenta. El botón solo aparece si el navegador puede compartir ese tipo de archivo. |
 | `batch_selected` | `count` (`2-5`, `6-10`, `11+`) | Se eligen varias fotos a la vez |
 | `print_sheet` | `preset`, `count` | Se descarga la lámina 10 × 15 cm de una foto de documento (`count` = copias en la lámina). Señal de interés para el futuro pago puntual por lámina. |
 | `preset_selected` | `preset` | Se elige un destino de perfil (GitHub, LinkedIn…) |
@@ -53,16 +54,16 @@ Todos los eventos llevan `page` (la ruta actual, p. ej. `/heic-a-jpg/`). Umami a
 ## El embudo (lo único que importa de verdad)
 
 ```text
-visita ──► file_selected ──► export_ok ──► download_click
+visita ──► file_selected ──► export_ok ──► download_click / share_click
                  │                └──► export_fail
                  └──► file_fail
 ```
 
-La **conversión real es `download_click / visitas` por página**, medida sobre visitas desde buscadores. Las tres preguntas en orden:
+La **conversión real es `(download_click + share_click) / visitas` por página**, medida sobre visitas desde buscadores. Las tres preguntas en orden:
 
 1. **¿Me rastrean y me encuentran?** → Logs de bots en nginx + Search Console (impresiones sin marca por página).
 2. **¿Me eligen?** → CTR en Search Console. Impresiones altas + CTR bajo = problema de `<title>`/`meta description`/intención.
-3. **¿Lo completan?** → `download_click / pageview` en Umami. Clics altos + pocas descargas = problema en el flujo UX/móvil, no en el SEO.
+3. **¿Lo completan?** → `(download_click + share_click) / pageview` en Umami. Clics altos + pocas descargas = problema en el flujo UX/móvil, no en el SEO.
 
 ## Acceso visual opcional (paneles web)
 

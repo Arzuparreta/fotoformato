@@ -60,6 +60,7 @@ function collectUmami(windowDays) {
       COUNT(*) FILTER (WHERE event_name = 'file_selected') AS file_selected,
       COUNT(*) FILTER (WHERE event_name = 'export_ok') AS export_ok,
       COUNT(*) FILTER (WHERE event_name = 'download_click') AS download_click,
+      COUNT(*) FILTER (WHERE event_name = 'share_click') AS share_click,
       COUNT(*) FILTER (WHERE event_name = 'file_fail') AS file_fail,
       COUNT(*) FILTER (WHERE event_name = 'export_fail') AS export_fail
     FROM website_event
@@ -74,6 +75,7 @@ function collectUmami(windowDays) {
       COUNT(*) FILTER (WHERE event_name = 'file_selected') AS file_selected,
       COUNT(*) FILTER (WHERE event_name = 'export_ok') AS export_ok,
       COUNT(*) FILTER (WHERE event_name = 'download_click') AS download_click,
+      COUNT(*) FILTER (WHERE event_name = 'share_click') AS share_click,
       COUNT(*) FILTER (WHERE event_name = 'file_fail') AS file_fail,
       COUNT(*) FILTER (WHERE event_name = 'export_fail') AS export_fail
     FROM website_event
@@ -84,7 +86,7 @@ function collectUmami(windowDays) {
   `).map((row) => ({
     ...row,
     conversionRate: row.pageviews > 0
-      ? Number(((row.download_click / row.pageviews) * 100).toFixed(1))
+      ? Number((((row.download_click + row.share_click) / row.pageviews) * 100).toFixed(1))
       : null,
   }));
 
@@ -285,7 +287,7 @@ function main() {
   console.log(`\n=== FotoFormato Live Telemetry Snapshot (last ${days} days) ===`);
   console.log(`  Captured: ${snapshot.capturedAt}`);
   console.log(
-    `  Umami Totals: pageviews=${umami.totals.pageviews ?? 0}, visitors=${umami.totals.visitors ?? 0}, file_selected=${umami.totals.file_selected ?? 0}, export_ok=${umami.totals.export_ok ?? 0}, download_click=${umami.totals.download_click ?? 0}, fails=${(umami.totals.file_fail ?? 0) + (umami.totals.export_fail ?? 0)}`,
+    `  Umami Totals: pageviews=${umami.totals.pageviews ?? 0}, visitors=${umami.totals.visitors ?? 0}, file_selected=${umami.totals.file_selected ?? 0}, export_ok=${umami.totals.export_ok ?? 0}, download_click=${umami.totals.download_click ?? 0}, share_click=${umami.totals.share_click ?? 0}, fails=${(umami.totals.file_fail ?? 0) + (umami.totals.export_fail ?? 0)}`,
   );
   console.log(`  Organic search pageviews (Google, Bing, DuckDuckGo, AI search…): ${umami.totals.organic_pageviews ?? 0}`);
   console.log(`  Nginx Requests (fotoformato.com): ${nginx.totalRequests} across ${nginx.logFilesRead} log file(s)`);
