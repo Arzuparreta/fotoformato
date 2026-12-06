@@ -1,51 +1,54 @@
 /*
- * FotoFormato — Design Tokens ("Papel y Tinta", light-mode only)
+ * FotoFormato — Design Tokens ("Taller Claro", light-mode only)
  * Layer 1: Primitive palette, typography, spacing, radii, shadows, motion.
- * Layer 2: Semantic tokens consumed by primitives and workspace components.
+ * Layer 2: Semantic tokens consumed by the 10 primitives and workbench.
  */
 
 :root {
   color-scheme: light;
 
   /* ── Primitive Palette ─────────────────────────────────────────────── */
-  --ff-p-paper-0: #ffffff;
-  --ff-p-paper-50: #faf8f5;
-  --ff-p-paper-100: #f3f0ea;
-  --ff-p-paper-150: #ebe7df;
-  --ff-p-paper-200: #e0dbd1;
-  --ff-p-paper-300: #cbc4b8;
+  --ff-p-white: #ffffff;
+  --ff-p-canvas: #f6f6f4;
+  --ff-p-well: #efefec;
+  --ff-p-hover: #e7e7e2;
+  --ff-p-border: #e3e3dd;
+  --ff-p-border-strong: #cfcfc7;
 
-  --ff-p-ink-400: #8c867d;
-  --ff-p-ink-600: #5f5a53;
-  --ff-p-ink-900: #171614;
-  --ff-p-ink-950: #0c0b0a;
+  --ff-p-ink-950: #0f0f0e;
+  --ff-p-ink-900: #161614;
+  --ff-p-ink-600: #55544e;
+  --ff-p-ink-400: #75746d;
 
-  /* Functional accents — restrained so photography provides the color */
-  --ff-p-sage-600: #18794e;
-  --ff-p-sage-100: #e6f3ec;
-  --ff-p-crimson-600: #b42d26;
-  --ff-p-crimson-100: #faeae8;
+  /* Functional accents — emerald for ready download / savings, red for errors */
+  --ff-p-emerald-700: #0d633d;
+  --ff-p-emerald-600: #117a4b;
+  --ff-p-emerald-50: #e8f5ee;
+  --ff-p-emerald-border: #bfe3cf;
+
+  --ff-p-red-600: #c42b23;
+  --ff-p-red-50: #fdf1f0;
+  --ff-p-red-border: #f3c8c5;
 
   /* ── Primitive Typography ──────────────────────────────────────────── */
-  --ff-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
-  --ff-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+  --ff-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
 
   --ff-text-xs: 0.75rem;
-  --ff-text-sm: 0.875rem;
-  --ff-text-base: 1rem;
-  --ff-text-lg: 1.125rem;
-  --ff-text-xl: 1.375rem;
-  --ff-text-2xl: clamp(1.5rem, 3vw, 1.875rem);
-  --ff-text-display: clamp(1.9rem, 4.4vw, 2.7rem);
+  --ff-text-sm: 0.8125rem;
+  --ff-text-md: 0.875rem;
+  --ff-text-base: 0.9375rem;
+  --ff-text-lg: 1.0625rem;
+  --ff-text-title: clamp(1.375rem, 2.2vw, 1.75rem);
+  --ff-text-title-compact: clamp(1.125rem, 1.8vw, 1.375rem);
 
-  --ff-tracking-tight: -0.038em;
-  --ff-tracking-snug: -0.022em;
-  --ff-tracking-normal: -0.005em;
+  --ff-tracking-tight: -0.028em;
+  --ff-tracking-snug: -0.016em;
+  --ff-tracking-normal: -0.004em;
 
-  --ff-leading-tight: 1.1;
-  --ff-leading-snug: 1.25;
+  --ff-leading-tight: 1.15;
+  --ff-leading-snug: 1.3;
   --ff-leading-base: 1.5;
-  --ff-leading-relaxed: 1.62;
+  --ff-leading-relaxed: 1.6;
 
   /* ── Primitive Spacing ─────────────────────────────────────────────── */
   --ff-space-1: 0.25rem;
@@ -57,60 +60,51 @@
   --ff-space-8: 2rem;
   --ff-space-10: 2.5rem;
   --ff-space-12: 3rem;
-  --ff-space-16: 4rem;
 
   /* ── Primitive Radii ───────────────────────────────────────────────── */
-  --ff-radius-sm: 0.5rem;
-  --ff-radius-md: 0.875rem;
-  --ff-radius-lg: 1.25rem;
-  --ff-radius-xl: 1.75rem;
-  --ff-radius-pill: 9999px;
+  --ff-radius-sm: 0.375rem;
+  --ff-radius-md: 0.625rem;
+  --ff-radius-lg: 0.875rem;
+  --ff-radius-full: 9999px;
 
-  /* ── Primitive Shadows (diffused, multi-layer, warm obsidian tint) ─── */
-  --ff-shadow-xs:
-    0 1px 2px rgba(23, 22, 20, 0.06),
-    0 0 0 1px rgba(23, 22, 20, 0.05);
-  --ff-shadow-sm:
-    0 1px 2px rgba(23, 22, 20, 0.04),
-    0 6px 16px -4px rgba(23, 22, 20, 0.06);
-  --ff-shadow-md:
-    0 1px 2px rgba(23, 22, 20, 0.03),
-    0 14px 36px -8px rgba(23, 22, 20, 0.08);
-  --ff-shadow-cta:
-    0 2px 6px rgba(23, 22, 20, 0.14),
-    0 12px 24px -8px rgba(23, 22, 20, 0.22);
-  --ff-shadow-photo:
-    0 4px 12px rgba(23, 22, 20, 0.08),
-    0 20px 44px -12px rgba(23, 22, 20, 0.16);
+  /* ── Minimal Elevation ─────────────────────────────────────────────── */
+  --ff-shadow-card: 0 1px 2px rgba(22, 22, 20, 0.04);
+  --ff-shadow-sm: 0 1px 2px rgba(22, 22, 20, 0.08);
+  --ff-shadow-photo: 0 4px 16px rgba(22, 22, 20, 0.1);
 
   /* ── Motion ────────────────────────────────────────────────────────── */
   --ff-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ff-dur-fast: 140ms;
-  --ff-dur-base: 220ms;
+  --ff-dur-fast: 130ms;
+  --ff-dur-base: 190ms;
 
   /* ── Semantic Tokens (light-only) ──────────────────────────────────── */
-  --surface-canvas: var(--ff-p-paper-50);
-  --surface-stage: var(--ff-p-paper-100);
-  --surface-raised: var(--ff-p-paper-0);
-  --surface-control: var(--ff-p-paper-150);
-  --surface-control-hover: var(--ff-p-paper-200);
+  --surface-canvas: var(--ff-p-canvas);
+  --surface-card: var(--ff-p-white);
+  --surface-well: var(--ff-p-well);
+  --surface-hover: var(--ff-p-hover);
 
   --ink-primary: var(--ff-p-ink-900);
   --ink-secondary: var(--ff-p-ink-600);
-  --ink-tertiary: var(--ff-p-ink-400);
+  --ink-muted: var(--ff-p-ink-400);
 
-  --border-hairline: rgba(23, 22, 20, 0.075);
-  --border-subtle: rgba(23, 22, 20, 0.12);
-  --border-strong: rgba(23, 22, 20, 0.22);
+  --border-default: var(--ff-p-border);
+  --border-strong: var(--ff-p-border-strong);
 
   --action-primary-bg: var(--ff-p-ink-900);
   --action-primary-hover: var(--ff-p-ink-950);
-  --action-primary-ink: var(--ff-p-paper-50);
+  --action-primary-ink: var(--ff-p-white);
 
-  --status-success-ink: var(--ff-p-sage-600);
-  --status-success-bg: var(--ff-p-sage-100);
-  --status-error-ink: var(--ff-p-crimson-600);
-  --status-error-bg: var(--ff-p-crimson-100);
+  --action-success-bg: var(--ff-p-emerald-600);
+  --action-success-hover: var(--ff-p-emerald-700);
+  --action-success-ink: var(--ff-p-white);
 
-  --focus-ring: rgba(23, 22, 20, 0.42);
+  --status-success-ink: var(--ff-p-emerald-700);
+  --status-success-bg: var(--ff-p-emerald-50);
+  --status-success-border: var(--ff-p-emerald-border);
+
+  --status-error-ink: var(--ff-p-red-600);
+  --status-error-bg: var(--ff-p-red-50);
+  --status-error-border: var(--ff-p-red-border);
+
+  --focus-ring: rgba(22, 22, 20, 0.45);
 }

@@ -1,10 +1,10 @@
 const photoFormats = ['jpeg', 'png'];
 
 export const presets = [
-  { id: 'custom', name: 'Personalizado' },
+  { id: 'custom', name: 'Ninguno' },
   {
     id: 'github', name: 'GitHub', edge: 500, limit: 999_999, formats: [...photoFormats, 'gif'],
-    notes: 'Hasta 500 × 500 px · Menos de 1 MB',
+    notes: '500 × 500 px · Menos de 1 MB',
     help: 'https://docs.github.com/en/account-and-profile/reference/profile-reference#profile-picture-requirements',
     upload: 'https://github.com/settings/profile',
   },
@@ -19,12 +19,12 @@ export const presets = [
   },
   {
     id: 'discord', name: 'Discord', edge: 512, formats: ['png'],
-    notes: '512 × 512 px recomendados · PNG',
+    notes: '512 × 512 px · PNG',
     help: 'https://support.discord.com/hc/en-us/articles/4403147417623-Custom-Profiles',
   },
   {
     id: 'x', name: 'X', edge: 400, limit: 1_999_999, formats: [...photoFormats, 'gif'],
-    notes: '400 × 400 px recomendados · Menos de 2 MB',
+    notes: '400 × 400 px · Menos de 2 MB',
     help: 'https://help.x.com/en/managing-your-account/common-issues-when-uploading-profile-photo',
   },
   {
@@ -38,7 +38,7 @@ export const presets = [
   },
   {
     id: 'youtube', name: 'YouTube', edge: 800, limit: 15_000_000, formats: [...photoFormats, 'gif', 'bmp'],
-    notes: '800 × 800 px recomendados · Hasta 15 MB',
+    notes: '800 × 800 px · Hasta 15 MB',
     help: 'https://support.google.com/youtube/answer/10456525',
   },
   {

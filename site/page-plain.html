@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{description}}">
-    <meta name="theme-color" content="#faf8f5">
+    <meta name="theme-color" content="#f6f6f4">
     <meta name="robots" content="noindex">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/mark.svg" type="image/svg+xml">
@@ -15,21 +15,25 @@
   </head>
   <body>
     <header class="app-bar">
-      <div class="ff-shell app-bar-inner">
-        <a class="brand" href="/"><img src="/mark.svg" width="26" height="26" alt="">FotoFormato</a>
+      <div class="ff-container app-bar-inner">
+        <a class="brand" href="{{root}}"><img src="/mark.svg" width="24" height="24" alt=""><span>FotoFormato</span></a>
+        <nav class="app-nav" aria-label="Herramientas">
+          {{navLinks}}
+        </nav>
+        <span class="app-trust">100% en tu dispositivo</span>
       </div>
     </header>
-    <main class="ff-shell">
-      <div class="ff-reading">
-        <div class="page-hero" style="text-align: left;">
+    <main class="ff-container">
+      <div class="ff-container-narrow">
+        <div class="page-head page-head-left">
           <h1>{{heading}}</h1>
         </div>
-        <div class="legal">
+        <div class="ff-card legal">
           {{content}}
         </div>
         <footer class="site-footer">
           <nav aria-label="Pie de página">
-            <a href="/">Inicio</a>
+            <a href="{{root}}">Inicio</a>
           </nav>
         </footer>
       </div>
