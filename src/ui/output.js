@@ -1,4 +1,5 @@
 import { formats } from '../engine/formats.js';
+import { buildPrintSheet } from '../engine/print-sheet.js';
 import { event } from '../telemetry.js';
 import { dimensions, formatSize, message } from './presentation.js';
 
@@ -16,9 +17,11 @@ export class OutputPanel {
     this.after = panel.querySelector('#result-after');
     this.savings = panel.querySelector('#export-savings');
     this.status = panel.querySelector('#export-status');
+    this.sheetButton = panel.querySelector('#print-sheet');
     this.link.addEventListener('click', () => {
       if (this.format) event('download_click', { format: this.format });
     });
+    this.sheetButton?.addEventListener('click', () => this.downloadSheet());
   }
 
   clear(hasSource) {
@@ -26,6 +29,8 @@ export class OutputPanel {
     this.link.removeAttribute('href');
     this.link.hidden = true;
     if (this.uploadSettings) this.uploadSettings.hidden = true;
+    if (this.sheetButton) this.sheetButton.hidden = true;
+    this.sheet = null;
     this.result.hidden = true;
     this.error.textContent = '';
     this.before.textContent = '';
@@ -46,6 +51,28 @@ export class OutputPanel {
     this.buttonLabel.textContent = 'Procesando…';
     this.error.textContent = '';
     this.panel.classList.add('busy');
+  }
+
+  async downloadSheet() {
+    const sheet = this.sheet;
+    if (!sheet) return;
+    this.sheetButton.disabled = true;
+    try {
+      const { blob, count } = await buildPrintSheet(sheet.blob, sheet.size);
+      if (this.sheet !== sheet) return;
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = sheet.name;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30_000);
+      event('print_sheet', { preset: sheet.preset, count });
+    } catch (error) {
+      this.error.textContent = error.message;
+    } finally {
+      this.sheetButton.disabled = false;
+    }
   }
 
   fail(error) {
@@ -74,6 +101,11 @@ export class OutputPanel {
     this.panel.classList.add('ready');
     this.link.hidden = false;
     if (this.uploadSettings) this.uploadSettings.hidden = false;
+    if (this.sheetButton && preset.print) {
+      this.sheet = { blob, size: preset.print, name: `${base}${suffix}-lamina-10x15.jpg`, preset: preset.id };
+      this.sheetButton.hidden = false;
+      this.sheetButton.disabled = false;
+    }
     this.button.hidden = true;
     if (moveFocus && document.activeElement === document.body) this.link.focus();
   }

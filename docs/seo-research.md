@@ -17,7 +17,7 @@ Registro vivo de investigación de posicionamiento para **FotoFormato** (`https:
 
 | URL | `<title>` | Guía (palabras) |
 | --- | --- | ---: |
-| `/` | Comprimir y convertir imágenes online gratis \| FotoFormato | 303 |
+| `/` | Comprimir y convertir imágenes online gratis \| FotoFormato | 337 |
 | `/heic-a-jpg/` | Convertir HEIC a JPG online gratis (sin subir fotos) | 256 |
 | `/comprimir-imagen/` | Comprimir imagen online gratis al peso exacto (KB / MB) | 272 |
 | `/comprimir-imagen-50-kb/` (nueva) | Comprimir imagen a 50 KB online gratis (JPG, PNG, HEIC) | 262 |
@@ -28,6 +28,9 @@ Registro vivo de investigación de posicionamiento para **FotoFormato** (`https:
 | `/comprimir-imagen-2-mb/` (nueva) | Comprimir imagen a 2 MB online gratis (JPG, PNG, HEIC) | 178 |
 | `/foto-perfil/github/` | Foto de perfil GitHub: recortar 500×500 online gratis | 180 |
 | `/foto-perfil/linkedin/` | Foto de perfil LinkedIn: recortar 400×400 online gratis | 200 |
+| `/foto-visa-estados-unidos/` (nueva, D-2026-12-06-09) | Foto para visa de Estados Unidos online gratis (DS-160) | 311 |
+| `/foto-carnet/` (nueva, D-2026-12-06-09) | Foto carnet online gratis: 26×32 mm para DNI e imprimir | 296 |
+| `/foto-3x4/` (nueva, D-2026-12-06-09) | Foto 3x4 online gratis: recorta e imprime en 10×15 | 265 |
 
 Además: `/privacidad/` (`noindex`) y `/compress-image/` (301 a `/comprimir-imagen/?size=200`).
 
@@ -45,6 +48,14 @@ Medido el 2026-12-06 en Chromium con una foto de cámara de 3712 × 2474 px (9 M
 | 2 MB | 1,98 MB | 3712 × 2474 px |
 
 Si cambia el motor, repetir la medición y actualizar `site/content.js` (`benchmark`) y esta tabla.
+
+Fotos de documento (2026-12-06, Chromium; «ejemplo» = `public/sample-portrait.jpg`, «9 MP» = la foto anterior):
+
+| Página | Ejemplo | Foto de 9 MP | Lámina 10 × 15 |
+| --- | --- | --- | --- |
+| `/foto-visa-estados-unidos/` | 1024 × 1024 px · 205 KB | 1200 × 1200 px · 239 KB | 2 copias de 51 × 51 mm |
+| `/foto-carnet/` | 307 × 378 px · 34 KB | 307 × 378 px · 45 KB | 12 copias de 26 × 32 mm |
+| `/foto-3x4/` | 354 × 472 px · 47 KB | 354 × 472 px · 61 KB | 8 copias de 30 × 40 mm |
 
 ---
 
@@ -93,7 +104,7 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 
 | # | Id | Capacidad | Qué desbloquea en SEO | Qué desbloquea en ingresos |
 | :---: | --- | --- | --- | --- |
-| 1 | `document-photos` | Presets de documento: proporción no cuadrada, mm → px, peso y formato a la vez + lámina imprimible 10 × 15 | «foto para visa americana» (600 × 600 px, ≤ 240 KB JPG), «foto 26x32» / «foto para la tie» / «foto para nie», «foto 3x4 online gratis», «foto para cv / hoja de vida», «foto tamaño carnet» | Pago puntual por lámina o foto verificada (vía más rápida a ingresos directos) |
+| 1 ✅ | `document-photos` | Presets de documento: proporción no cuadrada, mm → px, peso y formato a la vez + lámina imprimible 10 × 15 | «foto para visa americana» (600 × 600 px, ≤ 240 KB JPG), «foto 26x32» / «foto para la tie» / «foto para nie», «foto 3x4 online gratis», «foto para cv / hoja de vida», «foto tamaño carnet» | Pago puntual por lámina o foto verificada (vía más rápida a ingresos directos). **Hecho (D-2026-12-06-09):** visa EE. UU., carnet 26 × 32 mm y 3 × 4 cm con lámina. Pendiente: TIE/NIE, pasaporte y CV si GSC lo justifica. |
 | 2 | `pdf-export` | Exportar a PDF de una página | «convertir foto a pdf», «heic a pdf», «foto a pdf» | Más usos por visita |
 | 3 | `resize-whatsapp` | Redimensionar en px/% + modo con relleno (fondo difuminado o color) | «cambiar tamaño foto», «redimensionar imagen», «cambiar tamaño foto para perfil de whatsapp» | Recurrencia |
 | 4 | `batch` | Varias fotos a la vez | «comprimir varias fotos» (sin evidencia en autocompletado todavía) | Base del plan Pro |
@@ -109,6 +120,12 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 ---
 
 ## 4. Registro de revisiones (Search Console + Umami + SERPs)
+
+### 2026-12-06 — Fotos de documento y lámina imprimible (D-2026-12-06-09)
+
+- **Qué se lanza:** `/foto-visa-estados-unidos/`, `/foto-carnet/` y `/foto-3x4/`, con presets de proporción no cuadrada, guía ovalada para la cara y el botón «Lámina 10 × 15 cm para imprimir» (evento `print_sheet`).
+- **Fuentes de los requisitos:** travel.state.gov (visa: 600–1200 px cuadrada, JPG ≤ 240 KB, cabeza 25–35 mm en 51 × 51 mm, sin gafas desde 2016-11-01), BOE RD 255/2025 (DNI: 32 × 26 mm, color, fondo blanco liso).
+- **Qué medir:** impresiones por página y consultas que las activan (¿«foto carnet» genérico o «26x32»?, ¿visa con «DS-160» o «americana»?), y `print_sheet` frente a `export_ok`.
 
 ### 2026-12-06 — Estrategia v2: contenido propio, motor más limpio, medición sin ruido y revisión automática
 

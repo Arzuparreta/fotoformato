@@ -275,6 +275,9 @@ test('publishes the Spanish tool pages with SEO metadata, structured data and va
     ['/comprimir-imagen-2-mb/', 'Comprimir a 2 MB', 'Comprimir imagen a 2 MB online gratis (JPG, PNG, HEIC)'],
     ['/foto-perfil/github/', 'Foto de perfil · GitHub', 'Foto de perfil GitHub: recortar 500×500 online gratis'],
     ['/foto-perfil/linkedin/', 'Foto de perfil · LinkedIn', 'Foto de perfil LinkedIn: recortar 400×400 online gratis'],
+    ['/foto-visa-estados-unidos/', 'Foto para visa de Estados Unidos', 'Foto para visa de Estados Unidos online gratis (DS-160)'],
+    ['/foto-carnet/', 'Foto carnet 26 × 32 mm', 'Foto carnet online gratis: 26×32 mm para DNI e imprimir'],
+    ['/foto-3x4/', 'Foto 3 × 4 cm', 'Foto 3x4 online gratis: recorta e imprime en 10×15'],
   ];
   const sitemap = await (await page.request.get('/sitemap.xml')).text();
   for (const [path, heading, title] of pages) {
@@ -519,4 +522,37 @@ test('?notrack disables analytics in this browser and ?track enables it again', 
   expect(await page.evaluate(() => localStorage.getItem('umami.disabled'))).toBeNull();
   const html = await (await page.request.get('/')).text();
   expect(html).toContain('data-domains="fotoformato.com"');
+});
+
+test('prepares document photos with exact size, weight and a printable 10x15 sheet', async ({ page }) => {
+  const cases = [
+    ['/foto-visa-estados-unidos/', 'Preparar foto para la visa', 'visa-us', { width: 1024, height: 1024 }, 240_000, { width: 1181, height: 1772 }],
+    ['/foto-carnet/', 'Preparar foto carnet', 'carnet-es', { width: 307, height: 378 }, null, { width: 1181, height: 1772 }],
+    ['/foto-3x4/', 'Preparar foto 3x4', 'foto-3x4', { width: 354, height: 472 }, null, { width: 1772, height: 1181 }],
+  ];
+  for (const [path, action, id, size, maxBytes, sheetSize] of cases) {
+    await page.goto(path);
+    await input(page).setInputFiles('public/sample-portrait.jpg');
+    await expect(page.locator('#face-guide')).toBeVisible();
+    await expect(page.locator('#circle-guide')).toBeHidden();
+    await prepare(page, action).click();
+
+    const photo = await downloadFile(page);
+    expect(photo.filename).toBe(`sample-portrait-${id}.jpg`);
+    if (maxBytes) expect(photo.bytes.length).toBeLessThanOrEqual(maxBytes);
+    expect(await pixels(page, photo, 'image/jpeg')).toMatchObject(size);
+
+    const sheetButton = page.getByRole('button', { name: 'Lámina 10 × 15 cm para imprimir' });
+    await expect(sheetButton).toBeVisible();
+    const [file] = await Promise.all([page.waitForEvent('download'), sheetButton.click()]);
+    expect(file.suggestedFilename()).toBe(`sample-portrait-${id}-lamina-10x15.jpg`);
+    const sheet = { bytes: await readFile(await file.path()) };
+    expect(await pixels(page, sheet, 'image/jpeg')).toMatchObject({ ...sheetSize, firstPixel: [255, 255, 255, 255] });
+  }
+
+  await page.goto('/');
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await prepare(page).click();
+  await expect(download(page)).toBeVisible();
+  await expect(page.locator('#print-sheet')).toBeHidden();
 });

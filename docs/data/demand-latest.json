@@ -1,32 +1,61 @@
 {
-  "capturedAt": "2026-12-06T15:05:11.857Z",
+  "capturedAt": "2026-12-06T15:23:11.286Z",
   "source": "Google Autocomplete (suggestqueries.google.com, client=firefox)",
   "note": "Autocomplete proves a query exists; it is not a search volume.",
   "summary": {
     "suggestions": 344,
-    "covered": 66,
-    "planned": 255,
+    "covered": 100,
+    "planned": 209,
     "gap": 0,
-    "offTopic": 23,
+    "offTopic": 35,
     "byTarget": {
-      "planned:document-photos": 97,
+      "planned:document-photos": 52,
       "planned:i18n-pt-BR": 50,
       "planned:i18n-en-US": 40,
       "covered:/comprimir-imagen/": 35,
       "planned:resize-whatsapp": 34,
-      "covered:/comprimir-imagen-1-mb/": 13,
+      "covered:/foto-carnet/": 21,
       "planned:size-pages": 13,
+      "covered:/comprimir-imagen-1-mb/": 12,
       "planned:pdf-export": 11,
+      "covered:/foto-3x4/": 10,
       "covered:/comprimir-imagen-100-kb/": 6,
       "covered:/comprimir-imagen-2-mb/": 5,
       "planned:format-pages": 5,
       "covered:/heic-a-jpg/": 4,
+      "covered:/comprimir-imagen-50-kb/": 3,
       "planned:profile-hub": 3,
-      "covered:/comprimir-imagen-50-kb/": 2,
+      "covered:/foto-visa-estados-unidos/": 2,
       "covered:/comprimir-imagen-500-kb/": 1
     }
   },
-  "changes": null,
+  "changes": {
+    "since": "2026-12-06T15:05:11.857Z",
+    "added": [
+      "es-ES|reducir tamaño foto a 50 kb",
+      "es-ES|foto dni como tiene que ser",
+      "es-CO|comprimir imagen a 1gb",
+      "es-CO|comprimir imagen a 5mb",
+      "pt-BR|converter heic jpg",
+      "pt-BR|converter heic para jpg grátis",
+      "pt-BR|converter heic",
+      "pt-BR|converter heic para jpg sem perder qualidade",
+      "pt-BR|converter heic em pdf grátis",
+      "pt-BR|converter heic para jpg online"
+    ],
+    "removed": [
+      "es-ES|reducir tamaño fotos en google fotos",
+      "es-ES|foto dni sevilla",
+      "es-CO|comprimir imagen a 10 mb gratis",
+      "es-CO|comprimir imagen a 1mb online gratis",
+      "pt-BR|converter heic para png sem perder qualidade",
+      "pt-BR|converter heic para png gratuito",
+      "pt-BR|converter heic para pdf ilovepdf",
+      "pt-BR|converter heic para jpg windows",
+      "pt-BR|converter heic para webp",
+      "pt-BR|converter heic para jpg ilovepdf"
+    ]
+  },
   "markets": [
     {
       "id": "es-ES",
@@ -217,16 +246,16 @@
               "target": "/comprimir-imagen/"
             },
             {
-              "query": "reducir tamaño fotos en google fotos",
+              "query": "reducir tamaño fotos automáticamente",
               "rank": 9,
               "status": "covered",
               "target": "/comprimir-imagen/"
             },
             {
-              "query": "reducir tamaño fotos automáticamente",
+              "query": "reducir tamaño foto a 50 kb",
               "rank": 10,
               "status": "covered",
-              "target": "/comprimir-imagen/"
+              "target": "/comprimir-imagen-50-kb/"
             }
           ]
         },
@@ -297,8 +326,8 @@
             {
               "query": "foto para dni",
               "rank": 1,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "foto para pasaporte",
@@ -327,8 +356,8 @@
             {
               "query": "foto para la tie",
               "rank": 6,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "foto para describir b1",
@@ -351,8 +380,8 @@
             {
               "query": "foto para nie",
               "rank": 10,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             }
           ]
         },
@@ -363,14 +392,14 @@
             {
               "query": "foto tamaño carnet",
               "rank": 1,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "foto tamaño carnet medidas",
               "rank": 2,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "foto tamaño cartera",
@@ -387,8 +416,8 @@
             {
               "query": "foto tamaño dni",
               "rank": 5,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "foto tamaño pasaporte",
@@ -411,8 +440,8 @@
             {
               "query": "foto tamaño carnet medidas en cm",
               "rank": 9,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "foto tamaños",
@@ -651,8 +680,8 @@
             {
               "query": "convertir foto a tamaño carnet",
               "rank": 5,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "convertir foto a pdf iphone",
@@ -669,8 +698,8 @@
             {
               "query": "convertir foto a tamaño carnet online gratis",
               "rank": 8,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "convertir foto a pdf gratis online",
@@ -699,56 +728,56 @@
             {
               "query": "foto carnet sevilla",
               "rank": 2,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto carnet dos hermanas",
               "rank": 3,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto carnet",
               "rank": 4,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "foto carnet malaga",
               "rank": 5,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto carnet tamaño",
               "rank": 6,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "foto carnet nervión sevilla",
               "rank": 7,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto carnet granada",
               "rank": 8,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto carnet huelva",
               "rank": 9,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto carnet sevilla este",
               "rank": 10,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "off-topic",
+              "target": null
             }
           ]
         },
@@ -759,32 +788,32 @@
             {
               "query": "foto 26x32",
               "rank": 1,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "foto 26x32 mm",
               "rank": 2,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "foto 26x32 que proporcion es",
               "rank": 3,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "foto tamaño 26x32",
               "rank": 4,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "foto carnet 26x32",
               "rank": 5,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             }
           ]
         },
@@ -861,8 +890,8 @@
             {
               "query": "foto dni",
               "rank": 1,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "foto dni cerca de mi",
@@ -871,52 +900,52 @@
               "target": null
             },
             {
-              "query": "foto dni tamaño",
+              "query": "foto dni con gafas o sin gafas",
               "rank": 3,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
+            },
+            {
+              "query": "foto dni tamaño",
+              "rank": 4,
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "foto dni requisitos",
-              "rank": 4,
+              "rank": 5,
               "status": "off-topic",
               "target": null
             },
             {
               "query": "foto dni malaga",
-              "rank": 5,
-              "status": "planned",
-              "target": "document-photos"
+              "rank": 6,
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto dni granada",
-              "rank": 6,
-              "status": "planned",
-              "target": "document-photos"
+              "rank": 7,
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto dni huelva",
-              "rank": 7,
-              "status": "planned",
-              "target": "document-photos"
+              "rank": 8,
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto dni tablada",
-              "rank": 8,
-              "status": "planned",
-              "target": "document-photos"
-            },
-            {
-              "query": "foto dni sevilla",
               "rank": 9,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "off-topic",
+              "target": null
             },
             {
-              "query": "foto dni con gafas o sin gafas",
+              "query": "foto dni como tiene que ser",
               "rank": 10,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             }
           ]
         }
@@ -1215,8 +1244,8 @@
             {
               "query": "foto infantil farmacia guadalajara",
               "rank": 4,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "off-topic",
+              "target": null
             },
             {
               "query": "foto infantil tamaño en pulgadas",
@@ -1281,8 +1310,8 @@
             {
               "query": "foto para visa americana",
               "rank": 3,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-visa-estados-unidos/"
             },
             {
               "query": "foto para pasaporte",
@@ -1311,8 +1340,8 @@
             {
               "query": "foto para carnet",
               "rank": 8,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
               "query": "foto para perfil de tiktok",
@@ -1335,62 +1364,62 @@
             {
               "query": "foto 3x4",
               "rank": 1,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-3x4/"
             },
             {
               "query": "foto 3x4 fondo blanco",
               "rank": 2,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-3x4/"
             },
             {
               "query": "foto 3x4 fondo azul",
               "rank": 3,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-3x4/"
             },
             {
               "query": "foto 3x4 online gratis",
               "rank": 4,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-3x4/"
             },
             {
               "query": "foto 3x4 fondo blanco online gratis",
               "rank": 5,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-3x4/"
             },
             {
               "query": "foto 3x4 tipo documento",
               "rank": 6,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-3x4/"
             },
             {
               "query": "foto 3x4 gratis",
               "rank": 7,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-3x4/"
             },
             {
               "query": "foto 3x4 online",
               "rank": 8,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-3x4/"
             },
             {
               "query": "foto 3x4 medidas",
               "rank": 9,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-3x4/"
             },
             {
               "query": "foto 3x4 tipo carnet",
               "rank": 10,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-3x4/"
             }
           ]
         },
@@ -1411,10 +1440,10 @@
               "target": "/comprimir-imagen-1-mb/"
             },
             {
-              "query": "comprimir imagen a 10 mb gratis",
+              "query": "comprimir imagen a 1mb gratis",
               "rank": 3,
-              "status": "planned",
-              "target": "size-page /comprimir-imagen-10-mb/"
+              "status": "covered",
+              "target": "/comprimir-imagen-1-mb/"
             },
             {
               "query": "comprimir imagen a pdf",
@@ -1423,28 +1452,28 @@
               "target": "pdf-export"
             },
             {
-              "query": "comprimir imagen a 1mb gratis",
-              "rank": 5,
-              "status": "covered",
-              "target": "/comprimir-imagen-1-mb/"
-            },
-            {
               "query": "comprimir imagen a 100 mb gratis",
-              "rank": 6,
+              "rank": 5,
               "status": "planned",
               "target": "size-page /comprimir-imagen-100-mb/"
             },
             {
               "query": "comprimir imagen a 2mb",
-              "rank": 7,
+              "rank": 6,
               "status": "covered",
               "target": "/comprimir-imagen-2-mb/"
             },
             {
-              "query": "comprimir imagen a 1mb online gratis",
+              "query": "comprimir imagen a 100 kb",
+              "rank": 7,
+              "status": "covered",
+              "target": "/comprimir-imagen-100-kb/"
+            },
+            {
+              "query": "comprimir imagen a 1gb",
               "rank": 8,
               "status": "covered",
-              "target": "/comprimir-imagen-1-mb/"
+              "target": "/comprimir-imagen/"
             },
             {
               "query": "comprimir imagen a 50 kb",
@@ -1453,10 +1482,10 @@
               "target": "/comprimir-imagen-50-kb/"
             },
             {
-              "query": "comprimir imagen a 100 kb",
+              "query": "comprimir imagen a 5mb",
               "rank": 10,
-              "status": "covered",
-              "target": "/comprimir-imagen-100-kb/"
+              "status": "planned",
+              "target": "size-page /comprimir-imagen-5-mb/"
             }
           ]
         },
@@ -1467,8 +1496,8 @@
             {
               "query": "foto para visa americana",
               "rank": 1,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-visa-estados-unidos/"
             },
             {
               "query": "foto para visa",
@@ -1503,8 +1532,8 @@
             {
               "query": "foto para visa usa",
               "rank": 7,
-              "status": "planned",
-              "target": "document-photos"
+              "status": "covered",
+              "target": "/foto-visa-estados-unidos/"
             },
             {
               "query": "foto para visa china",
@@ -2023,43 +2052,43 @@
               "target": "i18n-pt-BR"
             },
             {
-              "query": "converter heic para mp4",
+              "query": "converter heic jpg",
               "rank": 4,
               "status": "planned",
               "target": "i18n-pt-BR"
             },
             {
-              "query": "converter heic para png sem perder qualidade",
+              "query": "converter heic para jpg grátis",
               "rank": 5,
               "status": "planned",
               "target": "i18n-pt-BR"
             },
             {
-              "query": "converter heic para png gratuito",
+              "query": "converter heic",
               "rank": 6,
               "status": "planned",
               "target": "i18n-pt-BR"
             },
             {
-              "query": "converter heic para pdf ilovepdf",
+              "query": "converter heic para jpg sem perder qualidade",
               "rank": 7,
               "status": "planned",
               "target": "i18n-pt-BR"
             },
             {
-              "query": "converter heic para jpg windows",
+              "query": "converter heic para mp4",
               "rank": 8,
               "status": "planned",
               "target": "i18n-pt-BR"
             },
             {
-              "query": "converter heic para webp",
+              "query": "converter heic em pdf grátis",
               "rank": 9,
               "status": "planned",
               "target": "i18n-pt-BR"
             },
             {
-              "query": "converter heic para jpg ilovepdf",
+              "query": "converter heic para jpg online",
               "rank": 10,
               "status": "planned",
               "target": "i18n-pt-BR"

@@ -39,6 +39,7 @@ Todos los eventos llevan `page` (la ruta actual, p. ej. `/heic-a-jpg/`). Umami a
 | `export_ok` | `format`, `preset`, `size`, `limit`, `ms` | La exportación termina y muestra la descarga |
 | `export_fail` | `reason` | La exportación falla |
 | `download_click` | `format` | Se pulsa «Descargar foto» |
+| `print_sheet` | `preset`, `count` | Se descarga la lámina 10 × 15 cm de una foto de documento (`count` = copias en la lámina). Señal de interés para el futuro pago puntual por lámina. |
 | `preset_selected` | `preset` | Se elige un destino de perfil (GitHub, LinkedIn…) |
 | `lcp` / `inp` / `cls` | `value` | Core Web Vitals (rendimiento) |
 
