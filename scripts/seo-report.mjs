@@ -8,6 +8,8 @@
  *   - docs/data/gsc-latest.json         (from `npm run gsc:snapshot -- --write`, Search Console API)
  *   - docs/data/gsc/*.csv               (manual Search Console exports, fallback when there is no gsc-latest.json)
  *   - docs/data/lighthouse-latest.json  (from `npm run perf:audit -- --write`, Lighthouse lab data)
+ *   - docs/data/bing-latest.json        (from `npm run bing:snapshot -- --write`, Bing Webmaster Tools)
+ *   - docs/data/bing-keywords-latest.json (from `npm run bing:keywords -- … --write`, real Bing volumes)
  *   - docs/data/demand-latest.json      (from `npm run demand:snapshot -- --write`)
  *   - docs/decisions.md                 (decision log: lists decisions whose evaluation date has arrived)
  *
@@ -21,6 +23,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sitePageDefinitions } from '../site/pages.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = join(ROOT, 'docs', 'data');
@@ -152,7 +155,7 @@ function loadDueDecisions(today) {
   }).filter((d) => d.evaluate && d.evaluate <= today && /pendiente|aplazada/.test(d.status));
 }
 
-function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lighthouse) {
+function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lighthouse, bing, bingKeywords) {
   const now = new Date().toISOString().slice(0, 10);
   const seoActions = [];
   const uxActions = [];
@@ -277,6 +280,21 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lig
     }
   }
 
+  // 4b. Bing Webmaster Tools
+  const liveIndexable = sitePageDefinitions.filter((page) => !page.noindex).length;
+  if (!bing) {
+    infraActions.push('Ejecutar `npm run bing:snapshot -- --write` (clave de API de Bing en `~/.config/fotoformato/bing-api-key`).');
+  } else {
+    for (const sm of bing.sitemaps ?? []) {
+      if (sm.urlCount !== liveIndexable && sm.status !== 'Pending') {
+        seoActions.push(`**Bing tiene un sitemap desfasado:** \`${sm.path}\` con ${sm.urlCount} URLs (leído ${sm.lastCrawled ?? '—'}) y \`site/pages.js\` tiene ${liveIndexable} indexables. Ejecutar \`npm run bing:sitemap -- --if-stale\`.`);
+      }
+    }
+    if ((bing.crawl?.crawlErrors ?? 0) > 0) {
+      seoActions.push(`**Errores de rastreo en Bing:** ${bing.crawl.crawlErrors} en el periodo (último día: ${bing.crawl.latest?.code4xx ?? 0} 4xx, ${bing.crawl.latest?.code5xx ?? 0} 5xx). Revisar en Bing Webmaster Tools → *Site Scan*.`);
+    }
+  }
+
   // 5. Lighthouse lab data (mobile)
   if (!lighthouse) {
     infraActions.push('Ejecutar `npm run perf:audit -- --write` para capturar Lighthouse (móvil) de las rutas indexables.');
@@ -316,6 +334,7 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lig
     `| Benchmark competidores | ${competitors ? `Activo (${competitors.capturedAt.slice(0, 10)})` : 'Sin captura'} | ${competitors ? `${competitors.competitors.filter((c) => !c.error).length}/${competitors.count} competidores verificados en vivo` : 'Ejecutar `npm run seo:audit -- --competitors --write`'} |`,
     `| Demanda (autocompletado Google) | ${demand ? `Activo (${demand.capturedAt.slice(0, 10)})` : 'Sin captura'} | ${demandSummary ? `${demandSummary.suggestions} sugerencias: ${demandSummary.covered} cubiertas, ${demandSummary.planned} planificadas, ${demandSummary.gap} sin decisión` : 'Ejecutar `npm run demand:snapshot -- --write`'} |`,
     `| Lighthouse (laboratorio, móvil) | ${lighthouse ? `Activo (${lighthouse.capturedAt.slice(0, 10)})` : 'Sin captura'} | ${lighthouse ? `${lighthouse.summary.routes} rutas · mediana rendimiento ${lighthouse.summary.median.performance}, SEO ${lighthouse.summary.median.seo}, LCP ${lighthouse.summary.median.lcp} ms, CLS ${lighthouse.summary.median.cls}` : 'Ejecutar `npm run perf:audit -- --write`'} |`,
+    `| Bing Webmaster Tools | ${bing ? `Activo (${bing.capturedAt.slice(0, 10)})` : 'Sin captura'} | ${bing ? `${bing.totals.impressions} impresiones, ${bing.totals.clicks} clics · sitemap: ${(bing.sitemaps ?? []).map((s) => `${s.urlCount} URLs (${s.status})`).join(', ') || '—'}${bingKeywords ? ` · ${bingKeywords.keywords.length} volúmenes de Bing en \`bing-keywords-latest.json\`` : ''}` : 'Ejecutar `npm run bing:snapshot -- --write`'} |`,
     `| Google Search Console | ${gsc.capturedAt ? `Activo (${gsc.capturedAt.slice(0, 10)})` : gsc.files.length ? `Activo (${gsc.files.length} CSV)` : 'Pendiente de datos'} | ${gsc.files.length ? `${gsc.totals ? `${gsc.totals.impressions} impresiones, ${gsc.totals.clicks} clics · ` : ''}${gsc.queries.length} consultas, ${gsc.pages.length} páginas${gsc.indexing ? ` · ${gsc.indexing.indexed}/${gsc.indexing.inspected} URLs indexadas` : ''}` : 'Ejecutar `npm run gsc:snapshot -- --write` (ver `docs/review-protocol.md`)'} |`,
     '',
     '## 2. Decisiones con evaluación vencida (`docs/decisions.md`)',
@@ -402,6 +421,19 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lig
     );
   }
 
+  if (bingKeywords?.keywords?.length) {
+    lines.push(
+      `## 10b. Volúmenes reales en Bing (\`bing-keywords-latest.json\`, ${bingKeywords.updatedAt.slice(0, 10)})`,
+      '',
+      '> Impresiones semanales de la consulta exacta en Bing (`GetKeywordStats`). Es volumen real **solo de Bing**: sirve para comparar intenciones y mercados entre sí, no para deducir el volumen de Google. 0 significa por debajo del umbral de Bing, no demanda nula.',
+      '',
+      '| Consulta | Mercado | Media semanal (4 sem.) | Última semana |',
+      '| --- | --- | ---: | ---: |',
+      ...bingKeywords.keywords.map((k) => `| «${k.query}» | ${k.country}/${k.language} | ${k.avgWeeklyLast4} | ${k.lastWeekImpressions} |`),
+      '',
+    );
+  }
+
   if (lighthouse?.results?.length) {
     lines.push(
       `## 10. Lighthouse móvil (${lighthouse.capturedAt.slice(0, 10)}, ${lighthouse.target})`,
@@ -440,8 +472,10 @@ function main() {
   const demand = readJsonIfExists(join(DATA_DIR, 'demand-latest.json'));
   const dueDecisions = loadDueDecisions(new Date().toISOString().slice(0, 10));
   const lighthouse = readJsonIfExists(join(DATA_DIR, 'lighthouse-latest.json'));
+  const bing = readJsonIfExists(join(DATA_DIR, 'bing-latest.json'));
+  const bingKeywords = readJsonIfExists(join(DATA_DIR, 'bing-keywords-latest.json'));
 
-  const md = buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lighthouse);
+  const md = buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lighthouse, bing, bingKeywords);
   const outPath = join(DATA_DIR, 'action-board.md');
   writeFileSync(outPath, md, 'utf8');
   console.log(`Generated ${outPath}`);

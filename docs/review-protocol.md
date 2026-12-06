@@ -53,14 +53,15 @@ Para cada decisión listada en la sección 2 del tablero (`Evaluar` ≤ hoy y es
 
 Revisar, en este orden, y convertir cada hallazgo en una decisión nueva en `docs/decisions.md` o en una línea del backlog de `docs/seo-research.md` §3:
 
-1. **Indexación:** URLs no indexadas o que pierden la indexación (`indexing.notIndexed`), canónicas elegidas por Google distintas de la nuestra (`indexing.canonicalMismatches`), errores del sitemap o sitemap sin releer (`sitemaps`). Ejecutar siempre `npm run gsc:sitemap -- --if-stale`: reenvía el sitemap solo si la copia de Google no coincide con el sitemap en vivo o lleva más de 7 días sin leerse. Las URLs que sigan sin indexar en dos revisiones seguidas se listan en la descripción de la PR para que el fundador pida su indexación a mano (no hay API para eso).
+1. **Indexación:** URLs no indexadas o que pierden la indexación (`indexing.notIndexed`), canónicas elegidas por Google distintas de la nuestra (`indexing.canonicalMismatches`), errores del sitemap o sitemap sin releer (`sitemaps`). Ejecutar siempre `npm run gsc:sitemap -- --if-stale` y `npm run bing:sitemap -- --if-stale`: reenvía el sitemap solo si la copia de Google no coincide con el sitemap en vivo o lleva más de 7 días sin leerse. Las URLs que sigan sin indexar en dos revisiones seguidas se listan en la descripción de la PR para que el fundador pida su indexación a mano (no hay API para eso).
 2. **Rendimiento de laboratorio:** rutas con Lighthouse móvil por debajo de los umbrales (`docs/data/lighthouse-latest.json`, tablero §10) o con auditorías SEO fallidas.
 3. **Canibalización:** consultas con dos URLs nuestras con ≥ 10 impresiones (el tablero las lista).
 4. **CTR bajo:** páginas con ≥ 100 impresiones, posición ≤ 15 y CTR < 2,5 % → proponer nuevo `<title>`/`meta description` comparando con `docs/data/competitors-latest.json`.
 5. **Consultas en posiciones 5–20 con ≥ 100 impresiones:** decidir si merecen sección en la guía de su página o página propia.
 6. **Demanda:** búsquedas `gap` y cambios del autocompletado (`docs/data/demand-latest.json` → `changes`). Clasificarlas en `scripts/demand-snapshot.mjs` (regla `RULES`) para que la siguiente captura ya las trate como cubiertas, planificadas o fuera de alcance.
 7. **Embudo (solo con ≥ 30 visitas desde buscadores por página):** `download_click / pageview` < 25 % o `file_fail`/`export_fail` > 5 % → tarea de UX o motor, no de SEO.
-8. **Rastreo:** Bingbot y bots de IA en nginx tras los despliegues (IndexNow, D-2026-12-06-06); 404 legítimos.
+8. **Rastreo:** Bingbot y bots de IA en nginx tras los despliegues (IndexNow, D-2026-12-06-06); rastreo, URLs en índice y errores de Bing (`docs/data/bing-latest.json` → `crawl`); 404 legítimos.
+   - **Volúmenes:** antes de proponer páginas o idiomas nuevos, consultar sus búsquedas con `npm run bing:keywords -- … --write` en cada mercado y citar `bing-keywords-latest.json`. Es volumen de Bing: compara intenciones y mercados, no sustituye a Keyword Planner o DataForSEO para Google.
 9. **Idiomas (D-2026-12-06-13):** impresiones de las páginas `/pt/` con el país `BRA` en GSC (`countries` da el total por país; el cruce página × país se consulta con el MCP); consultas en portugués que caen en páginas españolas o al revés (`hreflang` mal resuelto).
 10. **Competencia:** cambios de títulos, idiomas o monetización en `competitors-latest.json` que afecten a la estrategia.
 

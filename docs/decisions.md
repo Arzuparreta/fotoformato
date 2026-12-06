@@ -199,3 +199,21 @@ Cada decisión importante queda aquí con **la evidencia que la justificó, la h
 - **Hipótesis:** con Search Console e indexación por URL capturadas en cada `seo:sync`, la revisión quincenal detecta páginas sin indexar o lentas en el mismo día, sin depender de que el agente recuerde los pasos del MCP.
 - **Métrica de éxito:** en la revisión del 2027-01-03, `gsc-latest.json` y `lighthouse-latest.json` se han refrescado solos en cada `seo:sync` y las 25 URLs indexables aparecen como indexadas (o el tablero indica cuáles no y por qué).
 - **Resultado:** —
+
+### D-2026-12-06-15 · API de Bing Webmaster Tools: datos del sitio, sitemap y volúmenes reales de Bing
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-01-03
+- **Decisión:** con la clave de API que creó el fundador (guardada en `~/.config/fotoformato/bing-api-key`, permisos 600), `scripts/bing-webmaster.mjs` llama directamente a la API JSON de Bing Webmaster Tools, sin instalar free-seo-mcp (D-2026-12-06-14):
+  - `npm run bing:snapshot -- --write` → `docs/data/bing-latest.json` (impresiones y clics por día, consultas, páginas, rastreo, sitemaps, cuota). Entra en `seo:sync`.
+  - `npm run bing:sitemap -- --if-stale` → reenvía el sitemap si la copia de Bing tiene otro número de URLs que el sitemap en vivo o lleva más de 7 días sin leerse. Lo ejecuta la revisión quincenal junto a `gsc:sitemap`.
+  - `npm run bing:keywords -- "consulta" … --country xx --language xx-XX --write` → `docs/data/bing-keywords-latest.json`: impresiones semanales reales de la consulta exacta en Bing (`GetKeywordStats`, ~25 semanas). **Es la primera fuente de volumen verificable del proyecto**, pero solo de Bing: sirve para ordenar intenciones y mercados entre sí, no para deducir el volumen de Google. Un 0 significa por debajo del umbral de Bing, no demanda nula.
+- **Evidencia (2026-12-06):** la API confirma el sitio verificado. La copia del sitemap en Bing tenía 9 URLs (leída el 2026-12-05); tras `bing:sitemap` pasó a 25 URLs el mismo día. Volúmenes de Bing, media semanal de las últimas 4 semanas:
+  - **es-ES:** «heic a jpg» 119, «comprimir imagen» 93, «convertir foto a pdf» 91, «foto a pdf» 88, «redimensionar imagen» 34, «foto carnet» 34, «reducir tamaño foto» 19, «heic a pdf» 19. Por debajo del umbral (0): tamaños en KB y MB, «foto 26x32», «foto visa americana», «foto perfil whatsapp», «foto perfil linkedin», «cambiar tamaño foto», «foto carnet online».
+  - **es-MX:** «foto a pdf» 25, «heic a jpg» 19, «comprimir imagen» 18, «foto tamaño infantil» 8.
+  - **pt-BR:** «comprimir imagem» 431, «foto para pdf» 340, «foto 3x4» 317, «converter heic para jpg» 199, «reduzir tamanho de foto» 29, «foto 3x4 online» 23; «comprimir imagem para 70kb» y «foto perfil whatsapp» por debajo del umbral.
+  - **en-US:** «heic to jpg» 3779, «resize image» 949, «passport photo» 542, «compress image» 210, «photo to pdf» 104.
+- **Hipótesis:** con volúmenes reales de Bing por mercado, las decisiones de abrir páginas o idiomas pueden citar una cifra medida en lugar de solo el autocompletado.
+- **Métrica de éxito:** en la revisión del 2027-01-03, `bing-latest.json` se ha refrescado en cada `seo:sync`, el sitemap de Bing coincide con el número de URLs indexables, y toda propuesta de página o idioma nueva cita `bing-keywords-latest.json`.
+- **Resultado:** —
+

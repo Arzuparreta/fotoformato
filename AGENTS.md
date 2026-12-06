@@ -22,6 +22,8 @@ Antes de proponer o ejecutar cambios importantes, consulta el tablero vivo y los
 | `docs/data/demand-latest.json` | Autocompletado de Google en 6 mercados, clasificado en cubierto / planificado / sin decisión / fuera de alcance, con cambios desde la captura anterior. | Refrescar con `npm run demand:snapshot -- --write`. Prueba de existencia, no volumen. |
 | `docs/data/gsc-latest.json` | Search Console: totales, consultas, páginas, consulta × página, países, sitemaps e indexación por URL. | Refrescar con `npm run gsc:snapshot -- --write` (token OAuth del MCP `google-search-console`). |
 | `docs/data/lighthouse-latest.json` | Lighthouse móvil (laboratorio) de cada ruta indexable: puntuaciones, LCP, TBT, CLS y auditorías fallidas. | Refrescar con `npm run perf:audit -- --write`. |
+| `docs/data/bing-latest.json` | Bing Webmaster Tools: impresiones, clics, consultas, páginas, rastreo y sitemaps. | Refrescar con `npm run bing:snapshot -- --write` (lo hace `seo:sync`). |
+| `docs/data/bing-keywords-latest.json` | **Volúmenes reales de Bing** (impresiones semanales por consulta exacta y mercado). Solo Bing, no Google. | Añadir consultas con `npm run bing:keywords -- "consulta" … --country es --language es-ES --write`. |
 | `docs/data/telemetry-latest.json` | Instantánea agregada (sin IPs ni PII) del embudo en Umami, Web Vitals, países y rastreadores (`Googlebot`, `Bingbot`, 404s) en nginx. | Refrescar con `npm run telemetry:snapshot -- --write`. |
 | `docs/data/competitors-latest.json` | Benchmark en vivo (títulos, idiomas, palabras, schema, monetización) de 16 competidores líderes. | Refrescar con `npm run seo:audit -- --competitors --write`. |
 | `docs/seo-strategy.md` | Estrategia viva de producto, SEO, monetización y reglas de decisión UX ↔ SEO. | Cuando cambie la dirección del producto, el enfoque de monetización o las reglas UX ↔ SEO. |
@@ -35,7 +37,7 @@ Antes de proponer o ejecutar cambios importantes, consulta el tablero vivo y los
 Cualquier agente puede consultar los datos en vivo sin abrir paneles manuales:
 
 ```sh
-# Refrescar todo: Umami + nginx bots + autocompletado + competidores + Search Console + Lighthouse + regenerar docs/data/action-board.md
+# Refrescar todo: Umami + nginx bots + autocompletado + competidores + Search Console + Bing + Lighthouse + regenerar docs/data/action-board.md
 npm run seo:sync
 
 # Solo Search Console (API con el token del MCP google-search-console)
@@ -43,6 +45,10 @@ npm run gsc:snapshot -- --write
 
 # Reenviar sitemap.xml a Search Console si la copia de Google está desfasada (token de escritura aparte)
 npm run gsc:sitemap -- --if-stale
+
+# Bing Webmaster Tools: reenviar el sitemap si está desfasado y consultar volúmenes reales de Bing
+npm run bing:sitemap -- --if-stale
+npm run bing:keywords -- "foto 3x4" "foto para pdf" --country br --language pt-BR --write
 
 # Solo Lighthouse móvil sobre producción (o --local contra vite preview de dist/)
 npm run perf:audit -- --write
@@ -66,7 +72,7 @@ npm run seo:report
 - **Google Search Console:** `npm run gsc:snapshot -- --write` escribe `docs/data/gsc-latest.json` usando el token OAuth del MCP `google-search-console` (propiedad `sc-domain:fotoformato.com`). Para consultas puntuales (p. ej. página × país), usar el MCP directamente. Sin token: CSVs en `docs/data/gsc/`. El MCP es de solo lectura a propósito; la única escritura automatizada es `npm run gsc:sitemap` con su propio token (`docs/data/README.md`). Pedir la indexación de URLs concretas no tiene API: se lista para el fundador.
 - **Visitar producción sin ensuciar la analítica:** abrir primero `https://fotoformato.com/?notrack` en ese navegador (también con `preview_*` o Playwright). Las visitas a previews y `localhost` ya no cuentan (`data-domains`).
 - **La métrica de SEO en Umami son las visitas desde buscadores** (`totals.organic_pageviews`, `organicByPage`), no el total de pageviews.
-- **Volúmenes de búsqueda / competencia profunda:** si está configurado **DataForSEO MCP** (o **Ahrefs MCP**), usarlo para validar volúmenes reales antes de abrir nuevas verticales o idiomas.
+- **Volúmenes de búsqueda:** `npm run bing:keywords` da impresiones semanales reales en Bing por consulta exacta y mercado (clave en `~/.config/fotoformato/bing-api-key`). Son volúmenes de Bing, no de Google: sirven para comparar intenciones y mercados entre sí. Para volúmenes de Google, **DataForSEO MCP** (o **Ahrefs MCP**) si está configurado, o Keyword Planner.
 
 ## 4. Cómo se orquestan UX y SEO (sin fricción)
 
@@ -109,7 +115,7 @@ La codebase se desarrolla principalmente con agentes y **las Pull Requests son e
 - **CI y despliegue (GitHub Actions):** las PRs son el árbol de trabajo y **nunca despliegan**. `.github/workflows/ci.yml` ejecuta `build + seo:audit + Playwright (Chromium)` en cada PR (un push nuevo a la misma PR cancela la ejecución anterior). `.github/workflows/deploy.yml` solo se dispara con push a `main` (mergear una PR o push directo) o a mano (`workflow_dispatch`, solo despliega si se lanza sobre `main`): reutiliza el mismo job de `ci.yml`, despliega de forma atómica con el usuario dedicado `fotoformato` (`VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS`) y ejecuta `scripts/verify-deploy.mjs` contra `https://fotoformato.com` (comprobando `release.json` exacto del commit, todas las rutas/SEO, bundles JS/CSS, tipos MIME, redirecciones, 404 y proxy de Umami). Si la verificación en vivo falla, hace rollback automático al release anterior y falla el check.
 - **nginx (`/etc/nginx/sites-available/fotoformato`):** el `mime.types` de nginx 1.24 de Ubuntu no conoce `.webmanifest`; el bloque `location = /manifest.webmanifest` fija `application/manifest+json` (lo comprueba `verify-deploy.mjs`).
 - **Google Search Console:** Registrado y activo (`sc-domain:fotoformato.com`). Estado real en `docs/data/gsc-latest.json`: a 2026-12-06, 9/25 URLs indexadas; indexación pedida a mano para las 16 restantes y sitemap reenviado con `npm run gsc:sitemap`.
-- **IndexNow:** clave pública en `public/<clave>.txt`; `deploy.yml` ejecuta `scripts/indexnow.mjs` tras verificar producción (no bloqueante). Bing Webmaster Tools dado de alta (2026-12-06, importado desde Search Console). El despliegue del 2026-12-06 21:04 UTC envió las 25 URLs por IndexNow (HTTP 200). Bing no necesita reenviar el sitemap: IndexNow le avisa de cada URL en cada despliegue.
+- **IndexNow:** clave pública en `public/<clave>.txt`; `deploy.yml` ejecuta `scripts/indexnow.mjs` tras verificar producción (no bloqueante). Bing Webmaster Tools dado de alta (2026-12-06, importado desde Search Console). El despliegue del 2026-12-06 21:04 UTC envió las 25 URLs por IndexNow (HTTP 200). IndexNow avisa a Bing de cada URL en cada despliegue; `npm run bing:sitemap -- --if-stale` mantiene además su copia del sitemap (reenviado el 2026-12-06: Bing pasó de 9 a 25 URLs). Clave de API en `~/.config/fotoformato/bing-api-key`.
 - **Revisión automática:** tarea programada cada 14 días que ejecuta `docs/review-protocol.md` y abre una PR `data: revisión AAAA-MM-DD`.
 - **Analítica:** Umami self-hosted first-party (`fotoformato.com/m/script.js`, `data-domains="fotoformato.com"`, exclusión con `?notrack`), sin cookies + logs de nginx (`/var/log/nginx/fotoformato/access.log`) + GoAccess.
 
@@ -128,7 +134,7 @@ La codebase se desarrolla principalmente con agentes y **las Pull Requests son e
 - `src/styles/` y `src/style.css`: Sistema de diseño «Revelado» (`tokens.css`, `primitives.css`, `workspace.css`).
 - `src/ui/` y `src/main.js`: Interfaz del editor y flujo de descarga.
 - `src/telemetry.js`: Eventos de Umami y Web Vitals.
-- `scripts/seo-audit.mjs`, `scripts/telemetry-snapshot.mjs`, `scripts/demand-snapshot.mjs`, `scripts/gsc-snapshot.mjs`, `scripts/gsc-sitemap.mjs`, `scripts/gsc-authorize.mjs`, `scripts/lighthouse-audit.mjs`, `scripts/seo-report.mjs`: auditoría SEO (incluidas guías, FAQs y duplicados), telemetría en vivo, demanda del autocompletado, Search Console (lectura y reenvío del sitemap), Lighthouse móvil y tablero UX ↔ SEO.
+- `scripts/seo-audit.mjs`, `scripts/telemetry-snapshot.mjs`, `scripts/demand-snapshot.mjs`, `scripts/gsc-snapshot.mjs`, `scripts/gsc-sitemap.mjs`, `scripts/gsc-authorize.mjs`, `scripts/bing-webmaster.mjs`, `scripts/lighthouse-audit.mjs`, `scripts/seo-report.mjs`: auditoría SEO (incluidas guías, FAQs y duplicados), telemetría en vivo, demanda del autocompletado, Search Console (lectura y reenvío del sitemap), Bing Webmaster Tools (datos, sitemap y volúmenes), Lighthouse móvil y tablero UX ↔ SEO.
 - `scripts/indexnow.mjs`: aviso de URLs a Bing/IndexNow tras cada despliegue.
 - `.github/workflows/ci.yml`: checks de cada PR (reutilizable). `scripts/verify-deploy.mjs` y `.github/workflows/deploy.yml`: despliegue a la VPS solo en push a `main`, con verificación estricta en vivo y rollback automático.
 - `scripts/cleanup-worktrees.mjs`: Limpieza segura de worktrees locales ya mergeados.
@@ -149,8 +155,11 @@ npm run demand:snapshot         # Autocompletado de Google por mercado (-- --wri
 npm run gsc:snapshot            # Search Console: rendimiento, países, indexación por URL (-- --write)
 npm run gsc:sitemap             # Reenvía sitemap.xml a Search Console (-- --if-stale / --dry-run)
 npm run gsc:authorize           # Consentimiento OAuth de Google: -- --write (token del sitemap) / -- --readonly (token del MCP)
+npm run bing:snapshot           # Bing Webmaster Tools: tráfico, consultas, rastreo, sitemaps (-- --write)
+npm run bing:sitemap            # Reenvía sitemap.xml a Bing (-- --if-stale / --dry-run)
+npm run bing:keywords           # Volúmenes reales de Bing: -- "consulta" … --country es --language es-ES --write
 npm run perf:audit              # Lighthouse móvil de las rutas indexables (-- --write / --local / --routes)
-npm run seo:sync                # Ejecuta telemetría + demanda + competidores + Search Console + Lighthouse + tablero
+npm run seo:sync                # Ejecuta telemetría + demanda + competidores + Search Console + Bing + Lighthouse + tablero
 npm run indexnow                # Avisa a Bing/IndexNow de las URLs indexables (-- --dry-run)
 npm run deploy:verify           # Verifica producción en vivo (páginas, SEO, assets, redirects, 404, Umami)
 npm run worktree:clean          # Limpia worktrees locales ya mergeados (-- --dry-run)
