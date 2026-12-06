@@ -1,35 +1,36 @@
 {
-  "capturedAt": "2026-12-06T17:54:41.794Z",
+  "capturedAt": "2026-12-06T20:51:08.732Z",
   "source": "Google Autocomplete (suggestqueries.google.com, client=firefox)",
   "note": "Autocomplete proves a query exists; it is not a search volume.",
   "summary": {
     "suggestions": 344,
-    "covered": 168,
-    "planned": 127,
-    "gap": 0,
-    "offTopic": 49,
+    "covered": 162,
+    "planned": 132,
+    "gap": 2,
+    "offTopic": 48,
     "byTarget": {
       "planned:document-photos": 53,
       "planned:i18n-en-US": 40,
-      "covered:/comprimir-imagen/": 35,
+      "covered:/comprimir-imagen/": 34,
+      "planned:size-pages": 23,
       "covered:/foto-carnet/": 21,
-      "planned:size-pages": 19,
       "covered:/redimensionar-imagen/": 16,
-      "covered:/comprimir-imagen-1-mb/": 13,
       "covered:/foto-perfil/whatsapp/": 13,
+      "covered:/comprimir-imagen-1-mb/": 12,
       "covered:/foto-3x4/": 10,
       "covered:/pt/foto-3x4/": 8,
-      "covered:/pt/comprimir-imagem/": 8,
-      "covered:/foto-a-pdf/": 7,
-      "planned:format-pages": 6,
+      "planned:format-pages": 7,
+      "covered:/comprimir-imagen-100-kb/": 6,
       "covered:/pt/converter-heic-para-jpg/": 6,
       "covered:/comprimir-imagen-2-mb/": 5,
-      "covered:/comprimir-imagen-100-kb/": 5,
+      "covered:/foto-a-pdf/": 5,
       "planned:profile-hub": 5,
+      "covered:/comprimir-imagen-50-kb/": 4,
       "covered:/heic-a-jpg/": 4,
       "covered:/pt/comprimir-imagem-70-kb/": 4,
-      "covered:/comprimir-imagen-50-kb/": 3,
+      "covered:/pt/comprimir-imagem/": 4,
       "covered:/heic-a-pdf/": 3,
+      "gap:-": 2,
       "covered:/foto-visa-estados-unidos/": 2,
       "covered:/pt/foto-perfil-whatsapp/": 2,
       "planned:i18n-pt /heic-a-pdf/": 2,
@@ -39,18 +40,59 @@
     }
   },
   "changes": {
-    "since": "2026-12-06T17:35:31.511Z",
+    "since": "2026-12-06T20:49:49.108Z",
     "added": [
-      "es-ES|foto para describir b1",
-      "es-ES|foto para imprimir",
+      "es-ES|reducir tamaño foto a 50 kb",
+      "es-ES|cambiar tamaño foto online",
+      "es-ES|cambiar tamaño foto para perfil de whatsapp",
+      "es-ES|cambiar tamaño foto online gratis",
+      "es-ES|cambiar tamaño foto gratis",
+      "es-ES|cambiar tamaño foto jpg",
+      "es-ES|convertir foto a word",
+      "es-ES|convertir foto a dibujo",
+      "es-ES|convertir foto a png sin fondo",
+      "es-ES|convertir foto a jpeg",
       "es-ES|foto carnet torremolinos",
-      "en-US|photo for indian passport renewal in usa"
+      "es-MX|comprimir imagen a 3mb",
+      "es-MX|comprimir imagen a 100 kb gratis",
+      "es-MX|comprimir imagen a 50 kb",
+      "es-MX|foto infantil tamaño",
+      "es-MX|foto infantil tamaño gratis",
+      "pt-BR|reduzir tamanho de foto iphone",
+      "pt-BR|reduzir tamanho de foto para 1 mb",
+      "pt-BR|reduzir tamanho de foto para 2mb",
+      "pt-BR|reduzir tamanho de foto para 5mb",
+      "pt-BR|reduzir tamanho de foto para 10mb",
+      "en-US|compress image to less than 1mb",
+      "en-US|photo for indian passport renewal in usa",
+      "en-US|photo for passport requirements"
     ],
     "removed": [
-      "es-ES|foto para describir",
-      "es-ES|foto para nie",
+      "es-ES|reducir tamaño fotos en google fotos",
+      "es-ES|cambiar tamaño foto para imprimir",
+      "es-ES|cambiar tamaño foto a 10x15",
+      "es-ES|cambiar tamaño foto para fondo de pantalla",
+      "es-ES|cambiar tamaño foto canva",
+      "es-ES|cambiar tamaño foto instagram",
+      "es-ES|convertir foto a pdf gratis",
+      "es-ES|convertir foto a jpg gratis",
+      "es-ES|convertir foto a tamaño carnet online gratis",
+      "es-ES|convertir foto a pdf gratis online",
       "es-ES|foto carnet tamaño",
-      "en-US|photo for green card"
+      "es-MX|comprimir imagen a menos de 100 kb",
+      "es-MX|comprimir imagen a 10 mb gratis",
+      "es-MX|comprimir imagen a 1mb online gratis",
+      "es-MX|foto infantil online",
+      "es-MX|foto infantil en papel mate",
+      "es-CO|foto para tiktok",
+      "pt-BR|reduzir tamanho de foto online grátis",
+      "pt-BR|reduzir tamanho de foto online",
+      "pt-BR|reduzir tamanho de foto gratis",
+      "pt-BR|reduzir tamanho de foto sem perder qualidade",
+      "pt-BR|reduzir tamanho de foto grátis",
+      "en-US|compress image to 4mb",
+      "en-US|photo for green card",
+      "en-US|photo for profile"
     ]
   },
   "markets": [
@@ -663,52 +705,52 @@
               "target": "format-pages"
             },
             {
-              "query": "convertir foto a pdf gratis",
-              "rank": 3,
-              "status": "covered",
-              "target": "/foto-a-pdf/"
-            },
-            {
               "query": "convertir foto a png",
-              "rank": 4,
+              "rank": 3,
               "status": "planned",
               "target": "format-pages"
             },
             {
               "query": "convertir foto a tamaño carnet",
-              "rank": 5,
+              "rank": 4,
               "status": "covered",
               "target": "/foto-carnet/"
             },
             {
               "query": "convertir foto a pdf iphone",
-              "rank": 6,
+              "rank": 5,
               "status": "covered",
               "target": "/foto-a-pdf/"
             },
             {
-              "query": "convertir foto a jpg gratis",
+              "query": "convertir foto a word",
+              "rank": 6,
+              "status": "gap",
+              "target": null
+            },
+            {
+              "query": "convertir foto a texto",
               "rank": 7,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "convertir foto a dibujo",
+              "rank": 8,
+              "status": "gap",
+              "target": null
+            },
+            {
+              "query": "convertir foto a png sin fondo",
+              "rank": 9,
               "status": "planned",
               "target": "format-pages"
             },
             {
-              "query": "convertir foto a tamaño carnet online gratis",
-              "rank": 8,
-              "status": "covered",
-              "target": "/foto-carnet/"
-            },
-            {
-              "query": "convertir foto a pdf gratis online",
-              "rank": 9,
-              "status": "covered",
-              "target": "/foto-a-pdf/"
-            },
-            {
-              "query": "convertir foto a texto",
+              "query": "convertir foto a jpeg",
               "rank": 10,
-              "status": "off-topic",
-              "target": null
+              "status": "planned",
+              "target": "format-pages"
             }
           ]
         },
@@ -897,49 +939,49 @@
               "target": null
             },
             {
-              "query": "foto dni tamaño",
+              "query": "foto dni con gafas o sin gafas",
               "rank": 3,
               "status": "covered",
               "target": "/foto-carnet/"
             },
             {
-              "query": "foto dni requisitos",
+              "query": "foto dni tamaño",
               "rank": 4,
-              "status": "off-topic",
-              "target": null
+              "status": "covered",
+              "target": "/foto-carnet/"
             },
             {
-              "query": "foto dni malaga",
+              "query": "foto dni requisitos",
               "rank": 5,
               "status": "off-topic",
               "target": null
             },
             {
-              "query": "foto dni granada",
+              "query": "foto dni malaga",
               "rank": 6,
               "status": "off-topic",
               "target": null
             },
             {
-              "query": "foto dni huelva",
+              "query": "foto dni granada",
               "rank": 7,
               "status": "off-topic",
               "target": null
             },
             {
-              "query": "foto dni tablada",
+              "query": "foto dni huelva",
               "rank": 8,
               "status": "off-topic",
               "target": null
             },
             {
-              "query": "foto dni sevilla",
+              "query": "foto dni tablada",
               "rank": 9,
               "status": "off-topic",
               "target": null
             },
             {
-              "query": "foto dni con gafas o sin gafas",
+              "query": "foto dni como tiene que ser",
               "rank": 10,
               "status": "covered",
               "target": "/foto-carnet/"
@@ -1131,19 +1173,19 @@
               "target": "/comprimir-imagen/"
             },
             {
-              "query": "reducir peso de imagen en word",
+              "query": "reducir peso de imagen png gratis",
               "rank": 8,
               "status": "covered",
               "target": "/comprimir-imagen/"
             },
             {
-              "query": "reducir peso de imagen png gratis",
+              "query": "reducir peso de imagen jpg a 100 kb",
               "rank": 9,
               "status": "covered",
-              "target": "/comprimir-imagen/"
+              "target": "/comprimir-imagen-100-kb/"
             },
             {
-              "query": "reducir peso de imagen jpg a 100 kb",
+              "query": "reducir peso de imagen a 100kb",
               "rank": 10,
               "status": "covered",
               "target": "/comprimir-imagen-100-kb/"
@@ -1155,10 +1197,10 @@
           "error": null,
           "suggestions": [
             {
-              "query": "comprimir imagen a 1mb",
+              "query": "comprimir imagen a 100 kb",
               "rank": 1,
               "status": "covered",
-              "target": "/comprimir-imagen-1-mb/"
+              "target": "/comprimir-imagen-100-kb/"
             },
             {
               "query": "comprimir imagen a 1mb gratis",
@@ -1167,10 +1209,10 @@
               "target": "/comprimir-imagen-1-mb/"
             },
             {
-              "query": "comprimir imagen a 100 kb",
+              "query": "comprimir imagen a 1mb",
               "rank": 3,
               "status": "covered",
-              "target": "/comprimir-imagen-100-kb/"
+              "target": "/comprimir-imagen-1-mb/"
             },
             {
               "query": "comprimir imagen a 10 mb",
@@ -1179,16 +1221,16 @@
               "target": "size-page /comprimir-imagen-10-mb/"
             },
             {
-              "query": "comprimir imagen a menos de 100 kb",
+              "query": "comprimir imagen a pdf",
               "rank": 5,
               "status": "covered",
-              "target": "/comprimir-imagen-100-kb/"
+              "target": "/foto-a-pdf/"
             },
             {
-              "query": "comprimir imagen a pdf",
+              "query": "comprimir imagen a 100 mb gratis",
               "rank": 6,
-              "status": "covered",
-              "target": "/foto-a-pdf/"
+              "status": "planned",
+              "target": "size-page /comprimir-imagen-100-mb/"
             },
             {
               "query": "comprimir imagen a 2mb",
@@ -1197,22 +1239,22 @@
               "target": "/comprimir-imagen-2-mb/"
             },
             {
-              "query": "comprimir imagen a 10 mb gratis",
+              "query": "comprimir imagen a 3mb",
               "rank": 8,
               "status": "planned",
-              "target": "size-page /comprimir-imagen-10-mb/"
+              "target": "size-page /comprimir-imagen-3-mb/"
             },
             {
-              "query": "comprimir imagen a 100 mb gratis",
+              "query": "comprimir imagen a 100 kb gratis",
               "rank": 9,
-              "status": "planned",
-              "target": "size-page /comprimir-imagen-100-mb/"
+              "status": "covered",
+              "target": "/comprimir-imagen-100-kb/"
             },
             {
-              "query": "comprimir imagen a 1mb online gratis",
+              "query": "comprimir imagen a 50 kb",
               "rank": 10,
               "status": "covered",
-              "target": "/comprimir-imagen-1-mb/"
+              "target": "/comprimir-imagen-50-kb/"
             }
           ]
         },
@@ -1905,58 +1947,58 @@
               "target": "/pt/comprimir-imagem/"
             },
             {
-              "query": "reduzir tamanho de foto online grátis",
+              "query": "reduzir tamanho de foto jpg",
               "rank": 2,
               "status": "covered",
               "target": "/pt/comprimir-imagem/"
             },
             {
-              "query": "reduzir tamanho de foto online",
+              "query": "reduzir tamanho de foto ilovepdf",
               "rank": 3,
               "status": "covered",
               "target": "/pt/comprimir-imagem/"
             },
             {
-              "query": "reduzir tamanho de foto gratis",
-              "rank": 4,
-              "status": "covered",
-              "target": "/pt/comprimir-imagem/"
-            },
-            {
-              "query": "reduzir tamanho de foto sem perder qualidade",
-              "rank": 5,
-              "status": "covered",
-              "target": "/pt/comprimir-imagem/"
-            },
-            {
-              "query": "reduzir tamanho de foto ilovepdf",
-              "rank": 6,
-              "status": "covered",
-              "target": "/pt/comprimir-imagem/"
-            },
-            {
-              "query": "reduzir tamanho de foto jpg",
-              "rank": 7,
-              "status": "covered",
-              "target": "/pt/comprimir-imagem/"
-            },
-            {
-              "query": "reduzir tamanho de foto grátis",
-              "rank": 8,
-              "status": "covered",
-              "target": "/pt/comprimir-imagem/"
-            },
-            {
               "query": "reduzir tamanho de foto para 70k",
-              "rank": 9,
+              "rank": 4,
               "status": "covered",
               "target": "/pt/comprimir-imagem-70-kb/"
             },
             {
               "query": "reduzir tamanho de foto para whatsapp",
-              "rank": 10,
+              "rank": 5,
               "status": "covered",
               "target": "/pt/foto-perfil-whatsapp/"
+            },
+            {
+              "query": "reduzir tamanho de foto iphone",
+              "rank": 6,
+              "status": "covered",
+              "target": "/pt/comprimir-imagem/"
+            },
+            {
+              "query": "reduzir tamanho de foto para 1 mb",
+              "rank": 7,
+              "status": "planned",
+              "target": "size-page /pt/comprimir-imagem-1-mb/"
+            },
+            {
+              "query": "reduzir tamanho de foto para 2mb",
+              "rank": 8,
+              "status": "planned",
+              "target": "size-page /pt/comprimir-imagem-2-mb/"
+            },
+            {
+              "query": "reduzir tamanho de foto para 5mb",
+              "rank": 9,
+              "status": "planned",
+              "target": "size-page /pt/comprimir-imagem-5-mb/"
+            },
+            {
+              "query": "reduzir tamanho de foto para 10mb",
+              "rank": 10,
+              "status": "planned",
+              "target": "size-page /pt/comprimir-imagem-10-mb/"
             }
           ]
         },

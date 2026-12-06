@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-06T15:04:41.373Z",
+  "capturedAt": "2026-12-06T20:50:54.018Z",
   "windowDays": 30,
   "source": {
     "umamiWebsiteId": "bee79629-164b-4a12-9a91-75d3882f1d79",
@@ -7,30 +7,30 @@
   },
   "umami": {
     "totals": {
-      "pageviews": 107,
-      "visitors": 28,
+      "pageviews": 127,
+      "visitors": 34,
       "file_selected": 8,
       "export_ok": 1,
       "download_click": 1,
       "file_fail": 0,
       "export_fail": 0,
-      "organic_pageviews": 6
+      "organic_pageviews": 7
     },
     "byPage": [
       {
         "path": "/",
-        "pageviews": 67,
-        "visitors": 25,
+        "pageviews": 81,
+        "visitors": 31,
         "file_selected": 5,
         "export_ok": 1,
         "download_click": 1,
         "file_fail": 0,
         "export_fail": 0,
-        "conversionRate": 1.5
+        "conversionRate": 1.2
       },
       {
         "path": "/foto-perfil/linkedin",
-        "pageviews": 13,
+        "pageviews": 15,
         "visitors": 2,
         "file_selected": 2,
         "export_ok": 0,
@@ -41,7 +41,7 @@
       },
       {
         "path": "/comprimir-imagen",
-        "pageviews": 10,
+        "pageviews": 11,
         "visitors": 3,
         "file_selected": 0,
         "export_ok": 0,
@@ -52,7 +52,7 @@
       },
       {
         "path": "/heic-a-jpg",
-        "pageviews": 7,
+        "pageviews": 8,
         "visitors": 2,
         "file_selected": 0,
         "export_ok": 0,
@@ -63,7 +63,7 @@
       },
       {
         "path": "/foto-perfil/github",
-        "pageviews": 5,
+        "pageviews": 6,
         "visitors": 1,
         "file_selected": 0,
         "export_ok": 0,
@@ -95,6 +95,17 @@
         "conversionRate": 0
       },
       {
+        "path": "/foto-perfil/whatsapp",
+        "pageviews": 1,
+        "visitors": 1,
+        "file_selected": 0,
+        "export_ok": 0,
+        "download_click": 0,
+        "file_fail": 0,
+        "export_fail": 0,
+        "conversionRate": 0
+      },
+      {
         "path": "/privacidad",
         "pageviews": 1,
         "visitors": 1,
@@ -110,20 +121,20 @@
       {
         "path": "/",
         "referrer": "google.com",
-        "pageviews": 6,
+        "pageviews": 7,
         "visitors": 3
       }
     ],
     "countries": [
       {
         "country": "ES",
-        "pageviews": 78,
+        "pageviews": 92,
         "visitors": 3
       },
       {
         "country": "US",
-        "pageviews": 21,
-        "visitors": 18
+        "pageviews": 24,
+        "visitors": 21
       },
       {
         "country": "FR",
@@ -136,7 +147,22 @@
         "visitors": 2
       },
       {
+        "country": "GB",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
         "country": "DE",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "country": "CA",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "country": "TR",
         "pageviews": 1,
         "visitors": 1
       }
@@ -144,12 +170,12 @@
     "devices": [
       {
         "device": "laptop",
-        "pageviews": 65,
-        "visitors": 16
+        "pageviews": 78,
+        "visitors": 22
       },
       {
         "device": "mobile",
-        "pageviews": 40,
+        "pageviews": 47,
         "visitors": 11
       },
       {
@@ -161,11 +187,11 @@
     "referrers": [
       {
         "referrer": "(direct)",
-        "pageviews": 101
+        "pageviews": 120
       },
       {
         "referrer": "google.com",
-        "pageviews": 6
+        "pageviews": 7
       }
     ],
     "failures": [],
@@ -214,80 +240,92 @@
     "webVitals": [
       {
         "metric": "cls",
-        "samples": 40,
+        "samples": 49,
         "p50": 0,
         "p75": 0
       },
       {
         "metric": "inp",
-        "samples": 4614,
+        "samples": 5634,
         "p50": 32,
-        "p75": 48
+        "p75": 56
       },
       {
         "metric": "lcp",
-        "samples": 119,
-        "p50": 740,
-        "p75": 1186
+        "samples": 140,
+        "p50": 766,
+        "p75": 1470
       }
     ]
   },
   "nginx": {
     "logFilesRead": 1,
-    "totalRequests": 7535,
+    "totalRequests": 9238,
     "statusBuckets": {
-      "3xx": 585,
-      "2xx": 5885,
-      "4xx": 1065
+      "3xx": 648,
+      "2xx": 7456,
+      "4xx": 1134
     },
     "topDocumentHits": [
       {
         "path": "/",
-        "hits": 211
+        "hits": 291
       },
       {
         "path": "/robots.txt",
-        "hits": 31
+        "hits": 48
       },
       {
         "path": "/comprimir-imagen/",
-        "hits": 26
+        "hits": 35
       },
       {
         "path": "/foto-perfil/linkedin/",
-        "hits": 21
+        "hits": 30
       },
       {
         "path": "/comprimir-imagen-200-kb/",
-        "hits": 20
-      },
-      {
-        "path": "/heic-a-jpg/",
-        "hits": 19
-      },
-      {
-        "path": "/foto-perfil/github/",
-        "hits": 19
-      },
-      {
-        "path": "/comprimir-imagen-1-mb/",
-        "hits": 18
-      },
-      {
-        "path": "/privacidad/",
-        "hits": 17
+        "hits": 29
       },
       {
         "path": "/sitemap.xml",
-        "hits": 16
+        "hits": 28
+      },
+      {
+        "path": "/heic-a-jpg/",
+        "hits": 28
+      },
+      {
+        "path": "/foto-perfil/github/",
+        "hits": 28
+      },
+      {
+        "path": "/comprimir-imagen-1-mb/",
+        "hits": 27
       },
       {
         "path": "/comprimir-imagen-100-kb/",
-        "hits": 16
+        "hits": 25
       },
       {
         "path": "/comprimir-imagen-500-kb/",
-        "hits": 16
+        "hits": 25
+      },
+      {
+        "path": "/privacidad/",
+        "hits": 23
+      },
+      {
+        "path": "/comprimir-imagen-50-kb/",
+        "hits": 10
+      },
+      {
+        "path": "/comprimir-imagen-2-mb/",
+        "hits": 9
+      },
+      {
+        "path": "/foto-carnet/",
+        "hits": 9
       }
     ],
     "top404s": [
@@ -296,12 +334,20 @@
         "hits": 13
       },
       {
+        "path": "/__deploy-verify-nonexistent-404__",
+        "hits": 13
+      },
+      {
         "path": "/favicon.ico",
         "hits": 7
       },
       {
-        "path": "/__deploy-verify-nonexistent-404__",
+        "path": "/.env",
         "hits": 7
+      },
+      {
+        "path": "/.env.local",
+        "hits": 6
       },
       {
         "path": "/favicon.png",
@@ -316,12 +362,16 @@
         "hits": 5
       },
       {
-        "path": "/.env.local",
-        "hits": 4
+        "path": "/.env.production",
+        "hits": 5
       },
       {
-        "path": "/.env",
-        "hits": 4
+        "path": "/wp-login.php",
+        "hits": 5
+      },
+      {
+        "path": "/auth",
+        "hits": 5
       },
       {
         "path": "/.env.bak",
@@ -332,24 +382,12 @@
         "hits": 4
       },
       {
-        "path": "/.svn/format",
+        "path": "/config.js",
         "hits": 4
       },
       {
-        "path": "/.hg/requires",
+        "path": "/config.json",
         "hits": 4
-      },
-      {
-        "path": "/.hg/store/requires",
-        "hits": 4
-      },
-      {
-        "path": "/wp-login.php",
-        "hits": 4
-      },
-      {
-        "path": "/.git/HEAD",
-        "hits": 3
       }
     ],
     "crawlers": {
@@ -369,6 +407,55 @@
           "/foto-perfil/linkedin/": 2
         }
       },
+      "YandexBot": {
+        "totalHits": 38,
+        "paths": {
+          "/": 12,
+          "/robots.txt": 3,
+          "/comprimir-imagen-100-kb/": 2,
+          "/comprimir-imagen-1-mb/": 2,
+          "/comprimir-imagen-500-kb/": 2,
+          "/comprimir-imagen-50-kb/": 2,
+          "/comprimir-imagen-200-kb/": 2,
+          "/heic-a-pdf/": 2,
+          "/heic-a-jpg/": 1,
+          "/sitemap.xml": 1,
+          "/foto-perfil/github/": 1,
+          "/comprimir-imagen-2-mb/": 1,
+          "/comprimir-imagen/": 1,
+          "/foto-carnet/": 1,
+          "/foto-perfil/linkedin/": 1,
+          "/foto-visa-estados-unidos/": 1,
+          "/foto-3x4/": 1,
+          "/foto-a-pdf/": 1,
+          "/foto-perfil/whatsapp/": 1
+        }
+      },
+      "AhrefsBot": {
+        "totalHits": 38,
+        "paths": {
+          "/robots.txt": 3,
+          "/": 3,
+          "/sitemap.xml": 2,
+          "/redimensionar-imagen/": 1,
+          "/pt/": 1,
+          "/heic-a-pdf/": 1,
+          "/heic-a-jpg/": 1,
+          "/foto-visa-estados-unidos/": 1,
+          "/foto-carnet/": 1,
+          "/foto-a-pdf/": 1,
+          "/foto-3x4/": 1,
+          "/comprimir-imagen/": 1,
+          "/comprimir-imagen-500-kb/": 1,
+          "/comprimir-imagen-50-kb/": 1,
+          "/comprimir-imagen-200-kb/": 1,
+          "/comprimir-imagen-2-mb/": 1,
+          "/comprimir-imagen-100-kb/": 1,
+          "/comprimir-imagen-1-mb/": 1,
+          "/pt/foto-perfil-whatsapp/": 1,
+          "/pt/foto-para-pdf/": 1
+        }
+      },
       "Applebot": {
         "totalHits": 24,
         "paths": {
@@ -377,7 +464,7 @@
         }
       },
       "Bingbot": {
-        "totalHits": 5,
+        "totalHits": 6,
         "paths": {
           "/": 2,
           "/robots.txt": 2,
@@ -385,9 +472,9 @@
         }
       },
       "OAI-SearchBot/GPTBot": {
-        "totalHits": 4,
+        "totalHits": 5,
         "paths": {
-          "/robots.txt": 1
+          "/robots.txt": 2
         }
       }
     }

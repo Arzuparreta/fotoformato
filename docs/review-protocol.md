@@ -12,8 +12,8 @@ Una revisión **no implementa funcionalidades**. Refresca datos, evalúa, regist
 
 ## 1. Refrescar datos
 
-1. `npm run seo:sync` (Umami + nginx + autocompletado + competidores + tablero). Requiere acceso SSH a la VPS; si falla un paso, anotar cuál y seguir con el resto (`npm run telemetry:snapshot -- --write`, `npm run demand:snapshot -- --write`, `npm run seo:audit -- --competitors --write`).
-2. **Search Console** con el MCP `google-search-console`, propiedad `sc-domain:fotoformato.com`, últimos 28 días:
+1. `npm run seo:sync` (Umami + nginx + autocompletado + competidores + Search Console + Lighthouse + tablero). Requiere acceso SSH a la VPS y el token OAuth del MCP `google-search-console` (`~/.config/mcp-gsc/token.json`); si falla un paso, anotar cuál y seguir con el resto (`npm run telemetry:snapshot -- --write`, `npm run demand:snapshot -- --write`, `npm run seo:audit -- --competitors --write`, `npm run gsc:snapshot -- --write`, `npm run perf:audit -- --write`).
+2. **Search Console** lo captura `npm run gsc:snapshot -- --write` (API de Search Console con el token del MCP, últimos 28 días terminando 3 días antes de hoy, inspección de todas las URLs indexables y sitemaps). Si el token ha caducado, el script avisa sin escribir: reautorizar con la herramienta `reauthenticate` del MCP y repetir. **Solo si el script no puede usarse**, escribir el archivo a mano con el MCP `google-search-console`, propiedad `sc-domain:fotoformato.com`:
    - `get_performance_overview` → `totals`.
    - `get_search_analytics` con `dimensions=query` (`row_limit` 200) → `queries`.
    - `get_search_analytics` con `dimensions=page` → `pages`.
@@ -35,7 +35,8 @@ Una revisión **no implementa funcionalidades**. Refresca datos, evalúa, regist
        "indexing": { "inspected": 0, "indexed": 0, "lastCrawled": "AAAA-MM-DD", "notes": "" }
      }
      ```
-   - Si el MCP no está disponible, dejar el archivo anterior y anotarlo en el registro de la revisión.
+   - El script añade además `countries`, `devices`, `byDate`, `sitemaps` e `indexing.notIndexed` / `indexing.canonicalMismatches`.
+   - Si ni el script ni el MCP funcionan, dejar el archivo anterior y anotarlo en el registro de la revisión.
 3. `npm run seo:report` para regenerar `docs/data/action-board.md` con Search Console incluido.
 4. `npm run build && npm run seo:audit -- --live` para comprobar que producción sirve lo que dice `site/pages.js`.
 
@@ -52,15 +53,16 @@ Para cada decisión listada en la sección 2 del tablero (`Evaluar` ≤ hoy y es
 
 Revisar, en este orden, y convertir cada hallazgo en una decisión nueva en `docs/decisions.md` o en una línea del backlog de `docs/seo-research.md` §3:
 
-1. **Indexación:** URLs no indexadas o que pierden la indexación (`indexing`), errores del sitemap.
-2. **Canibalización:** consultas con dos URLs nuestras con ≥ 10 impresiones (el tablero las lista).
-3. **CTR bajo:** páginas con ≥ 100 impresiones, posición ≤ 15 y CTR < 2,5 % → proponer nuevo `<title>`/`meta description` comparando con `docs/data/competitors-latest.json`.
-4. **Consultas en posiciones 5–20 con ≥ 100 impresiones:** decidir si merecen sección en la guía de su página o página propia.
-5. **Demanda:** búsquedas `gap` y cambios del autocompletado (`docs/data/demand-latest.json` → `changes`). Clasificarlas en `scripts/demand-snapshot.mjs` (regla `RULES`) para que la siguiente captura ya las trate como cubiertas, planificadas o fuera de alcance.
-6. **Embudo (solo con ≥ 30 visitas desde buscadores por página):** `download_click / pageview` < 25 % o `file_fail`/`export_fail` > 5 % → tarea de UX o motor, no de SEO.
-7. **Rastreo:** Bingbot y bots de IA en nginx tras los despliegues (IndexNow, D-2026-12-06-06); 404 legítimos.
-8. **Idiomas (D-2026-12-06-13):** impresiones de las páginas `/pt/` con el país `BRA` en GSC; consultas en portugués que caen en páginas españolas o al revés (`hreflang` mal resuelto).
-9. **Competencia:** cambios de títulos, idiomas o monetización en `competitors-latest.json` que afecten a la estrategia.
+1. **Indexación:** URLs no indexadas o que pierden la indexación (`indexing.notIndexed`), canónicas elegidas por Google distintas de la nuestra (`indexing.canonicalMismatches`), errores del sitemap o sitemap sin releer (`sitemaps`).
+2. **Rendimiento de laboratorio:** rutas con Lighthouse móvil por debajo de los umbrales (`docs/data/lighthouse-latest.json`, tablero §10) o con auditorías SEO fallidas.
+3. **Canibalización:** consultas con dos URLs nuestras con ≥ 10 impresiones (el tablero las lista).
+4. **CTR bajo:** páginas con ≥ 100 impresiones, posición ≤ 15 y CTR < 2,5 % → proponer nuevo `<title>`/`meta description` comparando con `docs/data/competitors-latest.json`.
+5. **Consultas en posiciones 5–20 con ≥ 100 impresiones:** decidir si merecen sección en la guía de su página o página propia.
+6. **Demanda:** búsquedas `gap` y cambios del autocompletado (`docs/data/demand-latest.json` → `changes`). Clasificarlas en `scripts/demand-snapshot.mjs` (regla `RULES`) para que la siguiente captura ya las trate como cubiertas, planificadas o fuera de alcance.
+7. **Embudo (solo con ≥ 30 visitas desde buscadores por página):** `download_click / pageview` < 25 % o `file_fail`/`export_fail` > 5 % → tarea de UX o motor, no de SEO.
+8. **Rastreo:** Bingbot y bots de IA en nginx tras los despliegues (IndexNow, D-2026-12-06-06); 404 legítimos.
+9. **Idiomas (D-2026-12-06-13):** impresiones de las páginas `/pt/` con el país `BRA` en GSC (`countries` da el total por país; el cruce página × país se consulta con el MCP); consultas en portugués que caen en páginas españolas o al revés (`hreflang` mal resuelto).
+10. **Competencia:** cambios de títulos, idiomas o monetización en `competitors-latest.json` que afecten a la estrategia.
 
 ## 4. Registrar y entregar
 

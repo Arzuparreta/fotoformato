@@ -95,7 +95,8 @@ cada 14 días (docs/review-protocol.md)
   npm run seo:sync ──► telemetry-latest.json   (Umami: visitas desde buscadores, embudo · nginx: bots, 404)
                    ──► demand-latest.json      (autocompletado Google por mercado: cubierto / planificado / sin decidir)
                    ──► competitors-latest.json (HTML en vivo de 16 rivales)
-  MCP Search Console ──► gsc-latest.json       (impresiones, clics, CTR, posición, indexación)
+                   ──► gsc-latest.json         (Search Console API: impresiones, clics, CTR, posición, países, indexación por URL, sitemap)
+                   ──► lighthouse-latest.json  (Lighthouse móvil de cada ruta indexable: rendimiento, LCP, CLS, auditorías SEO)
   npm run seo:report ──► action-board.md       (indicaciones + decisiones con evaluación vencida)
   agente ──► evalúa docs/decisions.md ──► registra en seo-research.md ──► PR «data: revisión AAAA-MM-DD»
 ```
@@ -112,5 +113,7 @@ cada 14 días (docs/review-protocol.md)
 | `≥ 30` visitas orgánicas + `download_click / pageview < 25 %` | Entran pero no completan | **UX:** usabilidad/móvil/rendimiento (`lcp`, `inp`, `file_fail`, `export_fail`), no SEO. |
 | `file_fail` o `export_fail` > 5 % sobre `file_selected` | Fallo real del motor | **Motor:** corrección inmediata según `reason`. |
 | `404` legítimos repetidos en nginx | Enlaces rotos o URLs esperadas | **SEO:** `301` o evaluar si es una intención nueva. |
+| URL indexable sin indexar en `gsc-latest.json` → `indexing.notIndexed` en dos revisiones seguidas | Google no la ha descubierto o la descarta | **SEO:** pedir indexación en Search Console, revisar enlaces internos y canónica. |
+| Lighthouse móvil: rendimiento `< 90`, LCP `> 2500 ms` o CLS `> 0,1` en una ruta | Problema de rendimiento medible sin tráfico | **UX/Motor:** corregir antes de que haya visitas reales; contrastar con `lcp`/`inp` de Umami cuando haya muestra. |
 
 [Notas iniciales del producto (histórico)](../raw_initial_research.md)

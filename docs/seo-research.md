@@ -9,7 +9,8 @@ Registro vivo de investigación de posicionamiento para **FotoFormato** (`https:
 ## 1. Estado actual y señales verificadas (2026-12-06, tarde)
 
 ### Indexación y rastreo
-- **Search Console (MCP, inspección de URLs, 2026-12-06):** las **9 URLs** publicadas entonces están `Submitted and indexed`, rastreadas el 2026-12-06. Sitemap válido (descargado 2026-12-05 21:46). Rendimiento 28 días: **0 impresiones, 0 clics** (los datos llegan con 2–3 días de retraso). Captura en `docs/data/gsc-latest.json`.
+- **Search Console (`npm run gsc:snapshot`, inspección de las 25 URLs indexables, 2026-12-06 noche):** **9/25 indexadas** (las 9 publicadas antes del 2026-12-06). Las 16 páginas publicadas el 2026-12-06 (redimensionar, PDF, 50 KB, 2 MB, WhatsApp, documentos y las 7 `/pt/`) figuran como «Google no reconoce esta URL». El sitemap consta con 4 URLs y 0 errores en su última lectura (2026-12-05): Google aún no lo ha releído con las 25. Rendimiento 2026-11-06 → 2026-12-03: **0 impresiones, 0 clics**. Captura en `docs/data/gsc-latest.json`.
+- **Lighthouse móvil (`npm run perf:audit`, producción, 2026-12-06):** las 25 rutas indexables puntúan 100 en rendimiento, accesibilidad, buenas prácticas y SEO; LCP de laboratorio entre 1062 y 1417 ms (mediana 1206 ms), TBT 0 ms, CLS ≤ 0,001. Captura en `docs/data/lighthouse-latest.json`.
 - **nginx (30 días):** Googlebot 129 peticiones (todas las rutas), Applebot 24, Bingbot 5 (`/`, `/robots.txt`, `/sitemap.xml`), OAI-SearchBot/GPTBot 4 (`/robots.txt`). 404 legítimos: `/favicon.ico` (antiguo, ya corregido) y `/favicon.png` (5, corregido en esta rama).
 - **Umami (30 días):** 107 pageviews y 28 sesiones, pero **101 son directas** desde EE. UU., Francia y Corea en Chrome de escritorio (navegadores automatizados, agentes y el fundador). Solo **6 visitas vienen de google.com** y 3 sesiones son de España. No hay muestra de usuarios reales (D-2026-12-06-05).
 
@@ -127,7 +128,9 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 - [x] IndexNow en cada despliegue (D-2026-12-06-06).
 - [x] Medición sin tráfico propio + métrica de visitas desde buscadores (D-2026-12-06-05).
 - [x] Revisión automática cada 14 días (D-2026-12-06-08, `docs/review-protocol.md`).
-- [ ] **Fundador:** alta en Bing Webmaster Tools (importar desde Search Console).
+- [x] Search Console y Lighthouse móvil automáticos en `npm run seo:sync` (D-2026-12-06-14).
+- [ ] **Fundador:** alta en Bing Webmaster Tools (importar desde Search Console) y crear una clave en *Configuración → Acceso a la API*. Con la clave: script `bing:snapshot` que llame directamente a `GetQueryStats` / `GetKeywordStats` (impresiones reales de Bing por consulta), sin instalar free-seo-mcp (D-2026-12-06-14).
+- [ ] **Fundador:** si `gsc-latest.json` sigue con URLs «Google no reconoce esta URL» en la próxima revisión, pedir la indexación de esas URLs en Search Console → *Inspección de URLs* (la API no permite pedirla).
 - [ ] **Fundador:** decidir si el repositorio puede ser público (enlaces desde GitHub y comunidades técnicas).
 - [ ] Enlaces: AlternativeTo, perfil de GitHub del fundador; Product Hunt cuando salga la foto de documento.
 - [ ] Volúmenes reales: Keyword Planner (gratis con cuenta de Google Ads) o DataForSEO MCP. `/pt/` se lanzó sin ellos por petición expresa del fundador (D-2026-12-06-13); hacen falta antes de ampliar `/pt/` o abrir `/en/`.
@@ -152,6 +155,18 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 ---
 
 ## 4. Registro de revisiones (Search Console + Umami + SERPs)
+
+### 2026-12-06 — Search Console y Lighthouse automáticos; evaluación de herramientas SEO gratuitas (D-2026-12-06-14)
+
+- **Qué cambia:** `npm run seo:sync` ejecuta ahora también `gsc:snapshot` (API de Search Console con el token del MCP) y `perf:audit` (Lighthouse móvil de las 25 rutas, ~4 min, con `?notrack`). Comprobado que Lighthouse no cuenta en Umami: 25 ejecuciones y las pageviews pasaron de 127 a 129.
+- **Datos nuevos:** 9/25 URLs indexadas; las 16 del 2026-12-06 aún no las conoce Google y el sitemap no se ha releído desde el 2026-12-05. Lighthouse 100 en las cuatro categorías en las 25 rutas. Search Console sigue en 0 impresiones.
+- **Herramientas evaluadas** (petición del fundador):
+  - **free-seo-mcp** (`JohnWayneeee/free-seo-mcp`, código leído sin ejecutarlo el 2026-12-06): Python, versión 0.1.0, un solo autor, todo el código escrito el 2026-09-25 y último commit el 2026-10-24. Sin código peligroso (no ejecuta comandos ni `eval`). Hace peticiones a `suggestqueries.google.com`, `api.bing.com/osjson.aspx`, `duckduckgo.com/ac/`, Google Trends (biblioteca no oficial `trendspy`), `reddit.com`, la API de Bing Webmaster (`ssl.bing.com/webmaster/api.svc`, con clave) y a cualquier web para leer su sitemap. **No se instala:** el autocompletado de Google ya lo cubre `scripts/demand-snapshot.mjs`; su `estimate_volumes` convierte el interés relativo de Trends en volúmenes con un multiplicador fijo (impresiones de Bing × 8), lo que este repositorio no acepta como volumen; y su única fuente con cifras reales es la API de Bing Webmaster, que se llamará directamente cuando exista la clave.
+  - **SearXNG MCP:** no se instala. Mezcla resultados de varios buscadores y su orden no es el de Google España; las posiciones reales salen de Search Console.
+  - **Crawl4AI MCP:** no se instala. `seo-audit.mjs --competitors` ya extrae títulos, idiomas, palabras, schema y monetización de los 16 competidores; si alguno necesitara JavaScript, se usa Playwright, que ya está en el repositorio.
+  - **Lighthouse:** sí, como script del repositorio (`scripts/lighthouse-audit.mjs`) y no como MCP, para que lo ejecute cualquier agente y la revisión programada.
+- **Regla añadida:** Google Trends y el autocompletado no son volúmenes; ninguna cifra derivada de ellos cuenta como volumen (`AGENTS.md` §4, `docs/data/README.md`).
+- **Incidencia:** desde la máquina del fundador, `www.imgsmaller.com`, `compressimage.io` y `heic.digital` no responden (ni por IPv4 ni por IPv6), así que se conserva la captura de competidores del 2026-12-05 (16/16).
 
 ### 2026-12-06 — Portugués de Brasil (D-2026-12-06-13)
 
