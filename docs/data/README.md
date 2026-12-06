@@ -12,6 +12,8 @@ Esta carpeta almacena instantáneas agregadas (sin IPs, sin nombres de archivo n
 | `demand-latest.json` | `npm run demand:snapshot -- --write` | Autocompletado de Google en 6 mercados (es-ES, es-MX, es-CO, es-AR, pt-BR, en-US), cada sugerencia clasificada en `covered`, `planned`, `gap` u `off-topic`, recuento por elemento del backlog y cambios desde la captura anterior. Prueba de existencia, no volumen. |
 | `gsc-latest.json` | `npm run gsc:snapshot -- --write` (API de Search Console con el token OAuth del MCP `google-search-console`) | Totales, consultas, páginas, consulta × página (canibalización), países, dispositivos, serie diaria, sitemaps e indexación por URL (URLs no indexadas y canónicas distintas). Fuente preferente de Search Console para `seo:report`. |
 | `lighthouse-latest.json` | `npm run perf:audit -- --write` | Lighthouse móvil (laboratorio) de cada ruta indexable en producción: puntuaciones de rendimiento, accesibilidad, buenas prácticas y SEO; LCP, FCP, TBT, CLS, Speed Index, peso y auditorías fallidas. |
+| `bing-latest.json` | `npm run bing:snapshot -- --write` | Bing Webmaster Tools, últimos 28 días: impresiones y clics por día, consultas y páginas (impresiones, clics, CTR, posición), rastreo (páginas rastreadas, en índice, errores), sitemaps y cuota de envío de URLs. |
+| `bing-keywords-latest.json` | `npm run bing:keywords -- "consulta" … --country es --language es-ES --write` | **Volúmenes reales de Bing:** impresiones semanales de la consulta exacta por mercado (`GetKeywordStats`, ~25 semanas). Se acumulan entre ejecuciones. Solo Bing: compara intenciones y mercados entre sí, no da el volumen de Google; 0 = por debajo del umbral de Bing. |
 | `gsc/*.csv` | Exportación manual desde Search Console | Alternativa a `gsc-latest.json` cuando no hay MCP. |
 
 ## Comandos rápidos
@@ -32,7 +34,12 @@ npm run telemetry:snapshot -- --days 7 --write
 # 5. Solo Search Console (28 días; --days 7, --no-inspect para no inspeccionar URLs)
 npm run gsc:snapshot -- --write
 
-# 6. Solo Lighthouse móvil (producción con ?notrack; --local contra vite preview de dist/; --routes /,/foto-carnet/)
+# 6. Bing Webmaster Tools: datos del sitio, reenvío del sitemap y volúmenes por consulta
+npm run bing:snapshot -- --write
+npm run bing:sitemap -- --if-stale
+npm run bing:keywords -- "comprimir imagem" "foto 3x4" --country br --language pt-BR --write
+
+# 7. Solo Lighthouse móvil (producción con ?notrack; --local contra vite preview de dist/; --routes /,/foto-carnet/)
 npm run perf:audit -- --write
 ```
 
@@ -44,7 +51,10 @@ npm run perf:audit -- --write
    - **Pedir la indexación de una URL:** solo a mano en Search Console → *Inspección de URLs* (ninguna API lo permite para estas páginas).
    - **Opción manual (sin configuración):** en Search Console → *Rendimiento* → *Exportar (CSV)* y copiar los archivos (`Consultas.csv` / `Páginas.csv` o `Queries.csv` / `Pages.csv`) dentro de `docs/data/gsc/`, luego ejecutar `npm run seo:report`.
 2. **Bing Webmaster Tools (gratis, prioridad #2):**
-   - Dado de alta el 2026-12-06 (importado desde Search Console). Las URLs nuevas llegan a Bing por IndexNow en cada despliegue (`scripts/indexnow.mjs`), sin reenviar el sitemap. Su API (`GetKeywordStats`, `GetQueryStats`) da **impresiones reales de Bing** por consulta: es el siguiente script a añadir (`bing:snapshot`) cuando exista la clave.
+   - Dado de alta el 2026-12-06 (importado desde Search Console). Las URLs nuevas llegan a Bing por IndexNow en cada despliegue (`scripts/indexnow.mjs`).
+   - Clave de API en `~/.config/fotoformato/bing-api-key` (permisos 600) o `BING_API_KEY`; se crea en Bing Webmaster Tools → engranaje (Configuración) → *Acceso a la API*. `scripts/bing-webmaster.mjs` nunca la imprime.
+   - `npm run bing:snapshot -- --write` (lo ejecuta `seo:sync`), `npm run bing:sitemap -- --if-stale` (reenvía el sitemap si la copia de Bing tiene otro número de URLs o lleva más de 7 días sin leerse) y `npm run bing:keywords -- "consulta" … --country br --language pt-BR --write` (volúmenes reales de Bing por mercado).
 3. **Volúmenes exactos y dificultad de keywords (cuando se quiera escalar a nuevas verticales/idiomas):**
-   - **DataForSEO MCP** (pago por uso, sin suscripción fija) o exportación CSV de **Google Keyword Planner** (gratis).
+   - **Bing (gratis, ya activo):** `npm run bing:keywords` da impresiones semanales reales en Bing. Es la única cifra de volumen verificable sin coste; vale para ordenar intenciones y mercados, no como volumen de Google.
+   - **DataForSEO MCP** (pago por uso, sin suscripción fija) o exportación CSV de **Google Keyword Planner** (gratis) para volúmenes de Google.
    - Google Trends y el autocompletado **no dan volúmenes**: Trends da interés relativo 0–100 y el autocompletado solo prueba que la búsqueda existe. Ninguna cifra derivada de ellos (multiplicadores, «volúmenes estimados») cuenta como volumen en este repositorio.

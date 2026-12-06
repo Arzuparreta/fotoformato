@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-12-06T22:33:54.794Z",
+  "source": "Bing Webmaster Tools API (scripts/bing-webmaster.mjs), site https://fotoformato.com/",
+  "startDate": "2026-11-08",
+  "endDate": "2026-12-06",
+  "totals": {
+    "impressions": 0,
+    "clicks": 0
+  },
+  "queries": [],
+  "pages": [],
+  "byDate": [],
+  "crawl": {
+    "latest": null,
+    "crawledPages": 0,
+    "crawlErrors": 0
+  },
+  "sitemaps": [
+    {
+      "path": "https://fotoformato.com/sitemap.xml",
+      "urlCount": 25,
+      "lastCrawled": "2026-12-06",
+      "submitted": "2026-12-06",
+      "status": "Success"
+    }
+  ],
+  "quota": {
+    "daily": 100,
+    "monthly": 2600
+  }
+}

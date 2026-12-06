@@ -130,12 +130,12 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 - [x] Revisión automática cada 14 días (D-2026-12-06-08, `docs/review-protocol.md`).
 - [x] Search Console y Lighthouse móvil automáticos en `npm run seo:sync` (D-2026-12-06-14).
 - [x] Alta en Bing Webmaster Tools, importado desde Search Console (fundador, 2026-12-06). IndexNow ya avisa a Bing de las 25 URLs en cada despliegue (HTTP 200 el 2026-12-06 21:04 UTC), así que no hace falta reenviarle el sitemap.
-- [ ] **Fundador:** crear la clave de API de Bing Webmaster Tools en *Configuración → Acceso a la API*. Con la clave: script `bing:snapshot` que llame directamente a `GetQueryStats` / `GetKeywordStats` (impresiones reales de Bing por consulta), sin instalar free-seo-mcp (D-2026-12-06-14).
+- [x] Clave de API de Bing creada por el fundador (2026-12-06) y `scripts/bing-webmaster.mjs` (`bing:snapshot`, `bing:sitemap`, `bing:keywords`) sin instalar free-seo-mcp (D-2026-12-06-15).
 - [x] App OAuth de Google Cloud publicada (En producción, sin logotipo para no requerir verificación de marca), token del MCP renovado con `npm run gsc:authorize -- --readonly` y token de escritura creado con `npm run gsc:authorize -- --write` (2026-12-06, D-2026-12-06-14).
 - [ ] **Fundador:** si `gsc-latest.json` sigue con URLs «Google no reconoce esta URL» en la próxima revisión, pedir la indexación de esas URLs en Search Console → *Inspección de URLs* (ninguna API lo permite).
 - [ ] **Fundador:** decidir si el repositorio puede ser público (enlaces desde GitHub y comunidades técnicas).
 - [ ] Enlaces: AlternativeTo, perfil de GitHub del fundador; Product Hunt cuando salga la foto de documento.
-- [ ] Volúmenes reales: Keyword Planner (gratis con cuenta de Google Ads) o DataForSEO MCP. `/pt/` se lanzó sin ellos por petición expresa del fundador (D-2026-12-06-13); hacen falta antes de ampliar `/pt/` o abrir `/en/`.
+- [ ] Volúmenes de Google: Keyword Planner (gratis con cuenta de Google Ads) o DataForSEO MCP. Ya hay volúmenes reales **de Bing** (`docs/data/bing-keywords-latest.json`, D-2026-12-06-15); para Google siguen haciendo falta antes de ampliar `/pt/` o abrir `/en/`.
 
 ### B. Capacidades de producto (en este orden)
 
@@ -157,6 +157,16 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 ---
 
 ## 4. Registro de revisiones (Search Console + Umami + SERPs)
+
+### 2026-12-06 — API de Bing Webmaster Tools y primeros volúmenes reales (D-2026-12-06-15)
+
+- **Qué cambia:** `scripts/bing-webmaster.mjs` con `bing:snapshot` (en `seo:sync`), `bing:sitemap -- --if-stale` y `bing:keywords`. La clave vive en `~/.config/fotoformato/bing-api-key` y el script no la imprime.
+- **Sitemap de Bing:** tenía 9 URLs (leído el 2026-12-05); reenviado con `bing:sitemap` y leído el mismo día con 25 URLs.
+- **Tráfico en Bing:** 0 impresiones y 0 clics en los últimos 28 días; sin estadísticas de rastreo todavía (la propiedad es de hoy).
+- **Volúmenes reales de Bing** (media semanal, últimas 4 semanas; detalle en `docs/data/bing-keywords-latest.json` y en D-2026-12-06-15). Lo que se puede afirmar con estos datos:
+  - En Bing, Brasil busca bastante más que España las intenciones equivalentes: «comprimir imagem» 431 frente a «comprimir imagen» 93; «foto para pdf» 340 frente a «foto a pdf» 88; «foto 3x4» 317 frente a 1. Es coherente con haber priorizado `/pt/` (D-2026-12-06-13), aunque no da el volumen de Google.
+  - En España, las intenciones con más volumen en Bing son HEIC → JPG (119), comprimir imagen (93) y foto → PDF (88–91). Los tamaños exactos en KB y los documentos concretos (26 × 32, visa, WhatsApp) quedan por debajo del umbral de Bing: no prueba que no existan en Google (el autocompletado de Google sí los muestra), solo que en Bing son pocos.
+  - En EE. UU., «heic to jpg» (3779) y «resize image» (949) multiplican por más de 30 y por más de 25 sus equivalentes en España. Es un dato para cuando se evalúe `/en/` (`i18n-en-US`), no una decisión.
 
 ### 2026-12-06 — Search Console y Lighthouse automáticos; evaluación de herramientas SEO gratuitas (D-2026-12-06-14)
 

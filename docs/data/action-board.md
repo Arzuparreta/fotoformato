@@ -11,6 +11,7 @@
 | Benchmark competidores | Activo (2026-12-05) | 16/16 competidores verificados en vivo |
 | Demanda (autocompletado Google) | Activo (2026-12-06) | 344 sugerencias: 162 cubiertas, 132 planificadas, 2 sin decisión |
 | Lighthouse (laboratorio, móvil) | Activo (2026-12-06) | 25 rutas · mediana rendimiento 100, SEO 100, LCP 1206 ms, CLS 0 |
+| Bing Webmaster Tools | Activo (2026-12-06) | 0 impresiones, 0 clics · sitemap: 25 URLs (Success) · 41 volúmenes de Bing en `bing-keywords-latest.json` |
 | Google Search Console | Activo (2026-12-06) | 0 impresiones, 0 clics · 0 consultas, 0 páginas · 9/25 URLs indexadas |
 
 ## 2. Decisiones con evaluación vencida (`docs/decisions.md`)
@@ -91,6 +92,54 @@
 | Ruta | Buscador | Pageviews | Visitantes |
 | --- | --- | ---: | ---: |
 | `/` | google.com | 7 | 3 |
+
+## 10b. Volúmenes reales en Bing (`bing-keywords-latest.json`, 2026-12-06)
+
+> Impresiones semanales de la consulta exacta en Bing (`GetKeywordStats`). Es volumen real **solo de Bing**: sirve para comparar intenciones y mercados entre sí, no para deducir el volumen de Google. 0 significa por debajo del umbral de Bing, no demanda nula.
+
+| Consulta | Mercado | Media semanal (4 sem.) | Última semana |
+| --- | --- | ---: | ---: |
+| «heic to jpg» | us/en-US | 3779 | 4239 |
+| «resize image» | us/en-US | 949 | 950 |
+| «passport photo» | us/en-US | 542 | 618 |
+| «comprimir imagem» | br/pt-BR | 431 | 479 |
+| «foto para pdf» | br/pt-BR | 340 | 413 |
+| «foto 3x4» | br/pt-BR | 317 | 339 |
+| «compress image» | us/en-US | 210 | 200 |
+| «converter heic para jpg» | br/pt-BR | 199 | 229 |
+| «heic a jpg» | es/es-ES | 119 | 116 |
+| «photo to pdf» | us/en-US | 104 | 133 |
+| «comprimir imagen» | es/es-ES | 93 | 91 |
+| «convertir foto a pdf» | es/es-ES | 91 | 94 |
+| «foto a pdf» | es/es-ES | 88 | 65 |
+| «redimensionar imagen» | es/es-ES | 34 | 31 |
+| «foto carnet» | es/es-ES | 34 | 28 |
+| «reduzir tamanho de foto» | br/pt-BR | 29 | 25 |
+| «foto a pdf» | mx/es-MX | 25 | 25 |
+| «foto 3x4 online» | br/pt-BR | 23 | 29 |
+| «reducir tamaño foto» | es/es-ES | 19 | 22 |
+| «heic a pdf» | es/es-ES | 19 | 22 |
+| «heic a jpg» | mx/es-MX | 19 | 25 |
+| «comprimir imagen» | mx/es-MX | 18 | 27 |
+| «foto tamaño infantil» | mx/es-MX | 8 | 9 |
+| «compress image to 50kb» | us/en-US | 2 | 4 |
+| «foto 3x4» | es/es-ES | 1 | 1 |
+| «reducir tamaño foto» | mx/es-MX | 1 | 1 |
+| «reducir peso foto» | es/es-ES | 0 | 0 |
+| «comprimir imagen a 50 kb» | es/es-ES | 0 | 0 |
+| «comprimir imagen a 100 kb» | es/es-ES | 0 | 0 |
+| «comprimir imagen a 200 kb» | es/es-ES | 0 | 0 |
+| «comprimir imagen a 1 mb» | es/es-ES | 0 | 0 |
+| «cambiar tamaño foto» | es/es-ES | 0 | 0 |
+| «foto carnet online» | es/es-ES | 0 | 0 |
+| «foto 26x32» | es/es-ES | 0 | 0 |
+| «foto visa americana» | es/es-ES | 0 | 0 |
+| «foto perfil whatsapp» | es/es-ES | 0 | 0 |
+| «foto perfil linkedin» | es/es-ES | 0 | 0 |
+| «foto visa americana» | mx/es-MX | 0 | 0 |
+| «comprimir imagem para 70kb» | br/pt-BR | 0 | 0 |
+| «foto perfil whatsapp» | br/pt-BR | 0 | 0 |
+| «us visa photo» | us/en-US | 0 | 0 |
 
 ## 10. Lighthouse móvil (2026-12-06, https://fotoformato.com)
 

@@ -39,7 +39,7 @@ Sin enlaces, el resto rinde poco. Acciones, en este orden:
 1. **Perfiles y directorios con enlace:** AlternativeTo, Product Hunt (cuando haya una novedad visible, p. ej. foto de documento), perfil de GitHub del fundador.
 2. **Código abierto:** si el fundador lo aprueba, publicar el repositorio con enlace a la web. Es su terreno y genera enlaces y menciones de calidad en comunidades técnicas.
 3. **Comunidades donde se pregunta por la tarea:** responder con la herramienta solo cuando resuelve exactamente la pregunta (foros de trámites, Reddit, Menéame). Nunca spam.
-4. **Bing:** IndexNow en cada despliegue (D-2026-12-06-06) + Bing Webmaster Tools (alta hecha el 2026-12-06). El índice de Bing alimenta Copilot y ChatGPT Search.
+4. **Bing:** IndexNow en cada despliegue (D-2026-12-06-06) + Bing Webmaster Tools (alta y API desde el 2026-12-06, `scripts/bing-webmaster.mjs`). El índice de Bing alimenta Copilot y ChatGPT Search.
 
 ### 2.3 Señales de uso: que el usuario resuelva y no vuelva a Google
 
@@ -96,7 +96,9 @@ cada 14 días (docs/review-protocol.md)
                    ──► demand-latest.json      (autocompletado Google por mercado: cubierto / planificado / sin decidir)
                    ──► competitors-latest.json (HTML en vivo de 16 rivales)
                    ──► gsc-latest.json         (Search Console API: impresiones, clics, CTR, posición, países, indexación por URL, sitemap)
+                   ──► bing-latest.json        (Bing Webmaster Tools: impresiones, consultas, rastreo, sitemap)
                    ──► lighthouse-latest.json  (Lighthouse móvil de cada ruta indexable: rendimiento, LCP, CLS, auditorías SEO)
+  npm run bing:keywords ──► bing-keywords-latest.json (volúmenes reales de Bing por consulta y mercado)
   npm run seo:report ──► action-board.md       (indicaciones + decisiones con evaluación vencida)
   agente ──► evalúa docs/decisions.md ──► registra en seo-research.md ──► PR «data: revisión AAAA-MM-DD»
 ```
