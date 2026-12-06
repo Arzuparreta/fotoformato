@@ -1,0 +1,258 @@
+name: Deploy FotoFormato to VPS
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build, SEO Audit & E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      release_id: ${{ steps.release.outputs.release_id }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Run local SEO audit
+        run: npm run seo:audit
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E suite (Chromium)
+        run: npm test -- --project=chromium
+
+      - name: Stamp release metadata
+        id: release
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          export RELEASE_ID="$(date -u +%Y%m%d-%H%M%S)-${SHORT_SHA}"
+          echo "release_id=${RELEASE_ID}" >> "$GITHUB_OUTPUT"
+          node -e '
+            const fs = require("node:fs");
+            const sha = process.env.GITHUB_SHA;
+            const release = process.env.RELEASE_ID;
+            if (!sha || !release) {
+              throw new Error("Missing GITHUB_SHA or RELEASE_ID for release.json");
+            }
+            const payload = {
+              sha,
+              shortSha: sha.slice(0, 7),
+              release,
+              ref: process.env.GITHUB_REF_NAME,
+              runId: process.env.GITHUB_RUN_ID,
+              builtAt: new Date().toISOString(),
+            };
+            fs.writeFileSync("dist/release.json", JSON.stringify(payload, null, 2) + "\n");
+          '
+        shell: bash
+
+      - name: Upload built dist artifact
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fotoformato-dist
+          path: dist/
+          retention-days: 3
+          include-hidden-files: true
+
+  deploy-and-verify:
+    name: Deploy & Verify Production
+    needs: [build-and-test]
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: https://fotoformato.com
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+      RELEASE_ID: ${{ needs.build-and-test.outputs.release_id }}
+      DEPLOY_ROOT: /var/www/fotoformato
+      KEEP_RELEASES: "5"
+    steps:
+      - name: Checkout repository (for verification script)
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download built dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: fotoformato-dist
+          path: dist
+
+      - name: Configure SSH access to VPS
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          test -n "$VPS_HOST"
+          test -n "$VPS_USER"
+          test -n "$VPS_SSH_KEY"
+          test -n "$VPS_KNOWN_HOSTS"
+
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$VPS_SSH_KEY" > "$HOME/.ssh/deploy_ed25519"
+          chmod 600 "$HOME/.ssh/deploy_ed25519"
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 644 "$HOME/.ssh/known_hosts"
+
+      - name: Upload release and atomically switch symlink
+        id: switch
+        run: |
+          set -euo pipefail
+          SSH_OPTS="-i $HOME/.ssh/deploy_ed25519 -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o ConnectTimeout=15"
+          REMOTE="${VPS_USER}@${VPS_HOST}"
+          RELEASE_DIR="${DEPLOY_ROOT}/releases/${RELEASE_ID}"
+
+          PREVIOUS_RELEASE="$(ssh $SSH_OPTS "$REMOTE" "readlink -f '${DEPLOY_ROOT}/current' 2>/dev/null || true")"
+          echo "previous_release=${PREVIOUS_RELEASE}" >> "$GITHUB_OUTPUT"
+          echo "Previous active release: ${PREVIOUS_RELEASE:-<none>}"
+
+          ssh $SSH_OPTS "$REMOTE" "mkdir -p '${RELEASE_DIR}'"
+
+          rsync -az --delete \
+            --chmod=Du=rwx,Dg=rx,Do=rx,Fu=rw,Fg=r,Fo=r \
+            -e "ssh $SSH_OPTS" \
+            dist/ "${REMOTE}:${RELEASE_DIR}/"
+
+          ssh $SSH_OPTS "$REMOTE" "DEPLOY_ROOT='${DEPLOY_ROOT}' RELEASE_DIR='${RELEASE_DIR}' bash -s" <<'REMOTE_EOF'
+          set -euo pipefail
+          exec 9>"${DEPLOY_ROOT}/.deploy.lock"
+          flock -w 120 9
+
+          test -f "${RELEASE_DIR}/index.html"
+          test -f "${RELEASE_DIR}/release.json"
+
+          TMP_LINK="${DEPLOY_ROOT}/.current.tmp.$$"
+          ln -sfn "$RELEASE_DIR" "$TMP_LINK"
+          mv -Tf "$TMP_LINK" "${DEPLOY_ROOT}/current"
+
+          ACTUAL="$(readlink -f "${DEPLOY_ROOT}/current")"
+          if [ "$ACTUAL" != "$RELEASE_DIR" ]; then
+            echo "ERROR: Symlink verification failed: expected ${RELEASE_DIR}, got ${ACTUAL}" >&2
+            exit 1
+          fi
+          echo "Active release switched atomically to: ${ACTUAL}"
+          REMOTE_EOF
+
+      - name: Verify live deployment on https://fotoformato.com
+        id: verify
+        run: |
+          set -euo pipefail
+          node scripts/verify-deploy.mjs \
+            --origin "https://fotoformato.com" \
+            --sha "${{ github.sha }}" \
+            --release "${RELEASE_ID}" \
+            --dist "./dist" \
+            --retries 6
+
+      - name: Roll back to previous release if live verification failed
+        id: rollback
+        if: failure() && steps.switch.outcome == 'success' && steps.switch.outputs.previous_release != ''
+        env:
+          PREVIOUS_RELEASE: ${{ steps.switch.outputs.previous_release }}
+        run: |
+          set -euo pipefail
+          SSH_OPTS="-i $HOME/.ssh/deploy_ed25519 -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o ConnectTimeout=15"
+          REMOTE="${VPS_USER}@${VPS_HOST}"
+          FAILED_DIR="${DEPLOY_ROOT}/releases/${RELEASE_ID}"
+
+          echo "::warning::Live verification failed; rolling back /var/www/fotoformato/current to ${PREVIOUS_RELEASE}"
+          ssh $SSH_OPTS "$REMOTE" "DEPLOY_ROOT='${DEPLOY_ROOT}' PREVIOUS_RELEASE='${PREVIOUS_RELEASE}' FAILED_DIR='${FAILED_DIR}' bash -s" <<'REMOTE_EOF'
+          set -euo pipefail
+          exec 9>"${DEPLOY_ROOT}/.deploy.lock"
+          flock -w 120 9
+
+          if [ -d "$PREVIOUS_RELEASE" ]; then
+            TMP_LINK="${DEPLOY_ROOT}/.current.rollback.$$"
+            ln -sfn "$PREVIOUS_RELEASE" "$TMP_LINK"
+            mv -Tf "$TMP_LINK" "${DEPLOY_ROOT}/current"
+            echo "Rolled back current -> $(readlink -f "${DEPLOY_ROOT}/current")"
+          else
+            echo "ERROR: Previous release directory missing: ${PREVIOUS_RELEASE}" >&2
+            exit 1
+          fi
+
+          if [ "$FAILED_DIR" != "$PREVIOUS_RELEASE" ] && [ -d "$FAILED_DIR" ]; then
+            rm -rf "$FAILED_DIR" || true
+          fi
+          REMOTE_EOF
+
+      - name: Prune old releases on VPS
+        if: success()
+        run: |
+          set -euo pipefail
+          SSH_OPTS="-i $HOME/.ssh/deploy_ed25519 -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o ConnectTimeout=15"
+          REMOTE="${VPS_USER}@${VPS_HOST}"
+
+          ssh $SSH_OPTS "$REMOTE" "DEPLOY_ROOT='${DEPLOY_ROOT}' KEEP='${KEEP_RELEASES}' bash -s" <<'REMOTE_EOF'
+          set -euo pipefail
+          exec 9>"${DEPLOY_ROOT}/.deploy.lock"
+          flock -w 120 9
+          ACTIVE="$(readlink -f "${DEPLOY_ROOT}/current")"
+
+          mapfile -t RELEASES < <(ls -1dt "${DEPLOY_ROOT}/releases"/*/ 2>/dev/null | sed 's:/*$::')
+          COUNT=0
+          for DIR in "${RELEASES[@]}"; do
+            COUNT=$((COUNT + 1))
+            if [ "$COUNT" -le "$KEEP" ] || [ "$DIR" = "$ACTIVE" ]; then
+              continue
+            fi
+            echo "Pruning old release: $DIR"
+            rm -rf "$DIR" || echo "Warning: could not remove $DIR"
+          done
+          REMOTE_EOF
+
+      - name: Write deployment summary
+        if: always()
+        run: |
+          {
+            echo "### FotoFormato Production Deploy"
+            echo ""
+            echo "- **Site:** https://fotoformato.com"
+            echo "- **Commit:** \`${{ github.sha }}\`"
+            echo "- **Release:** \`${RELEASE_ID}\`"
+            echo "- **Symlink switch:** \`${{ steps.switch.outcome }}\`"
+            echo "- **Live verification:** \`${{ steps.verify.outcome }}\`"
+            if [ "${{ steps.rollback.outcome }}" != "skipped" ]; then
+              echo "- **Automatic rollback:** \`${{ steps.rollback.outcome }}\` -> \`${{ steps.switch.outputs.previous_release }}\`"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
