@@ -5,7 +5,9 @@
  * Reads:
  *   - docs/data/telemetry-latest.json   (from `npm run telemetry:snapshot -- --write`)
  *   - docs/data/competitors-latest.json (from `npm run seo:audit -- --competitors --write`)
- *   - docs/data/gsc/*.csv               (optional Google Search Console CSV exports, ES or EN)
+ *   - docs/data/gsc/*.csv               (Google Search Console exports: manual CSV or written by the review agent from the GSC MCP)
+ *   - docs/data/demand-latest.json      (from `npm run demand:snapshot -- --write`)
+ *   - docs/decisions.md                 (decision log: lists decisions whose evaluation date has arrived)
  *
  * Outputs:
  *   - docs/data/action-board.md         (living prioritized checklist for UX and SEO agents)
@@ -72,8 +74,23 @@ function parseNumber(raw) {
   return Number(s.replace(',', '.')) || 0;
 }
 
+// Preferred source: docs/data/gsc-latest.json, written by the review agent from the
+// Search Console MCP (format documented in docs/review-protocol.md). CSV exports in
+// docs/data/gsc/ remain as a manual fallback.
 function loadGscExports() {
-  if (!existsSync(GSC_DIR)) return { queries: [], pages: [], files: [] };
+  const latest = readJsonIfExists(join(DATA_DIR, 'gsc-latest.json'));
+  if (latest) {
+    return {
+      queries: latest.queries ?? [],
+      pages: latest.pages ?? [],
+      queryPages: latest.queryPages ?? [],
+      files: ['gsc-latest.json'],
+      capturedAt: latest.capturedAt,
+      totals: latest.totals ?? null,
+      indexing: latest.indexing ?? null,
+    };
+  }
+  if (!existsSync(GSC_DIR)) return { queries: [], pages: [], queryPages: [], files: [] };
   const csvFiles = readdirSync(GSC_DIR).filter((f) => f.toLowerCase().endsWith('.csv'));
   const queries = [];
   const pages = [];
@@ -108,10 +125,22 @@ function loadGscExports() {
       else if (isQueries) queries.push(item);
     }
   }
-  return { queries, pages, files: csvFiles };
+  return { queries, pages, queryPages: [], files: csvFiles };
 }
 
-function buildActionBoard(telemetry, competitors, gsc) {
+function loadDueDecisions(today) {
+  const file = join(ROOT, 'docs', 'decisions.md');
+  if (!existsSync(file)) return [];
+  const text = readFileSync(file, 'utf8');
+  return text.split(/^### /m).slice(1).map((block) => {
+    const [heading] = block.split('\n');
+    const status = block.match(/\*\*Estado:\*\*\s*([^\n]+)/)?.[1]?.trim() ?? '';
+    const evaluate = block.match(/\*\*Evaluar:\*\*\s*(\d{4}-\d{2}-\d{2})/)?.[1] ?? '';
+    return { heading: heading.trim(), status, evaluate };
+  }).filter((d) => d.evaluate && d.evaluate <= today && /pendiente|aplazada/.test(d.status));
+}
+
+function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions) {
   const now = new Date().toISOString().slice(0, 10);
   const seoActions = [];
   const uxActions = [];
@@ -126,7 +155,7 @@ function buildActionBoard(telemetry, competitors, gsc) {
     const bingbot = telemetry.nginx?.crawlers?.Bingbot;
 
     if (!googlebot || googlebot.totalHits === 0) {
-      seoActions.push('**Indexación:** Googlebot aún no aparece en los logs recientes de nginx. Verificar en Google Search Console la solicitud de indexación manual de las 9 URLs y la lectura de `sitemap.xml`.');
+      seoActions.push('**Indexación:** Googlebot aún no aparece en los logs recientes de nginx. Verificar en Google Search Console la inspección de URLs y la lectura de `sitemap.xml`.');
     } else {
       const crawledPaths = Object.keys(googlebot.paths || {});
       seoActions.push(`**Rastreo activo:** Googlebot ya ha registrado ${googlebot.totalHits} peticiones (${crawledPaths.slice(0, 6).join(', ') || 'assets'}). Seguir vigilando indexación e impresiones en Search Console.`);
@@ -142,14 +171,17 @@ function buildActionBoard(telemetry, competitors, gsc) {
       uxActions.push(`**Errores de motor elevados:** ${totalFails} fallos sobre ${totalStarts} archivos abiertos (${((totalFails / totalStarts) * 100).toFixed(1)}%). Revisar motivos en \`telemetry-latest.json\`: ${(failures || []).map((f) => `${f.event}:${f.reason}(${f.count})`).join(', ')}.`);
     }
 
-    for (const row of byPage || []) {
+    // Per-page conversion is only meaningful once search traffic dominates; before
+    // that, pageviews are mostly the founder, agents and automated browsers.
+    const organicTotal = Number(totals?.organic_pageviews ?? 0);
+    for (const row of organicTotal >= MIN_UMAMI_PAGEVIEWS ? byPage || [] : []) {
       if (row.pageviews >= MIN_UMAMI_PAGEVIEWS && row.conversionRate !== null && row.conversionRate < LOW_CONVERSION_THRESHOLD) {
         uxActions.push(`**Baja conversión UX en \`${row.path}\`:** ${row.pageviews} vistas pero solo ${row.conversionRate}% de descargas (\`download_click / pageview\`). Revisar flujo móvil, claridad del botón principal y tiempos de exportación antes de tocar SEO.`);
       }
     }
 
     const suspicious404 = (telemetry.nginx?.top404s || [])
-      .filter((x) => x.hits >= 3 && !/\.(php|env|git|asp|jsp|xmlrpc|wp-)/i.test(x.path));
+      .filter((x) => x.hits >= 3 && !/\.(php|env|git|asp|jsp|xmlrpc|wp-)|\/\.|__deploy-verify/i.test(x.path));
     if (suspicious404.length) {
       seoActions.push(`**Rutas 404 legítimas detectadas en nginx:** ${suspicious404.map((x) => `\`${x.path}\` (${x.hits})`).join(', ')}. Evaluar redirección 301 o nueva herramienta.`);
     }
@@ -165,7 +197,7 @@ function buildActionBoard(telemetry, competitors, gsc) {
 
   // 2. GSC-driven rules
   if (gsc.files.length === 0) {
-    infraActions.push('**Sin datos de Search Console aún:** cuando haya impresiones, conectar Google Search Console MCP (`mcp-gsc`) o exportar los CSV de *Consultas* y *Páginas* a `docs/data/gsc/` y volver a ejecutar `npm run seo:report`.');
+    infraActions.push('**Sin datos de Search Console:** escribir `docs/data/gsc-latest.json` desde el MCP de Search Console (formato en `docs/review-protocol.md`) o exportar los CSV de *Consultas* y *Páginas* a `docs/data/gsc/`, y volver a ejecutar `npm run seo:report`.');
   } else {
     const lowCtrPages = gsc.pages.filter((p) => p.impressions >= MIN_GSC_IMPRESSIONS && p.ctr < LOW_CTR_THRESHOLD && p.position <= 15);
     for (const p of lowCtrPages.slice(0, 5)) {
@@ -177,6 +209,18 @@ function buildActionBoard(telemetry, competitors, gsc) {
       .slice(0, 5);
     for (const q of risingQueries) {
       seoActions.push(`**Oportunidad página 1–2 para "${q.key}":** ${q.impressions} impresiones en pos. ${q.position.toFixed(1)}. Revisar si merece sección específica o landing propia.`);
+    }
+    // Cannibalization: one query answered by several of our URLs (see D-2026-12-06-01).
+    const pagesByQuery = new Map();
+    for (const row of gsc.queryPages.filter((r) => r.impressions >= 10)) {
+      pagesByQuery.set(row.query, [...(pagesByQuery.get(row.query) ?? []), row]);
+    }
+    for (const [query, rows] of pagesByQuery) {
+      if (rows.length < 2) continue;
+      seoActions.push(`**Canibalización en "${query}":** ${rows.map((r) => `\`${r.page.replace('https://fotoformato.com', '')}\` (${r.impressions} impr., pos. ${Number(r.position).toFixed(1)})`).join(' y ')}. Diferenciar las guías o enlazar la página secundaria hacia la principal.`);
+    }
+    if (gsc.totals && gsc.totals.impressions < MIN_GSC_IMPRESSIONS) {
+      seoActions.push(`**Search Console por debajo del umbral (${gsc.totals.impressions}/${MIN_GSC_IMPRESSIONS} impresiones en el periodo):** no tocar \`<title>\` ni \`meta description\` todavía.`);
     }
   }
 
@@ -191,12 +235,27 @@ function buildActionBoard(telemetry, competitors, gsc) {
     );
   }
 
-  // Always include baseline UX priorities while traffic is below statistical threshold
-  const totalPvs = Number(telemetry?.umami?.totals?.pageviews ?? 0);
-  if (totalPvs < MIN_UMAMI_PAGEVIEWS) {
-    uxActions.push(`**Tráfico aún por debajo del umbral estadístico (${totalPvs}/${MIN_UMAMI_PAGEVIEWS} pageviews en Umami):** no optimizar todavía por ruido de conversión; priorizar las capacidades de UX que desbloquean demanda SEO y monetización (1. procesamiento por lotes/batch, 2. redimensionar en píxeles + recortar dedicado, 3. modo «sin recortar con relleno» para WhatsApp, 4. validar foto carnet/DNI).`);
+  // 4. Demand (Google Autocomplete) signals
+  if (!demand) {
+    infraActions.push('Ejecutar `npm run demand:snapshot -- --write` para capturar la demanda del autocompletado de Google por mercado.');
+  } else {
+    const gaps = demand.markets.flatMap((m) => m.seeds.flatMap((seed) => seed.suggestions
+      .filter((x) => x.status === 'gap').map((x) => `«${x.query}» (${m.id})`)));
+    if (gaps.length) {
+      seoActions.push(`**Búsquedas sin decisión (${gaps.length}) en el autocompletado del ${demand.capturedAt.slice(0, 10)}:** ${[...new Set(gaps)].slice(0, 12).join(', ')}. Clasificarlas en \`scripts/demand-snapshot.mjs\` (cubierta, planificada o fuera de alcance) y, si son nuevas intenciones, anotarlas en el backlog de \`docs/seo-research.md\`.`);
+    }
+    if (demand.changes && (demand.changes.added.length || demand.changes.removed.length)) {
+      seoActions.push(`**Cambios en la demanda desde ${demand.changes.since.slice(0, 10)}:** ${demand.changes.added.length} sugerencias nuevas y ${demand.changes.removed.length} desaparecidas. Nuevas: ${demand.changes.added.slice(0, 8).map((k) => `«${k.split('|')[1]}» (${k.split('|')[0]})`).join(', ') || '—'}.`);
+    }
   }
 
+  // Always include baseline UX priorities while organic traffic is below the statistical threshold
+  const organicPvs = Number(telemetry?.umami?.totals?.organic_pageviews ?? 0);
+  if (organicPvs < MIN_UMAMI_PAGEVIEWS) {
+    uxActions.push(`**Tráfico orgánico por debajo del umbral estadístico (${organicPvs}/${MIN_UMAMI_PAGEVIEWS} visitas desde buscadores):** no optimizar conversión por ruido. Seguir el orden del backlog decidido en \`docs/decisions.md\` (D-2026-12-06-07): 1. presets de documento + lámina imprimible, 2. exportar a PDF, 3. redimensionar px/% + relleno WhatsApp, 4. lotes.`);
+  }
+
+  const demandSummary = demand?.summary;
   const lines = [
     '# Tablero de Decisiones UX ↔ SEO (Generado automáticamente)',
     '',
@@ -207,19 +266,26 @@ function buildActionBoard(telemetry, competitors, gsc) {
     '',
     '| Fuente | Estado | Detalle |',
     '| --- | --- | --- |',
-    `| Umami + Nginx (VPS) | ${telemetry ? `Activo (${telemetry.capturedAt.slice(0, 10)})` : 'Sin captura'} | ${telemetry ? `${telemetry.umami.totals.pageviews ?? 0} pageviews, ${telemetry.umami.totals.download_click ?? 0} descargas, ${telemetry.nginx.totalRequests ?? 0} reqs nginx` : 'Ejecutar `npm run telemetry:snapshot -- --write`'} |`,
+    `| Umami + Nginx (VPS) | ${telemetry ? `Activo (${telemetry.capturedAt.slice(0, 10)})` : 'Sin captura'} | ${telemetry ? `${telemetry.umami.totals.pageviews ?? 0} pageviews (${telemetry.umami.totals.organic_pageviews ?? 0} desde buscadores), ${telemetry.umami.totals.download_click ?? 0} descargas, ${telemetry.nginx.totalRequests ?? 0} reqs nginx` : 'Ejecutar `npm run telemetry:snapshot -- --write`'} |`,
     `| Benchmark competidores | ${competitors ? `Activo (${competitors.capturedAt.slice(0, 10)})` : 'Sin captura'} | ${competitors ? `${competitors.competitors.filter((c) => !c.error).length}/${competitors.count} competidores verificados en vivo` : 'Ejecutar `npm run seo:audit -- --competitors --write`'} |`,
-    `| Google Search Console | ${gsc.files.length ? `Activo (${gsc.files.length} CSV)` : 'Pendiente de datos'} | ${gsc.files.length ? `${gsc.queries.length} consultas, ${gsc.pages.length} páginas` : 'Conectar GSC MCP o exportar CSVs a `docs/data/gsc/`'} |`,
+    `| Demanda (autocompletado Google) | ${demand ? `Activo (${demand.capturedAt.slice(0, 10)})` : 'Sin captura'} | ${demandSummary ? `${demandSummary.suggestions} sugerencias: ${demandSummary.covered} cubiertas, ${demandSummary.planned} planificadas, ${demandSummary.gap} sin decisión` : 'Ejecutar `npm run demand:snapshot -- --write`'} |`,
+    `| Google Search Console | ${gsc.capturedAt ? `Activo (${gsc.capturedAt.slice(0, 10)})` : gsc.files.length ? `Activo (${gsc.files.length} CSV)` : 'Pendiente de datos'} | ${gsc.files.length ? `${gsc.totals ? `${gsc.totals.impressions} impresiones, ${gsc.totals.clicks} clics · ` : ''}${gsc.queries.length} consultas, ${gsc.pages.length} páginas${gsc.indexing ? ` · ${gsc.indexing.indexed}/${gsc.indexing.inspected} URLs indexadas` : ''}` : 'Escribir `docs/data/gsc-latest.json` desde el MCP de Search Console (ver `docs/review-protocol.md`)'} |`,
     '',
-    '## 2. Indicaciones activas para agentes de SEO',
+    '## 2. Decisiones con evaluación vencida (`docs/decisions.md`)',
+    '',
+    ...(dueDecisions.length
+      ? dueDecisions.map((d) => `- **${d.heading}** — evaluar desde ${d.evaluate} (estado: ${d.status}).`)
+      : ['- Ninguna decisión pendiente de evaluar hoy.']),
+    '',
+    '## 3. Indicaciones activas para agentes de SEO',
     '',
     ...(seoActions.length ? seoActions.map((a) => `- ${a}`) : ['- Sin alertas SEO activas.']),
     '',
-    '## 3. Indicaciones activas para agentes de UX / Producto',
+    '## 4. Indicaciones activas para agentes de UX / Producto',
     '',
     ...(uxActions.length ? uxActions.map((a) => `- ${a}`) : ['- Sin alertas UX activas.']),
     '',
-    '## 4. Acciones de infraestructura / datos',
+    '## 5. Acciones de infraestructura / datos',
     '',
     ...(infraActions.length ? infraActions.map((a) => `- ${a}`) : ['- Todas las fuentes principales conectadas y al día.']),
     '',
@@ -227,7 +293,7 @@ function buildActionBoard(telemetry, competitors, gsc) {
 
   if (telemetry?.umami?.byPage?.length) {
     lines.push(
-      '## 5. Embudo real por página (Umami)',
+      '## 6. Embudo real por página (Umami)',
       '',
       '| Ruta | Pageviews | Visitantes | Archivo abierto | Export OK | Descargas | Conversión |',
       '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
@@ -236,9 +302,33 @@ function buildActionBoard(telemetry, competitors, gsc) {
     );
   }
 
+  if (demandSummary?.byTarget) {
+    lines.push(
+      '## 7. Demanda por elemento del backlog (autocompletado, sugerencias únicas)',
+      '',
+      '> Prueba de existencia, no volumen. El conteo depende de las semillas de `scripts/demand-snapshot.mjs`.',
+      '',
+      '| Elemento | Sugerencias |',
+      '| --- | ---: |',
+      ...Object.entries(demandSummary.byTarget).map(([target, count]) => `| \`${target}\` | ${count} |`),
+      '',
+    );
+  }
+
+  if (telemetry?.umami?.organicByPage?.length) {
+    lines.push(
+      '## 8. Visitas desde buscadores por página (Umami)',
+      '',
+      '| Ruta | Buscador | Pageviews | Visitantes |',
+      '| --- | --- | ---: | ---: |',
+      ...telemetry.umami.organicByPage.map((r) => `| \`${r.path}\` | ${r.referrer} | ${r.pageviews} | ${r.visitors} |`),
+      '',
+    );
+  }
+
   if (telemetry?.nginx?.crawlers && Object.keys(telemetry.nginx.crawlers).length) {
     lines.push(
-      '## 6. Rastreadores observados en nginx (señal temprana de indexación)',
+      '## 9. Rastreadores observados en nginx (señal temprana de indexación)',
       '',
       '| Bot | Peticiones | Rutas rastreadas |',
       '| --- | ---: | --- |',
@@ -258,8 +348,10 @@ function main() {
   const telemetry = readJsonIfExists(join(DATA_DIR, 'telemetry-latest.json'));
   const competitors = readJsonIfExists(join(DATA_DIR, 'competitors-latest.json'));
   const gsc = loadGscExports();
+  const demand = readJsonIfExists(join(DATA_DIR, 'demand-latest.json'));
+  const dueDecisions = loadDueDecisions(new Date().toISOString().slice(0, 10));
 
-  const md = buildActionBoard(telemetry, competitors, gsc);
+  const md = buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions);
   const outPath = join(DATA_DIR, 'action-board.md');
   writeFileSync(outPath, md, 'utf8');
   console.log(`Generated ${outPath}`);

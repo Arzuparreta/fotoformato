@@ -3,6 +3,8 @@
 FotoFormato converts, crops and compresses one image at a time in the browser. Choose or drop a file, paste an image, or open the example. The editor combines format, file size and crop in one export and shows the resulting format, dimensions and size before downloading.
 
 [Positioning and monetization strategy (Spanish)](docs/seo-strategy.md) ·
+[Decision log (Spanish)](docs/decisions.md) ·
+[Automatic review protocol (Spanish)](docs/review-protocol.md) ·
 [Verifiable SEO research & backlog (Spanish)](docs/seo-research.md) ·
 [Telemetry and metrics (Spanish)](docs/telemetry.md)
 
@@ -11,10 +13,12 @@ FotoFormato converts, crops and compresses one image at a time in the browser. C
 | `/` | General workspace |
 | `/heic-a-jpg/` | JPG output with an optional size limit |
 | `/comprimir-imagen/` | Custom KB or MB limit, with a shortcut for strictly under 1 MB |
+| `/comprimir-imagen-50-kb/` | Preloaded `50 KB` limit |
 | `/comprimir-imagen-100-kb/` | Preloaded `100 KB` limit |
 | `/comprimir-imagen-200-kb/` | Preloaded `200 KB` limit |
 | `/comprimir-imagen-500-kb/` | Preloaded `500 KB` limit |
 | `/comprimir-imagen-1-mb/` | Preloaded strictly under 1 MB (`999,999` bytes) limit |
+| `/comprimir-imagen-2-mb/` | Preloaded `2 MB` limit |
 | `/foto-perfil/github/` | Square crop with a circular guide and a GitHub-compatible output |
 | `/foto-perfil/linkedin/` | Square crop (`400 × 400 px`) with a circular guide and a LinkedIn-compatible output |
 
@@ -25,9 +29,9 @@ FotoFormato converts, crops and compresses one image at a time in the browser. C
 | Open | JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, HEIC / HEIF |
 | Save | JPG, PNG, WebP, AVIF, still GIF, BMP, TIFF |
 
-The workspace accepts files up to 50 MB and images up to 64 megapixels. The longest output edge is capped at 4096 px. Exports rasterize one still image and omit source metadata. JPG and BMP put white behind transparent pixels. GIF supports binary transparency and up to 256 colors. TIFF output is uncompressed. Size limits use decimal KB and MB (1,000 and 1,000,000 bytes). The «Menos de 1 MB» shortcut sets a maximum of 999,999 bytes. When needed, the engine reduces quality for lossy formats and then dimensions. It reports an error if it cannot meet the limit at a required minimum size.
+The workspace accepts files up to 50 MB and images up to 64 megapixels. The longest output edge is capped at 4096 px. Exports rasterize one still image and omit source metadata. JPG and BMP put white behind transparent pixels. GIF supports binary transparency and up to 256 colors. TIFF output is uncompressed. Size limits use decimal KB and MB (1,000 and 1,000,000 bytes). The «Menos de 1 MB» shortcut sets a maximum of 999,999 bytes. When needed, the engine lowers quality for lossy formats down to 0.6, then reduces dimensions while keeping that quality, and binary-searches the quality that uses most of the limit (97–99 % in measurements). It only goes below 0.6 when a preset's minimum size prevents shrinking further, and reports an error if it still cannot meet the limit.
 
-The recommended format keeps a supported source format or uses JPG for HEIC. With a custom size limit it prefers WebP for sources that may contain transparency. A profile preset chooses from its own supported formats.
+The recommended format keeps a supported source format or uses JPG for HEIC. With a custom size limit it uses WebP only for sources that actually contain transparent pixels; opaque PNG, WebP, AVIF, GIF or TIFF sources are saved as JPG. A profile preset chooses from its own supported formats.
 
 ## Architecture
 
@@ -35,7 +39,7 @@ The recommended format keeps a supported source format or uses JPG for HEIC. Wit
 - [Image engine](src/engine/image-engine.js) opens a source and exports it from one request containing format, crop, quality, dimensions and byte limit. [Geometry](src/engine/geometry.js) provides the same crop to the preview and exporter. [Encoding](src/engine/encoding.js) handles resizing, alpha and byte limits for every request. Workers keep fallback decoding and repeated encodes off the main thread where supported. The same operations can run on a document canvas.
 - [Profile presets](src/presets.js) describe square framing, formats and size defaults for GitHub, Instagram, LinkedIn, Discord, X, Facebook, TikTok, YouTube, WhatsApp and Telegram. Published limits link to their sources. Other dimensions are labeled as suggestions. The engine receives the resulting generic export request.
 - [Workspace](src/main.js) coordinates the photo stage, export settings and download components in [src/ui](src/ui). Starting a new job or editing a setting discards any stale export. Changing platforms keeps the same image and crop position. Returning to **Personalizado** restores the custom export settings.
-- [Site pages](site/pages.js) generate the Spanish HTML, route metadata and sitemap from a shared [template](site/page.html). Vite bundles static files and targets ES module browsers down to Chrome 87, Edge 88, Firefox 78 and Safari/iOS 14 at the syntax level. Canvas feature detection covers missing worker APIs. The original `/compress-image/` URL redirects to `/comprimir-imagen/?size=200`.
+- [Site pages](site/pages.js) generate the Spanish HTML, route metadata and sitemap from a shared [template](site/page.html). [Page guides](site/content.js) hold the per-page text and FAQs rendered below the tool and in `FAQPage` JSON-LD. Vite bundles static files and targets ES module browsers down to Chrome 87, Edge 88, Firefox 78 and Safari/iOS 14 at the syntax level. Canvas feature detection covers missing worker APIs. The original `/compress-image/` URL redirects to `/comprimir-imagen/?size=200`.
 
 ## Run locally
 

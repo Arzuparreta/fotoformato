@@ -16,7 +16,7 @@
  *   node scripts/verify-deploy.mjs --sha <git-sha> --release <release-id> --dist ./dist
  */
 
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sitePageDefinitions } from '../site/pages.js';
@@ -318,6 +318,8 @@ async function verifyStaticAndInfra(errors) {
     '/manifest.webmanifest',
     '/sample-portrait.heic',
     '/sample-portrait.jpg',
+    // IndexNow ownership proof (scripts/indexnow.mjs).
+    ...readdirSync(join(ROOT, 'public')).filter((name) => /^[0-9a-f]{32}\.txt$/.test(name)).map((name) => `/${name}`),
   ];
   // nginx 1.24 on Ubuntu has no mime type for .webmanifest; the site config sets it explicitly.
   const expectedTypes = { '/manifest.webmanifest': /application\/manifest\+json/i };

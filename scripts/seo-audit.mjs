@@ -104,6 +104,46 @@ function extractSchemaTypes(html) {
   return [...new Set(types)];
 }
 
+const MIN_GUIDE_WORDS = 120;
+const MAX_GUIDE_SIMILARITY = 0.35;
+
+function extractGuide(html) {
+  const match = html.match(/<article[^>]+id=["']guide["'][^>]*>([\s\S]*?)<\/article>/i);
+  if (!match) return null;
+  const faqs = [...match[1].matchAll(/<details class="faq-item"><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/gi)]
+    .map((m) => ({ q: stripTags(m[1]), a: stripTags(m[2]) }));
+  const text = stripTags(match[1]);
+  return { text, words: text.split(/\s+/).filter(Boolean).length, faqs };
+}
+
+function extractFaqSchema(html) {
+  for (const match of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const graph = JSON.parse(match[1])['@graph'] ?? [];
+      const faq = graph.find((node) => node['@type'] === 'FAQPage');
+      if (faq) return faq.mainEntity.map((q) => ({ q: q.name, a: q.acceptedAnswer?.text ?? '' }));
+    } catch {
+      // Reported by extractSchemaTypes.
+    }
+  }
+  return [];
+}
+
+// 5-word shingles: catches cloned pages that only swap a number.
+function shingles(text) {
+  const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+  const set = new Set();
+  for (let i = 0; i + 5 <= words.length; i += 1) set.add(words.slice(i, i + 5).join(' '));
+  return set;
+}
+
+function jaccard(a, b) {
+  if (!a.size || !b.size) return 0;
+  let shared = 0;
+  for (const item of a) if (b.has(item)) shared += 1;
+  return shared / (a.size + b.size - shared);
+}
+
 function analyzeHtml(html) {
   const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
   const title = titleMatch ? stripTags(titleMatch[1]) : '';
@@ -156,6 +196,7 @@ function auditLocalBuild() {
   if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) errors.push('dist/robots.txt missing Sitemap directive');
 
   const indexablePages = sitePageDefinitions.filter((p) => !p.noindex);
+  const guides = [];
   const sitemapLocs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
   if (sitemapLocs.length !== indexablePages.length) {
     errors.push(`sitemap.xml URL count (${sitemapLocs.length}) != indexable pages (${indexablePages.length})`);
@@ -193,6 +234,23 @@ function auditLocalBuild() {
     }
     if (!sitemapLocs.includes(expectedCanonical)) errors.push(`${def.path}: missing from sitemap.xml`);
 
+    const guide = extractGuide(html);
+    if (!guide) {
+      errors.push(`${def.path}: missing page guide (<article id="guide">) below the editor`);
+    } else {
+      if (guide.words < MIN_GUIDE_WORDS) {
+        errors.push(`${def.path}: page guide has ${guide.words} words (< ${MIN_GUIDE_WORDS}); write specific, useful content`);
+      }
+      const schemaFaqs = extractFaqSchema(html);
+      if (guide.faqs.length && !info.schemaTypes.includes('FAQPage')) {
+        errors.push(`${def.path}: visible FAQs without FAQPage JSON-LD`);
+      }
+      if (JSON.stringify(schemaFaqs) !== JSON.stringify(guide.faqs)) {
+        errors.push(`${def.path}: FAQPage JSON-LD does not match the visible FAQs`);
+      }
+      guides.push({ path: def.path, shingles: shingles(guide.text) });
+    }
+
     pagesReport.push({
       path: def.path,
       title: info.title,
@@ -203,7 +261,17 @@ function auditLocalBuild() {
       ogCount: info.ogCount,
       schemaTypes: info.schemaTypes,
       words: info.words,
+      guideWords: guide?.words ?? 0,
     });
+  }
+
+  for (let i = 0; i < guides.length; i += 1) {
+    for (let j = i + 1; j < guides.length; j += 1) {
+      const similarity = jaccard(guides[i].shingles, guides[j].shingles);
+      if (similarity > MAX_GUIDE_SIMILARITY) {
+        errors.push(`${guides[i].path} and ${guides[j].path}: guides are ${(similarity * 100).toFixed(0)}% identical (> ${MAX_GUIDE_SIMILARITY * 100}%); near-duplicate pages compete with each other`);
+      }
+    }
   }
 
   return { pagesReport, errors, warnings };
@@ -298,7 +366,7 @@ async function main() {
   console.log(`\n=== FotoFormato SEO Audit (local dist/) ===`);
   for (const p of local.pagesReport) {
     console.log(
-      `  ${p.path.padEnd(28)} title=${String(p.titleLen).padStart(2)}c  desc=${String(p.descLen).padStart(3)}c  words=~${String(p.words).padStart(3)}  OG=${p.ogCount}  schema=[${p.schemaTypes.join(', ')}]`,
+      `  ${p.path.padEnd(28)} title=${String(p.titleLen).padStart(2)}c  desc=${String(p.descLen).padStart(3)}c  words=~${String(p.words).padStart(3)}  guide=${String(p.guideWords).padStart(3)}  OG=${p.ogCount}  schema=[${p.schemaTypes.join(', ')}]`,
     );
   }
   if (local.warnings.length) {

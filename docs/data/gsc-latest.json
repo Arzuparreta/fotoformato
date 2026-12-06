@@ -1,0 +1,16 @@
+{
+  "capturedAt": "2026-12-06T15:05:00.000Z",
+  "source": "Search Console MCP (google-search-console), property sc-domain:fotoformato.com",
+  "startDate": "2026-11-08",
+  "endDate": "2026-12-06",
+  "totals": { "clicks": 0, "impressions": 0, "ctr": 0, "position": 0 },
+  "queries": [],
+  "pages": [],
+  "queryPages": [],
+  "indexing": {
+    "inspected": 9,
+    "indexed": 9,
+    "lastCrawled": "2026-12-06",
+    "notes": "URL inspection: all 9 production URLs 'Submitted and indexed'. Sitemap https://fotoformato.com/sitemap.xml valid (last downloaded 2026-12-05 21:46). Performance data lags 2-3 days."
+  }
+}

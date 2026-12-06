@@ -1,0 +1,2342 @@
+{
+  "capturedAt": "2026-12-06T15:05:11.857Z",
+  "source": "Google Autocomplete (suggestqueries.google.com, client=firefox)",
+  "note": "Autocomplete proves a query exists; it is not a search volume.",
+  "summary": {
+    "suggestions": 344,
+    "covered": 66,
+    "planned": 255,
+    "gap": 0,
+    "offTopic": 23,
+    "byTarget": {
+      "planned:document-photos": 97,
+      "planned:i18n-pt-BR": 50,
+      "planned:i18n-en-US": 40,
+      "covered:/comprimir-imagen/": 35,
+      "planned:resize-whatsapp": 34,
+      "covered:/comprimir-imagen-1-mb/": 13,
+      "planned:size-pages": 13,
+      "planned:pdf-export": 11,
+      "covered:/comprimir-imagen-100-kb/": 6,
+      "covered:/comprimir-imagen-2-mb/": 5,
+      "planned:format-pages": 5,
+      "covered:/heic-a-jpg/": 4,
+      "planned:profile-hub": 3,
+      "covered:/comprimir-imagen-50-kb/": 2,
+      "covered:/comprimir-imagen-500-kb/": 1
+    }
+  },
+  "changes": null,
+  "markets": [
+    {
+      "id": "es-ES",
+      "live": true,
+      "seeds": [
+        {
+          "seed": "comprimir imagen a",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "comprimir imagen a 50 kb",
+              "rank": 1,
+              "status": "covered",
+              "target": "/comprimir-imagen-50-kb/"
+            },
+            {
+              "query": "comprimir imagen a 1mb",
+              "rank": 2,
+              "status": "covered",
+              "target": "/comprimir-imagen-1-mb/"
+            },
+            {
+              "query": "comprimir imagen a 1mb gratis",
+              "rank": 3,
+              "status": "covered",
+              "target": "/comprimir-imagen-1-mb/"
+            },
+            {
+              "query": "comprimir imagen a 2mb gratis",
+              "rank": 4,
+              "status": "covered",
+              "target": "/comprimir-imagen-2-mb/"
+            },
+            {
+              "query": "comprimir imagen a pdf",
+              "rank": 5,
+              "status": "planned",
+              "target": "pdf-export"
+            },
+            {
+              "query": "comprimir imagen a 100 kb",
+              "rank": 6,
+              "status": "covered",
+              "target": "/comprimir-imagen-100-kb/"
+            },
+            {
+              "query": "comprimir imagen a 2mb",
+              "rank": 7,
+              "status": "covered",
+              "target": "/comprimir-imagen-2-mb/"
+            },
+            {
+              "query": "comprimir imagen a 10 mb",
+              "rank": 8,
+              "status": "planned",
+              "target": "size-page /comprimir-imagen-10-mb/"
+            },
+            {
+              "query": "comprimir imagen a menos de 1 mb",
+              "rank": 9,
+              "status": "covered",
+              "target": "/comprimir-imagen-1-mb/"
+            },
+            {
+              "query": "comprimir imagen a 5mb",
+              "rank": 10,
+              "status": "planned",
+              "target": "size-page /comprimir-imagen-5-mb/"
+            }
+          ]
+        },
+        {
+          "seed": "comprimir foto",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "comprimir fotos",
+              "rank": 1,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "comprimir fotos gratis",
+              "rank": 2,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "comprimir fotos online",
+              "rank": 3,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "comprimir fotos google fotos",
+              "rank": 4,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "comprimir foto jpg",
+              "rank": 5,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "comprimir fotos online gratis",
+              "rank": 6,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "comprimir fotos en pdf",
+              "rank": 7,
+              "status": "planned",
+              "target": "pdf-export"
+            },
+            {
+              "query": "comprimir fotos para enviar por correo",
+              "rank": 8,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "comprimir foto ilovepdf",
+              "rank": 9,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "comprimir foto jpg gratis",
+              "rank": 10,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            }
+          ]
+        },
+        {
+          "seed": "reducir tamaño foto",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "reducir tamaño fotos",
+              "rank": 1,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir tamaño fotos online",
+              "rank": 2,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir tamaño fotos gratis",
+              "rank": 3,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir tamaño foto iphone",
+              "rank": 4,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir tamaño foto jpg",
+              "rank": 5,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir tamaño foto sin perder calidad",
+              "rank": 6,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir tamaño fotos online gratis",
+              "rank": 7,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir tamaño fotos android",
+              "rank": 8,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir tamaño fotos en google fotos",
+              "rank": 9,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir tamaño fotos automáticamente",
+              "rank": 10,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            }
+          ]
+        },
+        {
+          "seed": "reducir peso foto",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "reducir peso fotos jpg gratis",
+              "rank": 1,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir peso foto",
+              "rank": 2,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir peso fotos jpg",
+              "rank": 3,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir peso fotos iphone",
+              "rank": 4,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir peso foto online",
+              "rank": 5,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir peso fotografia",
+              "rank": 6,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir peso fotos online gratis",
+              "rank": 7,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir peso foto png",
+              "rank": 8,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir peso foto sin perder calidad",
+              "rank": 9,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            }
+          ]
+        },
+        {
+          "seed": "foto para",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "foto para dni",
+              "rank": 1,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para pasaporte",
+              "rank": 2,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para perfil whatsapp",
+              "rank": 3,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "foto para curriculum",
+              "rank": 4,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para cv",
+              "rank": 5,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para la tie",
+              "rank": 6,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para describir b1",
+              "rank": 7,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto para imprimir",
+              "rank": 8,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para dni cerca de mi",
+              "rank": 9,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto para nie",
+              "rank": 10,
+              "status": "planned",
+              "target": "document-photos"
+            }
+          ]
+        },
+        {
+          "seed": "foto tamaño",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "foto tamaño carnet",
+              "rank": 1,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño carnet medidas",
+              "rank": 2,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño cartera",
+              "rank": 3,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño cuartilla",
+              "rank": 4,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño dni",
+              "rank": 5,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño pasaporte",
+              "rank": 6,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño carnet cerca de mi",
+              "rank": 7,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto tamaño 10x15",
+              "rank": 8,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño carnet medidas en cm",
+              "rank": 9,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaños",
+              "rank": 10,
+              "status": "planned",
+              "target": "document-photos"
+            }
+          ]
+        },
+        {
+          "seed": "cambiar tamaño foto",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "cambiar tamaño foto",
+              "rank": 1,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "cambiar tamaño foto online",
+              "rank": 2,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "cambiar tamaño foto iphone",
+              "rank": 3,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "cambiar tamaño foto para instagram",
+              "rank": 4,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "cambiar tamaño foto para perfil de whatsapp",
+              "rank": 5,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "cambiar tamaño foto online gratis",
+              "rank": 6,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "cambiar tamaño foto android",
+              "rank": 7,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "cambiar tamaño foto gratis",
+              "rank": 8,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "cambiar tamaño foto para whatsapp",
+              "rank": 9,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "cambiar tamaño foto jpg",
+              "rank": 10,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            }
+          ]
+        },
+        {
+          "seed": "redimensionar imagen",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "redimensionar imagen",
+              "rank": 1,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "redimensionar imagenes",
+              "rank": 2,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "redimensionar imagen online",
+              "rank": 3,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "redimensionar imagen sin perder calidad",
+              "rank": 4,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "redimensionar imagen gratis",
+              "rank": 5,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "redimensionar imagenes online gratis",
+              "rank": 6,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "redimensionar imagen en cm",
+              "rank": 7,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "redimensionar imagen para instagram",
+              "rank": 8,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "redimensionar imagen ia",
+              "rank": 9,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "redimensionar imagen canva",
+              "rank": 10,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            }
+          ]
+        },
+        {
+          "seed": "heic a",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "heic a jpg",
+              "rank": 1,
+              "status": "covered",
+              "target": "/heic-a-jpg/"
+            },
+            {
+              "query": "heic a pdf",
+              "rank": 2,
+              "status": "planned",
+              "target": "pdf-export"
+            },
+            {
+              "query": "heic a png",
+              "rank": 3,
+              "status": "planned",
+              "target": "format-pages"
+            },
+            {
+              "query": "heic a jpeg",
+              "rank": 4,
+              "status": "covered",
+              "target": "/heic-a-jpg/"
+            },
+            {
+              "query": "heic a jpg online",
+              "rank": 5,
+              "status": "covered",
+              "target": "/heic-a-jpg/"
+            },
+            {
+              "query": "heic a pdf i love pdf",
+              "rank": 6,
+              "status": "planned",
+              "target": "pdf-export"
+            },
+            {
+              "query": "heic a jpg gratis",
+              "rank": 7,
+              "status": "covered",
+              "target": "/heic-a-jpg/"
+            },
+            {
+              "query": "heic a pdf gratis",
+              "rank": 8,
+              "status": "planned",
+              "target": "pdf-export"
+            },
+            {
+              "query": "heic a mp4",
+              "rank": 9,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "heic a png gratis",
+              "rank": 10,
+              "status": "planned",
+              "target": "format-pages"
+            }
+          ]
+        },
+        {
+          "seed": "convertir foto a",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "convertir foto a pdf",
+              "rank": 1,
+              "status": "planned",
+              "target": "pdf-export"
+            },
+            {
+              "query": "convertir foto a jpg",
+              "rank": 2,
+              "status": "planned",
+              "target": "format-pages"
+            },
+            {
+              "query": "convertir foto a pdf gratis",
+              "rank": 3,
+              "status": "planned",
+              "target": "pdf-export"
+            },
+            {
+              "query": "convertir foto a png",
+              "rank": 4,
+              "status": "planned",
+              "target": "format-pages"
+            },
+            {
+              "query": "convertir foto a tamaño carnet",
+              "rank": 5,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "convertir foto a pdf iphone",
+              "rank": 6,
+              "status": "planned",
+              "target": "pdf-export"
+            },
+            {
+              "query": "convertir foto a jpg gratis",
+              "rank": 7,
+              "status": "planned",
+              "target": "format-pages"
+            },
+            {
+              "query": "convertir foto a tamaño carnet online gratis",
+              "rank": 8,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "convertir foto a pdf gratis online",
+              "rank": 9,
+              "status": "planned",
+              "target": "pdf-export"
+            },
+            {
+              "query": "convertir foto a texto",
+              "rank": 10,
+              "status": "off-topic",
+              "target": null
+            }
+          ]
+        },
+        {
+          "seed": "foto carnet",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "foto carnet cerca de mi",
+              "rank": 1,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto carnet sevilla",
+              "rank": 2,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto carnet dos hermanas",
+              "rank": 3,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto carnet",
+              "rank": 4,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto carnet malaga",
+              "rank": 5,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto carnet tamaño",
+              "rank": 6,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto carnet nervión sevilla",
+              "rank": 7,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto carnet granada",
+              "rank": 8,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto carnet huelva",
+              "rank": 9,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto carnet sevilla este",
+              "rank": 10,
+              "status": "planned",
+              "target": "document-photos"
+            }
+          ]
+        },
+        {
+          "seed": "foto 26x32",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "foto 26x32",
+              "rank": 1,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 26x32 mm",
+              "rank": 2,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 26x32 que proporcion es",
+              "rank": 3,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño 26x32",
+              "rank": 4,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto carnet 26x32",
+              "rank": 5,
+              "status": "planned",
+              "target": "document-photos"
+            }
+          ]
+        },
+        {
+          "seed": "foto perfil whatsapp",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "foto perfil whatsapp",
+              "rank": 1,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "foto perfil whatsapp descargar",
+              "rank": 2,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "foto perfil whatsapp tamaño",
+              "rank": 3,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "foto perfil whatsapp bloqueado",
+              "rank": 4,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "foto perfil whatsapp otoño",
+              "rank": 5,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "foto perfil whatsapp pierde calidad",
+              "rank": 6,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "foto perfil whatsapp borrosa",
+              "rank": 7,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "foto perfil whatsapp sin foto",
+              "rank": 8,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "foto perfil whatsapp vacaciones",
+              "rank": 9,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "foto perfil whatsapp cambiar",
+              "rank": 10,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            }
+          ]
+        },
+        {
+          "seed": "foto dni",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "foto dni",
+              "rank": 1,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto dni cerca de mi",
+              "rank": 2,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto dni tamaño",
+              "rank": 3,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto dni requisitos",
+              "rank": 4,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto dni malaga",
+              "rank": 5,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto dni granada",
+              "rank": 6,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto dni huelva",
+              "rank": 7,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto dni tablada",
+              "rank": 8,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto dni sevilla",
+              "rank": 9,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto dni con gafas o sin gafas",
+              "rank": 10,
+              "status": "planned",
+              "target": "document-photos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-MX",
+      "live": true,
+      "seeds": [
+        {
+          "seed": "foto para",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "foto para perfil de whatsapp",
+              "rank": 1,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "foto para compartir",
+              "rank": 2,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto para cv",
+              "rank": 3,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para pasaporte",
+              "rank": 4,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para cartilla militar",
+              "rank": 5,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para titulo",
+              "rank": 6,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para perfil",
+              "rank": 7,
+              "status": "planned",
+              "target": "profile-hub"
+            },
+            {
+              "query": "foto para compartir con tu pareja",
+              "rank": 8,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto para whatsapp",
+              "rank": 9,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "foto para grupo de whatsapp",
+              "rank": 10,
+              "status": "off-topic",
+              "target": null
+            }
+          ]
+        },
+        {
+          "seed": "foto tamaño",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "foto tamaño infantil",
+              "rank": 1,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño infantil medidas",
+              "rank": 2,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño postal",
+              "rank": 3,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño pasaporte",
+              "rank": 4,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño credencial",
+              "rank": 5,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño postal medidas",
+              "rank": 6,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño diploma",
+              "rank": 7,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño credencial medidas",
+              "rank": 8,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño titulo",
+              "rank": 9,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto tamaño pasaporte medidas",
+              "rank": 10,
+              "status": "planned",
+              "target": "document-photos"
+            }
+          ]
+        },
+        {
+          "seed": "reducir peso de imagen",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "reducir peso de imagen",
+              "rank": 1,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir peso de imagen jpg gratis",
+              "rank": 2,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir peso de imagen jpg",
+              "rank": 3,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir peso de imagen jpg a 1 mb",
+              "rank": 4,
+              "status": "covered",
+              "target": "/comprimir-imagen-1-mb/"
+            },
+            {
+              "query": "reducir peso de imagen png",
+              "rank": 5,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir peso de imagen gratis",
+              "rank": 6,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir peso de imagen sin perder calidad",
+              "rank": 7,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir peso de imagen png gratis",
+              "rank": 8,
+              "status": "covered",
+              "target": "/comprimir-imagen/"
+            },
+            {
+              "query": "reducir peso de imagen jpg a 100 kb",
+              "rank": 9,
+              "status": "covered",
+              "target": "/comprimir-imagen-100-kb/"
+            },
+            {
+              "query": "reducir peso de imagen a 100kb",
+              "rank": 10,
+              "status": "covered",
+              "target": "/comprimir-imagen-100-kb/"
+            }
+          ]
+        },
+        {
+          "seed": "comprimir imagen a",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "comprimir imagen a 1mb",
+              "rank": 1,
+              "status": "covered",
+              "target": "/comprimir-imagen-1-mb/"
+            },
+            {
+              "query": "comprimir imagen a 1mb gratis",
+              "rank": 2,
+              "status": "covered",
+              "target": "/comprimir-imagen-1-mb/"
+            },
+            {
+              "query": "comprimir imagen a 100 kb",
+              "rank": 3,
+              "status": "covered",
+              "target": "/comprimir-imagen-100-kb/"
+            },
+            {
+              "query": "comprimir imagen a 10 mb",
+              "rank": 4,
+              "status": "planned",
+              "target": "size-page /comprimir-imagen-10-mb/"
+            },
+            {
+              "query": "comprimir imagen a menos de 100 kb",
+              "rank": 5,
+              "status": "covered",
+              "target": "/comprimir-imagen-100-kb/"
+            },
+            {
+              "query": "comprimir imagen a pdf",
+              "rank": 6,
+              "status": "planned",
+              "target": "pdf-export"
+            },
+            {
+              "query": "comprimir imagen a 2mb",
+              "rank": 7,
+              "status": "covered",
+              "target": "/comprimir-imagen-2-mb/"
+            },
+            {
+              "query": "comprimir imagen a 10 mb gratis",
+              "rank": 8,
+              "status": "planned",
+              "target": "size-page /comprimir-imagen-10-mb/"
+            },
+            {
+              "query": "comprimir imagen a 100 mb gratis",
+              "rank": 9,
+              "status": "planned",
+              "target": "size-page /comprimir-imagen-100-mb/"
+            },
+            {
+              "query": "comprimir imagen a 1mb online gratis",
+              "rank": 10,
+              "status": "covered",
+              "target": "/comprimir-imagen-1-mb/"
+            }
+          ]
+        },
+        {
+          "seed": "foto infantil",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "foto infantil",
+              "rank": 1,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto infantil tamaño",
+              "rank": 2,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto infantil medidas",
+              "rank": 3,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto infantil farmacia guadalajara",
+              "rank": 4,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto infantil tamaño en pulgadas",
+              "rank": 5,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto infantil blanco y negro",
+              "rank": 6,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto infantil tamaño gratis",
+              "rank": 7,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto infantil ejemplo",
+              "rank": 8,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto infantil en pulgadas",
+              "rank": 9,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto infantil digital",
+              "rank": 10,
+              "status": "planned",
+              "target": "document-photos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-CO",
+      "live": true,
+      "seeds": [
+        {
+          "seed": "foto para",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "foto para hoja de vida",
+              "rank": 1,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para perfil de whatsapp",
+              "rank": 2,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "foto para visa americana",
+              "rank": 3,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para pasaporte",
+              "rank": 4,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para visa",
+              "rank": 5,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para compartir con tu pareja",
+              "rank": 6,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto para perfil",
+              "rank": 7,
+              "status": "planned",
+              "target": "profile-hub"
+            },
+            {
+              "query": "foto para carnet",
+              "rank": 8,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para perfil de tiktok",
+              "rank": 9,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto para fondo de pantalla",
+              "rank": 10,
+              "status": "off-topic",
+              "target": null
+            }
+          ]
+        },
+        {
+          "seed": "foto 3x4",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "foto 3x4",
+              "rank": 1,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 3x4 fondo blanco",
+              "rank": 2,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 3x4 fondo azul",
+              "rank": 3,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 3x4 online gratis",
+              "rank": 4,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 3x4 fondo blanco online gratis",
+              "rank": 5,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 3x4 tipo documento",
+              "rank": 6,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 3x4 gratis",
+              "rank": 7,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 3x4 online",
+              "rank": 8,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 3x4 medidas",
+              "rank": 9,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 3x4 tipo carnet",
+              "rank": 10,
+              "status": "planned",
+              "target": "document-photos"
+            }
+          ]
+        },
+        {
+          "seed": "comprimir imagen a",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "comprimir imagen a 10 mb",
+              "rank": 1,
+              "status": "planned",
+              "target": "size-page /comprimir-imagen-10-mb/"
+            },
+            {
+              "query": "comprimir imagen a 1mb",
+              "rank": 2,
+              "status": "covered",
+              "target": "/comprimir-imagen-1-mb/"
+            },
+            {
+              "query": "comprimir imagen a 10 mb gratis",
+              "rank": 3,
+              "status": "planned",
+              "target": "size-page /comprimir-imagen-10-mb/"
+            },
+            {
+              "query": "comprimir imagen a pdf",
+              "rank": 4,
+              "status": "planned",
+              "target": "pdf-export"
+            },
+            {
+              "query": "comprimir imagen a 1mb gratis",
+              "rank": 5,
+              "status": "covered",
+              "target": "/comprimir-imagen-1-mb/"
+            },
+            {
+              "query": "comprimir imagen a 100 mb gratis",
+              "rank": 6,
+              "status": "planned",
+              "target": "size-page /comprimir-imagen-100-mb/"
+            },
+            {
+              "query": "comprimir imagen a 2mb",
+              "rank": 7,
+              "status": "covered",
+              "target": "/comprimir-imagen-2-mb/"
+            },
+            {
+              "query": "comprimir imagen a 1mb online gratis",
+              "rank": 8,
+              "status": "covered",
+              "target": "/comprimir-imagen-1-mb/"
+            },
+            {
+              "query": "comprimir imagen a 50 kb",
+              "rank": 9,
+              "status": "covered",
+              "target": "/comprimir-imagen-50-kb/"
+            },
+            {
+              "query": "comprimir imagen a 100 kb",
+              "rank": 10,
+              "status": "covered",
+              "target": "/comprimir-imagen-100-kb/"
+            }
+          ]
+        },
+        {
+          "seed": "foto para visa",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "foto para visa americana",
+              "rank": 1,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para visa",
+              "rank": 2,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para visa colombiana",
+              "rank": 3,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para visa americana requisitos",
+              "rank": 4,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto para visa canadiense",
+              "rank": 5,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para visa japon",
+              "rank": 6,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para visa usa",
+              "rank": 7,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para visa china",
+              "rank": 8,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para visado español",
+              "rank": 9,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para visa medidas",
+              "rank": 10,
+              "status": "planned",
+              "target": "document-photos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-AR",
+      "live": true,
+      "seeds": [
+        {
+          "seed": "foto para",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "foto para perfil de whatsapp",
+              "rank": 1,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            },
+            {
+              "query": "foto para cv",
+              "rank": 2,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para compartir",
+              "rank": 3,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto para fondo de pantalla",
+              "rank": 4,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto para dibujar",
+              "rank": 5,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto para destacadas de instagram",
+              "rank": 6,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto para grupo de whatsapp",
+              "rank": 7,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto para perfil",
+              "rank": 8,
+              "status": "planned",
+              "target": "profile-hub"
+            },
+            {
+              "query": "foto para curriculum",
+              "rank": 9,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto para whatsapp",
+              "rank": 10,
+              "status": "planned",
+              "target": "resize-whatsapp"
+            }
+          ]
+        },
+        {
+          "seed": "comprimir imagen a",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "comprimir imagen a 1mb",
+              "rank": 1,
+              "status": "covered",
+              "target": "/comprimir-imagen-1-mb/"
+            },
+            {
+              "query": "comprimir imagen a 1mb gratis",
+              "rank": 2,
+              "status": "covered",
+              "target": "/comprimir-imagen-1-mb/"
+            },
+            {
+              "query": "comprimir imagen a 10 mb",
+              "rank": 3,
+              "status": "planned",
+              "target": "size-page /comprimir-imagen-10-mb/"
+            },
+            {
+              "query": "comprimir imagen a 3mb gratis",
+              "rank": 4,
+              "status": "planned",
+              "target": "size-page /comprimir-imagen-3-mb/"
+            },
+            {
+              "query": "comprimir imagen a 10 mb gratis",
+              "rank": 5,
+              "status": "planned",
+              "target": "size-page /comprimir-imagen-10-mb/"
+            },
+            {
+              "query": "comprimir imagen a 3mb",
+              "rank": 6,
+              "status": "planned",
+              "target": "size-page /comprimir-imagen-3-mb/"
+            },
+            {
+              "query": "comprimir imagen a 2mb",
+              "rank": 7,
+              "status": "covered",
+              "target": "/comprimir-imagen-2-mb/"
+            },
+            {
+              "query": "comprimir imagen a 500kb gratis",
+              "rank": 8,
+              "status": "covered",
+              "target": "/comprimir-imagen-500-kb/"
+            },
+            {
+              "query": "comprimir imagen a 1mb online gratis",
+              "rank": 9,
+              "status": "covered",
+              "target": "/comprimir-imagen-1-mb/"
+            },
+            {
+              "query": "comprimir imagen a 100 mb gratis",
+              "rank": 10,
+              "status": "planned",
+              "target": "size-page /comprimir-imagen-100-mb/"
+            }
+          ]
+        },
+        {
+          "seed": "foto 4x4",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "foto 4x4",
+              "rank": 1,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 4x4 carnet",
+              "rank": 2,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 4x4 online gratis",
+              "rank": 3,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 4x4 online",
+              "rank": 4,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 4x4 medidas",
+              "rank": 5,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 4x4 precio",
+              "rank": 6,
+              "status": "off-topic",
+              "target": null
+            },
+            {
+              "query": "foto 4x4 tamaño",
+              "rank": 7,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 4x4 canva",
+              "rank": 8,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 4x4 como hacer",
+              "rank": 9,
+              "status": "planned",
+              "target": "document-photos"
+            },
+            {
+              "query": "foto 4x4 cuanto mide",
+              "rank": 10,
+              "status": "planned",
+              "target": "document-photos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pt-BR",
+      "live": false,
+      "seeds": [
+        {
+          "seed": "comprimir imagem para",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "comprimir imagem para 70k",
+              "rank": 1,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "comprimir imagem para 1mb grátis",
+              "rank": 2,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "comprimir imagem para 70k grátis",
+              "rank": 3,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "comprimir imagem para lattes",
+              "rank": 4,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "comprimir imagem para 1mb",
+              "rank": 5,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "comprimir imagem para 2mb",
+              "rank": 6,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "comprimir imagem para 10mb",
+              "rank": 7,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "comprimir imagem para 200kb",
+              "rank": 8,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "comprimir imagem para 70kb",
+              "rank": 9,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "comprimir imagem para 500kb",
+              "rank": 10,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            }
+          ]
+        },
+        {
+          "seed": "foto 3x4",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "foto 3x4",
+              "rank": 1,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto 3x4 perto de mim",
+              "rank": 2,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto 3x4 online grátis",
+              "rank": 3,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto 3x4 gratis",
+              "rank": 4,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto 3x4 no celular",
+              "rank": 5,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto 3x4 digital",
+              "rank": 6,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto 3x4 tamanho",
+              "rank": 7,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto 3x4 online fundo branco grátis",
+              "rank": 8,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto 3x4 canva",
+              "rank": 9,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto 3x4 valor",
+              "rank": 10,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            }
+          ]
+        },
+        {
+          "seed": "reduzir tamanho de foto",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "reduzir tamanho de foto",
+              "rank": 1,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "reduzir tamanho de foto online grátis",
+              "rank": 2,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "reduzir tamanho de foto online",
+              "rank": 3,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "reduzir tamanho de foto gratis",
+              "rank": 4,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "reduzir tamanho de foto sem perder qualidade",
+              "rank": 5,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "reduzir tamanho de foto ilovepdf",
+              "rank": 6,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "reduzir tamanho de foto jpg",
+              "rank": 7,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "reduzir tamanho de foto grátis",
+              "rank": 8,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "reduzir tamanho de foto para 70k",
+              "rank": 9,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "reduzir tamanho de foto para whatsapp",
+              "rank": 10,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            }
+          ]
+        },
+        {
+          "seed": "foto para",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "foto para pdf",
+              "rank": 1,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto para perfil",
+              "rank": 2,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto para perfil do whatsapp",
+              "rank": 3,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto para papel de parede",
+              "rank": 4,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto para colocar no perfil",
+              "rank": 5,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto para perfil do instagram",
+              "rank": 6,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto para grupo de amigos",
+              "rank": 7,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto para desenhar",
+              "rank": 8,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto para grupo",
+              "rank": 9,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "foto para destaque do instagram",
+              "rank": 10,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            }
+          ]
+        },
+        {
+          "seed": "converter heic",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "converter heic para jpg",
+              "rank": 1,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "converter heic em png",
+              "rank": 2,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "converter heic para pdf",
+              "rank": 3,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "converter heic para mp4",
+              "rank": 4,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "converter heic para png sem perder qualidade",
+              "rank": 5,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "converter heic para png gratuito",
+              "rank": 6,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "converter heic para pdf ilovepdf",
+              "rank": 7,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "converter heic para jpg windows",
+              "rank": 8,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "converter heic para webp",
+              "rank": 9,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            },
+            {
+              "query": "converter heic para jpg ilovepdf",
+              "rank": 10,
+              "status": "planned",
+              "target": "i18n-pt-BR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-US",
+      "live": false,
+      "seeds": [
+        {
+          "seed": "compress image to",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "compress image to 1mb",
+              "rank": 1,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "compress image to 2mb",
+              "rank": 2,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "compress image to 50kb",
+              "rank": 3,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "compress image to 100kb",
+              "rank": 4,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "compress image to 200kb",
+              "rank": 5,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "compress image to 10mb",
+              "rank": 6,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "compress image to 5mb",
+              "rank": 7,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "compress image to 500kb",
+              "rank": 8,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "compress image to 20kb",
+              "rank": 9,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "compress image to less than 1mb",
+              "rank": 10,
+              "status": "planned",
+              "target": "i18n-en-US"
+            }
+          ]
+        },
+        {
+          "seed": "resize image to",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "resize image to 20kb",
+              "rank": 1,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "resize image to 100kb",
+              "rank": 2,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "resize image to 3000x3000",
+              "rank": 3,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "resize image to 1mb",
+              "rank": 4,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "resize image to 2mb",
+              "rank": 5,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "resize image to 8.5 x 11",
+              "rank": 6,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "resize image tool",
+              "rank": 7,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "resize image to 1920x1080",
+              "rank": 8,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "resize image to square",
+              "rank": 9,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "resize image to print",
+              "rank": 10,
+              "status": "planned",
+              "target": "i18n-en-US"
+            }
+          ]
+        },
+        {
+          "seed": "photo for",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "photo for passport",
+              "rank": 1,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "photo formats",
+              "rank": 2,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "photo for passport near me",
+              "rank": 3,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "photo format converter",
+              "rank": 4,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "photo forest baggu",
+              "rank": 5,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "photo forensics",
+              "rank": 6,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "photo for indian passport renewal in usa",
+              "rank": 7,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "photo for passport renewal",
+              "rank": 8,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "photo for passport requirements",
+              "rank": 9,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "photo for locket",
+              "rank": 10,
+              "status": "planned",
+              "target": "i18n-en-US"
+            }
+          ]
+        },
+        {
+          "seed": "heic to",
+          "error": null,
+          "suggestions": [
+            {
+              "query": "heic to jpg",
+              "rank": 1,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "heic to png",
+              "rank": 2,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "heic to pdf",
+              "rank": 3,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "heic to jpg converter",
+              "rank": 4,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "heic to jpeg",
+              "rank": 5,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "heic to jpg converter free",
+              "rank": 6,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "heic to pdf converter",
+              "rank": 7,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "heic to jpeg converter",
+              "rank": 8,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "heic to png converter",
+              "rank": 9,
+              "status": "planned",
+              "target": "i18n-en-US"
+            },
+            {
+              "query": "heic to pdf converter free",
+              "rank": 10,
+              "status": "planned",
+              "target": "i18n-en-US"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

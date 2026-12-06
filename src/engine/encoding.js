@@ -30,17 +30,25 @@ async function encode(canvas, format, quality) {
   return new Blob([bytes], { type: mime });
 }
 
-async function fitQuality(canvas, format, { limit, quality, signal }) {
+// Below this quality JPEG/WebP blocks and banding become obvious. When a
+// byte limit cannot be met at this quality, fewer pixels at a clean quality
+// look better than a full-size image full of artifacts, so the encoder
+// shrinks the photo first and only drops below the floor when the
+// required dimensions leave no other option.
+export const QUALITY_FLOOR = 0.6;
+const SEARCH_STEPS = 5;
+
+async function fitQuality(canvas, format, { limit, quality, floor, signal }) {
   checkAbort(signal);
   const full = await encode(canvas, format, quality);
-  if (full.size <= limit || !format.quality || quality <= 0.1) return full;
+  if (full.size <= limit || !format.quality || quality <= floor) return full;
 
-  let low = 0.1;
+  let low = floor;
   let high = quality;
   let best = await encode(canvas, format, low);
   if (best.size > limit) return best;
 
-  for (let attempt = 0; attempt < 4; attempt += 1) {
+  for (let attempt = 0; attempt < SEARCH_STEPS; attempt += 1) {
     checkAbort(signal);
     const candidateQuality = (low + high) / 2;
     const candidate = await encode(canvas, format, candidateQuality);
@@ -61,6 +69,8 @@ export async function encodePhoto(canvas, source, settings, signal) {
   const minimum = minEdge / longest;
   let scale = Math.max(minimum, Math.min(1, edge / longest));
 
+  const floor = Math.min(quality, QUALITY_FLOOR);
+
   try {
     while (true) {
       checkAbort(signal);
@@ -68,14 +78,17 @@ export async function encodePhoto(canvas, source, settings, signal) {
       canvas.height = Math.max(1, Math.round(region.height * scale));
       paint(canvas, source.image, region, formats[format].background);
 
-      const blob = await fitQuality(canvas, formats[format], { limit, quality, signal });
+      const smallest = scale === minimum || (canvas.width === 1 && canvas.height === 1);
+      const blob = await fitQuality(canvas, formats[format], {
+        limit, quality, floor: smallest ? 0.1 : floor, signal,
+      });
       checkAbort(signal);
       if (blob.size <= limit) return { blob, width: canvas.width, height: canvas.height };
-      if (scale === minimum || (canvas.width === 1 && canvas.height === 1)) {
+      if (smallest) {
         throw new Error('La imagen supera el peso máximo con las dimensiones requeridas. Aumenta el límite o cambia el formato.');
       }
 
-      const reduction = Math.max(0.5, Math.min(0.85, Math.sqrt(limit / blob.size)));
+      const reduction = Math.max(0.5, Math.min(0.9, 0.95 * Math.sqrt(limit / blob.size)));
       scale = Math.max(minimum, scale * reduction);
     }
   } finally {

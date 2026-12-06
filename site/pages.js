@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { presets } from '../src/presets.js';
 import { WEBSITE_ID } from '../src/telemetry.js';
+import { guides } from './content.js';
 
 const origin = 'https://fotoformato.com';
 const github = presets.find(({ id }) => id === 'github');
@@ -87,7 +88,21 @@ const pages = [
     description: 'Reduce el peso de una foto JPG, PNG o del iPhone a los KB o MB exactos que pide tu formulario. Gratis, online y sin subir archivos a servidores.',
     action: 'Comprimir foto',
     ticket: ['JPG · PNG · HEIC', 'Peso exacto'],
-    related: ['/comprimir-imagen-100-kb/', '/comprimir-imagen-200-kb/', '/comprimir-imagen-500-kb/', '/comprimir-imagen-1-mb/'],
+    related: ['/comprimir-imagen-50-kb/', '/comprimir-imagen-100-kb/', '/comprimir-imagen-200-kb/', '/comprimir-imagen-500-kb/', '/comprimir-imagen-1-mb/', '/comprimir-imagen-2-mb/'],
+  },
+  {
+    path: '/comprimir-imagen-50-kb/',
+    name: 'Comprimir a 50 KB',
+    shortName: '50 KB',
+    footerName: '50 KB',
+    title: 'Comprimir imagen a 50 KB online gratis (JPG, PNG, HEIC)',
+    heading: 'Comprimir a 50 KB',
+    description: 'Reduce una foto a 50 KB o menos online y gratis, sin subirla a ningún servidor. Ideal para fotos tipo carnet y firmas en formularios con límite estricto.',
+    action: 'Comprimir a 50 KB',
+    ticket: ['JPG · PNG · HEIC', 'Máx. 50 KB'],
+    limit: 50,
+    unit: 'KB',
+    related: ['/comprimir-imagen-100-kb/', '/comprimir-imagen-200-kb/', '/comprimir-imagen-500-kb/'],
   },
   {
     path: '/comprimir-imagen-100-kb/',
@@ -101,7 +116,7 @@ const pages = [
     ticket: ['JPG · PNG · HEIC', 'Máx. 100 KB'],
     limit: 100,
     unit: 'KB',
-    related: ['/comprimir-imagen-200-kb/', '/comprimir-imagen-500-kb/', '/comprimir-imagen-1-mb/'],
+    related: ['/comprimir-imagen-50-kb/', '/comprimir-imagen-200-kb/', '/comprimir-imagen-500-kb/'],
   },
   {
     path: '/comprimir-imagen-200-kb/',
@@ -115,7 +130,7 @@ const pages = [
     ticket: ['JPG · PNG · HEIC', 'Máx. 200 KB'],
     limit: 200,
     unit: 'KB',
-    related: ['/comprimir-imagen-100-kb/', '/comprimir-imagen-500-kb/', '/comprimir-imagen-1-mb/'],
+    related: ['/comprimir-imagen-100-kb/', '/comprimir-imagen-500-kb/', '/heic-a-jpg/'],
   },
   {
     path: '/comprimir-imagen-500-kb/',
@@ -129,7 +144,7 @@ const pages = [
     ticket: ['JPG · PNG · HEIC', 'Máx. 500 KB'],
     limit: 500,
     unit: 'KB',
-    related: ['/comprimir-imagen-100-kb/', '/comprimir-imagen-200-kb/', '/comprimir-imagen-1-mb/'],
+    related: ['/comprimir-imagen-200-kb/', '/comprimir-imagen-1-mb/', '/comprimir-imagen-2-mb/'],
   },
   {
     path: '/comprimir-imagen-1-mb/',
@@ -144,7 +159,21 @@ const pages = [
     limit: 1,
     unit: 'MB',
     strictMb: true,
-    related: ['/comprimir-imagen-100-kb/', '/comprimir-imagen-200-kb/', '/comprimir-imagen-500-kb/'],
+    related: ['/comprimir-imagen-200-kb/', '/comprimir-imagen-500-kb/', '/comprimir-imagen-2-mb/'],
+  },
+  {
+    path: '/comprimir-imagen-2-mb/',
+    name: 'Comprimir a 2 MB',
+    shortName: '2 MB',
+    footerName: '2 MB',
+    title: 'Comprimir imagen a 2 MB online gratis (JPG, PNG, HEIC)',
+    heading: 'Comprimir a 2 MB',
+    description: 'Deja una foto en 2 MB o menos online y gratis conservando su resolución. Convierte fotos del iPhone a JPG y reduce el peso sin subir archivos.',
+    action: 'Comprimir a 2 MB',
+    ticket: ['JPG · PNG · HEIC', 'Máx. 2 MB'],
+    limit: 2,
+    unit: 'MB',
+    related: ['/comprimir-imagen-1-mb/', '/comprimir-imagen-500-kb/', '/heic-a-jpg/'],
   },
   {
     path: '/foto-perfil/github/',
@@ -183,7 +212,29 @@ const pages = [
   },
 ];
 
+for (const page of pages) {
+  if (!page.plain) page.guide = guides[page.path] ?? null;
+}
+
 const pagesByPath = new Map(pages.map((page) => [page.path, page]));
+
+const rootLinks = (html, root) => html.replace(/href="\/([^"]*)"/g, (_, rest) => `href="${root}${rest}"`);
+
+function renderGuide(page, root) {
+  const { guide } = page;
+  if (!guide) return '';
+  const sections = guide.sections.map(({ title, body }) => `<section class="guide-section">
+          <h2>${escapeHtml(title)}</h2>
+          ${rootLinks(body, root)}
+        </section>`);
+  const faqs = guide.faqs?.length ? `<section class="guide-section guide-faq">
+          <h2>Preguntas frecuentes</h2>
+          ${guide.faqs.map(({ q, a }) => `<details class="faq-item"><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('\n          ')}
+        </section>` : '';
+  return `<article class="ff-container-narrow page-guide" id="guide">
+        ${[...sections, faqs].join('\n        ')}
+      </article>`;
+}
 
 function renderRelatedTools(page, root) {
   if (!page.related?.length) return '';
@@ -270,6 +321,17 @@ function renderStructuredData(page, canonical) {
     },
   });
 
+  if (page.guide?.faqs?.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: page.guide.faqs.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    });
+  }
+
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     .replace(/</g, '\\u003c');
   return `<script type="application/ld+json">${json}</script>`;
@@ -309,6 +371,7 @@ export function sitePages() {
           navLinks: renderNavLinks(page, root),
           links: links.join('\n          '),
           relatedTools: renderRelatedTools(page, root),
+          guide: renderGuide(page, root),
           ticketFrom: escapeHtml(page.ticket?.[0] ?? ''),
           ticketTo: escapeHtml(page.ticket?.[1] ?? ''),
           structuredData: renderStructuredData(page, canonical),

@@ -14,9 +14,10 @@ La identidad toma como referencia el cuarto oscuro de fotografía: **papel fotog
 4. **Logotipo tipográfico bicolor:** «Foto» en tinta + «Formato» en naranja (`.brand-word`), peso 760, tracking −0,035em. Sin fuentes web: se usa la fuente del sistema para no penalizar LCP.
 5. **Etiqueta de formato (`.format-ticket`):** elemento firma de la página de inicio de cada herramienta. Muestra qué entra y qué sale en esa URL concreta (`JPG · PNG · HEIC → Máx. 200 KB`, `HEIC → JPG`, `Tu foto → 400 × 400 px`). Se define por página en `site/pages.js` (`ticket: [entrada, salida]`). Confirma en un segundo que la página resuelve la búsqueda con la que llegó el usuario.
 6. **Fila de garantías (`#trust-row`):** exactamente tres promesas verificables bajo la zona de subida: «Tus fotos no salen de tu dispositivo», «Gratis y sin registro», «Sin marca de agua». Se oculta al cargar una foto. No añadir promesas que puedan dejar de ser ciertas (p. ej. «sin anuncios» o «sin cookies», ya que la fase 3 de monetización puede introducirlos).
-7. **Utilidad en una pantalla, cero cajas anidadas:** sin subtítulos redundantes, sin bloques explicativos ni paredes de FAQ debajo de la herramienta. La zona de subida (`.dropzone`) y el escenario (`.stage-panel`) son superficies únicas directas.
-8. **Silencio por defecto:** solo se muestran avisos cuando hay una consecuencia real (pérdida de transparencia en JPG/BMP, AVIF lento).
-9. **Rendimiento sin fricción:** CSS nativo en 3 capas, fuentes del sistema y carga diferida de decodificadores WASM y fotos de ejemplo hasta que el usuario interactúa.
+7. **La herramienta es la primera pantalla, cero cajas anidadas:** sin subtítulos redundantes ni textos explicativos alrededor de la herramienta. La zona de subida (`.dropzone`) y el escenario (`.stage-panel`) son superficies únicas directas, y `.workbench` ocupa al menos el alto de la ventana cuando la página tiene guía.
+8. **La guía vive debajo, en `.page-guide` (`<article id="guide">`, `.ff-container-narrow`):** texto de lectura en `--ink-secondary`, `<h2>` en tinta, enlaces en `--brand-ink` subrayados y FAQs como `<details class="faq-item">` separados por una línea. Sin tarjetas, iconos ni ilustraciones: solo texto útil (decisión D-2026-12-06-01).
+9. **Silencio por defecto:** solo se muestran avisos cuando hay una consecuencia real (pérdida de transparencia en JPG/BMP, AVIF lento).
+10. **Rendimiento sin fricción:** CSS nativo en 3 capas, fuentes del sistema y carga diferida de decodificadores WASM y fotos de ejemplo hasta que el usuario interactúa.
 
 ## 2. Arquitectura en capas (`src/styles/`)
 
@@ -46,7 +47,7 @@ La identidad toma como referencia el cuarto oscuro de fotografía: **papel fotog
 10. **Alertas:** `.ff-alert` (`.ff-alert-error`), oculto automáticamente cuando está vacío.
 
 ### Capa 3 — `src/styles/workspace.css`
-Compone el taller de una sola pantalla sobre los 10 primitivos: barra superior (`.app-bar` con `.app-nav` siempre visible en móvil y escritorio), zona de trabajo centrada en la primera pantalla (`.workbench`, `.dropzone` con `.format-ticket`, `.trust-row`, `.quick-links`), mesa de edición en 2 columnas en escritorio y 1 en móvil (`.editor-grid`, `.stage-panel`, `.crop-bar`, `.inspector`, `.preset-spec`, `.preset-banner`, `.result-card`) y pie compacto con marca (`.site-footer`, `.footer-brand`).
+Compone el taller de una sola pantalla sobre los 10 primitivos: barra superior (`.app-bar` con `.app-nav` siempre visible en móvil y escritorio), zona de trabajo centrada en la primera pantalla (`.workbench`, `.dropzone` con `.format-ticket`, `.trust-row`, `.quick-links`), mesa de edición en 2 columnas en escritorio y 1 en móvil (`.editor-grid`, `.stage-panel`, `.crop-bar`, `.inspector`, `.preset-spec`, `.preset-banner`, `.result-card`) guía bajo la primera pantalla (`.site-main`, `.page-guide`, `.guide-section`, `.faq-item`) y pie compacto con marca (`.site-footer`, `.footer-brand`).
 
 ---
 

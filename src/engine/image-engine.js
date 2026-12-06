@@ -106,6 +106,30 @@ function release(image) {
   if (image instanceof HTMLCanvasElement) image.width = image.height = 0;
 }
 
+const ALPHA_CAPABLE = new Set(['png', 'webp', 'avif', 'gif', 'tiff']);
+
+// Real transparency, not just a format that could carry it: a PNG screenshot
+// or photo without transparent pixels should export as JPG under a byte limit,
+// because web forms accept JPG far more often than WebP.
+function detectAlpha(image, width, height) {
+  try {
+    const scale = Math.min(1, 256 / Math.max(width, height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    canvas.width = canvas.height = 0;
+    for (let index = 3; index < data.length; index += 4) {
+      if (data[index] < 255) return true;
+    }
+    return false;
+  } catch {
+    return true;
+  }
+}
+
 export class ImageEngine {
   async open(file, signal) {
     if (file.size > MAX_INPUT_BYTES) throw new Error('Elige una imagen de hasta 50 MB.');
@@ -141,8 +165,11 @@ export class ImageEngine {
       release(image);
       throw error;
     }
+    const width = image.naturalWidth ?? image.width;
+    const height = image.naturalHeight ?? image.height;
     return {
-      file, image, format: id, width: image.naturalWidth ?? image.width, height: image.naturalHeight ?? image.height,
+      file, image, format: id, width, height,
+      hasAlpha: ALPHA_CAPABLE.has(id) && detectAlpha(image, width, height),
       close: () => release(image),
     };
   }
