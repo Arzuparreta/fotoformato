@@ -11,6 +11,7 @@ export class OutputPanel {
     this.link = panel.querySelector('#download');
     this.uploadSettings = panel.querySelector('#upload-settings');
     this.status = panel.querySelector('#export-status');
+    this.savings = panel.querySelector('#export-savings');
     this.link.addEventListener('click', () => {
       if (this.format) event('download_click', { format: this.format });
     });
@@ -21,6 +22,10 @@ export class OutputPanel {
     this.link.removeAttribute('href');
     this.link.hidden = true;
     if (this.uploadSettings) this.uploadSettings.hidden = true;
+    if (this.savings) {
+      this.savings.hidden = true;
+      this.savings.textContent = '';
+    }
     this.button.hidden = false;
     this.button.disabled = !hasSource;
     this.buttonLabel.textContent = this.action;
@@ -47,6 +52,11 @@ export class OutputPanel {
     this.link.href = URL.createObjectURL(blob);
     this.link.download = `${base}${suffix}.${formats[format].extensions[0]}`;
     message(this.status, `${formats[format].label} · ${formatSize(blob.size)} · ${dimensions(output)}`);
+    if (this.savings) {
+      const pct = source.file.size > 0 ? Math.round((1 - blob.size / source.file.size) * 100) : 0;
+      this.savings.textContent = pct >= 1 ? `−${pct}%` : '';
+      this.savings.hidden = pct < 1;
+    }
     this.panel.classList.remove('busy');
     this.panel.classList.add('ready');
     this.link.hidden = false;

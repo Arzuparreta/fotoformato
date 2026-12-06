@@ -30,6 +30,14 @@ export class ExportSettings {
     this.unit = form.querySelector('#size-unit');
     this.halfButton = form.querySelector('#half-size');
     this.underMegabyteButton = form.querySelector('#under-megabyte');
+    this.kbButtons = [...form.querySelectorAll('[data-limit-kb]')];
+    for (const button of this.kbButtons) {
+      const kb = Number(button.dataset.limitKb);
+      button.addEventListener('click', () => {
+        const selected = !this.strictMegabyte && this.limitBytes === kb * bytesPerUnit.KB;
+        this.setLimit(selected ? '' : kb, 'KB');
+      });
+    }
     this.halfButton.addEventListener('click', () => {
       const selected = this.limitBytes === this.halfLimit;
       this.setLimit(selected ? '' : this.halfLimit / bytesPerUnit.KB, 'KB');
@@ -151,6 +159,11 @@ export class ExportSettings {
     const half = this.halfLimit;
     this.halfButton.disabled = half === 0;
     this.halfButton.setAttribute('aria-pressed', String(half > 0 && this.limitBytes === half));
+    for (const button of this.kbButtons) {
+      const kbBytes = Number(button.dataset.limitKb) * bytesPerUnit.KB;
+      button.hidden = this.maximumLimit < kbBytes;
+      button.setAttribute('aria-pressed', String(!this.strictMegabyte && this.limitBytes === kbBytes));
+    }
     this.underMegabyteButton.hidden = this.maximumLimit <= underMegabyte;
     this.underMegabyteButton.setAttribute('aria-pressed', String(this.strictMegabyte));
   }

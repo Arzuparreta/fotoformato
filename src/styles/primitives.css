@@ -1,0 +1,368 @@
+/*
+ * FotoFormato — Reusable UI & Layout Primitives
+ * Zero-dependency foundations built exclusively on semantic tokens.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--surface-canvas);
+  background-image: radial-gradient(68% 420px at 50% 0%, rgba(219, 206, 186, 0.26), transparent 72%);
+  background-repeat: no-repeat;
+  color: var(--ink-primary);
+  font-family: var(--ff-font-sans);
+  font-size: var(--ff-text-base);
+  line-height: var(--ff-leading-base);
+  letter-spacing: var(--ff-tracking-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select,
+summary {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled {
+  cursor: default;
+}
+
+a {
+  color: var(--ink-primary);
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--border-strong);
+  transition: color var(--ff-dur-fast) var(--ff-ease-out),
+    text-decoration-color var(--ff-dur-fast) var(--ff-ease-out);
+}
+
+a:hover {
+  text-decoration-color: var(--ink-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Layout Primitives ────────────────────────────────────────────────── */
+.ff-shell {
+  width: min(100% - 2.5rem, 62rem);
+  margin-inline: auto;
+}
+
+.ff-reading {
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.ff-stack {
+  display: grid;
+  gap: var(--ff-space-4);
+}
+
+.ff-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ff-space-2);
+}
+
+/* ── Surface & Data Primitives ────────────────────────────────────────── */
+.ff-surface-raised {
+  background: var(--surface-raised);
+  border-radius: var(--ff-radius-xl);
+  box-shadow: var(--ff-shadow-md);
+}
+
+.ff-surface-stage {
+  background: var(--surface-stage);
+  border-radius: var(--ff-radius-lg);
+}
+
+.ff-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.ff-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: var(--ff-radius-pill);
+  font-size: var(--ff-text-xs);
+  font-weight: 620;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ff-badge-success {
+  background: var(--status-success-bg);
+  color: var(--status-success-ink);
+}
+
+/* ── Interactive Primitives ───────────────────────────────────────────── */
+.button,
+.ff-btn {
+  appearance: none;
+  border: 0;
+  border-radius: var(--ff-radius-pill);
+  min-height: 2.85rem;
+  padding: 0.65rem 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  text-align: center;
+  font-weight: 610;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  transition:
+    background-color var(--ff-dur-fast) var(--ff-ease-out),
+    color var(--ff-dur-fast) var(--ff-ease-out),
+    transform var(--ff-dur-fast) var(--ff-ease-out),
+    box-shadow var(--ff-dur-fast) var(--ff-ease-out);
+}
+
+.button:active:not(:disabled),
+.ff-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.button.primary,
+.ff-btn-primary {
+  background: var(--action-primary-bg);
+  color: var(--action-primary-ink);
+  box-shadow: var(--ff-shadow-cta);
+}
+
+.button.primary:hover:not(:disabled),
+.ff-btn-primary:hover:not(:disabled) {
+  background: var(--action-primary-hover);
+  transform: translateY(-1px);
+}
+
+.button.primary:disabled,
+.ff-btn-primary:disabled {
+  background: var(--surface-control);
+  color: var(--ink-tertiary);
+  box-shadow: none;
+}
+
+.button.secondary,
+.ff-btn-secondary {
+  background: var(--surface-control);
+  color: var(--ink-primary);
+}
+
+.button.secondary:hover:not(:disabled),
+.ff-btn-secondary:hover:not(:disabled) {
+  background: var(--surface-control-hover);
+}
+
+.button.secondary:disabled,
+.ff-btn-secondary:disabled {
+  opacity: 0.48;
+}
+
+.text-button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 0.45rem 0.25rem;
+  font-weight: 560;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+  text-decoration-color: var(--border-strong);
+  transition: color var(--ff-dur-fast) var(--ff-ease-out),
+    text-decoration-color var(--ff-dur-fast) var(--ff-ease-out);
+}
+
+.text-button:hover {
+  color: var(--ink-primary);
+  text-decoration-color: var(--ink-primary);
+}
+
+.ff-pill {
+  appearance: none;
+  border: 0;
+  border-radius: var(--ff-radius-pill);
+  min-height: 2.35rem;
+  padding: 0.42rem 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: var(--surface-control);
+  color: var(--ink-secondary);
+  font-size: var(--ff-text-sm);
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  transition:
+    background-color var(--ff-dur-fast) var(--ff-ease-out),
+    color var(--ff-dur-fast) var(--ff-ease-out),
+    box-shadow var(--ff-dur-fast) var(--ff-ease-out);
+}
+
+.ff-pill:not([aria-pressed="true"]):hover:not(:disabled) {
+  background: var(--surface-control-hover);
+  color: var(--ink-primary);
+}
+
+.ff-pill[aria-pressed="true"] {
+  background: var(--surface-raised);
+  color: var(--ink-primary);
+  font-weight: 630;
+  box-shadow: var(--ff-shadow-xs);
+}
+
+.ff-pill:disabled {
+  opacity: 0.45;
+}
+
+/* ── Form Controls (soft tonal surfaces, zero harsh boxes) ────────────── */
+select,
+.ff-input,
+.input-unit {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  border-radius: var(--ff-radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-raised);
+  color: var(--ink-primary);
+  font-size: 0.9375rem;
+  transition: border-color var(--ff-dur-fast) var(--ff-ease-out),
+    box-shadow var(--ff-dur-fast) var(--ff-ease-out);
+}
+
+select:hover:not(:disabled),
+.ff-input:hover:not(:disabled),
+.input-unit:hover {
+  border-color: var(--border-strong);
+}
+
+select {
+  appearance: none;
+  padding: 0.5rem 2.1rem 0.5rem 0.8rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%235f5a53' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 0.65rem center;
+  background-repeat: no-repeat;
+  background-size: 0.95rem;
+}
+
+select:disabled {
+  color: var(--ink-tertiary);
+  background-color: var(--surface-control);
+  border-color: transparent;
+  opacity: 1;
+}
+
+.input-unit {
+  display: flex;
+  align-items: center;
+  padding-right: 0.8rem;
+}
+
+.input-unit input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  border-radius: var(--ff-radius-sm);
+  background: transparent;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.input-unit input:focus {
+  outline: none;
+}
+
+.input-unit:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.input-unit input::placeholder {
+  color: var(--ink-tertiary);
+  opacity: 1;
+}
+
+.input-unit span {
+  color: var(--ink-tertiary);
+  font-size: var(--ff-text-sm);
+  font-weight: 540;
+}
+
+input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--ink-primary);
+  cursor: pointer;
+}
+
+input[type="range"]:disabled {
+  cursor: default;
+  opacity: 0.42;
+}
+
+[data-icon] {
+  display: inline-flex;
+  flex: none;
+}
+
+[data-icon] svg,
+.preset-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  display: block;
+}

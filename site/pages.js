@@ -61,7 +61,7 @@ const pages = [
     title: 'Comprimir y convertir imágenes online gratis | FotoFormato',
     heading: 'Comprimir, convertir y ajustar fotos online',
     description: 'Comprime imágenes a un peso exacto en KB o MB, convierte fotos HEIC del iPhone a JPG o recorta tu foto de perfil. Online, gratis y 100% en tu navegador.',
-    intro: 'Reduce el peso de una foto, cambia el formato o recórtala para tu perfil en un solo paso, sin subir archivos.',
+    intro: 'Cambia el formato, ajusta el peso o encuadra tu perfil en un solo paso.',
     action: 'Preparar foto',
     related: ['/comprimir-imagen/', '/comprimir-imagen-200-kb/', '/comprimir-imagen-100-kb/', '/comprimir-imagen-1-mb/', '/heic-a-jpg/', '/foto-perfil/linkedin/'],
     help: (root) => `<h2>Prepara cualquier foto para subirla a la primera</h2>
@@ -93,7 +93,7 @@ const pages = [
     title: 'Convertir HEIC a JPG online gratis (sin subir fotos)',
     heading: 'Convertir HEIC a JPG',
     description: 'Convierte fotos HEIC o HEIF del iPhone a JPG online y gratis en tu navegador, sin subir archivos. También puedes fijar un peso máximo en el mismo paso.',
-    intro: 'Pasa una foto HEIC del iPhone a JPG al instante. Si además te piden un peso máximo, ajústalo en la misma conversión.',
+    intro: 'Pasa fotos HEIC del iPhone a JPG y ajusta el peso si lo necesitas.',
     action: 'Convertir a JPG',
     format: 'jpeg',
     openSize: true,
@@ -127,7 +127,7 @@ const pages = [
     title: 'Comprimir imagen online gratis al peso exacto (KB / MB)',
     heading: 'Comprimir imagen a un peso máximo',
     description: 'Reduce el peso de una foto JPG, PNG, WebP o HEIC del iPhone a los KB o MB exactos que pide tu formulario. Gratis, sin registro y sin subir archivos.',
-    intro: 'Escribe el límite en KB o MB que te pide la web o formulario. Funciona con JPG, PNG, WebP y fotos HEIC del iPhone.',
+    intro: 'Indica el peso máximo en KB o MB. Compatible con JPG, PNG, WebP y HEIC.',
     action: 'Comprimir imagen',
     openSize: true,
     related: ['/comprimir-imagen-100-kb/', '/comprimir-imagen-200-kb/', '/comprimir-imagen-500-kb/', '/comprimir-imagen-1-mb/', '/heic-a-jpg/'],
@@ -160,7 +160,7 @@ const pages = [
     title: 'Comprimir imagen a 100 KB online gratis (JPG, PNG, HEIC)',
     heading: 'Comprimir imagen a 100 KB',
     description: 'Reduce una foto a 100 KB o menos online y gratis sin subir archivos. Compatible con JPG, PNG, WebP y fotos HEIC del iPhone, lista para trámites y formularios.',
-    intro: 'El límite ya está fijado en 100 KB. Elige tu foto en JPG, PNG, WebP o HEIC del iPhone y descárgala lista para subir.',
+    intro: 'Límite fijado en 100 KB para JPG, PNG, WebP y HEIC.',
     action: 'Comprimir a 100 KB',
     openSize: true,
     limit: 100,
@@ -195,7 +195,7 @@ const pages = [
     title: 'Comprimir imagen a 200 KB online gratis (JPG, PNG, HEIC)',
     heading: 'Comprimir imagen a 200 KB',
     description: 'Reduce una imagen a 200 KB o menos online y gratis en tu navegador, sin subir fotos. Convierte HEIC del iPhone a JPG y ajusta el peso en un solo paso.',
-    intro: 'El límite ya viene fijado en 200 KB. Funciona con JPG, PNG, WebP y fotos HEIC del iPhone en una sola descarga.',
+    intro: 'Límite fijado en 200 KB para JPG, PNG, WebP y HEIC.',
     action: 'Comprimir a 200 KB',
     openSize: true,
     limit: 200,
@@ -230,7 +230,7 @@ const pages = [
     title: 'Comprimir imagen a 500 KB online gratis (JPG, PNG, HEIC)',
     heading: 'Comprimir imagen a 500 KB',
     description: 'Comprime una foto a 500 KB o menos online y gratis manteniendo buena nitidez. Acepta JPG, PNG, WebP y HEIC del iPhone directamente en tu navegador.',
-    intro: 'El límite ya está fijado en 500 KB para reducir el peso manteniendo excelente nitidez sin superar el máximo del formulario.',
+    intro: 'Límite fijado en 500 KB manteniendo máxima nitidez.',
     action: 'Comprimir a 500 KB',
     openSize: true,
     limit: 500,
@@ -265,7 +265,7 @@ const pages = [
     title: 'Comprimir imagen a menos de 1 MB online gratis',
     heading: 'Comprimir imagen a menos de 1 MB',
     description: 'Deja tu foto estrictamente por debajo de 1 MB (máximo 999.999 bytes) online y gratis en tu navegador. Convierte HEIC del iPhone a JPG en un solo paso.',
-    intro: 'Tu foto quedará estrictamente por debajo de 1 MB (máximo 999.999 bytes). Si es un HEIC del iPhone, se convierte a JPG en el mismo paso.',
+    intro: 'Quedará estrictamente por debajo de 1 MB (999.999 bytes).',
     action: 'Comprimir a menos de 1 MB',
     openSize: true,
     limit: 1,
@@ -301,7 +301,7 @@ const pages = [
     title: 'Foto de perfil GitHub: recortar 500×500 online gratis',
     heading: 'Ajustar foto de perfil para GitHub',
     description: 'Recorta tu foto de perfil para GitHub en formato cuadrado (hasta 500 × 500 px y menos de 1 MB) con guía circular. Online, gratis y acepta HEIC del iPhone.',
-    intro: 'Ajusta el encuadre con la guía circular. La foto quedará cuadrada, con un máximo de 500 × 500 px y menos de 1 MB.',
+    intro: 'Recorte cuadrado de hasta 500 × 500 px y menos de 1 MB.',
     action: 'Preparar para GitHub',
     preset: 'github',
     related: ['/foto-perfil/linkedin/', '/comprimir-imagen-1-mb/', '/heic-a-jpg/', '/'],
@@ -334,7 +334,7 @@ const pages = [
     title: 'Foto de perfil LinkedIn: recortar 400×400 online gratis',
     heading: 'Ajustar foto de perfil para LinkedIn',
     description: 'Recorta y ajusta tu foto de perfil de LinkedIn a 400 × 400 px con guía circular. Online, gratis, sin subir archivos y compatible con HEIC del iPhone.',
-    intro: 'Centra tu rostro dentro de la guía circular. La foto se exportará cuadrada en 400 × 400 px y lista para subir a LinkedIn.',
+    intro: 'Recorte cuadrado en 400 × 400 px con guía circular.',
     action: 'Preparar para LinkedIn',
     preset: 'linkedin',
     related: ['/foto-perfil/github/', '/comprimir-imagen-200-kb/', '/heic-a-jpg/', '/'],
@@ -391,6 +391,21 @@ function renderRelatedTools(page, root) {
           ${chips}
         </div>
       </nav>`;
+}
+
+const navTargets = [
+  ['/comprimir-imagen/', 'Comprimir'],
+  ['/heic-a-jpg/', 'HEIC a JPG'],
+  ['/foto-perfil/linkedin/', 'Foto de perfil'],
+];
+
+function renderNavLinks(page, root) {
+  return navTargets
+    .map(([targetPath, label]) => {
+      const current = page.path === targetPath ? ' aria-current="page"' : '';
+      return `<a href="${root}${targetPath.slice(1)}"${current}>${label}</a>`;
+    })
+    .join('\n          ');
 }
 
 function renderFaqs(page) {
@@ -503,6 +518,7 @@ export function sitePages() {
           titleAttr: escapeHtml(title),
           descriptionAttr: escapeHtml(page.description),
           canonical,
+          navLinks: renderNavLinks(page, root),
           links: links.join('\n        '),
           relatedTools: renderRelatedTools(page, root),
           help: typeof page.help === 'function' ? page.help(root) : (page.help ?? ''),
