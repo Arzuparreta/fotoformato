@@ -71,6 +71,9 @@ const RULES = [
   },
   // Local intent (a studio or pharmacy in a city), not an online tool.
   { re: /sevilla|granada|huelva|m[aá]laga|nervi[oó]n|dos hermanas|tablada|guadalajara|farmacia|madrid|barcelona|valencia|bogot[aá]|medell[ií]n|cdmx|buenos aires/, off: true },
+  { re: /heic (a|para|em|en|to) pdf/, page: '/heic-a-pdf/' },
+  { re: /(foto|imagen|imagem|jpe?g|png)s? (a|para|to) pdf/, page: '/foto-a-pdf/' },
+  // Other PDF searches (several photos in one PDF, compressing an existing PDF) stay planned.
   { re: /\bpdf\b/, plan: 'pdf-export' },
   { re: /whats ?app/, plan: 'resize-whatsapp' },
   { re: /redimensionar|cambiar (el )?tamaño|resize|tamanho|redimensionar/, plan: 'resize-whatsapp' },

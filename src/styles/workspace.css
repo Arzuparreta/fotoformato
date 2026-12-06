@@ -778,6 +778,12 @@ canvas.panning {
   gap: 0.3rem;
 }
 
+.pdf-page-field {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.75rem;
+}
+
 .quality-field {
   grid-column: 1 / -1;
   display: grid;

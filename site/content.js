@@ -43,6 +43,7 @@ export const guides = {
 <li><a href="/comprimir-imagen/">Comprimir una imagen</a> al peso exacto que pide un formulario: <a href="/comprimir-imagen-50-kb/">50 KB</a>, <a href="/comprimir-imagen-100-kb/">100 KB</a>, <a href="/comprimir-imagen-200-kb/">200 KB</a>, <a href="/comprimir-imagen-500-kb/">500 KB</a>, <a href="/comprimir-imagen-1-mb/">menos de 1 MB</a> o <a href="/comprimir-imagen-2-mb/">2 MB</a>.</li>
 <li><a href="/heic-a-jpg/">Convertir fotos HEIC del iPhone a JPG</a> para webs y programas que no abren HEIC.</li>
 <li>Recortar una foto de perfil cuadrada para <a href="/foto-perfil/linkedin/">LinkedIn</a>, <a href="/foto-perfil/github/">GitHub</a> y otras redes.</li>
+<li>Convertir una foto o un HEIC del iPhone a PDF A4 o Carta: <a href="/foto-a-pdf/">foto a PDF</a> y <a href="/heic-a-pdf/">HEIC a PDF</a>.</li>
 <li>Preparar fotos de documento con medidas exactas: <a href="/foto-visa-estados-unidos/">visa de Estados Unidos</a>, <a href="/foto-carnet/">foto carnet 26 × 32 mm</a> y <a href="/foto-3x4/">foto 3 × 4 cm</a>, con lámina de 10 × 15 cm para imprimir.</li>
 </ul>`,
       },
@@ -64,6 +65,63 @@ export const guides = {
       {
         q: '¿Mis fotos se suben a internet?',
         a: 'No. FotoFormato procesa la imagen dentro de tu navegador. La foto no sale de tu dispositivo y nosotros no podemos verla.',
+      },
+    ],
+  },
+
+  '/foto-a-pdf/': {
+    sections: [
+      {
+        title: 'Qué contiene el PDF',
+        body: `<p>Una sola página A4 o Carta con la foto centrada, un margen de 1 cm y la orientación de la foto (vertical u horizontal). Dentro va la foto en JPG, así que el PDF pesa casi lo mismo que ese JPG: menos de 1 KB más. Es una imagen, por lo que el texto que salga en la foto (por ejemplo, el de un papel fotografiado) no se puede seleccionar ni buscar.</p>
+<p>A4 (210 × 297 mm) es el papel habitual en España y en la mayoría de países. En México, Colombia y otros países de América se usa más Carta (216 × 279 mm): elígelo en «Página» si el documento se va a imprimir allí.</p>`,
+      },
+      {
+        title: 'PDF con un peso máximo',
+        body: `<p>Muchas sedes electrónicas y formularios solo admiten adjuntos PDF de 1 MB, 500 KB o menos. Escribe ese límite en «Peso máximo» y el PDF saldrá por debajo.</p>
+<p>Lo medimos con una foto de cámara de 9 megapíxeles (3712 × 2474 px, 4 MB). Sin límite, el PDF ocupó 1,98 MB. Con 1 MB, 975 KB a resolución completa. Con 500 KB, 500 KB a 3021 × 2013 px. Con 200 KB, 197 KB a 1720 × 1146 px, que en una hoja Carta se imprime a unos 170 ppp: suficiente para que un documento se lea bien.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Puedo juntar varias fotos en un mismo PDF?',
+        a: 'Todavía no. Cada conversión crea un PDF de una página con una foto.',
+      },
+      {
+        q: '¿El PDF guarda la ubicación o los datos de la foto?',
+        a: 'No. El PDF solo contiene la imagen: no lleva datos EXIF, ubicación GPS, modelo del móvil ni nombre de autor.',
+      },
+      {
+        q: '¿Se pierde calidad al pasar la foto a PDF?',
+        a: 'La foto se guarda dentro del PDF como JPG con calidad del 90 %. Solo baja más si fijas un peso máximo que obligue a comprimir.',
+      },
+    ],
+  },
+
+  '/heic-a-pdf/': {
+    sections: [
+      {
+        title: 'De HEIC del iPhone a un PDF que abre cualquiera',
+        body: `<p>Con la opción «Alta eficiencia» activada, la cámara del iPhone guarda en HEIC. Un PDF, en cambio, se abre en cualquier ordenador, móvil o sede electrónica sin instalar nada, y es lo que suelen pedir los trámites para adjuntar un documento fotografiado.</p>
+<p>Esta página lee el HEIC en tu navegador y crea un PDF de una página con la foto entera. Una foto de 12 MP del iPhone (4032 × 3024 px) entra sin reducir, porque el editor admite hasta 4096 px por lado. Con nuestra foto HEIC de ejemplo (1536 × 1024 px, 308 KB), el PDF ocupó 298 KB.</p>`,
+      },
+      {
+        title: 'Fotografiar un documento para enviarlo en PDF',
+        body: `<p>Para que un DNI, un recibo o un certificado se lea bien en el PDF, haz la foto de frente y sin flash (el flash deja un reflejo blanco sobre el papel), con luz uniforme y con el documento ocupando casi todo el encuadre. Para trámites en México o Colombia, cambia «Página» a Carta; para España, deja A4.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Hace falta instalar algo para abrir el PDF en Windows?',
+        a: 'No. Windows, macOS, Android e iOS abren PDF con el navegador o con el visor que traen. HEIC, en cambio, puede pedir una extensión en Windows.',
+      },
+      {
+        q: '¿Qué pasa si la foto es una Live Photo?',
+        a: 'El PDF usa la foto fija. El vídeo corto de la Live Photo se guarda aparte y no se incluye.',
+      },
+      {
+        q: '¿Puedo bajar el peso del PDF?',
+        a: 'Sí. Abre «Peso máximo» y escribe el límite, por ejemplo 1 MB. El editor ajusta la calidad y, si hace falta, la resolución hasta que el PDF cabe.',
       },
     ],
   },

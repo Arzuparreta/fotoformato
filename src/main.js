@@ -102,6 +102,7 @@ class Workspace {
         size: sizeBand(output.blob.size),
         limit: request.limit < Infinity,
         ms: Math.round(performance.now() - started),
+        ...(request.page ? { page: request.page } : {}),
       });
       this.output.done(output, source, request.format, preset, moveFocus);
     } catch (error) {

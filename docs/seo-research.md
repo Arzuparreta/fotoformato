@@ -19,6 +19,8 @@ Registro vivo de investigación de posicionamiento para **FotoFormato** (`https:
 | --- | --- | ---: |
 | `/` | Comprimir y convertir imágenes online gratis \| FotoFormato | 337 |
 | `/heic-a-jpg/` | Convertir HEIC a JPG online gratis (sin subir fotos) | 256 |
+| `/foto-a-pdf/` (nueva, D-2026-12-06-10) | Convertir foto a PDF online gratis (JPG, PNG, HEIC) | 312 |
+| `/heic-a-pdf/` (nueva, D-2026-12-06-10) | Convertir HEIC a PDF online gratis (fotos del iPhone) | 277 |
 | `/comprimir-imagen/` | Comprimir imagen online gratis al peso exacto (KB / MB) | 272 |
 | `/comprimir-imagen-50-kb/` (nueva) | Comprimir imagen a 50 KB online gratis (JPG, PNG, HEIC) | 262 |
 | `/comprimir-imagen-100-kb/` | Comprimir imagen a 100 KB online gratis (JPG, PNG, HEIC) | 239 |
@@ -56,6 +58,16 @@ Fotos de documento (2026-12-06, Chromium; «ejemplo» = `public/sample-portrait.
 | `/foto-visa-estados-unidos/` | 1024 × 1024 px · 205 KB | 1200 × 1200 px · 239 KB | 2 copias de 51 × 51 mm |
 | `/foto-carnet/` | 307 × 378 px · 34 KB | 307 × 378 px · 45 KB | 12 copias de 26 × 32 mm |
 | `/foto-3x4/` | 354 × 472 px · 47 KB | 354 × 472 px · 61 KB | 8 copias de 30 × 40 mm |
+
+Exportación a PDF (2026-12-06, Chromium, una página con 1 cm de margen):
+
+| Entrada | Límite | PDF | Imagen dentro |
+| --- | --- | --- | --- |
+| Foto de 9 MP | sin límite | 1,98 MB, A4 horizontal | 3712 × 2474 px |
+| Foto de 9 MP | 1 MB | 975 KB | 3712 × 2474 px |
+| Foto de 9 MP | 500 KB | 500 KB | 3021 × 2013 px |
+| Foto de 9 MP | 200 KB (Carta) | 197 KB | 1720 × 1146 px |
+| `sample-portrait.heic` (308 KB) | sin límite | 298 KB | 1536 × 1024 px |
 
 ---
 
@@ -105,7 +117,7 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 | # | Id | Capacidad | Qué desbloquea en SEO | Qué desbloquea en ingresos |
 | :---: | --- | --- | --- | --- |
 | 1 ✅ | `document-photos` | Presets de documento: proporción no cuadrada, mm → px, peso y formato a la vez + lámina imprimible 10 × 15 | «foto para visa americana» (600 × 600 px, ≤ 240 KB JPG), «foto 26x32» / «foto para la tie» / «foto para nie», «foto 3x4 online gratis», «foto para cv / hoja de vida», «foto tamaño carnet» | Pago puntual por lámina o foto verificada (vía más rápida a ingresos directos). **Hecho (D-2026-12-06-09):** visa EE. UU., carnet 26 × 32 mm y 3 × 4 cm con lámina. Pendiente: TIE/NIE, pasaporte y CV si GSC lo justifica. |
-| 2 | `pdf-export` | Exportar a PDF de una página | «convertir foto a pdf», «heic a pdf», «foto a pdf» | Más usos por visita |
+| 2 ✅ | `pdf-export` | Exportar a PDF de una página | «convertir foto a pdf», «heic a pdf», «foto a pdf» | Más usos por visita. **Hecho (D-2026-12-06-10):** `/foto-a-pdf/` y `/heic-a-pdf/`, A4 o Carta, con peso máximo. Pendiente: varias fotos en un PDF (depende de lotes). |
 | 3 | `resize-whatsapp` | Redimensionar en px/% + modo con relleno (fondo difuminado o color) | «cambiar tamaño foto», «redimensionar imagen», «cambiar tamaño foto para perfil de whatsapp» | Recurrencia |
 | 4 | `batch` | Varias fotos a la vez | «comprimir varias fotos» (sin evidencia en autocompletado todavía) | Base del plan Pro |
 | 5 | `i18n-pt-BR` | `/pt/` con `hreflang` | «comprimir imagem para 70k / 200kb / lattes», «foto 3x4 online grátis» | Más mercado; Brasil antes que inglés |
@@ -120,6 +132,12 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 ---
 
 ## 4. Registro de revisiones (Search Console + Umami + SERPs)
+
+### 2026-12-06 — Exportar a PDF (D-2026-12-06-10)
+
+- **Qué se lanza:** formato de salida PDF (una página A4 o Carta, sin metadatos) y las páginas `/foto-a-pdf/` y `/heic-a-pdf/`. Las fotos de documento (D-2026-12-06-09) llegaron a `main` con la PR #15, porque la #14 se había mergeado en la rama de la #13 y no en `main`.
+- **Demanda cubierta:** 9 sugerencias de España, México y Colombia (`convertir foto a pdf`, `heic a pdf`, `comprimir imagen a pdf`…). Queda planificada «comprimir fotos en pdf».
+- **Qué medir:** impresiones por página, `export_ok` con `format=pdf` y el reparto `page=a4` / `page=letter` por país.
 
 ### 2026-12-06 — Fotos de documento y lámina imprimible (D-2026-12-06-09)
 
