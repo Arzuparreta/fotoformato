@@ -22,6 +22,7 @@ Antes de proponer o ejecutar cambios importantes, consulta el tablero vivo y los
 | `docs/seo-strategy.md` | Estrategia viva de producto, SEO, monetización y reglas de decisión UX ↔ SEO. | Cuando cambie la dirección del producto, el enfoque de monetización o las reglas UX ↔ SEO. |
 | `docs/seo-research.md` | **Registro vivo con fecha y datos verificables:** indexación, competencia real, backlog priorizado (UX vs SEO) e histórico de revisiones. | En cada revisión de datos o al lanzar/cambiar páginas o capacidades clave. |
 | `docs/telemetry.md` | Arquitectura de analítica (Umami first-party sin cookies + nginx), eventos, embudo y umbrales. | Cuando cambien eventos en `src/telemetry.js` o la infraestructura de medición. |
+| `docs/design-system.md` | Identidad **Papel y Tinta**, tokens de diseño (`src/styles/tokens.css`), primitivos (`src/styles/primitives.css`) e invariantes visuales. | Antes de diseñar o modificar componentes, layouts o nuevas verticales de producto. |
 | `README.md` | Descripción técnica de capacidades actuales, formatos, arquitectura y ejecución local. | Cuando cambie de forma relevante el motor, los formatos o cómo se ejecuta/testea el repo. |
 
 ## 3. Cómo acceder a los datos reales (Protocolo para agentes)
@@ -52,7 +53,7 @@ npm run seo:report
 
 ### Si trabajas en UX, UI o refactor del código
 Tienes libertad para mejorar o reescribir el editor, pero sigue estas reglas:
-1. **Lee `docs/data/action-board.md` y `docs/seo-research.md` antes de empezar:** ahí están las prioridades de UX respaldadas por demanda real (p. ej. procesamiento por lotes/batch, redimensionar/recortar, modo «sin recortar con relleno» para WhatsApp, foto carnet/DNI) y cualquier caída real de conversión en Umami.
+1. **Lee `docs/data/action-board.md`, `docs/seo-research.md` y `docs/design-system.md` antes de empezar:** ahí están las prioridades de UX respaldadas por demanda real (p. ej. procesamiento por lotes/batch, redimensionar/recortar, modo «sin recortar con relleno» para WhatsApp, foto carnet/DNI), cualquier caída real de conversión en Umami y los primitivos visuales «Papel y Tinta» que debes reutilizar.
 2. **Mantén las URLs públicas coherentes:** si renombras o eliminas una ruta publicada, añade redirección `301` y actualiza `site/pages.js`, `sitemap.xml` y `docs/seo-research.md`.
 3. **Conserva los invariantes SEO validados por `npm run seo:audit`:** `<title>` ≤ 60 caracteres con `online gratis`, `<h1>` único, sin `<h2>` ocultos dentro del editor, Open Graph, JSON-LD (`WebApplication` + `BreadcrumbList` + `FAQPage`), atajos contextuales y FAQs debajo del editor.
 4. **Precarga real por página:** cada ruta dedicada debe abrir el editor ya configurado para esa tarea.
@@ -94,6 +95,7 @@ La codebase se desarrolla principalmente con agentes y **las Pull Requests son e
 - `site/pages.js` y `site/page.html`: Generación de páginas estáticas, metadatos SEO, Open Graph, JSON-LD, FAQs, enlaces internos y `dist/sitemap.xml`.
 - `src/presets.js`: Presets de foto de perfil (GitHub, Instagram, LinkedIn, Discord, X, Facebook, TikTok, YouTube, WhatsApp, Telegram).
 - `src/engine/`: Motor de decodificación/codificación en cliente (`image-engine.js`, `formats.js`, `encoding.js`, `geometry.js`, `heif.js`, workers).
+- `src/styles/` y `src/style.css`: Sistema de diseño «Papel y Tinta» (`tokens.css`, `primitives.css`, `workspace.css`).
 - `src/ui/` y `src/main.js`: Interfaz del editor y flujo de descarga.
 - `src/telemetry.js`: Eventos de Umami y Web Vitals.
 - `scripts/seo-audit.mjs`, `scripts/telemetry-snapshot.mjs`, `scripts/seo-report.mjs`: Sistema de auditoría SEO, telemetría en vivo y tablero UX ↔ SEO.

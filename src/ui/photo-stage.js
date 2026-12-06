@@ -1,7 +1,7 @@
 import { inputAccept } from '../engine/formats.js';
 import { centeredCrop, cropArea } from '../engine/geometry.js';
 import { paint } from '../engine/encoding.js';
-import { formatSize, message } from './presentation.js';
+import { dimensions, formatSize, message } from './presentation.js';
 
 const clamp = (value) => Math.min(1, Math.max(0, value));
 
@@ -11,6 +11,9 @@ export class PhotoStage {
     this.adjust = adjust;
     this.crop = centeredCrop;
     for (const id of ['preview', 'thumbnail', 'file', 'zoom']) this[id] = this.find(id);
+    this.editorGrid = this.find('editor-grid');
+    this.stagePhoto = this.find('stage-photo');
+    this.stageCanvas = this.find('stage-canvas');
     this.x = this.find('crop-x');
     this.y = this.find('crop-y');
     this.file.accept = inputAccept;
@@ -71,22 +74,32 @@ export class PhotoStage {
 
   setSource(source, example = false) {
     this.source = source;
+    const hasSource = Boolean(source);
     this.setCrop(centeredCrop, false);
     this.find('crop-controls').open = false;
-    this.find('source').hidden = !source;
+    this.root.classList.toggle('has-source', hasSource);
+    document.body.classList.toggle('has-source', hasSource);
+    this.editorGrid.hidden = !hasSource;
+    this.find('source').hidden = !hasSource;
     this.find('source').classList.toggle('example', example);
     this.find('replace').textContent = example ? 'Usar mi foto' : 'Cambiar foto';
-    this.find('empty-state').hidden = Boolean(source);
+    this.find('empty-state').hidden = hasSource;
     this.find('crop-hint').hidden = true;
     if (source) {
       const { name, size } = source.file;
       this.find('source-name').textContent = example ? 'Foto de ejemplo' : name;
       this.find('source-name').title = name;
-      this.find('source-info').textContent = formatSize(size);
+      this.find('source-info').textContent = `${formatSize(size)} · ${dimensions(source)}`;
       paint(this.thumbnail, source.image, cropArea(source, 1));
+      const scale = Math.min(1, 720 / Math.max(source.width, source.height));
+      this.stageCanvas.width = Math.max(1, Math.round(source.width * scale));
+      this.stageCanvas.height = Math.max(1, Math.round(source.height * scale));
+      paint(this.stageCanvas, source.image, { x: 0, y: 0, width: source.width, height: source.height });
     } else {
       this.preview.width = this.preview.height = 1;
+      this.stageCanvas.width = this.stageCanvas.height = 1;
       this.thumbnail.getContext('2d').clearRect(0, 0, this.thumbnail.width, this.thumbnail.height);
+      this.stagePhoto.hidden = true;
       this.region = this.lastPaint = null;
       this.drag = null;
     }
@@ -106,10 +119,12 @@ export class PhotoStage {
 
   render(framing) {
     this.framing = framing;
-    this.find('crop-preview').hidden = !this.source || !framing.ratio;
+    const hasCrop = Boolean(this.source && framing.ratio);
+    this.find('crop-preview').hidden = !hasCrop;
+    this.stagePhoto.hidden = !this.source || hasCrop;
     this.find('circle-guide').hidden = !framing.circle;
     cancelAnimationFrame(this.frame);
-    if (!this.source || !framing.ratio) return;
+    if (!hasCrop) return;
     this.frame = requestAnimationFrame(() => this.draw());
   }
 
