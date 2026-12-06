@@ -21,8 +21,8 @@ class Workspace {
       if (this.settings) this.settingsChanged();
     });
     this.settingsChanged();
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
+    form.addEventListener('submit', (submitEvent) => {
+      submitEvent.preventDefault();
       this.prepare();
     });
   }
@@ -50,7 +50,7 @@ class Workspace {
     this.reset();
     this.fileRequest = new AbortController();
     const { signal } = this.fileRequest;
-    this.stage.status('Abriendo imagen…');
+    this.stage.status('Abriendo foto…');
     try {
       const file = await selection(signal);
       checkAbort(signal);

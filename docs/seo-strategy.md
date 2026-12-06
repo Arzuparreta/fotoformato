@@ -60,10 +60,10 @@ Tras auditar los modelos que realmente generan ingresos en este nicho (`iLoveIMG
    - Incluir **`online`** y **`gratis`** (o diferencial `sin subir fotos`) en los `<title>` de páginas de herramienta.
    - La página de inicio `/` debe atacar intención real (*comprimir y convertir imágenes online gratis*), no solo un eslogan abstracto.
 3. **HTML estático completo y validado automáticamente (`npm run seo:audit`):**
-   - `<title>`, `<meta description>` (120–160c), `<link rel="canonical">`, Open Graph + `og:image`, exactamente un `<h1>`, sin `<h2>` ocultos dentro del formulario, JSON-LD `WebApplication`/`SoftwareApplication` (`price: "0"`) + `BreadcrumbList` + `FAQPage` sincronizado con el HTML visible (nunca inventar `AggregateRating`).
-4. **Contenido útil debajo del editor (350–500 palabras, cero relleno):**
-   - El editor siempre queda limpio y protagonista *above the fold*.
-   - Debajo: chips de atajos relacionados + explicación concreta del caso + pasos breves + 3–4 preguntas frecuentes reales con sinónimos naturales.
+   - `<title>`, `<meta description>` (120–160c), `<link rel="canonical">`, Open Graph + `og:image`, exactamente un `<h1>`, sin `<h2>` ocultos dentro del editor, JSON-LD `WebApplication`/`SoftwareApplication` (`price: "0"`) + `BreadcrumbList` en subpáginas (nunca inventar `AggregateRating`).
+4. **Utilidad pura en una pantalla (cero texto de relleno ni paredes de FAQ):**
+   - El SEO vive en rutas dedicadas y precargadas, `<title>`, `<meta description>`, `<h1>` directo, enlaces internos en cabecera/atajos/pie y schema estructurado (`WebApplication` + `BreadcrumbList`), siguiendo el modelo limpio de líderes reales como `iLoveIMG` (~229 palabras) y `ResizePixel` (~262 palabras).
+   - No añadir párrafos explicativos, tutoriales obvios ni bloques de preguntas frecuentes debajo de la herramienta: la propia interfaz resuelve la tarea sin explicaciones.
 5. **Resistencia a Google AI Overviews:**
    - Priorizar siempre intenciones **interactivas/transaccionales** (donde la IA no puede transformar el archivo del usuario y el clic es obligatorio) frente a artículos puramente informativos.
 6. **Respetar rutas publicadas y privacidad:**

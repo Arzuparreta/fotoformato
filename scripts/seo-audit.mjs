@@ -191,7 +191,6 @@ function auditLocalBuild() {
     if (def.path !== '/' && !info.schemaTypes.includes('BreadcrumbList')) {
       errors.push(`${def.path}: missing BreadcrumbList schema`);
     }
-    if (info.words < 260) warnings.push(`${def.path}: low visible word count (~${info.words} words)`);
     if (!sitemapLocs.includes(expectedCanonical)) errors.push(`${def.path}: missing from sitemap.xml`);
 
     pagesReport.push({

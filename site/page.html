@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{description}}">
-    <meta name="theme-color" content="#faf8f5">
+    <meta name="theme-color" content="#f6f6f4">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/mark.svg" type="image/svg+xml">
     <link rel="canonical" href="{{canonical}}">
@@ -28,171 +28,206 @@
   </head>
   <body>
     <header class="app-bar">
-      <div class="ff-shell app-bar-inner">
-        <a class="brand" href="{{root}}"><img src="/mark.svg" width="26" height="26" alt="">FotoFormato</a>
-        <nav class="app-nav" aria-label="Accesos rápidos">
+      <div class="ff-container app-bar-inner">
+        <a class="brand" href="{{root}}"><img src="/mark.svg" width="24" height="24" alt=""><span>FotoFormato</span></a>
+        <nav class="app-nav" aria-label="Herramientas">
           {{navLinks}}
         </nav>
       </div>
     </header>
 
-    <main class="ff-shell">
-      <div class="page-hero">
+    <main class="ff-container workbench">
+      <div class="page-head">
         <h1>{{heading}}</h1>
       </div>
-      <noscript><p>Activa JavaScript para preparar la foto en este dispositivo.</p></noscript>
+      <noscript><p class="ff-alert ff-alert-error">Activa JavaScript para usar FotoFormato.</p></noscript>
 
       <div id="workspace" data-example="{{root}}sample-portrait.heic">
-        <div class="empty-state ff-surface-raised" id="empty-state">
-          <div class="empty-visual" aria-hidden="true">
-            <span class="print-card print-card-left"></span>
-            <span class="print-card print-card-right"></span>
-            <span class="print-card print-card-front" data-icon="image"></span>
-          </div>
-          <p class="empty-intro">{{intro}}</p>
-          <div class="empty-actions">
-            <button class="button primary" id="choose" type="button">Elegir foto</button>
-            <button class="text-button sample-button" id="sample" type="button">Probar con un ejemplo</button>
-          </div>
-          <span class="file-hint" id="file-hint">O arrastra o pega una foto aquí</span>
+        <div class="dropzone" id="empty-state">
+          <span class="dropzone-icon" data-icon="upload"></span>
+          <button class="ff-btn ff-btn-primary" id="choose" type="button">Elegir foto</button>
+          <p class="dropzone-hint">o suelta una imagen aquí</p>
+          <button class="ff-btn ff-btn-ghost ff-btn-sm" id="sample" type="button">Probar ejemplo</button>
+          <p class="dropzone-trust"><span data-icon="lock"></span>Sin subir archivos</p>
         </div>
 
+        {{relatedTools}}
+
         <input type="file" id="file" aria-label="Elegir archivo de imagen" hidden>
-        <p class="message file-status" id="file-status" role="status"></p>
+        <p class="ff-alert ff-alert-error file-status" id="file-status" role="status"></p>
 
         <div class="editor-grid" id="editor-grid" hidden>
-          <div class="editor-media">
+          <div class="stage-panel">
             <div class="source" id="source" hidden>
-              <canvas id="thumbnail" width="96" height="96" aria-hidden="true"></canvas>
-              <div class="source-text">
+              <div class="source-meta">
                 <strong id="source-name"></strong>
-                <span id="source-info"></span>
+                <span id="source-info" class="ff-tabular"></span>
               </div>
-              <button type="button" class="button secondary" id="replace">Cambiar foto</button>
+              <button type="button" class="ff-btn ff-btn-secondary ff-btn-sm" id="replace">Cambiar foto</button>
             </div>
 
-            <div class="stage-surface">
+            <div class="ff-well stage-surface">
               <div class="stage-photo" id="stage-photo" hidden>
                 <canvas id="stage-canvas" aria-label="Vista previa de la foto" width="1" height="1"></canvas>
               </div>
 
               <section class="crop-preview" id="crop-preview" aria-labelledby="crop-title" hidden>
-                <p id="crop-title" class="crop-title">Vista previa del recorte</p>
-                <p class="field-help" id="crop-hint" hidden>Arrastra la foto para moverla dentro del marco.</p>
+                <p id="crop-title" class="sr-only">Vista previa del recorte</p>
                 <div class="canvas-frame">
                   <canvas id="preview" role="img" aria-labelledby="crop-title" width="1" height="1"></canvas>
                   <div class="circle-guide" id="circle-guide" aria-hidden="true" hidden></div>
                 </div>
-                <details class="crop-controls" id="crop-controls">
-                  <summary>Ajustar encuadre</summary>
+                <div class="crop-bar">
+                  <label class="crop-zoom">
+                    <span>Zoom</span>
+                    <input class="ff-range" id="zoom" type="range" min="1" max="4" step="0.05" value="1">
+                  </label>
+                  <button type="button" class="ff-btn ff-btn-ghost ff-btn-sm" id="reset-crop">Centrar</button>
+                </div>
+                <details class="ff-disclosure crop-fine" id="crop-controls">
+                  <summary>Posición</summary>
                   <div class="crop-fields">
-                    <label>Acercar <input id="zoom" type="range" min="1" max="4" step="0.05" value="1"></label>
-                    <label>Horizontal <input id="crop-x" type="range" min="0" max="1" step="0.01" value="0.5"></label>
-                    <label>Vertical <input id="crop-y" type="range" min="0" max="1" step="0.01" value="0.5"></label>
-                    <button type="button" class="text-button" id="reset-crop">Restablecer encuadre</button>
+                    <label>Horizontal <input class="ff-range" id="crop-x" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+                    <label>Vertical <input class="ff-range" id="crop-y" type="range" min="0" max="1" step="0.01" value="0.5"></label>
                   </div>
                 </details>
               </section>
             </div>
           </div>
 
-          <form class="inspector" id="export-form" data-format="{{format}}" data-preset="{{preset}}" data-limit="{{limit}}" data-unit="{{unit}}" data-strict-mb="{{strictMb}}" novalidate hidden>
-            <div class="actions">
-              <details class="action" id="format-action" {{formatHidden}}>
-                <summary><span data-icon="file"></span><span class="action-name">Cambiar formato</span><span class="action-value" id="format-summary"></span></summary>
-                <div class="action-body">
-                  <label for="format">Guardar como</label>
-                  <select id="format" aria-describedby="format-note"></select>
-                  <p class="field-help" id="format-note"></p>
-                </div>
-              </details>
+          <form class="ff-card inspector" id="export-form" data-format="{{format}}" data-preset="{{preset}}" data-limit="{{limit}}" data-unit="{{unit}}" data-strict-mb="{{strictMb}}" novalidate hidden>
+            <div class="preset-spec" id="preset-spec" hidden>
+              <span class="ff-hint" id="preset-spec-note"></span>
+              <a class="ff-btn ff-btn-ghost ff-btn-sm" id="preset-spec-link" target="_blank" rel="noopener noreferrer" hidden>Requisitos</a>
+            </div>
 
-              <details class="action" id="size-action" {{sizeOpen}}>
-                <summary><span data-icon="compress"></span><span class="action-name">Peso máximo</span><span class="action-value" id="size-summary"></span></summary>
-                <div class="action-body">
-                  <div class="size-choices">
-                    <button type="button" class="ff-pill" data-limit-kb="100" aria-pressed="false">100 KB</button>
-                    <button type="button" class="ff-pill" data-limit-kb="200" aria-pressed="false">200 KB</button>
-                    <button type="button" class="ff-pill" data-limit-kb="500" aria-pressed="false">500 KB</button>
-                    <button type="button" class="ff-pill" id="half-size" aria-pressed="false">Aproximadamente la mitad</button>
-                    <button type="button" class="ff-pill" id="under-megabyte" aria-pressed="false">Menos de 1 MB</button>
-                  </div>
-                  <label for="limit">Límite de peso</label>
-                  <div class="size-limit">
-                    <input id="limit" class="size-amount" type="number" inputmode="decimal" placeholder="Sin límite">
-                    <select id="size-unit" aria-label="Unidad del límite">
+            <div class="preset-banner" id="preset-banner" hidden>
+              <span class="preset-icon" id="preset-banner-icon" aria-hidden="true"></span>
+              <div class="preset-banner-copy">
+                <strong id="preset-banner-name"></strong>
+                <span class="ff-hint" id="preset-banner-note"></span>
+              </div>
+              <a class="ff-btn ff-btn-ghost ff-btn-sm" id="preset-banner-link" target="_blank" rel="noopener noreferrer" hidden>Requisitos</a>
+              <button type="button" class="ff-btn ff-btn-ghost ff-btn-sm" id="clear-preset">Quitar</button>
+            </div>
+
+            <details class="{{sizeDisclosureClass}}" id="size-action" data-always-open="{{sizeAlwaysOpen}}" {{sizeOpen}}>
+              <summary>
+                <span data-icon="compress"></span>
+                <span class="disclosure-title">{{sizeHeading}}</span>
+                <span class="disclosure-value" id="size-summary" {{sizeSummaryHidden}}></span>
+              </summary>
+              <div class="size-body">
+                <div class="size-choices">
+                  <button type="button" class="ff-chip" id="half-size" aria-pressed="false">La mitad</button>
+                  <button type="button" class="ff-chip" data-limit-kb="100" aria-pressed="false">100 KB</button>
+                  <button type="button" class="ff-chip" data-limit-kb="200" aria-pressed="false">200 KB</button>
+                  <button type="button" class="ff-chip" data-limit-kb="500" aria-pressed="false">500 KB</button>
+                  <button type="button" class="ff-chip" id="under-megabyte" aria-pressed="false">Menos de 1 MB</button>
+                </div>
+                <div class="size-limit">
+                  <label class="sr-only" for="limit">Límite de peso</label>
+                  <div class="ff-input-group">
+                    <input id="limit" class="ff-input size-amount" type="number" inputmode="decimal" placeholder="Límite exacto">
+                    <button type="button" class="limit-clear" id="clear-limit" aria-label="Quitar límite" hidden>×</button>
+                    <select id="size-unit" class="ff-select size-unit" aria-label="Unidad del límite">
                       <option value="KB">KB</option>
                       <option value="MB">MB</option>
                     </select>
                   </div>
                 </div>
-              </details>
+              </div>
+            </details>
 
-              <details class="action" id="profile-action" {{profileHidden}}>
-                <summary><span data-icon="profile"></span><span class="action-name">Ajustar foto de perfil</span><span class="action-value" id="preset-summary"></span></summary>
-                <div class="action-body profile-options">
-                  <fieldset>
-                    <legend>¿Dónde vas a subirla?</legend>
-                    <div class="presets" id="presets"></div>
-                  </fieldset>
-                  <p class="field-help preset-help"><span id="preset-note"></span><a id="preset-link" target="_blank" rel="noopener noreferrer" hidden>Requisitos</a></p>
-                </div>
-              </details>
-            </div>
+            <section class="inspector-section" id="format-section" aria-labelledby="format-heading">
+              <div class="section-head">
+                <span class="ff-label" id="format-heading">Formato</span>
+                <span class="ff-badge ff-badge-neutral" id="format-locked" hidden>JPG</span>
+              </div>
+              <div id="format-picker">
+                <div class="ff-segmented" id="format-primary" role="group" aria-label="Formato de salida"></div>
+                <div class="format-extra" id="format-extra" role="group" aria-label="Otros formatos" hidden></div>
+              </div>
+              <p class="ff-hint" id="format-note"></p>
+            </section>
 
-            <details class="more" id="more-action">
-              <summary>Más opciones</summary>
-              <div class="more-fields">
+            <details class="ff-disclosure inspector-disclosure" id="profile-action" {{profileHidden}}>
+              <summary>
+                <span data-icon="profile"></span>
+                <span class="disclosure-title">Foto de perfil</span>
+                <span class="disclosure-value" id="preset-summary"></span>
+              </summary>
+              <div class="disclosure-body profile-options">
+                <fieldset>
+                  <legend>Red o plataforma</legend>
+                  <div class="presets" id="presets"></div>
+                </fieldset>
+                <p class="ff-hint preset-help"><span id="preset-note"></span><a id="preset-link" target="_blank" rel="noopener noreferrer" hidden>Requisitos</a></p>
+              </div>
+            </details>
+
+            <details class="ff-disclosure inspector-disclosure" id="more-action">
+              <summary>
+                <span data-icon="crop"></span>
+                <span class="disclosure-title">Recorte y calidad</span>
+                <span class="disclosure-value" id="more-summary"></span>
+              </summary>
+              <div class="disclosure-body more-fields">
                 <div class="field">
-                  <label for="ratio">Proporción del recorte</label>
-                  <select id="ratio">
-                    <option value="original">Original</option>
-                    <option value="square">Cuadrada · 1:1</option>
-                    <option value="4:5">Vertical · 4:5</option>
-                    <option value="9:16">Vertical · 9:16</option>
-                    <option value="4:3">Horizontal · 4:3</option>
-                    <option value="16:9">Horizontal · 16:9</option>
+                  <label class="ff-label" for="ratio">Recorte</label>
+                  <select class="ff-select" id="ratio">
+                    <option value="original">Sin recortar</option>
+                    <option value="square">Cuadrada (1:1)</option>
+                    <option value="4:5">Vertical (4:5)</option>
+                    <option value="9:16">Móvil (9:16)</option>
+                    <option value="4:3">Horizontal (4:3)</option>
+                    <option value="16:9">Panorámica (16:9)</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="edge">Lado más largo</label>
-                  <div class="input-unit"><input id="edge" type="number" step="1" min="1" max="4096" inputmode="numeric" placeholder="Auto" aria-describedby="pixels-unit"><span id="pixels-unit">px</span></div>
+                  <label class="ff-label" for="edge">Tamaño máximo</label>
+                  <div class="ff-input-group">
+                    <input class="ff-input" id="edge" type="number" step="1" min="1" max="4096" inputmode="numeric" placeholder="Original" aria-describedby="pixels-unit">
+                    <span class="input-suffix" id="pixels-unit">px</span>
+                  </div>
                 </div>
-
                 <div id="quality-field" class="quality-field">
-                  <label for="quality">Calidad de imagen</label><output id="quality-value" for="quality"></output>
-                  <input id="quality" type="range" min="10" max="100" step="1" value="90">
+                  <div class="quality-head">
+                    <label class="ff-label" for="quality">Calidad</label>
+                    <output id="quality-value" class="ff-tabular" for="quality"></output>
+                  </div>
+                  <input class="ff-range" id="quality" type="range" min="10" max="100" step="1" value="90">
                 </div>
               </div>
             </details>
 
             <div class="output" id="output">
-              <div class="output-meta">
-                <p class="message" id="export-status" role="status"></p>
-                <span class="ff-badge ff-badge-success" id="export-savings" hidden></span>
+              <p class="ff-alert ff-alert-error" id="export-error" role="alert"></p>
+              <div class="result-card" id="export-result" hidden>
+                <div class="result-compare ff-tabular">
+                  <span class="result-before" id="result-before"></span>
+                  <span class="result-arrow" aria-hidden="true">→</span>
+                  <strong class="result-after" id="result-after"></strong>
+                  <span class="ff-badge ff-badge-success" id="export-savings" hidden></span>
+                </div>
+                <p class="result-meta ff-tabular" id="export-status" role="status"></p>
               </div>
-              <button class="button primary prepare" id="prepare" type="submit" disabled><span id="prepare-label">{{action}}</span></button>
-              <a class="button primary prepare" id="download" download hidden><span data-icon="download"></span>Descargar foto</a>
+              <button class="ff-btn ff-btn-primary prepare" id="prepare" type="submit" disabled><span class="spinner" aria-hidden="true"></span><span id="prepare-label">{{action}}</span></button>
+              <a class="ff-btn ff-btn-success prepare" id="download" download hidden><span data-icon="download"></span>Descargar foto</a>
               {{uploadLink}}
             </div>
           </form>
         </div>
       </div>
-
-      <div class="ff-reading">
-        <p class="workspace-footer"><span data-icon="lock"></span>Nada sale de tu dispositivo · Gratis y sin registro</p>
-        {{relatedTools}}
-        <section class="tool-help">
-          {{help}}
-          {{faqs}}
-        </section>
-        <footer class="site-footer">
-          <nav aria-label="Herramientas de foto">
-            {{links}}
-            <a href="{{root}}privacidad/">Privacidad</a>
-          </nav>
-        </footer>
-      </div>
     </main>
+
+    <footer class="site-footer">
+      <div class="ff-container">
+        <nav aria-label="Herramientas de foto">
+          {{links}}
+          <a href="{{root}}privacidad/">Privacidad</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>

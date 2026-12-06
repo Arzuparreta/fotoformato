@@ -1,6 +1,6 @@
 /*
- * FotoFormato — Reusable UI & Layout Primitives
- * Zero-dependency foundations built exclusively on semantic tokens.
+ * FotoFormato — 10 Explicit UI & Layout Primitives ("Taller Claro")
+ * Built strictly on semantic tokens with zero external dependencies.
  */
 
 *,
@@ -13,6 +13,18 @@
   display: none !important;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
 }
@@ -20,9 +32,9 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background-color: var(--surface-canvas);
-  background-image: radial-gradient(68% 420px at 50% 0%, rgba(219, 206, 186, 0.26), transparent 72%);
-  background-repeat: no-repeat;
   color: var(--ink-primary);
   font-family: var(--ff-font-sans);
   font-size: var(--ff-text-base);
@@ -60,9 +72,10 @@ select:disabled {
 
 a {
   color: var(--ink-primary);
-  text-underline-offset: 0.22em;
+  text-underline-offset: 0.2em;
   text-decoration-color: var(--border-strong);
-  transition: color var(--ff-dur-fast) var(--ff-ease-out),
+  transition:
+    color var(--ff-dur-fast) var(--ff-ease-out),
     text-decoration-color var(--ff-dur-fast) var(--ff-ease-out);
 }
 
@@ -72,7 +85,7 @@ a:hover {
 
 :focus-visible {
   outline: 2px solid var(--focus-ring);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -85,264 +98,354 @@ a:hover {
   }
 }
 
-/* ── Layout Primitives ────────────────────────────────────────────────── */
-.ff-shell {
-  width: min(100% - 2.5rem, 62rem);
-  margin-inline: auto;
-}
-
-.ff-reading {
-  width: 100%;
-  max-width: 44rem;
-  margin-inline: auto;
-}
-
-.ff-stack {
-  display: grid;
-  gap: var(--ff-space-4);
-}
-
-.ff-cluster {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ff-space-2);
-}
-
-/* ── Surface & Data Primitives ────────────────────────────────────────── */
-.ff-surface-raised {
-  background: var(--surface-raised);
-  border-radius: var(--ff-radius-xl);
-  box-shadow: var(--ff-shadow-md);
-}
-
-.ff-surface-stage {
-  background: var(--surface-stage);
-  border-radius: var(--ff-radius-lg);
-}
-
 .ff-tabular {
   font-variant-numeric: tabular-nums;
 }
 
-.ff-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.28rem 0.68rem;
-  border-radius: var(--ff-radius-pill);
-  font-size: var(--ff-text-xs);
-  font-weight: 620;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.ff-badge-success {
-  background: var(--status-success-bg);
-  color: var(--status-success-ink);
-}
-
-/* ── Interactive Primitives ───────────────────────────────────────────── */
-.button,
-.ff-btn {
-  appearance: none;
-  border: 0;
-  border-radius: var(--ff-radius-pill);
-  min-height: 2.85rem;
-  padding: 0.65rem 1.35rem;
+[data-icon] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  flex: none;
+}
+
+[data-icon] svg,
+.preset-icon svg {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+}
+
+/* ── 1. Containers ─────────────────────────────────────────────────────── */
+.ff-container {
+  width: min(100% - 2rem, 64rem);
+  margin-inline: auto;
+}
+
+.ff-container-narrow {
+  width: 100%;
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+/* ── 2. Card Surface ───────────────────────────────────────────────────── */
+.ff-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--ff-radius-lg);
+  box-shadow: var(--ff-shadow-card);
+}
+
+/* ── 3. Recessed Well ──────────────────────────────────────────────────── */
+.ff-well {
+  background: var(--surface-well);
+  border: 1px solid var(--border-default);
+  border-radius: var(--ff-radius-md);
+}
+
+/* ── 4. Action Buttons ─────────────────────────────────────────────────── */
+.ff-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: var(--ff-radius-md);
+  min-height: 2.75rem;
+  padding: 0.55rem 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
   text-decoration: none;
   text-align: center;
-  font-weight: 610;
-  font-size: 0.9375rem;
+  font-weight: 600;
+  font-size: var(--ff-text-base);
   line-height: 1.2;
   letter-spacing: -0.01em;
   transition:
     background-color var(--ff-dur-fast) var(--ff-ease-out),
+    border-color var(--ff-dur-fast) var(--ff-ease-out),
     color var(--ff-dur-fast) var(--ff-ease-out),
-    transform var(--ff-dur-fast) var(--ff-ease-out),
-    box-shadow var(--ff-dur-fast) var(--ff-ease-out);
+    transform var(--ff-dur-fast) var(--ff-ease-out);
 }
 
-.button:active:not(:disabled),
 .ff-btn:active:not(:disabled) {
   transform: scale(0.985);
 }
 
-.button.primary,
+.ff-btn-sm {
+  min-height: 2.25rem;
+  padding: 0.38rem 0.85rem;
+  font-size: var(--ff-text-sm);
+  border-radius: var(--ff-radius-sm);
+}
+
 .ff-btn-primary {
   background: var(--action-primary-bg);
   color: var(--action-primary-ink);
-  box-shadow: var(--ff-shadow-cta);
+  box-shadow: var(--ff-shadow-sm);
 }
 
-.button.primary:hover:not(:disabled),
 .ff-btn-primary:hover:not(:disabled) {
   background: var(--action-primary-hover);
-  transform: translateY(-1px);
 }
 
-.button.primary:disabled,
 .ff-btn-primary:disabled {
-  background: var(--surface-control);
-  color: var(--ink-tertiary);
+  background: var(--surface-well);
+  color: var(--ink-muted);
+  border-color: var(--border-default);
   box-shadow: none;
 }
 
-.button.secondary,
+.ff-btn-success {
+  background: var(--action-success-bg);
+  color: var(--action-success-ink);
+  box-shadow: var(--ff-shadow-sm);
+}
+
+.ff-btn-success:hover:not(:disabled) {
+  background: var(--action-success-hover);
+}
+
 .ff-btn-secondary {
-  background: var(--surface-control);
+  background: var(--surface-card);
   color: var(--ink-primary);
+  border-color: var(--border-strong);
 }
 
-.button.secondary:hover:not(:disabled),
 .ff-btn-secondary:hover:not(:disabled) {
-  background: var(--surface-control-hover);
+  background: var(--surface-hover);
 }
 
-.button.secondary:disabled,
 .ff-btn-secondary:disabled {
   opacity: 0.48;
 }
 
-.text-button {
-  appearance: none;
-  border: 0;
+.ff-btn-ghost {
   background: transparent;
   color: var(--ink-secondary);
-  padding: 0.45rem 0.25rem;
-  font-weight: 560;
-  font-size: 0.9375rem;
-  text-decoration: underline;
-  text-underline-offset: 0.24em;
-  text-decoration-color: var(--border-strong);
-  transition: color var(--ff-dur-fast) var(--ff-ease-out),
-    text-decoration-color var(--ff-dur-fast) var(--ff-ease-out);
 }
 
-.text-button:hover {
+.ff-btn-ghost:hover:not(:disabled) {
+  background: var(--surface-well);
   color: var(--ink-primary);
-  text-decoration-color: var(--ink-primary);
 }
 
-.ff-pill {
+/* ── 5. Segmented Control ──────────────────────────────────────────────── */
+.ff-segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--surface-well);
+  border: 1px solid var(--border-default);
+  border-radius: var(--ff-radius-md);
+}
+
+.ff-segment {
   appearance: none;
+  flex: 1 1 auto;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.65rem;
   border: 0;
-  border-radius: var(--ff-radius-pill);
-  min-height: 2.35rem;
-  padding: 0.42rem 0.88rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  background: var(--surface-control);
+  border-radius: var(--ff-radius-sm);
+  background: transparent;
   color: var(--ink-secondary);
   font-size: var(--ff-text-sm);
   font-weight: 560;
-  font-variant-numeric: tabular-nums;
   line-height: 1.2;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
   transition:
     background-color var(--ff-dur-fast) var(--ff-ease-out),
     color var(--ff-dur-fast) var(--ff-ease-out),
     box-shadow var(--ff-dur-fast) var(--ff-ease-out);
 }
 
-.ff-pill:not([aria-pressed="true"]):hover:not(:disabled) {
-  background: var(--surface-control-hover);
+.ff-segment:hover:not([aria-pressed="true"]):not(:disabled) {
+  background: rgba(255, 255, 255, 0.55);
   color: var(--ink-primary);
 }
 
-.ff-pill[aria-pressed="true"] {
-  background: var(--surface-raised);
+.ff-segment[aria-pressed="true"] {
+  background: var(--action-primary-bg);
+  color: var(--action-primary-ink);
+  font-weight: 600;
+  box-shadow: var(--ff-shadow-sm);
+}
+
+/* ── 6. Selectable & Navigation Chips ──────────────────────────────────── */
+.ff-chip {
+  appearance: none;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.72rem;
+  border-radius: var(--ff-radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--surface-card);
+  color: var(--ink-secondary);
+  font-size: var(--ff-text-sm);
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition:
+    background-color var(--ff-dur-fast) var(--ff-ease-out),
+    border-color var(--ff-dur-fast) var(--ff-ease-out),
+    color var(--ff-dur-fast) var(--ff-ease-out);
+}
+
+.ff-chip:hover:not([aria-pressed="true"]):not(:disabled) {
+  background: var(--surface-well);
+  border-color: var(--border-strong);
   color: var(--ink-primary);
-  font-weight: 630;
-  box-shadow: var(--ff-shadow-xs);
 }
 
-.ff-pill:disabled {
-  opacity: 0.45;
+.ff-chip[aria-pressed="true"] {
+  background: var(--action-primary-bg);
+  border-color: var(--action-primary-bg);
+  color: var(--action-primary-ink);
+  font-weight: 600;
 }
 
-/* ── Form Controls (soft tonal surfaces, zero harsh boxes) ────────────── */
-select,
+.ff-chip:disabled {
+  opacity: 0.42;
+}
+
+.ff-chip-link {
+  min-height: 2.1rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--ff-radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--surface-card);
+  color: var(--ink-secondary);
+  font-size: var(--ff-text-sm);
+  font-weight: 550;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  transition:
+    background-color var(--ff-dur-fast) var(--ff-ease-out),
+    border-color var(--ff-dur-fast) var(--ff-ease-out),
+    color var(--ff-dur-fast) var(--ff-ease-out);
+}
+
+.ff-chip-link:hover {
+  background: var(--surface-well);
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+/* ── 7. Form Controls ──────────────────────────────────────────────────── */
+.ff-label {
+  font-size: var(--ff-text-md);
+  font-weight: 620;
+  color: var(--ink-primary);
+  line-height: 1.3;
+}
+
+.ff-hint {
+  font-size: var(--ff-text-sm);
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
 .ff-input,
-.input-unit {
+.ff-select,
+.ff-input-group {
   width: 100%;
   min-width: 0;
-  min-height: 2.75rem;
+  min-height: 2.5rem;
   border-radius: var(--ff-radius-sm);
-  border: 1px solid var(--border-subtle);
-  background-color: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-card);
   color: var(--ink-primary);
-  font-size: 0.9375rem;
-  transition: border-color var(--ff-dur-fast) var(--ff-ease-out),
+  font-size: var(--ff-text-md);
+  transition:
+    border-color var(--ff-dur-fast) var(--ff-ease-out),
     box-shadow var(--ff-dur-fast) var(--ff-ease-out);
 }
 
-select:hover:not(:disabled),
-.ff-input:hover:not(:disabled),
-.input-unit:hover {
-  border-color: var(--border-strong);
-}
-
-select {
-  appearance: none;
-  padding: 0.5rem 2.1rem 0.5rem 0.8rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%235f5a53' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-position: right 0.65rem center;
-  background-repeat: no-repeat;
-  background-size: 0.95rem;
-}
-
-select:disabled {
-  color: var(--ink-tertiary);
-  background-color: var(--surface-control);
-  border-color: transparent;
-  opacity: 1;
-}
-
-.input-unit {
-  display: flex;
-  align-items: center;
-  padding-right: 0.8rem;
-}
-
-.input-unit input {
-  width: 100%;
-  min-width: 0;
-  padding: 0.5rem 0.8rem;
-  border: 0;
-  border-radius: var(--ff-radius-sm);
-  background: transparent;
-  color: var(--ink-primary);
+.ff-input {
+  padding: 0.45rem 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 
-.input-unit input:focus {
-  outline: none;
-}
-
-.input-unit:focus-within {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-.input-unit input::placeholder {
-  color: var(--ink-tertiary);
+.ff-input::placeholder {
+  color: var(--ink-muted);
   opacity: 1;
 }
 
-.input-unit span {
-  color: var(--ink-tertiary);
-  font-size: var(--ff-text-sm);
-  font-weight: 540;
+.ff-input:hover:not(:disabled),
+.ff-select:hover:not(:disabled),
+.ff-input-group:hover {
+  border-color: var(--ink-secondary);
 }
 
-input[type="range"] {
+.ff-select {
+  appearance: none;
+  padding: 0.45rem 2rem 0.45rem 0.72rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%2355544e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 0.6rem center;
+  background-repeat: no-repeat;
+  background-size: 0.9rem;
+}
+
+.ff-select:disabled,
+.ff-input:disabled {
+  color: var(--ink-muted);
+  background-color: var(--surface-well);
+  border-color: var(--border-default);
+}
+
+.ff-input-group {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.ff-input-group .ff-input {
+  border: 0;
+  min-height: 2.4rem;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ff-input-group .ff-input:focus {
+  outline: none;
+}
+
+.ff-input-group .ff-select {
+  width: auto;
+  flex: none;
+  border: 0;
+  border-left: 1px solid var(--border-default);
+  border-radius: 0;
+  min-height: 2.4rem;
+  background-color: var(--surface-well);
+  font-weight: 560;
+}
+
+.ff-input-group .input-suffix {
+  padding-inline: 0.72rem;
+  color: var(--ink-muted);
+  font-size: var(--ff-text-sm);
+  font-weight: 560;
+  flex: none;
+}
+
+.ff-input-group:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-color: var(--ink-primary);
+}
+
+.ff-range {
   width: 100%;
   min-width: 0;
   margin: 0;
@@ -350,19 +453,93 @@ input[type="range"] {
   cursor: pointer;
 }
 
-input[type="range"]:disabled {
+.ff-range:disabled {
   cursor: default;
   opacity: 0.42;
 }
 
-[data-icon] {
+/* ── 8. Status Badges ──────────────────────────────────────────────────── */
+.ff-badge {
   display: inline-flex;
-  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--ff-radius-full);
+  font-size: var(--ff-text-xs);
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-[data-icon] svg,
-.preset-icon svg {
-  width: 1.05rem;
-  height: 1.05rem;
-  display: block;
+.ff-badge-neutral {
+  background: var(--surface-well);
+  color: var(--ink-secondary);
+}
+
+.ff-badge-success {
+  background: var(--status-success-bg);
+  color: var(--status-success-ink);
+  border: 1px solid var(--status-success-border);
+}
+
+/* ── 9. Collapsible Disclosure ─────────────────────────────────────────── */
+.ff-disclosure {
+  border-top: 1px solid var(--border-default);
+}
+
+.ff-disclosure > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.85rem;
+  padding-block: 0.45rem;
+  font-size: var(--ff-text-md);
+  font-weight: 580;
+  color: var(--ink-primary);
+}
+
+.ff-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ff-disclosure > summary::after {
+  content: "";
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin: -0.15rem 0.15rem 0 0.2rem;
+  border-right: 1.5px solid var(--ink-muted);
+  border-bottom: 1.5px solid var(--ink-muted);
+  transform: rotate(45deg);
+  transition: transform var(--ff-dur-fast) var(--ff-ease-out);
+}
+
+.ff-disclosure[open] > summary::after {
+  margin-top: 0.18rem;
+  transform: rotate(225deg);
+}
+
+.ff-disclosure > summary:hover {
+  color: var(--ff-p-ink-950);
+}
+
+/* ── 10. Alert Banner ──────────────────────────────────────────────────── */
+.ff-alert {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--ff-radius-sm);
+  font-size: var(--ff-text-sm);
+  line-height: 1.45;
+  font-weight: 540;
+}
+
+.ff-alert:empty {
+  display: none;
+}
+
+.ff-alert-error {
+  background: var(--status-error-bg);
+  color: var(--status-error-ink);
+  border: 1px solid var(--status-error-border);
 }

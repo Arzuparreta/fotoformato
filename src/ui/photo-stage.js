@@ -10,7 +10,9 @@ export class PhotoStage {
     this.root = root;
     this.adjust = adjust;
     this.crop = centeredCrop;
-    for (const id of ['preview', 'thumbnail', 'file', 'zoom']) this[id] = this.find(id);
+    for (const id of ['preview', 'file', 'zoom']) this[id] = this.find(id);
+    this.emptyState = this.find('empty-state');
+    this.quickLinks = this.find('quick-links');
     this.editorGrid = this.find('editor-grid');
     this.stagePhoto = this.find('stage-photo');
     this.stageCanvas = this.find('stage-canvas');
@@ -24,6 +26,10 @@ export class PhotoStage {
     this.find('choose').onclick = () => this.file.click();
     this.find('replace').onclick = () => this.file.click();
     this.find('sample').onclick = sample;
+    this.emptyState.addEventListener('click', (event) => {
+      if (event.target.closest('button, a')) return;
+      this.file.click();
+    });
 
     this.find('reset-crop').onclick = () => this.setCrop(centeredCrop);
     for (const control of [this.x, this.y, this.zoom]) {
@@ -82,15 +88,17 @@ export class PhotoStage {
     this.editorGrid.hidden = !hasSource;
     this.find('source').hidden = !hasSource;
     this.find('source').classList.toggle('example', example);
-    this.find('replace').textContent = example ? 'Usar mi foto' : 'Cambiar foto';
-    this.find('empty-state').hidden = hasSource;
-    this.find('crop-hint').hidden = true;
+    const replaceButton = this.find('replace');
+    replaceButton.textContent = example ? 'Usar mi foto' : 'Cambiar foto';
+    replaceButton.classList.toggle('ff-btn-primary', example);
+    replaceButton.classList.toggle('ff-btn-secondary', !example);
+    this.emptyState.hidden = hasSource;
+    if (this.quickLinks) this.quickLinks.hidden = hasSource;
     if (source) {
       const { name, size } = source.file;
       this.find('source-name').textContent = example ? 'Foto de ejemplo' : name;
       this.find('source-name').title = name;
       this.find('source-info').textContent = `${formatSize(size)} · ${dimensions(source)}`;
-      paint(this.thumbnail, source.image, cropArea(source, 1));
       const scale = Math.min(1, 720 / Math.max(source.width, source.height));
       this.stageCanvas.width = Math.max(1, Math.round(source.width * scale));
       this.stageCanvas.height = Math.max(1, Math.round(source.height * scale));
@@ -98,7 +106,6 @@ export class PhotoStage {
     } else {
       this.preview.width = this.preview.height = 1;
       this.stageCanvas.width = this.stageCanvas.height = 1;
-      this.thumbnail.getContext('2d').clearRect(0, 0, this.thumbnail.width, this.thumbnail.height);
       this.stagePhoto.hidden = true;
       this.region = this.lastPaint = null;
       this.drag = null;
@@ -106,7 +113,9 @@ export class PhotoStage {
   }
 
   status(text, error) {
-    message(this.find('file-status'), text, error);
+    const status = this.find('file-status');
+    message(status, text, error);
+    status.classList.toggle('ff-alert-error', Boolean(error && text));
   }
 
   setCrop(crop, notify = true) {
@@ -138,7 +147,6 @@ export class PhotoStage {
     this.y.disabled = this.source.height - area.height < 0.01;
     const canPan = !this.x.disabled || !this.y.disabled;
     this.preview.classList.toggle('pannable', canPan);
-    this.find('crop-hint').hidden = !canPan;
 
     const key = [area.x, area.y, area.width, area.height, background].join();
     if (this.lastPaint?.image === image && this.lastPaint.key === key) return;
