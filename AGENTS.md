@@ -20,7 +20,8 @@ Antes de proponer o ejecutar cambios importantes, consulta el tablero vivo y los
 | `docs/decisions.md` | **Registro de decisiones:** evidencia, hipótesis, métrica de éxito, fecha de evaluación y resultado de cada decisión de estrategia, SEO, UX o motor. | Leer antes de proponer algo que pueda estar ya decidido. **Toda decisión nueva se registra aquí.** |
 | `docs/review-protocol.md` | Procedimiento de la revisión automática cada 14 días (datos → evaluación de decisiones → registro → PR). | Al ejecutar una revisión o cambiar las fuentes de datos. |
 | `docs/data/demand-latest.json` | Autocompletado de Google en 6 mercados, clasificado en cubierto / planificado / sin decisión / fuera de alcance, con cambios desde la captura anterior. | Refrescar con `npm run demand:snapshot -- --write`. Prueba de existencia, no volumen. |
-| `docs/data/gsc-latest.json` | Search Console: totales, consultas, páginas, consulta × página e indexación. | Lo escribe el agente desde el MCP `google-search-console` (formato en `docs/review-protocol.md`). |
+| `docs/data/gsc-latest.json` | Search Console: totales, consultas, páginas, consulta × página, países, sitemaps e indexación por URL. | Refrescar con `npm run gsc:snapshot -- --write` (token OAuth del MCP `google-search-console`). |
+| `docs/data/lighthouse-latest.json` | Lighthouse móvil (laboratorio) de cada ruta indexable: puntuaciones, LCP, TBT, CLS y auditorías fallidas. | Refrescar con `npm run perf:audit -- --write`. |
 | `docs/data/telemetry-latest.json` | Instantánea agregada (sin IPs ni PII) del embudo en Umami, Web Vitals, países y rastreadores (`Googlebot`, `Bingbot`, 404s) en nginx. | Refrescar con `npm run telemetry:snapshot -- --write`. |
 | `docs/data/competitors-latest.json` | Benchmark en vivo (títulos, idiomas, palabras, schema, monetización) de 16 competidores líderes. | Refrescar con `npm run seo:audit -- --competitors --write`. |
 | `docs/seo-strategy.md` | Estrategia viva de producto, SEO, monetización y reglas de decisión UX ↔ SEO. | Cuando cambie la dirección del producto, el enfoque de monetización o las reglas UX ↔ SEO. |
@@ -34,8 +35,14 @@ Antes de proponer o ejecutar cambios importantes, consulta el tablero vivo y los
 Cualquier agente puede consultar los datos en vivo sin abrir paneles manuales:
 
 ```sh
-# Refrescar todo: Umami + nginx bots + autocompletado + competidores + regenerar docs/data/action-board.md
+# Refrescar todo: Umami + nginx bots + autocompletado + competidores + Search Console + Lighthouse + regenerar docs/data/action-board.md
 npm run seo:sync
+
+# Solo Search Console (API con el token del MCP google-search-console)
+npm run gsc:snapshot -- --write
+
+# Solo Lighthouse móvil sobre producción (o --local contra vite preview de dist/)
+npm run perf:audit -- --write
 
 # Solo demanda (autocompletado de Google por mercado)
 npm run demand:snapshot -- --write
@@ -53,7 +60,7 @@ npm run seo:audit -- --live
 npm run seo:report
 ```
 
-- **Google Search Console:** MCP `google-search-console`, propiedad `sc-domain:fotoformato.com`. Volcar los datos en `docs/data/gsc-latest.json` (formato en `docs/review-protocol.md`) y ejecutar `npm run seo:report`. Sin MCP: CSVs en `docs/data/gsc/`.
+- **Google Search Console:** `npm run gsc:snapshot -- --write` escribe `docs/data/gsc-latest.json` usando el token OAuth del MCP `google-search-console` (propiedad `sc-domain:fotoformato.com`). Para consultas puntuales (p. ej. página × país), usar el MCP directamente. Sin token: CSVs en `docs/data/gsc/`.
 - **Visitar producción sin ensuciar la analítica:** abrir primero `https://fotoformato.com/?notrack` en ese navegador (también con `preview_*` o Playwright). Las visitas a previews y `localhost` ya no cuentan (`data-domains`).
 - **La métrica de SEO en Umami son las visitas desde buscadores** (`totals.organic_pageviews`, `organicByPage`), no el total de pageviews.
 - **Volúmenes de búsqueda / competencia profunda:** si está configurado **DataForSEO MCP** (o **Ahrefs MCP**), usarlo para validar volúmenes reales antes de abrir nuevas verticales o idiomas.
@@ -75,7 +82,7 @@ Tienes libertad para mejorar o reescribir el editor, pero sigue estas reglas:
 3. **Alinea el backlog SEO con la UX real:** no abras páginas para intenciones que la UX todavía no resuelve bien; anótalas primero como prerequisito de UX en `docs/seo-research.md`.
 4. **Cero spam / cero páginas clónicas / cero reseñas falsas:** prioriza huecos reales donde el editor aporte ventaja clara y nunca añadas `AggregateRating` sin reseñas reales.
 5. **Mantén al día `docs/seo-research.md`, `docs/decisions.md` y `docs/data/action-board.md`** con fecha y evidencia verificable. Las revisiones periódicas siguen `docs/review-protocol.md`.
-6. **El autocompletado prueba que una búsqueda existe, no su volumen.** Para abrir verticales o idiomas, validar volúmenes con Keyword Planner o DataForSEO.
+6. **El autocompletado prueba que una búsqueda existe, no su volumen.** Google Trends tampoco da volúmenes (interés relativo 0–100). Para abrir verticales o idiomas, validar volúmenes con Keyword Planner, DataForSEO o las impresiones reales de Bing Webmaster Tools; nunca con «volúmenes estimados» a partir de Trends.
 
 ## 5. Flujo de trabajo con worktrees y PRs (trabajo en paralelo)
 
@@ -118,7 +125,7 @@ La codebase se desarrolla principalmente con agentes y **las Pull Requests son e
 - `src/styles/` y `src/style.css`: Sistema de diseño «Revelado» (`tokens.css`, `primitives.css`, `workspace.css`).
 - `src/ui/` y `src/main.js`: Interfaz del editor y flujo de descarga.
 - `src/telemetry.js`: Eventos de Umami y Web Vitals.
-- `scripts/seo-audit.mjs`, `scripts/telemetry-snapshot.mjs`, `scripts/demand-snapshot.mjs`, `scripts/seo-report.mjs`: auditoría SEO (incluidas guías, FAQs y duplicados), telemetría en vivo, demanda del autocompletado y tablero UX ↔ SEO.
+- `scripts/seo-audit.mjs`, `scripts/telemetry-snapshot.mjs`, `scripts/demand-snapshot.mjs`, `scripts/gsc-snapshot.mjs`, `scripts/lighthouse-audit.mjs`, `scripts/seo-report.mjs`: auditoría SEO (incluidas guías, FAQs y duplicados), telemetría en vivo, demanda del autocompletado, Search Console, Lighthouse móvil y tablero UX ↔ SEO.
 - `scripts/indexnow.mjs`: aviso de URLs a Bing/IndexNow tras cada despliegue.
 - `.github/workflows/ci.yml`: checks de cada PR (reutilizable). `scripts/verify-deploy.mjs` y `.github/workflows/deploy.yml`: despliegue a la VPS solo en push a `main`, con verificación estricta en vivo y rollback automático.
 - `scripts/cleanup-worktrees.mjs`: Limpieza segura de worktrees locales ya mergeados.
@@ -136,7 +143,9 @@ npm run seo:audit               # Auditoría SEO de dist/ (-- --live / -- --comp
 npm run telemetry:snapshot      # Telemetría en vivo de Umami + bots nginx (-- --write)
 npm run seo:report              # Regenera docs/data/action-board.md
 npm run demand:snapshot         # Autocompletado de Google por mercado (-- --write)
-npm run seo:sync                # Ejecuta telemetría + demanda + competidores + tablero de golpe
+npm run gsc:snapshot            # Search Console: rendimiento, países, indexación por URL (-- --write)
+npm run perf:audit              # Lighthouse móvil de las rutas indexables (-- --write / --local / --routes)
+npm run seo:sync                # Ejecuta telemetría + demanda + competidores + Search Console + Lighthouse + tablero
 npm run indexnow                # Avisa a Bing/IndexNow de las URLs indexables (-- --dry-run)
 npm run deploy:verify           # Verifica producción en vivo (páginas, SEO, assets, redirects, 404, Umami)
 npm run worktree:clean          # Limpia worktrees locales ya mergeados (-- --dry-run)

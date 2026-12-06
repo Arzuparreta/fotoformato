@@ -21,11 +21,12 @@ En un sitio nuevo, las visitas directas son sobre todo del fundador, agentes y n
 | L1 · Log del servidor | nginx (`/var/log/nginx/fotoformato/access.log*`) + GoAccess | Rastreadores (`Googlebot`, `Bingbot`, IA), `404`s, códigos HTTP, tráfico real | `npm run telemetry:snapshot -- --write` → `docs/data/telemetry-latest.json` |
 | L2 · Analítica | Umami self-hosted (`umami-db-1` en el VPS) | Visitantes, origen, dispositivo, país (España vs LATAM vs Tier-1) | `npm run telemetry:snapshot -- --write` → `docs/data/telemetry-latest.json` |
 | L3 · Embudo de uso | Eventos en `src/telemetry.js` | `pageview` → `file_selected` → `export_ok` → `download_click` y errores | `npm run telemetry:snapshot -- --write` + `npm run seo:report` |
-| L4 · Posicionamiento | Google Search Console (+ Bing Webmaster Tools) | Consultas, impresiones, clics, CTR, posición, indexación | MCP `google-search-console` → `docs/data/gsc-latest.json` (formato en `docs/review-protocol.md`) o CSVs en `docs/data/gsc/` |
+| L4 · Posicionamiento | Google Search Console (+ Bing Webmaster Tools) | Consultas, impresiones, clics, CTR, posición, países, indexación por URL, sitemap | `npm run gsc:snapshot -- --write` → `docs/data/gsc-latest.json` (API con el token del MCP `google-search-console`; formato en `docs/review-protocol.md`) o CSVs en `docs/data/gsc/` |
 | L4b · Demanda | Autocompletado de Google por mercado (`scripts/demand-snapshot.mjs`) | Qué búsquedas existen y cuáles cubrimos, planificamos o no hemos decidido | `npm run demand:snapshot -- --write` → `docs/data/demand-latest.json` |
+| L4c · Rendimiento de laboratorio | Lighthouse móvil (`scripts/lighthouse-audit.mjs`, Chromium de Playwright) | Rendimiento, LCP, TBT, CLS y auditorías SEO/accesibilidad de cada ruta indexable, sin depender del tráfico | `npm run perf:audit -- --write` → `docs/data/lighthouse-latest.json` |
 | L5 · Competencia y On-Page | `scripts/seo-audit.mjs` | Cumplimiento SEO de `dist/`, producción y benchmark en vivo de competidores | `npm run seo:audit` / `npm run seo:audit -- --competitors --write` |
 
-> **Comando único para agentes:** `npm run seo:sync` refresca Umami + nginx + demanda + competidores y regenera `docs/data/action-board.md` con indicaciones concretas para UX y SEO. Search Console se añade desde el MCP siguiendo `docs/review-protocol.md`.
+> **Comando único para agentes:** `npm run seo:sync` refresca Umami + nginx + demanda + competidores + Search Console + Lighthouse y regenera `docs/data/action-board.md` con indicaciones concretas para UX y SEO.
 
 ## Esquema de eventos
 

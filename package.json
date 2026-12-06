@@ -15,10 +15,12 @@
     "seo:audit": "node scripts/seo-audit.mjs",
     "telemetry:snapshot": "node scripts/telemetry-snapshot.mjs",
     "seo:report": "node scripts/seo-report.mjs",
-    "seo:sync": "node scripts/telemetry-snapshot.mjs --write && node scripts/demand-snapshot.mjs --write && node scripts/seo-audit.mjs --competitors --write && node scripts/seo-report.mjs",
+    "seo:sync": "node scripts/telemetry-snapshot.mjs --write && node scripts/demand-snapshot.mjs --write && vite build && node scripts/seo-audit.mjs --competitors --write && node scripts/gsc-snapshot.mjs --write && (node scripts/lighthouse-audit.mjs --write || echo '[seo:sync] Lighthouse failed; keeping the previous docs/data/lighthouse-latest.json') && node scripts/seo-report.mjs",
     "deploy:verify": "node scripts/verify-deploy.mjs",
     "demand:snapshot": "node scripts/demand-snapshot.mjs",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "gsc:snapshot": "node scripts/gsc-snapshot.mjs",
+    "perf:audit": "node scripts/lighthouse-audit.mjs"
   },
   "dependencies": {
     "@jsquash/avif": "^2.1.1",
@@ -30,6 +32,8 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.7.0",
     "vite": "^8.4.1"
   }
 }

@@ -5,7 +5,9 @@
  * Reads:
  *   - docs/data/telemetry-latest.json   (from `npm run telemetry:snapshot -- --write`)
  *   - docs/data/competitors-latest.json (from `npm run seo:audit -- --competitors --write`)
- *   - docs/data/gsc/*.csv               (Google Search Console exports: manual CSV or written by the review agent from the GSC MCP)
+ *   - docs/data/gsc-latest.json         (from `npm run gsc:snapshot -- --write`, Search Console API)
+ *   - docs/data/gsc/*.csv               (manual Search Console exports, fallback when there is no gsc-latest.json)
+ *   - docs/data/lighthouse-latest.json  (from `npm run perf:audit -- --write`, Lighthouse lab data)
  *   - docs/data/demand-latest.json      (from `npm run demand:snapshot -- --write`)
  *   - docs/decisions.md                 (decision log: lists decisions whose evaluation date has arrived)
  *
@@ -29,6 +31,12 @@ const MIN_UMAMI_PAGEVIEWS = 30;
 const LOW_CTR_THRESHOLD = 0.025; // 2.5%
 const LOW_CONVERSION_THRESHOLD = 25; // 25% download_click / pageview
 const HIGH_ERROR_RATE_THRESHOLD = 5; // 5%
+// Lighthouse lab thresholds (Google's "good" limits for Core Web Vitals).
+const LAB_LCP_GOOD_MS = 2500;
+const LAB_CLS_GOOD = 0.1;
+const LAB_MIN_SCORE = 90;
+const ORIGIN = 'https://fotoformato.com';
+const shortUrl = (url) => String(url).replace(ORIGIN, '') || '/';
 
 const TIER1_COUNTRIES = new Set(['US', 'GB', 'CA', 'AU', 'IE', 'NZ', 'DE', 'FR', 'CH', 'NL', 'SE', 'NO']);
 const LATAM_COUNTRIES = new Set(['MX', 'CO', 'AR', 'PE', 'CL', 'EC', 'VE', 'GT', 'BO', 'DO', 'HN', 'PY', 'SV', 'NI', 'CR', 'PA', 'UY']);
@@ -88,6 +96,10 @@ function loadGscExports() {
       capturedAt: latest.capturedAt,
       totals: latest.totals ?? null,
       indexing: latest.indexing ?? null,
+      countries: latest.countries ?? [],
+      sitemaps: latest.sitemaps ?? [],
+      startDate: latest.startDate,
+      endDate: latest.endDate,
     };
   }
   if (!existsSync(GSC_DIR)) return { queries: [], pages: [], queryPages: [], files: [] };
@@ -140,7 +152,7 @@ function loadDueDecisions(today) {
   }).filter((d) => d.evaluate && d.evaluate <= today && /pendiente|aplazada/.test(d.status));
 }
 
-function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions) {
+function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lighthouse) {
   const now = new Date().toISOString().slice(0, 10);
   const seoActions = [];
   const uxActions = [];
@@ -181,7 +193,7 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions) {
     }
 
     const suspicious404 = (telemetry.nginx?.top404s || [])
-      .filter((x) => x.hits >= 3 && !/\.(php|env|git|asp|jsp|xmlrpc|wp-)|\/\.|__deploy-verify/i.test(x.path));
+      .filter((x) => x.hits >= 3 && !/\.(php|env|git|asp|jsp|xmlrpc|wp-)|\/\.|__deploy-verify|^\/(auth|config\.(js|json)|login|admin|api)(\/|$)/i.test(x.path));
     if (suspicious404.length) {
       seoActions.push(`**Rutas 404 legítimas detectadas en nginx:** ${suspicious404.map((x) => `\`${x.path}\` (${x.hits})`).join(', ')}. Evaluar redirección 301 o nueva herramienta.`);
     }
@@ -197,7 +209,7 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions) {
 
   // 2. GSC-driven rules
   if (gsc.files.length === 0) {
-    infraActions.push('**Sin datos de Search Console:** escribir `docs/data/gsc-latest.json` desde el MCP de Search Console (formato en `docs/review-protocol.md`) o exportar los CSV de *Consultas* y *Páginas* a `docs/data/gsc/`, y volver a ejecutar `npm run seo:report`.');
+    infraActions.push('**Sin datos de Search Console:** ejecutar `npm run gsc:snapshot -- --write` (usa el token OAuth del MCP `google-search-console`) o exportar los CSV de *Consultas* y *Páginas* a `docs/data/gsc/`, y volver a ejecutar `npm run seo:report`.');
   } else {
     const lowCtrPages = gsc.pages.filter((p) => p.impressions >= MIN_GSC_IMPRESSIONS && p.ctr < LOW_CTR_THRESHOLD && p.position <= 15);
     for (const p of lowCtrPages.slice(0, 5)) {
@@ -218,6 +230,22 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions) {
     for (const [query, rows] of pagesByQuery) {
       if (rows.length < 2) continue;
       seoActions.push(`**Canibalización en "${query}":** ${rows.map((r) => `\`${r.page.replace('https://fotoformato.com', '')}\` (${r.impressions} impr., pos. ${Number(r.position).toFixed(1)})`).join(' y ')}. Diferenciar las guías o enlazar la página secundaria hacia la principal.`);
+    }
+    // Indexing (URL Inspection API) and sitemap freshness.
+    const notIndexed = gsc.indexing?.notIndexed ?? [];
+    if (notIndexed.length) {
+      seoActions.push(`**${notIndexed.length}/${gsc.indexing.inspected} URLs indexables sin indexar en Google:** ${notIndexed.map((r) => `\`${shortUrl(r.url)}\` (${r.coverageState || r.verdict})`).join(', ')}. Si son páginas recién publicadas, es normal durante unos días; si siguen igual en la próxima revisión, pedir la indexación en Search Console → *Inspección de URLs*.`);
+    }
+    for (const m of gsc.indexing?.canonicalMismatches ?? []) {
+      seoActions.push(`**Canónica distinta en \`${shortUrl(m.url)}\`:** Google elige \`${m.googleCanonical}\`. Revisar contenido duplicado con esa URL.`);
+    }
+    const indexableCount = gsc.indexing?.inspected ?? 0;
+    for (const sm of gsc.sitemaps ?? []) {
+      if (sm.errors > 0) {
+        seoActions.push(`**Sitemap con errores:** \`${sm.path}\` tiene ${sm.errors} errores en Search Console.`);
+      } else if (indexableCount && sm.submitted < indexableCount) {
+        seoActions.push(`**Google aún no ha releído el sitemap:** \`${sm.path}\` figura con ${sm.submitted} URLs (última lectura ${sm.lastDownloaded?.slice(0, 10) ?? '—'}) y \`site/pages.js\` tiene ${indexableCount} indexables. Se actualiza solo; si pasan más de 7 días, reenviarlo en Search Console → *Sitemaps*.`);
+      }
     }
     if (gsc.totals && gsc.totals.impressions < MIN_GSC_IMPRESSIONS) {
       seoActions.push(`**Search Console por debajo del umbral (${gsc.totals.impressions}/${MIN_GSC_IMPRESSIONS} impresiones en el periodo):** no tocar \`<title>\` ni \`meta description\` todavía.`);
@@ -249,6 +277,24 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions) {
     }
   }
 
+  // 5. Lighthouse lab data (mobile)
+  if (!lighthouse) {
+    infraActions.push('Ejecutar `npm run perf:audit -- --write` para capturar Lighthouse (móvil) de las rutas indexables.');
+  } else {
+    const slow = lighthouse.results.filter((r) => r.scores.performance < LAB_MIN_SCORE || r.metrics.lcp > LAB_LCP_GOOD_MS || r.metrics.cls > LAB_CLS_GOOD);
+    if (slow.length) {
+      uxActions.push(`**Rendimiento de laboratorio por debajo de lo aceptable (Lighthouse móvil, ${lighthouse.capturedAt.slice(0, 10)}):** ${slow.map((r) => `\`${r.route}\` (perf ${r.scores.performance}, LCP ${r.metrics.lcp} ms, CLS ${r.metrics.cls})`).join(', ')}. Umbrales: rendimiento ≥ ${LAB_MIN_SCORE}, LCP ≤ ${LAB_LCP_GOOD_MS} ms, CLS ≤ ${LAB_CLS_GOOD}.`);
+    }
+    const seoFails = lighthouse.results.filter((r) => r.failed.seo.length);
+    if (seoFails.length) {
+      seoActions.push(`**Auditorías SEO de Lighthouse fallidas:** ${seoFails.map((r) => `\`${r.route}\` (${r.failed.seo.join(', ')})`).join('; ')}.`);
+    }
+    const a11yFails = lighthouse.results.filter((r) => r.failed.accessibility.length || r.failed['best-practices'].length);
+    if (a11yFails.length) {
+      uxActions.push(`**Accesibilidad / buenas prácticas (Lighthouse):** ${a11yFails.map((r) => `\`${r.route}\` (${[...r.failed.accessibility, ...r.failed['best-practices']].join(', ')})`).join('; ')}.`);
+    }
+  }
+
   // Always include baseline UX priorities while organic traffic is below the statistical threshold
   const organicPvs = Number(telemetry?.umami?.totals?.organic_pageviews ?? 0);
   if (organicPvs < MIN_UMAMI_PAGEVIEWS) {
@@ -269,7 +315,8 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions) {
     `| Umami + Nginx (VPS) | ${telemetry ? `Activo (${telemetry.capturedAt.slice(0, 10)})` : 'Sin captura'} | ${telemetry ? `${telemetry.umami.totals.pageviews ?? 0} pageviews (${telemetry.umami.totals.organic_pageviews ?? 0} desde buscadores), ${telemetry.umami.totals.download_click ?? 0} descargas, ${telemetry.nginx.totalRequests ?? 0} reqs nginx` : 'Ejecutar `npm run telemetry:snapshot -- --write`'} |`,
     `| Benchmark competidores | ${competitors ? `Activo (${competitors.capturedAt.slice(0, 10)})` : 'Sin captura'} | ${competitors ? `${competitors.competitors.filter((c) => !c.error).length}/${competitors.count} competidores verificados en vivo` : 'Ejecutar `npm run seo:audit -- --competitors --write`'} |`,
     `| Demanda (autocompletado Google) | ${demand ? `Activo (${demand.capturedAt.slice(0, 10)})` : 'Sin captura'} | ${demandSummary ? `${demandSummary.suggestions} sugerencias: ${demandSummary.covered} cubiertas, ${demandSummary.planned} planificadas, ${demandSummary.gap} sin decisión` : 'Ejecutar `npm run demand:snapshot -- --write`'} |`,
-    `| Google Search Console | ${gsc.capturedAt ? `Activo (${gsc.capturedAt.slice(0, 10)})` : gsc.files.length ? `Activo (${gsc.files.length} CSV)` : 'Pendiente de datos'} | ${gsc.files.length ? `${gsc.totals ? `${gsc.totals.impressions} impresiones, ${gsc.totals.clicks} clics · ` : ''}${gsc.queries.length} consultas, ${gsc.pages.length} páginas${gsc.indexing ? ` · ${gsc.indexing.indexed}/${gsc.indexing.inspected} URLs indexadas` : ''}` : 'Escribir `docs/data/gsc-latest.json` desde el MCP de Search Console (ver `docs/review-protocol.md`)'} |`,
+    `| Lighthouse (laboratorio, móvil) | ${lighthouse ? `Activo (${lighthouse.capturedAt.slice(0, 10)})` : 'Sin captura'} | ${lighthouse ? `${lighthouse.summary.routes} rutas · mediana rendimiento ${lighthouse.summary.median.performance}, SEO ${lighthouse.summary.median.seo}, LCP ${lighthouse.summary.median.lcp} ms, CLS ${lighthouse.summary.median.cls}` : 'Ejecutar `npm run perf:audit -- --write`'} |`,
+    `| Google Search Console | ${gsc.capturedAt ? `Activo (${gsc.capturedAt.slice(0, 10)})` : gsc.files.length ? `Activo (${gsc.files.length} CSV)` : 'Pendiente de datos'} | ${gsc.files.length ? `${gsc.totals ? `${gsc.totals.impressions} impresiones, ${gsc.totals.clicks} clics · ` : ''}${gsc.queries.length} consultas, ${gsc.pages.length} páginas${gsc.indexing ? ` · ${gsc.indexing.indexed}/${gsc.indexing.inspected} URLs indexadas` : ''}` : 'Ejecutar `npm run gsc:snapshot -- --write` (ver `docs/review-protocol.md`)'} |`,
     '',
     '## 2. Decisiones con evaluación vencida (`docs/decisions.md`)',
     '',
@@ -326,9 +373,51 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions) {
     );
   }
 
+  if (gsc.queries.length || gsc.pages.length) {
+    const period = gsc.startDate ? ` (${gsc.startDate} → ${gsc.endDate})` : '';
+    const row = (key, r) => `| ${key} | ${r.clicks} | ${r.impressions} | ${(r.ctr * 100).toFixed(1)}% | ${Number(r.position).toFixed(1)} |`;
+    lines.push(
+      `## 9. Search Console${period}`,
+      '',
+      '### Consultas principales',
+      '',
+      '| Consulta | Clics | Impresiones | CTR | Posición |',
+      '| --- | ---: | ---: | ---: | ---: |',
+      ...[...gsc.queries].sort((a, b) => b.impressions - a.impressions).slice(0, 20).map((r) => row(`«${r.key}»`, r)),
+      '',
+      '### Páginas',
+      '',
+      '| Página | Clics | Impresiones | CTR | Posición |',
+      '| --- | ---: | ---: | ---: | ---: |',
+      ...[...gsc.pages].sort((a, b) => b.impressions - a.impressions).map((r) => row(`\`${shortUrl(r.key)}\``, r)),
+      '',
+      ...(gsc.countries?.length ? [
+        '### Países',
+        '',
+        '| País | Clics | Impresiones | CTR | Posición |',
+        '| --- | ---: | ---: | ---: | ---: |',
+        ...gsc.countries.slice(0, 10).map((r) => row(r.key, r)),
+        '',
+      ] : []),
+    );
+  }
+
+  if (lighthouse?.results?.length) {
+    lines.push(
+      `## 10. Lighthouse móvil (${lighthouse.capturedAt.slice(0, 10)}, ${lighthouse.target})`,
+      '',
+      '> Datos de laboratorio. Los Web Vitals de usuarios reales están en `telemetry-latest.json` (Umami).',
+      '',
+      '| Ruta | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | TBT | CLS | Peso |',
+      '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+      ...lighthouse.results.map((r) => `| \`${r.route}\` | ${r.scores.performance} | ${r.scores.accessibility} | ${r.scores['best-practices']} | ${r.scores.seo} | ${r.metrics.lcp} ms | ${r.metrics.tbt} ms | ${r.metrics.cls} | ${r.transferKb} KB |`),
+      '',
+    );
+  }
+
   if (telemetry?.nginx?.crawlers && Object.keys(telemetry.nginx.crawlers).length) {
     lines.push(
-      '## 9. Rastreadores observados en nginx (señal temprana de indexación)',
+      '## 11. Rastreadores observados en nginx (señal temprana de indexación)',
       '',
       '| Bot | Peticiones | Rutas rastreadas |',
       '| --- | ---: | --- |',
@@ -350,8 +439,9 @@ function main() {
   const gsc = loadGscExports();
   const demand = readJsonIfExists(join(DATA_DIR, 'demand-latest.json'));
   const dueDecisions = loadDueDecisions(new Date().toISOString().slice(0, 10));
+  const lighthouse = readJsonIfExists(join(DATA_DIR, 'lighthouse-latest.json'));
 
-  const md = buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions);
+  const md = buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lighthouse);
   const outPath = join(DATA_DIR, 'action-board.md');
   writeFileSync(outPath, md, 'utf8');
   console.log(`Generated ${outPath}`);

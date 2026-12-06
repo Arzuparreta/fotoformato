@@ -182,3 +182,19 @@ Cada decisión importante queda aquí con **la evidencia que la justificó, la h
   3. Con ≥ 30 visitas orgánicas a `/pt/`, `download_click / export_ok` en el mismo rango que en español.
   Si a los 90 días ninguna página `/pt/` llega a 100 impresiones, no se abren más páginas en portugués hasta tener volúmenes validados.
 - **Resultado:** —
+
+### D-2026-12-06-14 · Search Console y Lighthouse dentro de `seo:sync`; free-seo-mcp, SearXNG y Crawl4AI no se instalan
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-01-03
+- **Decisión:** el fundador pidió evaluar cuatro herramientas gratuitas para los flujos de SEO (free-seo-mcp, SearXNG MCP, Crawl4AI MCP y Lighthouse MCP). Resultado:
+  - **Search Console pasa a script:** `scripts/gsc-snapshot.mjs` (`npm run gsc:snapshot`) llama a la API de Search Console con el token OAuth de solo lectura del MCP `google-search-console` y escribe `docs/data/gsc-latest.json` sin que un agente tenga que volcarlo a mano. Añade países, dispositivos, serie diaria, sitemaps e inspección de todas las URLs indexables (`indexing.notIndexed`, `indexing.canonicalMismatches`).
+  - **Lighthouse como script, no como MCP:** `scripts/lighthouse-audit.mjs` (`npm run perf:audit`) audita en móvil cada ruta indexable de producción (con `?notrack`) usando el Chromium de Playwright y escribe `docs/data/lighthouse-latest.json`. Un script lo puede ejecutar cualquier agente o la revisión programada sin configurar un MCP en cada máquina, y su salida entra en el tablero.
+  - Los dos entran en `npm run seo:sync` y `scripts/seo-report.mjs` los convierte en indicaciones (URLs sin indexar, sitemap sin releer, canónicas distintas, rutas con rendimiento < 90, LCP > 2500 ms o CLS > 0,1, auditorías SEO fallidas). `seo:sync` hace ahora `vite build` antes de `seo-audit.mjs`, que fallaba en un worktree nuevo sin `dist/`.
+  - **free-seo-mcp no se instala** (revisión de código del 2026-12-06 en `docs/seo-research.md` §4). El autocompletado de Google ya lo cubre `scripts/demand-snapshot.mjs`; su herramienta `estimate_volumes` convierte el interés relativo de Google Trends en «volúmenes» multiplicando impresiones de Bing por 8, lo que contradice la regla de no inventar volúmenes; y es una versión 0.1.0 de un solo autor. Lo único con datos reales que aporta es la API de Bing Webmaster Tools, que se llamará directamente con un script cuando el fundador dé de alta el sitio.
+  - **SearXNG no se instala:** mezcla resultados de varios buscadores, así que su orden no es el de Google España; las posiciones reales salen de Search Console.
+  - **Crawl4AI no se instala:** `seo-audit.mjs --competitors` ya lee los 16 competidores; si alguno necesitara ejecutar JavaScript, se usa el Playwright que ya está en el repositorio.
+- **Evidencia:** primera ejecución de `npm run gsc:snapshot` (2026-12-06): Google reconoce 9 de las 25 URLs indexables; las 16 páginas publicadas el 2026-12-06 figuran como «Google no reconoce esta URL» y el sitemap consta con 4 URLs en su última lectura. Ese dato no aparecía en el tablero porque `gsc-latest.json` se escribía a mano con 9 URLs. Lighthouse móvil: ver `docs/data/lighthouse-latest.json`.
+- **Hipótesis:** con Search Console e indexación por URL capturadas en cada `seo:sync`, la revisión quincenal detecta páginas sin indexar o lentas en el mismo día, sin depender de que el agente recuerde los pasos del MCP.
+- **Métrica de éxito:** en la revisión del 2027-01-03, `gsc-latest.json` y `lighthouse-latest.json` se han refrescado solos en cada `seo:sync` y las 25 URLs indexables aparecen como indexadas (o el tablero indica cuáles no y por qué).
+- **Resultado:** —
