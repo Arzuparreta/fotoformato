@@ -9,7 +9,7 @@
 | --- | --- | --- |
 | Umami + Nginx (VPS) | Activo (2026-12-06) | 107 pageviews (6 desde buscadores), 1 descargas, 7535 reqs nginx |
 | Benchmark competidores | Activo (2026-12-05) | 16/16 competidores verificados en vivo |
-| Demanda (autocompletado Google) | Activo (2026-12-06) | 344 sugerencias: 66 cubiertas, 255 planificadas, 0 sin decisión |
+| Demanda (autocompletado Google) | Activo (2026-12-06) | 344 sugerencias: 100 cubiertas, 209 planificadas, 0 sin decisión |
 | Google Search Console | Activo (2026-12-06) | 0 impresiones, 0 clics · 0 consultas, 0 páginas · 9/9 URLs indexadas |
 
 ## 2. Decisiones con evaluación vencida (`docs/decisions.md`)
@@ -23,6 +23,7 @@
 - **Mix geográfico para monetización:** España 73% · LATAM 0% · Tier-1 (EN/EU) 25%.
 - **Search Console por debajo del umbral (0/100 impresiones en el periodo):** no tocar `<title>` ni `meta description` todavía.
 - **Referencia competitiva (16 líderes analizados el 2026-12-05):** 13/16 destacan «gratis/free», 11/16 operan en múltiples idiomas (`hreflang`), y 10/16 combinan anuncios con plan de pago/freemium.
+- **Cambios en la demanda desde 2026-12-06:** 10 sugerencias nuevas y 10 desaparecidas. Nuevas: «reducir tamaño foto a 50 kb» (es-ES), «foto dni como tiene que ser» (es-ES), «comprimir imagen a 1gb» (es-CO), «comprimir imagen a 5mb» (es-CO), «converter heic jpg» (pt-BR), «converter heic para jpg grátis» (pt-BR), «converter heic» (pt-BR), «converter heic para jpg sem perder qualidade» (pt-BR).
 
 ## 4. Indicaciones activas para agentes de UX / Producto
 
@@ -51,20 +52,23 @@
 
 | Elemento | Sugerencias |
 | --- | ---: |
-| `planned:document-photos` | 97 |
+| `planned:document-photos` | 52 |
 | `planned:i18n-pt-BR` | 50 |
 | `planned:i18n-en-US` | 40 |
 | `covered:/comprimir-imagen/` | 35 |
 | `planned:resize-whatsapp` | 34 |
-| `covered:/comprimir-imagen-1-mb/` | 13 |
+| `covered:/foto-carnet/` | 21 |
 | `planned:size-pages` | 13 |
+| `covered:/comprimir-imagen-1-mb/` | 12 |
 | `planned:pdf-export` | 11 |
+| `covered:/foto-3x4/` | 10 |
 | `covered:/comprimir-imagen-100-kb/` | 6 |
 | `covered:/comprimir-imagen-2-mb/` | 5 |
 | `planned:format-pages` | 5 |
 | `covered:/heic-a-jpg/` | 4 |
+| `covered:/comprimir-imagen-50-kb/` | 3 |
 | `planned:profile-hub` | 3 |
-| `covered:/comprimir-imagen-50-kb/` | 2 |
+| `covered:/foto-visa-estados-unidos/` | 2 |
 | `covered:/comprimir-imagen-500-kb/` | 1 |
 
 ## 8. Visitas desde buscadores por página (Umami)

@@ -1,6 +1,6 @@
 import { formats, outputFormats } from '../engine/formats.js';
 import { MAX_EXPORT_EDGE } from '../engine/geometry.js';
-import { cropRatios, presets } from '../presets.js';
+import { allPresets, cropRatios, presets } from '../presets.js';
 import { event } from '../telemetry.js';
 import { icon } from './icons.js';
 import { formatSize } from './presentation.js';
@@ -127,7 +127,7 @@ export class ExportSettings {
       this.custom.unit = 'KB';
       this.custom.strictMegabyte = false;
     }
-    this.selectPreset(presets.find(({ id }) => id === form.dataset.preset) ?? presets[0]);
+    this.selectPreset(allPresets.find(({ id }) => id === form.dataset.preset) ?? presets[0]);
     form.addEventListener('input', (inputEvent) => {
       if (inputEvent.target.name === 'preset') return;
       if (inputEvent.target === this.limit || inputEvent.target === this.unit) this.strictMegabyte = false;
@@ -164,7 +164,20 @@ export class ExportSettings {
       : this.allowed.includes(currentFormat) ? currentFormat : 'auto';
     if (this.allowed.length === 1) this.formatChoice = this.allowed[0];
 
-    this.ratio.value = custom ? this.custom.ratio : 'square';
+    // Non-square presets (documents) add their own option to the crop select.
+    let presetRatio = this.ratio.querySelector('option[value="preset"]');
+    if (!custom && preset.ratio && preset.ratio !== 1) {
+      if (!presetRatio) {
+        presetRatio = document.createElement('option');
+        presetRatio.value = 'preset';
+        this.ratio.append(presetRatio);
+      }
+      presetRatio.textContent = preset.ratioLabel;
+      this.ratio.value = 'preset';
+    } else {
+      presetRatio?.remove();
+      this.ratio.value = custom ? this.custom.ratio : 'square';
+    }
     this.ratio.disabled = !custom;
     this.edge.value = custom ? this.custom.edge : preset.edge;
     this.edge.min = preset.minEdge ?? 1;
@@ -176,7 +189,8 @@ export class ExportSettings {
     this.strictMegabyte = custom && Boolean(this.custom.strictMegabyte);
     this.limit.placeholder = preset.limit ? `Máx. ${formatSize(preset.limit)}` : 'Límite exacto';
     this.quality.value = this.custom.quality;
-    this.buttons.find((radio) => radio.value === preset.id).checked = true;
+    const radio = this.buttons.find(({ value }) => value === preset.id);
+    if (radio) radio.checked = true;
 
     const note = this.form.querySelector('#preset-note');
     const link = this.form.querySelector('#preset-link');
@@ -289,7 +303,9 @@ export class ExportSettings {
     this.underMegabyteButton.setAttribute('aria-pressed', String(this.strictMegabyte));
 
     const moreParts = [];
-    if (this.ratio.value !== 'original') {
+    if (this.ratio.value === 'preset') {
+      moreParts.push(this.preset.ratioLabel);
+    } else if (this.ratio.value !== 'original') {
       moreParts.push(this.ratio.value === 'square' ? '1:1' : this.ratio.value);
     }
     if (this.edge.value) {
@@ -341,9 +357,11 @@ export class ExportSettings {
   }
 
   get framing() {
+    const custom = this.preset.id === 'custom';
     return {
-      ratio: cropRatios[this.ratio.value],
-      circle: this.preset.id !== 'custom',
+      ratio: this.ratio.value === 'preset' ? this.preset.ratio : cropRatios[this.ratio.value],
+      guide: custom ? null : this.preset.document ? 'face' : 'circle',
+      face: this.preset.face,
       background: formats[this.selectedFormat].background,
     };
   }

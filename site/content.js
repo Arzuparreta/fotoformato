@@ -43,6 +43,7 @@ export const guides = {
 <li><a href="/comprimir-imagen/">Comprimir una imagen</a> al peso exacto que pide un formulario: <a href="/comprimir-imagen-50-kb/">50 KB</a>, <a href="/comprimir-imagen-100-kb/">100 KB</a>, <a href="/comprimir-imagen-200-kb/">200 KB</a>, <a href="/comprimir-imagen-500-kb/">500 KB</a>, <a href="/comprimir-imagen-1-mb/">menos de 1 MB</a> o <a href="/comprimir-imagen-2-mb/">2 MB</a>.</li>
 <li><a href="/heic-a-jpg/">Convertir fotos HEIC del iPhone a JPG</a> para webs y programas que no abren HEIC.</li>
 <li>Recortar una foto de perfil cuadrada para <a href="/foto-perfil/linkedin/">LinkedIn</a>, <a href="/foto-perfil/github/">GitHub</a> y otras redes.</li>
+<li>Preparar fotos de documento con medidas exactas: <a href="/foto-visa-estados-unidos/">visa de Estados Unidos</a>, <a href="/foto-carnet/">foto carnet 26 × 32 mm</a> y <a href="/foto-3x4/">foto 3 × 4 cm</a>, con lámina de 10 × 15 cm para imprimir.</li>
 </ul>`,
       },
       {
@@ -307,6 +308,92 @@ export const guides = {
       {
         q: '¿Puedo usar la misma foto para GitHub?',
         a: 'Sí, pero GitHub recomienda 500 × 500 px. Usa la página de foto de perfil para GitHub para obtener ese tamaño.',
+      },
+    ],
+  },
+
+  '/foto-visa-estados-unidos/': {
+    sections: [
+      {
+        title: 'Requisitos de la foto digital del DS-160',
+        body: `<p>Según el <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html" rel="noopener">Departamento de Estado de EE. UU.</a>, la foto que se sube con el formulario DS-160 debe ser cuadrada, de entre 600 × 600 y 1200 × 1200 px, en color, en JPG y de 240 KB como máximo.</p>
+<p>Esta página abre el editor con esos límites fijados. FotoFormato usa el tamaño más grande que cabe en 240 KB sin bajar de 600 × 600 px: con una foto de cámara de 9 megapíxeles, el resultado fue 1200 × 1200 px y 239 KB.</p>`,
+      },
+      {
+        title: 'Cómo tiene que salir la cara',
+        body: `<p>En la foto de 5 × 5 cm, la cabeza (de la barbilla a lo alto del pelo) mide entre 2,5 y 3,5 cm: algo más de la mitad del alto de la foto. El óvalo discontinuo del editor marca esa zona; mueve y amplía la foto hasta que tu cabeza lo llene.</p>
+<p>Desde el 1 de noviembre de 2016 no se aceptan gafas en las fotos de visado. El fondo tiene que ser blanco o casi blanco y sin sombras. FotoFormato no cambia el fondo, así que hazte la foto delante de una pared blanca con luz de frente.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: '¿La foto tiene que medir exactamente 600 × 600 px?',
+        a: 'No. Vale cualquier tamaño cuadrado entre 600 × 600 y 1200 × 1200 px. FotoFormato elige el mayor que no pasa de 240 KB.',
+      },
+      {
+        q: '¿Necesito también la foto impresa?',
+        a: 'Si el consulado te pide la foto impresa de 5 × 5 cm, el botón «Lámina 10 × 15 cm para imprimir» genera una hoja con 2 copias a tamaño real.',
+      },
+      {
+        q: '¿Qué hago si el DS-160 rechaza la foto?',
+        a: 'Si el error es de tamaño o formato, sube el archivo descargado aquí (JPG, máximo 240 KB). Si es por la imagen (sombras, fondo, gafas o encuadre), hay que repetir la foto.',
+      },
+    ],
+  },
+
+  '/foto-carnet/': {
+    sections: [
+      {
+        title: 'Medidas de la foto del DNI',
+        body: `<p>El <a href="https://www.boe.es/eli/es/rd/2025/04/01/255" rel="noopener">Real Decreto 255/2025</a>, que regula el DNI, pide una fotografía reciente en color de 32 × 26 mm (32 de alto y 26 de ancho), con fondo uniforme blanco y liso, tomada de frente, con la cabeza descubierta y sin gafas de cristales oscuros. Algunas oficinas pueden hacer la foto en el momento; si la tuya no, tienes que llevarla impresa.</p>
+<p>Esta página recorta la foto en esa proporción y la guarda a 307 × 378 px, que es 26 × 32 mm a 300 ppp, la resolución de una copia fotográfica.</p>`,
+      },
+      {
+        title: 'Imprimir la foto sin ir a un fotomatón',
+        body: `<p>Después de preparar la foto, pulsa «Lámina 10 × 15 cm para imprimir». Descargas una imagen de 10 × 15 cm con 12 copias a tamaño real y una línea fina de corte. Imprímela como una foto normal de 10 × 15 en una tienda de fotos o en una máquina de autoservicio y recorta las copias.</p>
+<p>Al imprimir, no uses opciones como «ajustar a la página» o «sin bordes»: cambian la escala y las fotos dejarían de medir 26 × 32 mm.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: '¿FotoFormato pone el fondo blanco?',
+        a: 'No. FotoFormato no cambia el fondo ni retoca la cara. Hazte la foto delante de una pared blanca, con luz de frente y sin sombras.',
+      },
+      {
+        q: '¿Sirve para otros trámites además del DNI?',
+        a: 'Sirve para cualquier trámite que pida una foto de 26 × 32 mm (o 32 × 26 mm). Si te piden 3 × 4 cm, usa la página de foto 3x4.',
+      },
+      {
+        q: '¿Puedo enviarla por internet en vez de imprimirla?',
+        a: 'Sí. El archivo descargado es un JPG pequeño (entre 34 y 45 KB en nuestras pruebas), válido para formularios que piden la foto de carnet en digital.',
+      },
+    ],
+  },
+
+  '/foto-3x4/': {
+    sections: [
+      {
+        title: 'Foto 3 × 4 cm en píxeles',
+        body: `<p>3 × 4 cm (3 de ancho por 4 de alto) es una de las medidas de foto de documento más buscadas en Colombia y Brasil: «foto 3x4» aparece entre las primeras sugerencias de Google en los dos países. A 300 ppp, la resolución de una copia fotográfica, son 354 × 472 px, que es lo que descarga esta página.</p>
+<p>El recorte ya está fijado en esa proporción. Mueve y amplía la foto hasta que la cabeza llene el óvalo discontinuo, centrada y con algo de espacio por encima.</p>`,
+      },
+      {
+        title: 'Lámina para imprimir',
+        body: `<p>El botón «Lámina 10 × 15 cm para imprimir» genera una hoja de 10 × 15 cm con 8 copias de 3 × 4 cm a tamaño real y una línea fina de corte. Se imprime como una foto normal de 10 × 15 en cualquier tienda o máquina de fotos. Para que las copias midan 3 × 4 cm, imprímela sin «ajustar a la página» ni «sin bordes».</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Puedo poner fondo blanco o azul?',
+        a: 'FotoFormato no cambia el fondo. Hazte la foto delante de una pared del color que te pidan, con luz de frente y sin sombras.',
+      },
+      {
+        q: '¿Cuánto pesa el archivo?',
+        a: 'En nuestras pruebas, entre 47 y 61 KB en JPG, así que también sirve para subirla a formularios con límite de 100 KB.',
+      },
+      {
+        q: '¿Y si me piden 4 × 4 cm o 26 × 32 mm?',
+        a: 'Para 26 × 32 mm usa la página de foto carnet. Para otras medidas, usa el recorte de «Recorte y calidad» en el compresor general.',
       },
     ],
   },

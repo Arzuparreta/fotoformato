@@ -21,6 +21,9 @@ FotoFormato converts, crops and compresses one image at a time in the browser. C
 | `/comprimir-imagen-2-mb/` | Preloaded `2 MB` limit |
 | `/foto-perfil/github/` | Square crop with a circular guide and a GitHub-compatible output |
 | `/foto-perfil/linkedin/` | Square crop (`400 × 400 px`) with a circular guide and a LinkedIn-compatible output |
+| `/foto-visa-estados-unidos/` | US visa (DS-160) photo: square, 600–1200 px, JPG ≤ 240 KB, face guide, 10 × 15 print sheet |
+| `/foto-carnet/` | 26 × 32 mm document photo (Spanish DNI): `307 × 378 px` JPG, face guide, 10 × 15 print sheet with 12 copies |
+| `/foto-3x4/` | 3 × 4 cm document photo: `354 × 472 px` JPG, face guide, 10 × 15 print sheet with 8 copies |
 
 ## Formats and limits
 
@@ -37,7 +40,7 @@ The recommended format keeps a supported source format or uses JPG for HEIC. Wit
 
 - [Format registry](src/engine/formats.js) detects the file by its bytes and declares the available readers, writers and quality controls. Native browser APIs handle common formats. HEIF, TIFF, AVIF and WebP fallbacks load on demand.
 - [Image engine](src/engine/image-engine.js) opens a source and exports it from one request containing format, crop, quality, dimensions and byte limit. [Geometry](src/engine/geometry.js) provides the same crop to the preview and exporter. [Encoding](src/engine/encoding.js) handles resizing, alpha and byte limits for every request. Workers keep fallback decoding and repeated encodes off the main thread where supported. The same operations can run on a document canvas.
-- [Profile presets](src/presets.js) describe square framing, formats and size defaults for GitHub, Instagram, LinkedIn, Discord, X, Facebook, TikTok, YouTube, WhatsApp and Telegram. Published limits link to their sources. Other dimensions are labeled as suggestions. The engine receives the resulting generic export request.
+- [Profile presets](src/presets.js) describe square framing, formats and size defaults for GitHub, Instagram, LinkedIn, Discord, X, Facebook, TikTok, YouTube, WhatsApp and Telegram. Published limits link to their sources. Other dimensions are labeled as suggestions. Document presets (`documentPresets`) add a non-square ratio, pixel sizes computed from millimetres at 300 ppi, a fixed JPG format and byte limit, an oval face guide and the printed size used by the [print sheet](src/engine/print-sheet.js), which lays out as many real-size copies as fit on a 10 × 15 cm JPG at 300 ppi. The engine receives the resulting generic export request.
 - [Workspace](src/main.js) coordinates the photo stage, export settings and download components in [src/ui](src/ui). Starting a new job or editing a setting discards any stale export. Changing platforms keeps the same image and crop position. Returning to **Personalizado** restores the custom export settings.
 - [Site pages](site/pages.js) generate the Spanish HTML, route metadata and sitemap from a shared [template](site/page.html). [Page guides](site/content.js) hold the per-page text and FAQs rendered below the tool and in `FAQPage` JSON-LD. Vite bundles static files and targets ES module browsers down to Chrome 87, Edge 88, Firefox 78 and Safari/iOS 14 at the syntax level. Canvas feature detection covers missing worker APIs. The original `/compress-image/` URL redirects to `/comprimir-imagen/?size=200`.
 

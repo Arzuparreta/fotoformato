@@ -99,3 +99,17 @@ Cada decisión importante queda aquí con **la evidencia que la justificó, la h
 - **Decisión:** una tarea programada ejecuta `docs/review-protocol.md` cada 14 días: refresca datos (`npm run seo:sync`, Search Console vía MCP), evalúa las decisiones vencidas de este archivo, registra la revisión en `docs/seo-research.md` y abre una PR con los cambios de datos y documentación.
 - **Métrica de éxito:** cada revisión deja una entrada fechada en `docs/seo-research.md` §4 y ninguna decisión pasa más de 14 días vencida sin evaluar.
 - **Resultado:** —
+
+### D-2026-12-06-09 · Fotos de documento: visa EE. UU., carnet 26 × 32 mm y 3 × 4 cm con lámina 10 × 15 para imprimir
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-03-06
+- **Decisión:** primer elemento del backlog de D-2026-12-06-07. Tres presets de documento en `src/presets.js` (`documentPresets`) con proporción no cuadrada, píxeles calculados a 300 ppp desde los milímetros, peso máximo y formato JPG fijos, y una guía ovalada para la cara (`#face-guide`) en lugar del círculo de perfil. Tres páginas nuevas con el editor precargado: `/foto-visa-estados-unidos/` (cuadrada, 600–1200 px, ≤ 240 KB, requisito de travel.state.gov), `/foto-carnet/` (26 × 32 mm, 307 × 378 px, medida del RD 255/2025 del DNI) y `/foto-3x4/` (3 × 4 cm, 354 × 472 px). Tras preparar la foto, el botón «Lámina 10 × 15 cm para imprimir» (`src/engine/print-sheet.js`) descarga un JPG de 10 × 15 cm a 300 ppp con todas las copias que caben a tamaño real y líneas de corte: 2 de visa, 12 de carnet, 8 de 3 × 4. FotoFormato no cambia el fondo ni valida la cara; las guías lo dicen.
+- **Evidencia (autocompletado, 2026-12-06, `docs/data/demand-latest.json`):** 98 sugerencias de documento, el mayor grupo del backlog. Ejemplos: «foto para visa americana», «foto 26x32 mm», «foto para la tie», «foto para nie» (ES), «foto 3x4 online gratis» (CO), «foto 3x4 online grátis» (BR). Competidor directo en España: `document-photo.com/es/` (`docs/seo-research.md` §2).
+- **Medición del motor (2026-12-06, Chromium):** visa 1200 × 1200 px y 239 KB con una foto de 9 MP (1024 × 1024 px y 205 KB con la foto de ejemplo); carnet 307 × 378 px, 34–45 KB; 3 × 4 354 × 472 px, 47–61 KB.
+- **Hipótesis:** las búsquedas de documento con medida concreta tienen menos competencia de las herramientas grandes de compresión y una intención clara de terminar la tarea (descargar e imprimir). La lámina 10 × 15 es la base del futuro pago puntual (fase 3).
+- **Métrica de éxito:** (1) ≥ 100 impresiones en GSC por página en 90 días; (2) con ≥ 30 `export_ok` en estas páginas, `print_sheet / export_ok` ≥ 15 % en carnet y 3 × 4, que indicaría demanda real de la lámina antes de plantear cobrarla.
+- **Cobertura tras el lanzamiento (autocompletado reclasificado el 2026-12-06):** 33 sugerencias pasan a páginas existentes (`/foto-carnet/` 21, `/foto-3x4/` 10, `/foto-visa-estados-unidos/` 2); las búsquedas con ciudad («foto carnet sevilla», «foto dni granada») se marcan fuera de alcance porque buscan un estudio cercano. Siguen 52 planificadas en `document-photos`: «foto infantil» / «tamaño infantil» (México, 15), «foto 4x4» (Argentina, 9), pasaporte (España, México, Colombia), CV / hoja de vida y visas de otros países (Colombia).
+- **Siguiente paso si funciona:** los siguientes presets se eligen por ese recuento y por GSC: tamaño infantil (MX), 4 × 4 (AR), pasaporte y CV. TIE/NIE ya están en `/foto-carnet/` (misma medida); página propia solo si GSC muestra consultas separadas.
+- **Resultado:** —
+

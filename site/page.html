@@ -91,6 +91,7 @@
                 <div class="canvas-frame">
                   <canvas id="preview" role="img" aria-labelledby="crop-title" width="1" height="1"></canvas>
                   <div class="circle-guide" id="circle-guide" aria-hidden="true" hidden></div>
+                  <div class="face-guide" id="face-guide" aria-hidden="true" hidden></div>
                 </div>
                 <div class="crop-bar">
                   <label class="crop-zoom">
@@ -230,6 +231,7 @@
               </div>
               <button class="ff-btn ff-btn-primary prepare" id="prepare" type="submit" disabled><span class="spinner" aria-hidden="true"></span><span id="prepare-label">{{action}}</span></button>
               <a class="ff-btn ff-btn-success prepare" id="download" download hidden><span data-icon="download"></span>Descargar foto</a>
+              <button type="button" class="ff-btn ff-btn-secondary prepare" id="print-sheet" hidden><span data-icon="download"></span>Lámina 10 × 15 cm para imprimir</button>
               {{uploadLink}}
             </div>
           </form>
