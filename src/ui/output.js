@@ -10,7 +10,6 @@ export class OutputPanel {
     this.action = this.buttonLabel.textContent;
     this.link = panel.querySelector('#download');
     this.uploadSettings = panel.querySelector('#upload-settings');
-    this.plan = panel.querySelector('#plan-summary');
     this.error = panel.querySelector('#export-error');
     this.result = panel.querySelector('#export-result');
     this.before = panel.querySelector('#result-before');
@@ -22,17 +21,12 @@ export class OutputPanel {
     });
   }
 
-  setPlan(text) {
-    this.plan.textContent = text;
-  }
-
   clear(hasSource) {
     if (this.link.hasAttribute('href')) URL.revokeObjectURL(this.link.href);
     this.link.removeAttribute('href');
     this.link.hidden = true;
     if (this.uploadSettings) this.uploadSettings.hidden = true;
     this.result.hidden = true;
-    this.plan.hidden = !hasSource;
     this.error.textContent = '';
     this.before.textContent = '';
     this.after.textContent = '';
@@ -66,11 +60,10 @@ export class OutputPanel {
     this.format = format;
     this.link.href = URL.createObjectURL(blob);
     this.link.download = `${base}${suffix}.${formats[format].extensions[0]}`;
-    this.plan.hidden = true;
     this.error.textContent = '';
     this.before.textContent = formatSize(source.file.size);
     this.after.textContent = formatSize(blob.size);
-    message(this.status, `${formats[format].label} · ${formatSize(blob.size)} · ${dimensions(output)}`);
+    message(this.status, `${formats[format].label} · ${dimensions(output)}`);
     if (this.savings) {
       const pct = source.file.size > 0 ? Math.round((1 - blob.size / source.file.size) * 100) : 0;
       this.savings.textContent = pct >= 1 ? `−${pct}%` : '';

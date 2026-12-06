@@ -31,7 +31,6 @@ class Workspace {
     this.exportRequest?.abort();
     this.form.hidden = !this.source;
     this.output.clear(Boolean(this.source));
-    this.output.setPlan(this.settings.planSummary);
     this.stage.render(this.settings.framing);
   }
 

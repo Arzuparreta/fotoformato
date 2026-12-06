@@ -20,10 +20,9 @@
         <nav class="app-nav" aria-label="Herramientas">
           {{navLinks}}
         </nav>
-        <span class="app-trust">100% en tu dispositivo</span>
       </div>
     </header>
-    <main class="ff-container">
+    <main class="ff-container workbench workbench-top">
       <div class="ff-container-narrow">
         <div class="page-head page-head-left">
           <h1>{{heading}}</h1>
@@ -31,12 +30,14 @@
         <div class="ff-card legal">
           {{content}}
         </div>
-        <footer class="site-footer">
-          <nav aria-label="Pie de página">
-            <a href="{{root}}">Inicio</a>
-          </nav>
-        </footer>
       </div>
     </main>
+    <footer class="site-footer">
+      <div class="ff-container">
+        <nav aria-label="Pie de página">
+          <a href="{{root}}">Inicio</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>

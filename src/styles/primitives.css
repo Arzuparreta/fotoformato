@@ -32,6 +32,8 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background-color: var(--surface-canvas);
   color: var(--ink-primary);
   font-family: var(--ff-font-sans);

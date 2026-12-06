@@ -10,29 +10,14 @@ const alphaFormats = ['png', 'webp', 'avif', 'gif', 'tiff'];
 const bytesPerUnit = { KB: 1_000, MB: 1_000_000 };
 const underMegabyte = bytesPerUnit.MB - 1;
 
-function describeFormat(id, hasAlpha) {
-  switch (id) {
-    case 'jpeg':
-      return hasAlpha
-        ? 'El formato más compatible; el fondo transparente queda blanco.'
-        : 'El formato más ligero y compatible para fotos.';
-    case 'png':
-      return 'Mantiene la máxima nitidez y el fondo transparente.';
-    case 'webp':
-      return 'Muy ligero para webs; conserva el fondo transparente.';
-    case 'avif':
-      return 'Muy ligero en navegadores actuales; puede tardar un poco más.';
-    case 'gif':
-      return 'Imagen fija de hasta 256 colores.';
-    case 'bmp':
-      return hasAlpha
-        ? 'Sin compresión; el fondo transparente queda blanco.'
-        : 'Archivo sin compresión.';
-    case 'tiff':
-      return 'Sin compresión; conserva la transparencia.';
-    default:
-      return '';
+function formatCaveat(id, hasAlpha) {
+  if (hasAlpha && (id === 'jpeg' || id === 'bmp')) {
+    return 'El fondo transparente quedará blanco.';
   }
+  if (id === 'avif') {
+    return 'Puede tardar unos segundos.';
+  }
+  return '';
 }
 
 export class ExportSettings {
@@ -45,19 +30,29 @@ export class ExportSettings {
       this[id] = form.querySelector('#' + id);
     }
     this.unit = form.querySelector('#size-unit');
+    this.sizeAction = form.querySelector('#size-action');
+    this.sizeSummary = form.querySelector('#size-summary');
     this.halfButton = form.querySelector('#half-size');
     this.underMegabyteButton = form.querySelector('#under-megabyte');
     this.clearLimitButton = form.querySelector('#clear-limit');
     this.kbButtons = [...form.querySelectorAll('[data-limit-kb]')];
+    this.formatLocked = form.querySelector('#format-locked');
     this.formatPicker = form.querySelector('#format-picker');
     this.formatPrimary = form.querySelector('#format-primary');
     this.formatExtra = form.querySelector('#format-extra');
+    this.presetSpec = form.querySelector('#preset-spec');
+    this.presetSpecNote = form.querySelector('#preset-spec-note');
+    this.presetSpecLink = form.querySelector('#preset-spec-link');
     this.presetBanner = form.querySelector('#preset-banner');
     this.presetBannerIcon = form.querySelector('#preset-banner-icon');
     this.presetBannerName = form.querySelector('#preset-banner-name');
     this.presetBannerNote = form.querySelector('#preset-banner-note');
     this.presetBannerLink = form.querySelector('#preset-banner-link');
     this.clearPresetButton = form.querySelector('#clear-preset');
+
+    this.sizeAction.querySelector('summary').addEventListener('click', (clickEvent) => {
+      if (this.sizeAction.dataset.alwaysOpen === 'true') clickEvent.preventDefault();
+    });
 
     for (const button of this.kbButtons) {
       const kb = Number(button.dataset.limitKb);
@@ -179,7 +174,7 @@ export class ExportSettings {
     this.limit.value = custom ? this.custom.limit : '';
     this.unit.value = custom ? this.custom.unit : 'KB';
     this.strictMegabyte = custom && Boolean(this.custom.strictMegabyte);
-    this.limit.placeholder = preset.limit ? `Máx. ${formatSize(preset.limit)}` : 'Otro peso (ej. 250)';
+    this.limit.placeholder = preset.limit ? `Máx. ${formatSize(preset.limit)}` : 'Límite exacto';
     this.quality.value = this.custom.quality;
     this.buttons.find((radio) => radio.value === preset.id).checked = true;
 
@@ -192,15 +187,21 @@ export class ExportSettings {
     if (preset.help) link.href = preset.help;
     else link.removeAttribute('href');
 
-    this.presetBanner.hidden = custom;
-    if (!custom) {
+    const lockedPreset = Boolean(this.form.dataset.preset);
+    this.presetSpec.hidden = custom || !lockedPreset;
+    this.presetBanner.hidden = custom || lockedPreset;
+    if (!custom && lockedPreset) {
+      this.presetSpecNote.textContent = preset.notes ?? '';
+      this.presetSpecLink.hidden = !preset.help;
+      if (preset.help) this.presetSpecLink.href = preset.help;
+      else this.presetSpecLink.removeAttribute('href');
+    } else if (!custom) {
       this.presetBannerIcon.innerHTML = icon(preset.id);
       this.presetBannerName.textContent = preset.name;
       this.presetBannerNote.textContent = preset.notes ?? '';
       this.presetBannerLink.hidden = !preset.help;
       if (preset.help) this.presetBannerLink.href = preset.help;
       else this.presetBannerLink.removeAttribute('href');
-      this.clearPresetButton.hidden = Boolean(this.form.dataset.preset);
     }
 
     this.updateDetails();
@@ -210,9 +211,13 @@ export class ExportSettings {
   renderFormatPicker() {
     if (this.lockedFormat) {
       this.formatPicker.hidden = true;
+      this.formatLocked.hidden = false;
+      this.formatLocked.textContent = formats[this.lockedFormat].label;
       return;
     }
     this.formatPicker.hidden = false;
+    this.formatLocked.hidden = true;
+
     const splitExtras = this.allowed.length > 4;
     const primaryIds = splitExtras
       ? this.allowed.filter((id) => primaryFormatIds.includes(id))
@@ -224,7 +229,7 @@ export class ExportSettings {
     const primaryButtons = [];
     if (this.allowed.length > 1) {
       primaryButtons.push(
-        `<button type="button" class="ff-segment" data-format="auto" aria-pressed="${this.formatChoice === 'auto'}">Auto</button>`,
+        `<button type="button" class="ff-segment" data-format="auto" aria-pressed="${this.formatChoice === 'auto'}">Auto (${formats[this.autoFormat].label})</button>`,
       );
     }
     for (const id of primaryIds) {
@@ -258,18 +263,15 @@ export class ExportSettings {
 
     const format = this.selectedFormat;
     const hasAlpha = alphaFormats.includes(this.sourceFormat);
-    this.form.querySelector('#format-summary').textContent = formats[format].label;
-    const baseNote = this.lockedFormat
-      ? 'Convierte tu foto a JPG compatible con cualquier web.'
-      : describeFormat(format, hasAlpha);
-    const autoPrefix = !this.lockedFormat && this.formatChoice === 'auto' && this.allowed.length > 1
-      ? 'Automático · '
-      : '';
-    this.form.querySelector('#format-note').textContent = `${autoPrefix}${baseNote}`;
+    this.form.querySelector('#format-note').textContent = this.lockedFormat
+      ? ''
+      : formatCaveat(format, hasAlpha);
 
     const limit = this.limitBytes || this.preset.limit;
-    this.form.querySelector('#size-summary').textContent = limit === underMegabyte
-      ? 'Menos de 1 MB' : limit ? formatSize(limit) : 'Sin límite';
+    if (this.sizeAction.dataset.alwaysOpen !== 'true') {
+      this.sizeSummary.textContent = limit === underMegabyte
+        ? 'Menos de 1 MB' : limit ? formatSize(limit) : '';
+    }
     this.clearLimitButton.hidden = !this.limit.value;
 
     this.form.querySelector('#quality-field').hidden = !formats[format].quality;
@@ -342,30 +344,6 @@ export class ExportSettings {
       circle: this.preset.id !== 'custom',
       background: formats[this.selectedFormat].background,
     };
-  }
-
-  get planSummary() {
-    const format = this.selectedFormat;
-    const parts = [formats[format].label];
-    const limit = this.limitBytes || this.preset.limit;
-    if (limit === underMegabyte) {
-      parts.push('menos de 1 MB');
-    } else if (limit) {
-      parts.push(`máx. ${formatSize(limit)}`);
-    }
-
-    if (this.preset.id !== 'custom') {
-      const edge = this.edge.value || this.preset.edge;
-      parts.push(`${edge} × ${edge} px`);
-    } else if (this.edge.value) {
-      parts.push(`máx. ${this.edge.value} px`);
-    } else if (this.ratio.value !== 'original') {
-      parts.push(`recorte ${this.ratio.value === 'square' ? '1:1' : this.ratio.value}`);
-    } else if (!limit) {
-      parts.push('tamaño original');
-    }
-
-    return `Salida: ${parts.join(' · ')}`;
   }
 
   request(crop) {

@@ -94,7 +94,6 @@ export class PhotoStage {
     replaceButton.classList.toggle('ff-btn-secondary', !example);
     this.emptyState.hidden = hasSource;
     if (this.quickLinks) this.quickLinks.hidden = hasSource;
-    this.find('crop-hint').hidden = true;
     if (source) {
       const { name, size } = source.file;
       this.find('source-name').textContent = example ? 'Foto de ejemplo' : name;
@@ -148,7 +147,6 @@ export class PhotoStage {
     this.y.disabled = this.source.height - area.height < 0.01;
     const canPan = !this.x.disabled || !this.y.disabled;
     this.preview.classList.toggle('pannable', canPan);
-    this.find('crop-hint').hidden = !canPan;
 
     const key = [area.x, area.y, area.width, area.height, background].join();
     if (this.lastPaint?.image === image && this.lastPaint.key === key) return;
