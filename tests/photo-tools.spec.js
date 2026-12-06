@@ -262,6 +262,17 @@ test('the legacy compression URL opens the same workspace with a size limit', as
   await expect(page.locator('[data-limit-kb="200"]')).toHaveAttribute('aria-pressed', 'true');
 });
 
+// [path, h1, title, Spanish version]
+const portuguesePages = [
+  ['/pt/', 'Comprimir e converter fotos', 'Comprimir e converter imagem online grátis | FotoFormato', '/'],
+  ['/pt/comprimir-imagem/', 'Reduzir o tamanho da foto', 'Reduzir tamanho de foto online grátis (KB ou MB exato)', '/comprimir-imagen/'],
+  ['/pt/comprimir-imagem-70-kb/', 'Comprimir imagem para 70 KB', 'Comprimir imagem para 70 KB online grátis (JPG, PNG, HEIC)', null],
+  ['/pt/converter-heic-para-jpg/', 'Converter HEIC para JPG', 'Converter HEIC para JPG online grátis (sem enviar fotos)', '/heic-a-jpg/'],
+  ['/pt/foto-para-pdf/', 'Converter foto para PDF', 'Converter foto para PDF online grátis (JPG, PNG, HEIC)', '/foto-a-pdf/'],
+  ['/pt/foto-3x4/', 'Foto 3x4', 'Foto 3x4 online grátis: recorte e imprima em 10×15', '/foto-3x4/'],
+  ['/pt/foto-perfil-whatsapp/', 'Foto de perfil do WhatsApp', 'Foto de perfil do WhatsApp online grátis, sem cortar', '/foto-perfil/whatsapp/'],
+];
+
 test('publishes the Spanish tool pages with SEO metadata, structured data and valid sitemap', async ({ page }) => {
   const pages = [
     ['/', 'Comprimir y convertir fotos', 'Comprimir y convertir imágenes online gratis | FotoFormato'],
@@ -313,7 +324,7 @@ test('publishes the Spanish tool pages with SEO metadata, structured data and va
     }
     expect(sitemap).toContain(`<loc>${canonical}</loc>`);
   }
-  expect(sitemap.match(/<loc>/g)).toHaveLength(pages.length);
+  expect(sitemap.match(/<loc>/g)).toHaveLength(pages.length + portuguesePages.length);
   expect((await page.request.get('/og-image.jpg')).ok()).toBe(true);
   expect((await page.request.get('/favicon.ico')).ok()).toBe(true);
   expect(await (await page.request.get('/robots.txt')).text()).toContain('Sitemap: https://fotoformato.com/sitemap.xml');
@@ -728,4 +739,69 @@ test('prepares several photos at once into a ZIP, or into one multi-page PDF', a
   await expect(page.locator('#batch-note')).toBeHidden();
   await prepare(page, 'Convertir a PDF').click();
   await expect(download(page)).toBeVisible();
+});
+
+test('publishes the Brazilian Portuguese pages with hreflang to their Spanish versions', async ({ page }) => {
+  const sitemap = await (await page.request.get('/sitemap.xml')).text();
+  for (const [path, heading, title, spanish] of portuguesePages) {
+    const html = await (await page.request.get(path)).text();
+    expect(html).toContain('<html lang="pt-BR">');
+    expect(html).toContain('<meta property="og:locale" content="pt_BR">');
+    expect(html).toContain(`<h1>${heading}</h1>`);
+    expect(html).toContain(`<title>${title}</title>`);
+    expect(title.length).toBeLessThanOrEqual(60);
+    expect(html).toContain('<h2>Perguntas frequentes</h2>');
+    expect(sitemap).toContain(`<loc>https://fotoformato.com${path}</loc>`);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
+    const app = graph.find((node) => Array.isArray(node['@type']) && node['@type'].includes('WebApplication'));
+    expect(app.inLanguage).toBe('pt-BR');
+    if (!spanish) {
+      expect(html).not.toContain('hreflang="es" href');
+      continue;
+    }
+    const pair = [
+      `<link rel="alternate" hreflang="es" href="https://fotoformato.com${spanish}">`,
+      `<link rel="alternate" hreflang="pt-BR" href="https://fotoformato.com${path}">`,
+      `<link rel="alternate" hreflang="x-default" href="https://fotoformato.com${spanish}">`,
+    ];
+    const spanishHtml = await (await page.request.get(spanish)).text();
+    for (const link of pair) {
+      expect(html).toContain(link);
+      expect(spanishHtml).toContain(link);
+    }
+  }
+});
+
+// Spanish words that must not show up anywhere on a /pt/ page.
+const spanishLeftovers = /\b(Elegir|Elige|Descargar|Cambiar|Procesando|Límite|Calidad|Ninguno|Quitar|Mantener|Ancho|Alto|Tamaño|Fondo|Vista previa|Hasta|Garantías|arrastra|Probar|seleccionadas|No se pudo|ppp)\b/;
+
+test('shows the editor in Portuguese, including the text it writes while working', async ({ page }) => {
+  await page.goto('/pt/comprimir-imagem-70-kb/');
+  expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
+
+  await input(page).setInputFiles({ name: 'roto.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('não é uma imagem') });
+  await expect(page.locator('#file-status')).toContainText('Escolha uma imagem JPG, PNG');
+
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await expand(page, 'resize-action');
+  await expand(page, 'more-action');
+  await prepare(page, 'Comprimir para 70 KB').click();
+  const link = page.getByRole('link', { name: 'Baixar foto', exact: true });
+  const [file] = await Promise.all([page.waitForEvent('download'), link.click()]);
+  expect((await readFile(await file.path())).length).toBeLessThanOrEqual(70_000);
+  expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
+
+  await page.goto('/pt/foto-para-pdf/');
+  await input(page).setInputFiles(['public/sample-portrait.jpg', 'public/sample-portrait.heic']);
+  await expect(page.locator('#batch-note')).toContainText('2 fotos selecionadas');
+  await prepare(page, 'Preparar 2 fotos').click();
+  await expect(page.getByRole('link', { name: 'Baixar PDF (2 páginas)' })).toBeVisible();
+  expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
+
+  await page.goto('/pt/foto-3x4/');
+  await page.getByRole('button', { name: 'Testar com um exemplo' }).click();
+  await prepare(page, 'Preparar foto 3x4').click();
+  await expect(page.getByRole('button', { name: 'Folha 10 × 15 cm para imprimir' })).toBeVisible();
+  await expect(page.locator('#preset-spec-note')).toHaveText('3 × 4 cm · 354 × 472 px a 300 dpi');
+  expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
 });

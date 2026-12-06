@@ -158,3 +158,27 @@ Cada decisión importante queda aquí con **la evidencia que la justificó, la h
 - **Métrica de éxito:** con ≥ 30 `export_ok`, ≥ 10 % llevan `batch`; `batch_selected` → `export_ok` con `batch` ≥ 70 %; `failed` en < 5 % de los lotes.
 - **Resultado:** —
 
+### D-2026-12-06-13 · Versión en portugués de Brasil (`/pt/`): 7 páginas con `hreflang`
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-03-06
+- **Decisión:** quinto elemento del backlog de D-2026-12-06-07, pedido expresamente por el fundador el 2026-12-06 **sin validar antes los volúmenes** con Keyword Planner o DataForSEO (no hay acceso a ninguno de los dos). Se lanzan solo las páginas con demanda visible en el autocompletado de Brasil:
+  - `/pt/` (↔ `/`), `/pt/comprimir-imagem/` (↔ `/comprimir-imagen/`), `/pt/converter-heic-para-jpg/` (↔ `/heic-a-jpg/`), `/pt/foto-para-pdf/` (↔ `/foto-a-pdf/`), `/pt/foto-3x4/` (↔ `/foto-3x4/`), `/pt/foto-perfil-whatsapp/` (↔ `/foto-perfil/whatsapp/`);
+  - `/pt/comprimir-imagem-70-kb/`, sin equivalente en español: «70 KB» solo aparece en Brasil.
+  Arquitectura:
+  - cada página define `lang: 'pt'` y `alternate` (su versión en español) en `site/pages.js`; las dos versiones enlazan entre sí con `hreflang="es"`, `hreflang="pt-BR"` y `x-default` (la española);
+  - `<html lang="pt-BR">`, `og:locale` `pt_BR`, JSON-LD con `inLanguage: pt-BR` y migas «Início» → `/pt/`;
+  - la cabecera, el pie y los atajos solo enlazan páginas del mismo idioma, y el pie añade un enlace «Português» / «Español» a la otra versión, o a la portada del otro idioma si no hay versión;
+  - la interfaz se escribe en español y `src/i18n.js` la traduce: en el build, el HTML estático de las páginas `/pt/` (lo que leen los buscadores); en el navegador, el texto que escribe el editor después (avisos, botones, errores), con un `MutationObserver` sobre `#workspace`;
+  - los mensajes de error del motor siguen en español por dentro, así que `exportFailReason` y la telemetría clasifican igual en los dos idiomas;
+  - las guías en portugués (`site/content.js`) reutilizan las mediciones reales del motor y no son traducciones literales;
+  - la política de privacidad sigue solo en español.
+- **Evidencia (autocompletado de Brasil, 2026-12-06, `docs/data/demand-latest.json`):** «comprimir imagem para 70k» es la primera sugerencia de «comprimir imagem para»; «reduzir tamanho de foto» tiene 10 variantes, entre ellas «online grátis», «sem perder qualidade», «para 70k» y «para whatsapp»; también «foto 3x4 online grátis / no celular / digital», «foto para pdf» (primera de «foto para»), «foto para perfil do whatsapp» y «converter heic para jpg». Tras el lanzamiento, el mercado `pt-BR` pasa a `live`: de sus 50 sugerencias, 29 quedan `covered`, 12 planificadas y 9 fuera de alcance. Siguen planificadas: tamaños sin página en portugués (200 KB, 500 KB, 1 MB, 2 MB, 10 MB), «para lattes», «converter heic para pdf» y «heic em png»; quedan 0 sin decisión.
+- **Medición del motor (2026-12-06, Chromium, página `/pt/comprimir-imagem-70-kb/`):** foto de cámara de 9 MP (3712 × 2474 px, 4 MB) → 69,6 KB a 946 × 631 px; ejemplo JPG (1536 × 1024) → 69,1 KB a 976 × 651 px; ejemplo HEIC → 69,8 KB a 957 × 638 px.
+- **Hipótesis:** en Brasil compiten sobre todo herramientas genéricas (iLoveIMG, Canva) que no combinan conversión, peso exacto y recorte en un paso sin subir la foto. Siete páginas bien enfocadas pueden conseguir impresiones antes que el catálogo español entero traducido.
+- **Métrica de éxito:**
+  1. ≥ 100 impresiones en GSC por página `/pt/` en 90 días, filtrando por país `BRA`.
+  2. Google indexa las 7 páginas y no las trata como duplicadas de las españolas (inspección de URL).
+  3. Con ≥ 30 visitas orgánicas a `/pt/`, `download_click / export_ok` en el mismo rango que en español.
+  Si a los 90 días ninguna página `/pt/` llega a 100 impresiones, no se abren más páginas en portugués hasta tener volúmenes validados.
+- **Resultado:** —

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="{{htmlLang}}">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,9 +10,10 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="canonical" href="{{canonical}}">
+    {{alternates}}
     <title>{{title}}</title>
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="es_ES">
+    <meta property="og:locale" content="{{locale}}">
     <meta property="og:site_name" content="FotoFormato">
     <meta property="og:title" content="{{titleAttr}}">
     <meta property="og:description" content="{{descriptionAttr}}">
@@ -34,7 +35,7 @@
   <body>
     <header class="app-bar">
       <div class="ff-container app-bar-inner">
-        <a class="brand" href="{{root}}"><img src="/mark.svg" width="28" height="28" alt=""><span class="brand-word">Foto<span>Formato</span></span></a>
+        <a class="brand" href="{{home}}"><img src="/mark.svg" width="28" height="28" alt=""><span class="brand-word">Foto<span>Formato</span></span></a>
         <nav class="app-nav" aria-label="Herramientas">
           {{navLinks}}
         </nav>
@@ -294,10 +295,11 @@
 
     <footer class="site-footer">
       <div class="ff-container footer-inner">
-        <a class="footer-brand" href="{{root}}"><img src="/mark.svg" width="20" height="20" alt="">FotoFormato</a>
+        <a class="footer-brand" href="{{home}}"><img src="/mark.svg" width="20" height="20" alt="">FotoFormato</a>
         <nav aria-label="Herramientas de foto">
           {{links}}
           <a href="{{root}}privacidad/">Privacidad</a>
+          {{languageLink}}
         </nav>
       </div>
     </footer>

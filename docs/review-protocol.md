@@ -59,7 +59,8 @@ Revisar, en este orden, y convertir cada hallazgo en una decisión nueva en `doc
 5. **Demanda:** búsquedas `gap` y cambios del autocompletado (`docs/data/demand-latest.json` → `changes`). Clasificarlas en `scripts/demand-snapshot.mjs` (regla `RULES`) para que la siguiente captura ya las trate como cubiertas, planificadas o fuera de alcance.
 6. **Embudo (solo con ≥ 30 visitas desde buscadores por página):** `download_click / pageview` < 25 % o `file_fail`/`export_fail` > 5 % → tarea de UX o motor, no de SEO.
 7. **Rastreo:** Bingbot y bots de IA en nginx tras los despliegues (IndexNow, D-2026-12-06-06); 404 legítimos.
-8. **Competencia:** cambios de títulos, idiomas o monetización en `competitors-latest.json` que afecten a la estrategia.
+8. **Idiomas (D-2026-12-06-13):** impresiones de las páginas `/pt/` con el país `BRA` en GSC; consultas en portugués que caen en páginas españolas o al revés (`hreflang` mal resuelto).
+9. **Competencia:** cambios de títulos, idiomas o monetización en `competitors-latest.json` que afecten a la estrategia.
 
 ## 4. Registrar y entregar
 

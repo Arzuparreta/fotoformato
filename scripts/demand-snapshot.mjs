@@ -50,7 +50,7 @@ export const MARKETS = [
     seeds: ['foto para', 'comprimir imagen a', 'foto 4x4'],
   },
   {
-    id: 'pt-BR', hl: 'pt', gl: 'br', live: false,
+    id: 'pt-BR', hl: 'pt', gl: 'br', live: true, lang: 'pt',
     seeds: ['comprimir imagem para', 'foto 3x4', 'reduzir tamanho de foto', 'foto para', 'converter heic'],
   },
   {
@@ -61,6 +61,8 @@ export const MARKETS = [
 
 const livePaths = new Set(sitePageDefinitions.filter(({ noindex }) => !noindex).map(({ path }) => path));
 const has = (path) => livePaths.has(path);
+// Spanish path → the same page in another language ({ pt: '/pt/foto-3x4/' }).
+const versionsOf = new Map(sitePageDefinitions.map(({ path, versions }) => [path, versions ?? {}]));
 
 // Ordered rules: the first match wins. "planned" items must exist in the
 // backlog of docs/seo-research.md (section 3) with the same id.
@@ -78,9 +80,11 @@ const RULES = [
   // WhatsApp searches about something other than the photo itself.
   { re: /whats ?app.*(bloquead|oto[nñ]o|vacaciones|sin foto|descargar|frases|estado)/, off: true },
   { re: /whats ?app/, page: '/foto-perfil/whatsapp/' },
+  { re: /3 ?x ?4/, page: '/foto-3x4/' },
+  // Portuguese "reduzir tamanho" is about file size, not pixels.
+  { re: /(reduzir|diminuir) (o )?tamanho/, page: '/comprimir-imagen/' },
   { re: /redimensionar|cambiar (el )?tamaño|resize|tamanho/, page: '/redimensionar-imagen/' },
   { re: /visa (americana|de estados unidos|estados unidos|usa|eeuu|ee\.? ?uu)|ds-?160/, page: '/foto-visa-estados-unidos/' },
-  { re: /3 ?x ?4/, page: '/foto-3x4/' },
   { re: /4 ?x ?4/, plan: 'document-photos' },
   { re: /carnet|\bdni\b|\btie\b|\bnie\b|26 ?x ?32|32 ?x ?26/, page: '/foto-carnet/' },
   {
@@ -89,31 +93,39 @@ const RULES = [
   },
   { re: /linkedin/, page: '/foto-perfil/linkedin/' },
   { re: /github/, page: '/foto-perfil/github/' },
-  { re: /heic.*(jpe?g)/, page: '/heic-a-jpg/' },
+  { re: /heic.*(jpe?g)|^(converter|convertir) heic$/, page: '/heic-a-jpg/' },
   { re: /\bheic\b.*\bpng\b|convertir (foto|imagen) a (jpe?g|png|webp)|(png|webp) a jpe?g|heic a (webp|avif)/, plan: 'format-pages' },
   { re: /perfil/, plan: 'profile-hub' },
 ];
 
-function sizePage(query) {
+function sizePage(query, lang) {
+  const base = lang === 'pt' ? '/pt/comprimir-imagem' : '/comprimir-imagen';
   const kb = query.match(/(\d+)\s?(kb|k)\b/);
-  if (kb) return `/comprimir-imagen-${Number(kb[1])}-kb/`;
+  if (kb) return `${base}-${Number(kb[1])}-kb/`;
   const mb = query.match(/(\d+)\s?mb\b/);
-  if (mb) return `/comprimir-imagen-${Number(mb[1])}-mb/`;
+  if (mb) return `${base}-${Number(mb[1])}-mb/`;
   return null;
+}
+
+// A Spanish page answers a query in another market only through its translation.
+function pageResult(page, lang) {
+  if (!lang) return { status: has(page) ? 'covered' : 'gap', target: page };
+  const translated = versionsOf.get(page)?.[lang];
+  return translated ? { status: 'covered', target: translated } : { status: 'planned', target: `i18n-${lang} ${page}` };
 }
 
 export function classify(query, market) {
   const q = query.toLowerCase();
   if (!market.live) return { status: 'planned', target: `i18n-${market.id}` };
-  const size = sizePage(q);
+  const size = sizePage(q, market.lang);
   if (size) return has(size) ? { status: 'covered', target: size } : { status: 'planned', target: `size-page ${size}` };
   for (const rule of RULES) {
     if (!rule.re.test(q)) continue;
     if (rule.off) return { status: 'off-topic', target: null };
-    if (rule.page) return { status: has(rule.page) ? 'covered' : 'gap', target: rule.page };
+    if (rule.page) return pageResult(rule.page, market.lang);
     return { status: 'planned', target: rule.plan };
   }
-  if (/comprimir|reducir|peso|bajar/.test(q)) return { status: 'covered', target: '/comprimir-imagen/' };
+  if (/comprimir|reducir|reduzir|peso|bajar|diminuir/.test(q)) return pageResult('/comprimir-imagen/', market.lang);
   return { status: 'gap', target: null };
 }
 
