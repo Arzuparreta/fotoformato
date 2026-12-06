@@ -805,3 +805,33 @@ test('shows the editor in Portuguese, including the text it writes while working
   await expect(page.locator('#preset-spec-note')).toHaveText('3 × 4 cm · 354 × 472 px a 300 dpi');
   expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
 });
+
+test('shares the exported file with the Web Share API only when the browser can share it', async ({ page }) => {
+  await page.goto('/');
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await prepare(page).click();
+  await expect(download(page)).toBeVisible();
+  await expect(page.locator('#share')).toBeHidden();
+
+  await page.addInitScript(() => {
+    window.__shared = [];
+    navigator.canShare = ({ files }) => files.every((file) => file.type.startsWith('image/') || file.type === 'application/pdf');
+    navigator.share = async ({ files }) => {
+      window.__shared.push(...files.map((file) => ({ name: file.name, type: file.type, size: file.size })));
+    };
+  });
+  await page.goto('/');
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await prepare(page).click();
+  const share = page.getByRole('button', { name: 'Compartir', exact: true });
+  await expect(share).toBeVisible();
+  await share.click();
+  await expect.poll(() => page.evaluate(() => window.__shared)).toEqual([
+    { name: 'sample-portrait.jpg', type: 'image/jpeg', size: expect.any(Number) },
+  ]);
+
+  await input(page).setInputFiles(['public/sample-portrait.jpg', 'public/sample-portrait.heic']);
+  await prepare(page, 'Preparar 2 fotos').click();
+  await expect(page.getByRole('link', { name: 'Descargar ZIP (2 fotos)' })).toBeVisible();
+  await expect(share).toBeHidden();
+});

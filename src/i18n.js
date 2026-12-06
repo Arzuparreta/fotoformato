@@ -69,6 +69,7 @@ const exact = new Map(Object.entries({
   'Puede tardar unos segundos.': 'Pode levar alguns segundos.',
   // Output
   'Descargar foto': 'Baixar foto',
+  Compartir: 'Compartilhar',
   'Procesando…': 'Processando…',
   'Lámina 10 × 15 cm para imprimir': 'Folha 10 × 15 cm para imprimir',
 }));
@@ -90,6 +91,7 @@ const patterns = [
   [/ · Hasta /, ' · Até '],
   [/ a 300 ppp$/, ' a 300 dpi'],
   // Engine and file errors
+  ['No se pudo compartir. Usa «Descargar».', 'Não foi possível compartilhar. Use «Baixar».'],
   ['No se pudo preparar ninguna de las fotos.', 'Não foi possível preparar nenhuma das fotos.'],
   ['No se pudo cargar el ejemplo. Elige una foto para continuar.', 'Não foi possível carregar o exemplo. Escolha uma foto para continuar.'],
   [/^El navegador no pudo guardar la imagen en formato ([^.]+)\./, 'O navegador não conseguiu salvar a imagem no formato $1.'],

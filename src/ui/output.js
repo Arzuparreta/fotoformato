@@ -19,10 +19,41 @@ export class OutputPanel {
     this.savings = panel.querySelector('#export-savings');
     this.status = panel.querySelector('#export-status');
     this.sheetButton = panel.querySelector('#print-sheet');
+    this.shareButton = panel.querySelector('#share');
     this.link.addEventListener('click', () => {
       if (this.format) event('download_click', { format: this.format });
     });
     this.sheetButton?.addEventListener('click', () => this.downloadSheet());
+    this.shareButton?.addEventListener('click', () => this.share());
+  }
+
+  // Web Share API with the exported file: AirDrop, Quick Share, «Guardar
+  // imagen» or any app on the device. Only shown when the browser can share
+  // this exact file type (ZIP usually cannot).
+  offerShare(blob, name) {
+    if (!this.shareButton) return;
+    const file = new File([blob], name, { type: blob.type });
+    let supported = false;
+    try {
+      supported = typeof navigator.share === 'function' && navigator.canShare?.({ files: [file] }) === true;
+    } catch {
+      supported = false;
+    }
+    this.shareFile = supported ? file : null;
+    this.shareButton.hidden = !supported;
+  }
+
+  async share() {
+    const file = this.shareFile;
+    if (!file) return;
+    try {
+      await navigator.share({ files: [file] });
+      event('share_click', { format: this.format });
+    } catch (error) {
+      if (error?.name !== 'AbortError' && this.shareFile === file) {
+        this.error.textContent = 'No se pudo compartir. Usa «Descargar».';
+      }
+    }
   }
 
   clear(hasSource) {
@@ -31,6 +62,8 @@ export class OutputPanel {
     this.link.hidden = true;
     if (this.uploadSettings) this.uploadSettings.hidden = true;
     if (this.sheetButton) this.sheetButton.hidden = true;
+    if (this.shareButton) this.shareButton.hidden = true;
+    this.shareFile = null;
     this.sheet = null;
     this.result.hidden = true;
     this.error.textContent = '';
@@ -61,6 +94,7 @@ export class OutputPanel {
     this.format = kind;
     this.link.href = URL.createObjectURL(blob);
     this.link.download = `fotoformato-${count}-${kind === 'pdf' ? 'paginas.pdf' : 'fotos.zip'}`;
+    this.offerShare(blob, this.link.download);
     this.linkLabel.textContent = kind === 'pdf' ? `Descargar PDF (${count} páginas)` : `Descargar ZIP (${count} fotos)`;
     this.error.textContent = failed.length
       ? `No se pudieron preparar ${failed.length}: ${failed.join(', ')}.` : '';
@@ -121,6 +155,7 @@ export class OutputPanel {
     this.format = format;
     this.link.href = URL.createObjectURL(blob);
     this.link.download = `${base}${suffix}.${formats[format].extensions[0]}`;
+    this.offerShare(blob, this.link.download);
     this.error.textContent = '';
     this.before.textContent = formatSize(source.file.size);
     this.after.textContent = formatSize(blob.size);

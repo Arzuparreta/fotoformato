@@ -217,3 +217,13 @@ Cada decisión importante queda aquí con **la evidencia que la justificó, la h
 - **Métrica de éxito:** en la revisión del 2027-01-03, `bing-latest.json` se ha refrescado en cada `seo:sync`, el sitemap de Bing coincide con el número de URLs indexables, y toda propuesta de página o idioma nueva cita `bing-keywords-latest.json`.
 - **Resultado:** —
 
+### D-2026-12-07-01 · Botón «Compartir» con la foto exportada (Web Share API)
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-03-07
+- **Decisión:** junto a «Descargar» aparece «Compartir», que pasa el archivo exportado a `navigator.share({ files })`. Solo se muestra si `navigator.canShare` acepta ese archivo (en la práctica: Safari iOS/macOS, Chrome Android, Chrome/Edge en Windows y ChromeOS; no en Linux ni para ZIP). Sin textos explicativos: el menú del sistema ya ofrece AirDrop, Quick Share, «Guardar imagen» en Fotos y las apps instaladas. Evento `share_click` (`format`) al completar el envío; la conversión pasa a contar `download_click + share_click`.
+- **Evidencia (2026-12-07):** la app móvil de GitHub no permite cambiar la foto de perfil, así que quien prepara el avatar en el móvil necesita llevar la foto al ordenador. En iOS, «Descargar» deja el archivo en la app Archivos, no en Fotos. Telemetría a 2026-12-05: 3 de 9 visitas desde móvil (muestra por debajo del umbral, la decisión es barata y no necesita servidor).
+- **Hipótesis:** en móvil, parte de los usuarios prefiere compartir a descargar; sin el botón, esas sesiones terminan sin conversión o con la foto en un sitio donde no la encuentran.
+- **Métrica de éxito:** con ≥ 30 `export_ok` desde móvil, `share_click / (download_click + share_click)` ≥ 15 % en móvil y la conversión móvil no baja respecto a la anterior. Si `share_click` queda por debajo del 5 %, se retira el botón.
+- **Alternativa descartada por ahora:** transferencia móvil ↔ ordenador por QR con WebRTC (necesita servidor de señalización y, con TURN, pasar bytes cifrados por el VPS). Se reconsidera si `share_click` confirma la necesidad.
+- **Resultado:** —
