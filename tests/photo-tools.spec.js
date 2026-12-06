@@ -285,7 +285,7 @@ test('publishes the Spanish tool pages with SEO metadata, structured data and va
     expect(html).toContain(`<title>${title}</title>`);
     expect(title.length).toBeLessThanOrEqual(60);
     expect(html).toContain(`<link rel="canonical" href="${canonical}">`);
-    expect(html).toContain('property="og:image" content="https://fotoformato.com/og-image.png"');
+    expect(html).toContain('property="og:image" content="https://fotoformato.com/og-image.jpg"');
     expect(html).not.toContain('<h2 id="crop-title">');
     const jsonLdMatch = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/);
     expect(jsonLdMatch).not.toBeNull();
@@ -300,7 +300,7 @@ test('publishes the Spanish tool pages with SEO metadata, structured data and va
     expect(sitemap).toContain(`<loc>${canonical}</loc>`);
   }
   expect(sitemap.match(/<loc>/g)).toHaveLength(pages.length);
-  expect((await page.request.get('/og-image.png')).ok()).toBe(true);
+  expect((await page.request.get('/og-image.jpg')).ok()).toBe(true);
   expect((await page.request.get('/favicon.ico')).ok()).toBe(true);
   expect(await (await page.request.get('/robots.txt')).text()).toContain('Sitemap: https://fotoformato.com/sitemap.xml');
   expect((await page.request.get('/ruta-inexistente/')).status()).toBe(404);
@@ -427,6 +427,12 @@ test('stays single-screen pure utility with zero unnecessary copy and clean befo
   await expect(page.locator('.app-trust')).toHaveCount(0);
   await expect(page.locator('#plan-summary')).toHaveCount(0);
   await expect(page.locator('#quick-links')).toHaveCount(0);
+  await expect(page.locator('.format-ticket')).toHaveText(/JPG · PNG · HEIC\s*a\s*Lista para subir/);
+  await expect(page.locator('#trust-row li')).toHaveText([
+    'Tus fotos no salen de tu dispositivo',
+    'Gratis y sin registro',
+    'Sin marca de agua',
+  ]);
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(800);
 
   await page.setViewportSize({ width: 375, height: 812 });
@@ -440,6 +446,7 @@ test('stays single-screen pure utility with zero unnecessary copy and clean befo
     page.locator('.dropzone-hint').click(),
   ]);
   await picker.setFiles('public/sample-portrait.jpg');
+  await expect(page.locator('#trust-row')).toBeHidden();
 
   const clearLimit = page.locator('#clear-limit');
   await expect(clearLimit).toBeVisible();

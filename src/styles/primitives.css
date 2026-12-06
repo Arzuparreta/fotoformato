@@ -1,5 +1,5 @@
 /*
- * FotoFormato — 10 Explicit UI & Layout Primitives ("Taller Claro")
+ * FotoFormato — 10 Explicit UI & Layout Primitives ("Revelado")
  * Built strictly on semantic tokens with zero external dependencies.
  */
 
@@ -35,6 +35,8 @@ body {
   display: flex;
   flex-direction: column;
   background-color: var(--surface-canvas);
+  background-image: radial-gradient(60rem 22rem at 50% -8rem, rgba(255, 227, 216, 0.55), rgba(255, 227, 216, 0) 72%);
+  background-repeat: no-repeat;
   color: var(--ink-primary);
   font-family: var(--ff-font-sans);
   font-size: var(--ff-text-base);
@@ -80,7 +82,7 @@ a {
 }
 
 a:hover {
-  text-decoration-color: var(--ink-primary);
+  text-decoration-color: var(--brand);
 }
 
 :focus-visible {
@@ -181,7 +183,7 @@ a:hover {
 .ff-btn-primary {
   background: var(--action-primary-bg);
   color: var(--action-primary-ink);
-  box-shadow: var(--ff-shadow-sm);
+  box-shadow: var(--ff-shadow-brand);
 }
 
 .ff-btn-primary:hover:not(:disabled) {
@@ -264,15 +266,15 @@ a:hover {
 }
 
 .ff-segment:hover:not([aria-pressed="true"]):not(:disabled) {
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.6);
   color: var(--ink-primary);
 }
 
 .ff-segment[aria-pressed="true"] {
-  background: var(--action-primary-bg);
-  color: var(--action-primary-ink);
-  font-weight: 600;
-  box-shadow: var(--ff-shadow-sm);
+  background: var(--surface-card);
+  color: var(--selected-ink);
+  font-weight: 650;
+  box-shadow: var(--ff-shadow-sm), inset 0 0 0 1px var(--brand-border);
 }
 
 /* ── 6. Selectable & Navigation Chips ──────────────────────────────────── */
@@ -305,10 +307,10 @@ a:hover {
 }
 
 .ff-chip[aria-pressed="true"] {
-  background: var(--action-primary-bg);
-  border-color: var(--action-primary-bg);
-  color: var(--action-primary-ink);
-  font-weight: 600;
+  background: var(--selected-bg);
+  border-color: var(--selected-border);
+  color: var(--selected-ink);
+  font-weight: 650;
 }
 
 .ff-chip:disabled {
@@ -336,9 +338,9 @@ a:hover {
 }
 
 .ff-chip-link:hover {
-  background: var(--surface-well);
-  border-color: var(--border-strong);
-  color: var(--ink-primary);
+  background: var(--brand-soft);
+  border-color: var(--brand-border);
+  color: var(--brand-ink);
 }
 
 /* ── 7. Form Controls ──────────────────────────────────────────────────── */
@@ -442,14 +444,14 @@ a:hover {
 .ff-input-group:focus-within {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
-  border-color: var(--ink-primary);
+  border-color: var(--selected-border);
 }
 
 .ff-range {
   width: 100%;
   min-width: 0;
   margin: 0;
-  accent-color: var(--ink-primary);
+  accent-color: var(--action-primary-bg);
   cursor: pointer;
 }
 

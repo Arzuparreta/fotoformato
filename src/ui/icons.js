@@ -9,6 +9,8 @@ import x from 'simple-icons/icons/x.svg?raw';
 import youtube from 'simple-icons/icons/youtube.svg?raw';
 
 const paths = {
+  arrow: '<path d="M4 12h15m-5-5 5 5-5 5"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   compress: '<path d="M3 3l6 6m6 6 6 6M4 9h5V4m6 16v-5h5m1-12-6 6m-6 6-6 6M20 9h-5V4M9 20v-5H4"/>',
   crop: '<path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/>',
   custom: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 10V8h2m2 0h2v2m0 4v2h-2m-2 0H9v-2"/>',
