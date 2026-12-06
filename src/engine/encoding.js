@@ -3,7 +3,39 @@ import { formats } from './formats.js';
 import { cropArea } from './geometry.js';
 import { jpegToPdf } from './pdf.js';
 
-export function paint(canvas, image, area, background) {
+export const FILLS = ['blur', '#ffffff', '#000000'];
+
+function scratchCanvas(width, height) {
+  if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(width, height);
+  return Object.assign(document.createElement('canvas'), { width, height });
+}
+
+// Blurred, slightly darkened copy of the photo covering the whole canvas.
+// Downscaling to a few pixels and scaling back up blurs the same way in every
+// browser and in workers, without relying on `ctx.filter`.
+function paintBlur(ctx, image, imageWidth, imageHeight) {
+  const { width, height } = ctx.canvas;
+  const steps = [24, 96].map((edge) => {
+    const scale = edge / Math.max(width, height);
+    return scratchCanvas(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)));
+  });
+  const [tiny, small] = steps;
+  const tinyCtx = tiny.getContext('2d');
+  const cover = Math.max(tiny.width / imageWidth, tiny.height / imageHeight);
+  tinyCtx.imageSmoothingQuality = 'high';
+  tinyCtx.drawImage(image, (tiny.width - imageWidth * cover) / 2, (tiny.height - imageHeight * cover) / 2,
+    imageWidth * cover, imageHeight * cover);
+  const smallCtx = small.getContext('2d');
+  smallCtx.imageSmoothingQuality = 'high';
+  smallCtx.drawImage(tiny, 0, 0, small.width, small.height);
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(small, 0, 0, width, height);
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.12)';
+  ctx.fillRect(0, 0, width, height);
+  for (const canvas of steps) canvas.width = canvas.height = 0;
+}
+
+export function paint(canvas, image, area, background, fill) {
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('El navegador no pudo dibujar la imagen.');
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -12,7 +44,30 @@ export function paint(canvas, image, area, background) {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
   ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(image, area.x, area.y, area.width, area.height, 0, 0, canvas.width, canvas.height);
+  const imageWidth = image.naturalWidth ?? image.width;
+  const imageHeight = image.naturalHeight ?? image.height;
+  const left = Math.max(0, area.x);
+  const top = Math.max(0, area.y);
+  const right = Math.min(imageWidth, area.x + area.width);
+  const bottom = Math.min(imageHeight, area.y + area.height);
+  const covered = area.x >= -0.01 && area.y >= -0.01 &&
+    area.x + area.width <= imageWidth + 0.01 && area.y + area.height <= imageHeight + 0.01;
+  if (covered) {
+    ctx.drawImage(image, area.x, area.y, area.width, area.height, 0, 0, canvas.width, canvas.height);
+    return;
+  }
+
+  // The frame is larger than the photo ("Foto completa"): fill, then draw the photo inside.
+  if (fill === 'blur') {
+    paintBlur(ctx, image, imageWidth, imageHeight);
+  } else if (fill) {
+    ctx.fillStyle = fill;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+  const scaleX = canvas.width / area.width;
+  const scaleY = canvas.height / area.height;
+  ctx.drawImage(image, left, top, right - left, bottom - top,
+    (left - area.x) * scaleX, (top - area.y) * scaleY, (right - left) * scaleX, (bottom - top) * scaleY);
 }
 
 async function encode(canvas, format, quality, page) {
@@ -69,7 +124,11 @@ async function fitQuality(canvas, format, { limit, quality, floor, page, signal 
 }
 
 export async function encodePhoto(canvas, source, settings, signal) {
-  const { format, edge, minEdge, limit, quality, ratio, crop, page } = settings;
+  const { format, edge, minEdge, limit, quality, crop, page, fill } = settings;
+  // Exact output size ("Cambiar tamaño"): the crop takes that proportion and
+  // the pixels are fixed, so only the quality can change to meet a byte limit.
+  const exact = settings.width && settings.height ? [settings.width, settings.height] : null;
+  const ratio = exact ? exact[0] / exact[1] : settings.ratio;
   const region = cropArea(source, ratio, crop);
   const longest = Math.max(region.width, region.height);
   const minimum = minEdge / longest;
@@ -80,11 +139,11 @@ export async function encodePhoto(canvas, source, settings, signal) {
   try {
     while (true) {
       checkAbort(signal);
-      canvas.width = Math.max(1, Math.round(region.width * scale));
-      canvas.height = Math.max(1, Math.round(region.height * scale));
-      paint(canvas, source.image, region, formats[format].background);
+      canvas.width = exact ? exact[0] : Math.max(1, Math.round(region.width * scale));
+      canvas.height = exact ? exact[1] : Math.max(1, Math.round(region.height * scale));
+      paint(canvas, source.image, region, formats[format].background, fill);
 
-      const smallest = scale === minimum || (canvas.width === 1 && canvas.height === 1);
+      const smallest = Boolean(exact) || scale === minimum || (canvas.width === 1 && canvas.height === 1);
       const blob = await fitQuality(canvas, formats[format], {
         limit, quality, floor: smallest ? 0.1 : floor, page, signal,
       });

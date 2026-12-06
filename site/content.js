@@ -42,7 +42,8 @@ export const guides = {
 <ul>
 <li><a href="/comprimir-imagen/">Comprimir una imagen</a> al peso exacto que pide un formulario: <a href="/comprimir-imagen-50-kb/">50 KB</a>, <a href="/comprimir-imagen-100-kb/">100 KB</a>, <a href="/comprimir-imagen-200-kb/">200 KB</a>, <a href="/comprimir-imagen-500-kb/">500 KB</a>, <a href="/comprimir-imagen-1-mb/">menos de 1 MB</a> o <a href="/comprimir-imagen-2-mb/">2 MB</a>.</li>
 <li><a href="/heic-a-jpg/">Convertir fotos HEIC del iPhone a JPG</a> para webs y programas que no abren HEIC.</li>
-<li>Recortar una foto de perfil cuadrada para <a href="/foto-perfil/linkedin/">LinkedIn</a>, <a href="/foto-perfil/github/">GitHub</a> y otras redes.</li>
+<li>Recortar una foto de perfil cuadrada para <a href="/foto-perfil/linkedin/">LinkedIn</a>, <a href="/foto-perfil/github/">GitHub</a> y otras redes, o meterla entera sin recortar para <a href="/foto-perfil/whatsapp/">WhatsApp</a>.</li>
+<li><a href="/redimensionar-imagen/">Cambiar el tamaño de una imagen</a> en píxeles o en porcentaje, sin deformarla.</li>
 <li>Convertir una foto o un HEIC del iPhone a PDF A4 o Carta: <a href="/foto-a-pdf/">foto a PDF</a> y <a href="/heic-a-pdf/">HEIC a PDF</a>.</li>
 <li>Preparar fotos de documento con medidas exactas: <a href="/foto-visa-estados-unidos/">visa de Estados Unidos</a>, <a href="/foto-carnet/">foto carnet 26 × 32 mm</a> y <a href="/foto-3x4/">foto 3 × 4 cm</a>, con lámina de 10 × 15 cm para imprimir.</li>
 </ul>`,
@@ -65,6 +66,73 @@ export const guides = {
       {
         q: '¿Mis fotos se suben a internet?',
         a: 'No. FotoFormato procesa la imagen dentro de tu navegador. La foto no sale de tu dispositivo y nosotros no podemos verla.',
+      },
+    ],
+  },
+
+  '/redimensionar-imagen/': {
+    sections: [
+      {
+        title: 'Píxeles, porcentaje y peso',
+        body: `<p>Reducir a la mitad el ancho y el alto deja una cuarta parte de los píxeles, y en JPG el peso baja en una proporción parecida. Lo medimos con una foto de cámara de 3712 × 2474 px (9 megapíxeles, 4 MB), guardada en JPG con calidad del 90 %:</p>
+<ul>
+<li>Al 100 %: 1,98 MB.</li>
+<li>Al 75 % (2784 × 1856 px): 1,03 MB.</li>
+<li>Al 50 % (1856 × 1237 px): 488 KB.</li>
+<li>Al 25 % (928 × 619 px): 136 KB.</li>
+</ul>
+<p>Si lo que te piden es un peso máximo y no unas medidas, usa <a href="/comprimir-imagen/">comprimir imagen</a>: elige los píxeles por ti para quedar justo por debajo del límite.</p>`,
+      },
+      {
+        title: 'Otra proporción sin deformar la foto',
+        body: `<p>Si quitas «Mantener proporción» y escribes ancho y alto, muchas herramientas estiran la foto. FotoFormato la recorta a la nueva proporción y tú eliges en la vista previa qué parte queda. Si no quieres perder nada, marca «Foto completa»: la foto entra entera y el espacio que sobra se rellena con la misma foto difuminada, blanco o negro.</p>`,
+      },
+      {
+        title: 'De centímetros a píxeles',
+        body: `<p>Píxeles = centímetros ÷ 2,54 × ppp (puntos por pulgada). Para imprimir como una copia fotográfica se usan 300 ppp: 10 × 15 cm son 1181 × 1772 px. Para un documento que solo tiene que leerse bien bastan unos 150 ppp: 10 × 15 cm son 591 × 886 px.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Puedo agrandar una foto?',
+        a: 'Sí, hasta 4096 px por lado, pero ampliar no añade detalle: una foto de 1536 px llevada a 3000 px se ve más suave que la original.',
+      },
+      {
+        q: '¿Funciona con fotos HEIC del iPhone?',
+        a: 'Sí. La foto se abre en el navegador y, si no eliges otro formato, se descarga en JPG con el nuevo tamaño.',
+      },
+      {
+        q: '¿Qué tomo como 100 % si he recortado la foto?',
+        a: 'El recorte elegido en «Recorte y calidad». Sin recorte, la foto entera.',
+      },
+    ],
+  },
+
+  '/foto-perfil/whatsapp/': {
+    sections: [
+      {
+        title: 'Por qué WhatsApp corta tu foto',
+        body: `<p>WhatsApp guarda la foto de perfil cuadrada y la muestra dentro de un círculo en los chats, en la lista de contactos y en los grupos. Si eliges una foto vertical u horizontal, la app te hace encajarla en un cuadrado y corta lo que sobra: en una foto horizontal de grupo, las personas de los lados.</p>
+<p>Esta página abre el editor con «Foto completa» activada: la foto entra entera en un cuadrado de 640 × 640 px y el espacio libre se rellena con la misma foto difuminada, blanco o negro. Al subir ese cuadrado, el recuadro de WhatsApp ya coincide con la foto y no se pierde nada.</p>`,
+      },
+      {
+        title: 'Lo que se ve dentro del círculo',
+        body: `<p>El círculo de la vista previa es lo que verán tus contactos en los chats; las esquinas solo aparecen cuando alguien abre tu foto. Una foto horizontal 3:2 ocupa la franja central del cuadrado, 427 de los 640 px de alto, y el círculo recorta sus esquinas: si alguien queda en el borde, sube un poco el zoom o mueve la foto.</p>
+<p>WhatsApp no publica una medida oficial para la foto de perfil. Con una foto de cámara de 9 megapíxeles, el archivo final midió 640 × 640 px y 81 KB. Si tu recorte mide menos de 640 px, FotoFormato no lo amplía.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Por qué mi foto de perfil se ve borrosa en WhatsApp?',
+        a: 'Casi siempre porque la foto de partida ya era pequeña: una captura de pantalla, una foto recibida por WhatsApp (que las comprime al enviarlas) o un recorte pequeño de una foto de grupo. Parte de la foto original de la cámara.',
+      },
+      {
+        q: '¿Sirve para la foto de un grupo de WhatsApp?',
+        a: 'Sí. La foto de un grupo también es cuadrada y se muestra en un círculo, así que funciona igual.',
+      },
+      {
+        q: '¿Y si prefiero recortar la foto?',
+        a: 'Desmarca «Foto completa» y usa el zoom para encuadrar solo la parte que quieres dentro del círculo.',
       },
     ],
   },

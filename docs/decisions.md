@@ -125,3 +125,18 @@ Cada decisión importante queda aquí con **la evidencia que la justificó, la h
 - **Siguiente paso:** varias fotos en un mismo PDF, que depende de lotes (elemento 4 del backlog). Solo si GSC muestra consultas tipo «juntar fotos en pdf» o «varias fotos en un pdf».
 - **Resultado:** —
 
+### D-2026-12-06-11 · Cambiar tamaño (px / %) y «Foto completa» con relleno; páginas de redimensionar y foto de perfil de WhatsApp
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-03-06
+- **Decisión:** tercer elemento del backlog de D-2026-12-06-07.
+  1. **Cambiar tamaño** (`#resize-action`, solo sin preset): ancho × alto en px, «Mantener proporción» y atajos 25/50/75 %. Con medidas exactas el motor fija los píxeles (`width`/`height` en la petición, hasta 4096 px, también para ampliar) y solo ajusta la calidad si hay peso máximo. Sin mantener la proporción, la foto **se recorta** a la nueva proporción en lugar de estirarse. Aviso visible al ampliar.
+  2. **Foto completa** (`#fit-whole` en la vista previa, con cualquier recorte): el zoom puede bajar de 1 hasta que la foto entera cabe en el recorte; el espacio libre se rellena con la propia foto difuminada (reducción a 24 px y ampliación, igual en todos los navegadores y en workers), blanco o negro (`fill` en la petición). Arrastrar mueve la foto dentro del marco.
+  3. Páginas nuevas `/redimensionar-imagen/` (sección «Cambiar tamaño» abierta, peso máximo plegado) y `/foto-perfil/whatsapp/` (preset WhatsApp con «Foto completa» activada por defecto).
+  4. `export_ok` añade `resize: true` y `fill` (`blur` / `white` / `black`).
+- **Evidencia (autocompletado, 2026-12-06, `docs/data/demand-latest.json`):** «foto para perfil de whatsapp» es la **primera** sugerencia de «foto para» en Argentina y México y la segunda en Colombia; «cambiar tamaño foto» y «redimensionar imagen» son las primeras de sus semillas en España, con variantes «online gratis», «iphone», «sin perder calidad», «en cm» y «para whatsapp». También «foto perfil whatsapp borrosa / pierde calidad / tamaño». Tras el lanzamiento, 29 sugerencias pasan a `covered` (16 redimensionar, 13 WhatsApp); las de WhatsApp sin relación con la foto («bloqueado», «vacaciones», «otoño», «descargar») se marcan fuera de alcance.
+- **Medición del motor (2026-12-06, Chromium, foto de 3712 × 2474 px y 4 MB, JPG al 90 %):** 100 % → 1,98 MB; 75 % (2784 × 1856) → 1,03 MB; 50 % (1856 × 1237) → 488 KB; 25 % (928 × 619) → 136 KB. WhatsApp con foto completa → 640 × 640 px y 81 KB. Foto de ejemplo (1536 × 1024) ampliada a 3000 × 2000 → 796 KB.
+- **Hipótesis:** en «foto de perfil de WhatsApp» la ventaja es no recortar (WhatsApp obliga a encajar la foto en un cuadrado); en «redimensionar imagen» competimos con herramientas grandes, y la diferencia es no deformar al cambiar la proporción y hacerlo sin subir la foto.
+- **Métrica de éxito:** (1) ≥ 100 impresiones en GSC por página en 90 días; (2) con ≥ 30 `export_ok` en `/foto-perfil/whatsapp/`, ≥ 50 % con `fill` (la gente usa la foto completa, no solo el recorte); (3) con ≥ 30 `export_ok` con `resize: true`, `download_click / export_ok` ≥ 70 %.
+- **Resultado:** —
+

@@ -79,6 +79,19 @@ const pages = [
     related: ['/heic-a-pdf/', '/comprimir-imagen-200-kb/', '/comprimir-imagen-1-mb/'],
   },
   {
+    path: '/redimensionar-imagen/',
+    name: 'Redimensionar imagen',
+    shortName: 'Redimensionar',
+    footerName: 'Redimensionar',
+    title: 'Redimensionar imagen online gratis (px o %, sin subirla)',
+    heading: 'Cambiar tamaño de imagen',
+    description: 'Cambia el tamaño de una foto en píxeles o en porcentaje, con o sin mantener la proporción, sin deformarla y sin subirla. JPG, PNG, WebP y HEIC del iPhone.',
+    action: 'Cambiar tamaño',
+    ticket: ['JPG · PNG · HEIC', 'Ancho × alto en px'],
+    resize: true,
+    related: ['/comprimir-imagen/', '/foto-perfil/whatsapp/'],
+  },
+  {
     path: '/foto-a-pdf/',
     name: 'Foto a PDF',
     shortName: 'Foto a PDF',
@@ -225,7 +238,21 @@ const pages = [
     action: 'Preparar para LinkedIn',
     ticket: ['Tu foto', '400 × 400 px'],
     preset: 'linkedin',
-    related: ['/foto-perfil/github/'],
+    related: ['/foto-perfil/github/', '/foto-perfil/whatsapp/'],
+  },
+  {
+    path: '/foto-perfil/whatsapp/',
+    name: 'Foto para WhatsApp',
+    shortName: 'WhatsApp',
+    footerName: 'WhatsApp',
+    title: 'Foto de perfil WhatsApp online gratis: completa sin recortar',
+    heading: 'Foto de perfil · WhatsApp',
+    description: 'Ajusta tu foto de perfil de WhatsApp sin que se corte: la foto entera en un cuadrado de 640 × 640 px con fondo difuminado, blanco o negro. Gratis y sin subirla.',
+    action: 'Preparar para WhatsApp',
+    ticket: ['Tu foto', 'Completa · 640 × 640 px'],
+    preset: 'whatsapp',
+    whole: true,
+    related: ['/foto-perfil/linkedin/', '/redimensionar-imagen/'],
   },
   {
     path: '/foto-visa-estados-unidos/',
@@ -425,6 +452,8 @@ export function sitePages() {
         const title = page.title ?? `${page.heading} | FotoFormato`;
         const canonical = origin + page.path;
         const isPresetPage = Boolean(page.preset);
+        // On the resize page the weight limit is secondary: it starts collapsed.
+        const sizeCollapsed = isPresetPage || page.resize;
         const values = {
           ...page,
           root,
@@ -445,11 +474,13 @@ export function sitePages() {
           limit: page.limit ? String(page.limit) : '',
           unit: page.unit ?? '',
           strictMb: page.strictMb ? 'true' : '',
-          sizeOpen: isPresetPage ? '' : 'open',
-          sizeAlwaysOpen: isPresetPage ? 'false' : 'true',
-          sizeDisclosureClass: isPresetPage ? 'ff-disclosure inspector-disclosure' : 'inspector-section-open',
+          sizeOpen: sizeCollapsed ? '' : 'open',
+          sizeAlwaysOpen: sizeCollapsed ? 'false' : 'true',
+          sizeDisclosureClass: sizeCollapsed ? 'ff-disclosure inspector-disclosure' : 'inspector-section-open',
           sizeHeading: isPresetPage ? 'Límite de peso' : 'Peso máximo',
-          sizeSummaryHidden: isPresetPage ? '' : 'hidden',
+          sizeSummaryHidden: sizeCollapsed ? '' : 'hidden',
+          resizeOpen: page.resize ? 'open' : '',
+          whole: page.whole ? 'true' : '',
           profileHidden: page.format || page.preset ? 'hidden' : '',
           uploadLink: page.preset === github.id
             ? `<a id="upload-settings" class="ff-btn ff-btn-secondary ff-btn-sm upload-link" href="${github.upload}" hidden>Ir a los ajustes de GitHub</a>` : '',

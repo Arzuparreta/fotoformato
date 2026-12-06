@@ -28,8 +28,9 @@ Un dominio nuevo sin enlaces no gana búsquedas genéricas («comprimir imagen»
 - **Tipos de página que abrimos** (siempre con el editor precargado para esa tarea):
   1. **Límite exacto de peso** (`/comprimir-imagen-50-kb/` … `/comprimir-imagen-2-mb/`). Se abren solo con evidencia de demanda (autocompletado, GSC) y con guía distinta de las demás.
   2. **Requisito de documento o trámite** (foto visa EE. UU., 26 × 32 mm para DNI/TIE/NIE, 3 × 4 cm, foto para CV): medidas + proporción + peso + formato a la vez. Es donde está la mayor demanda detectada (D-2026-12-06-07) y la vía de ingresos directa.
-  3. **Plataforma** (LinkedIn, GitHub, WhatsApp…): recorte y tamaño exactos con guía circular.
+  3. **Plataforma** (LinkedIn, GitHub, WhatsApp…): recorte y tamaño exactos con guía circular; en WhatsApp, foto completa con relleno.
   4. **Conversión de formato** (HEIC a JPG, foto a PDF, HEIC a PDF; futuro: PNG/WebP a JPG).
+  5. **Edición genérica con ventaja clara** (redimensionar en px/% sin deformar).
 - **Contenido bajo la herramienta (D-2026-12-06-01):** la herramienta ocupa siempre la primera pantalla. Debajo, un texto corto (≈ 120–300 palabras) **con solo lo que no es evidente para esa búsqueda**: para qué se usa ese requisito, qué resultado real da el motor (medido, no supuesto) y 2–3 FAQs visibles. Nada de pasos obvios, relleno ni párrafos intercambiables entre páginas: `npm run seo:audit` falla si dos guías comparten > 35 % del texto. Lo que diferencia las páginas ante Google es que cada una diga algo propio, no la cantidad de palabras.
 
 ### 2.2 Autoridad: conseguir enlaces reales
@@ -59,11 +60,11 @@ Sin enlaces, el resto rinde poco. Acciones, en este orden:
 
 ### Fases
 
-1. **Fase 1 — Base técnica e indexación (hecha, 2026-12-06):** 11 URLs indexables (16 con las de documento y PDF) con contenido propio, schema, IndexNow, medición limpia y revisión automática.
+1. **Fase 1 — Base técnica e indexación (hecha, 2026-12-06):** 11 URLs indexables (18 con las de documento, PDF, redimensionar y WhatsApp) con contenido propio, schema, IndexNow, medición limpia y revisión automática.
 2. **Fase 2 — Capacidades que abren demanda (en curso), orden de D-2026-12-06-07:**
    1. ✅ Presets de documento (proporción no cuadrada, mm → px, peso, formato) + lámina imprimible 10 × 15 → páginas de visa EE. UU., 26 × 32 mm, 3 × 4 (D-2026-12-06-09).
    2. ✅ Exportar a PDF de una página → «foto a PDF», «HEIC a PDF» (D-2026-12-06-10).
-   3. Redimensionar en px/% + modo con relleno para WhatsApp.
+   3. ✅ Redimensionar en px/% + modo con relleno para WhatsApp (D-2026-12-06-11).
    4. Procesamiento por lotes (base del futuro plan Pro).
    5. `/pt/` cuando haya páginas españolas con tracción.
 3. **Fase 3 — Monetización medida (solo con tracción verificada):** pago puntual por lámina/foto de documento lista para imprimir; publicidad solo con línea base limpia de conversión y tráfico relevante, priorizando mercados Tier-1 cuando existan; plan Pro sobre lotes.

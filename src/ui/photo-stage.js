@@ -1,5 +1,5 @@
 import { inputAccept } from '../engine/formats.js';
-import { centeredCrop, cropArea } from '../engine/geometry.js';
+import { centeredCrop, cropArea, fitZoom } from '../engine/geometry.js';
 import { paint } from '../engine/encoding.js';
 import { dimensions, formatSize, message } from './presentation.js';
 
@@ -18,6 +18,16 @@ export class PhotoStage {
     this.stageCanvas = this.find('stage-canvas');
     this.x = this.find('crop-x');
     this.y = this.find('crop-y');
+    this.wholeToggle = this.find('fit-whole');
+    this.fillSelect = this.find('fill');
+    this.wholeToggle.checked = root.dataset.whole === 'true';
+    this.fillSelect.hidden = !this.wholeToggle.checked;
+    this.wholeToggle.addEventListener('change', () => {
+      this.fillSelect.hidden = !this.wholeToggle.checked;
+      this.applyWhole(true);
+      this.adjust();
+    });
+    this.fillSelect.addEventListener('change', () => this.adjust());
     this.file.accept = inputAccept;
     this.file.addEventListener('change', () => {
       if (this.file.files[0]) open(this.file.files[0], 'picker');
@@ -31,7 +41,7 @@ export class PhotoStage {
       this.file.click();
     });
 
-    this.find('reset-crop').onclick = () => this.setCrop(centeredCrop);
+    this.find('reset-crop').onclick = () => this.setCrop({ ...centeredCrop, zoom: this.minZoom });
     for (const control of [this.x, this.y, this.zoom]) {
       control.addEventListener('input', () => this.setCrop({
         x: this.x.valueAsNumber, y: this.y.valueAsNumber, zoom: this.zoom.valueAsNumber,
@@ -76,6 +86,26 @@ export class PhotoStage {
 
   find(id) {
     return this.root.querySelector('#' + id);
+  }
+
+  // "Foto completa": the frame can zoom out until it contains the whole photo.
+  get whole() {
+    return this.wholeToggle.checked;
+  }
+
+  get fill() {
+    return this.whole ? this.fillSelect.value : undefined;
+  }
+
+  get minZoom() {
+    return this.whole && this.source && this.framing?.ratio ? fitZoom(this.source, this.framing.ratio) : 1;
+  }
+
+  applyWhole(refit) {
+    const minimum = this.minZoom;
+    this.zoom.min = String(minimum);
+    const zoom = refit ? minimum : Math.max(minimum, this.crop.zoom);
+    if (zoom !== this.crop.zoom || refit) this.setCrop({ ...(refit ? centeredCrop : this.crop), zoom }, false);
   }
 
   setSource(source, example = false) {
@@ -129,6 +159,12 @@ export class PhotoStage {
   render(framing) {
     this.framing = framing;
     const hasCrop = Boolean(this.source && framing.ratio);
+    const fitKey = hasCrop ? `${framing.ratio}` : '';
+    if (fitKey !== this.fitKey || this.source !== this.fitSource) {
+      this.fitKey = fitKey;
+      this.fitSource = this.source;
+      this.applyWhole(this.whole);
+    }
     this.find('crop-preview').hidden = !hasCrop;
     this.stagePhoto.hidden = !this.source || hasCrop;
     this.find('circle-guide').hidden = framing.guide !== 'circle';
@@ -150,17 +186,20 @@ export class PhotoStage {
     const { ratio, background } = this.framing;
     const area = cropArea(this.source, ratio, this.crop);
     this.region = area;
-    this.x.disabled = this.source.width - area.width < 0.01;
-    this.y.disabled = this.source.height - area.height < 0.01;
+    // With "Foto completa" the frame can be larger than the photo (negative room):
+    // panning then moves the photo inside the frame.
+    this.x.disabled = Math.abs(this.source.width - area.width) < 0.01;
+    this.y.disabled = Math.abs(this.source.height - area.height) < 0.01;
     const canPan = !this.x.disabled || !this.y.disabled;
     this.preview.classList.toggle('pannable', canPan);
 
-    const key = [area.x, area.y, area.width, area.height, background].join();
+    const fill = this.fill;
+    const key = [area.x, area.y, area.width, area.height, background, fill].join();
     if (this.lastPaint?.image === image && this.lastPaint.key === key) return;
     const scale = Math.min(2, 680 / area.width, 560 / area.height);
     this.preview.width = Math.max(1, Math.round(area.width * scale));
     this.preview.height = Math.max(1, Math.round(area.height * scale));
-    paint(this.preview, image, area, background);
+    paint(this.preview, image, area, background, fill);
     this.lastPaint = { image, key };
   }
 
@@ -183,8 +222,8 @@ export class PhotoStage {
     const roomX = this.source.width - area.width;
     const roomY = this.source.height - area.height;
     this.setCrop({
-      x: roomX > 0.01 ? clamp(crop.x - offsetX / roomX) : crop.x,
-      y: roomY > 0.01 ? clamp(crop.y - offsetY / roomY) : crop.y,
+      x: Math.abs(roomX) > 0.01 ? clamp(crop.x - offsetX / roomX) : crop.x,
+      y: Math.abs(roomY) > 0.01 ? clamp(crop.y - offsetY / roomY) : crop.y,
       zoom: crop.zoom,
     });
   }

@@ -9,7 +9,7 @@
 | --- | --- | --- |
 | Umami + Nginx (VPS) | Activo (2026-12-06) | 107 pageviews (6 desde buscadores), 1 descargas, 7535 reqs nginx |
 | Benchmark competidores | Activo (2026-12-05) | 16/16 competidores verificados en vivo |
-| Demanda (autocompletado Google) | Activo (2026-12-06) | 344 sugerencias: 111 cubiertas, 198 planificadas, 0 sin decisión |
+| Demanda (autocompletado Google) | Activo (2026-12-06) | 344 sugerencias: 140 cubiertas, 164 planificadas, 0 sin decisión |
 | Google Search Console | Activo (2026-12-06) | 0 impresiones, 0 clics · 0 consultas, 0 páginas · 9/9 URLs indexadas |
 
 ## 2. Decisiones con evaluación vencida (`docs/decisions.md`)
@@ -23,7 +23,7 @@
 - **Mix geográfico para monetización:** España 73% · LATAM 0% · Tier-1 (EN/EU) 25%.
 - **Search Console por debajo del umbral (0/100 impresiones en el periodo):** no tocar `<title>` ni `meta description` todavía.
 - **Referencia competitiva (16 líderes analizados el 2026-12-05):** 13/16 destacan «gratis/free», 11/16 operan en múltiples idiomas (`hreflang`), y 10/16 combinan anuncios con plan de pago/freemium.
-- **Cambios en la demanda desde 2026-12-06:** 13 sugerencias nuevas y 13 desaparecidas. Nuevas: «reducir tamaño fotos en google fotos» (es-ES), «foto para describir» (es-ES), «foto para dni como debe ser» (es-ES), «foto para nie como debe ser» (es-ES), «heic a webp» (es-ES), «heic a jpg windows» (es-ES), «heic a jpg en iphone» (es-ES), «heic a jpg gratis sin limite» (es-ES).
+- **Cambios en la demanda desde 2026-12-06:** 5 sugerencias nuevas y 5 desaparecidas. Nuevas: «reducir tamaño foto a 50 kb» (es-ES), «heic a jpg online» (es-ES), «heic a jpg gratis» (es-ES), «heic a pdf gratis» (es-ES), «heic a png gratis» (es-ES).
 
 ## 4. Indicaciones activas para agentes de UX / Producto
 
@@ -55,20 +55,21 @@
 | `planned:document-photos` | 51 |
 | `planned:i18n-pt-BR` | 50 |
 | `planned:i18n-en-US` | 40 |
-| `covered:/comprimir-imagen/` | 36 |
-| `planned:resize-whatsapp` | 34 |
+| `covered:/comprimir-imagen/` | 35 |
 | `covered:/foto-carnet/` | 22 |
+| `covered:/redimensionar-imagen/` | 16 |
 | `covered:/comprimir-imagen-1-mb/` | 13 |
 | `planned:size-pages` | 13 |
+| `covered:/foto-perfil/whatsapp/` | 13 |
 | `covered:/foto-3x4/` | 10 |
 | `covered:/foto-a-pdf/` | 7 |
 | `covered:/comprimir-imagen-2-mb/` | 5 |
 | `covered:/comprimir-imagen-100-kb/` | 5 |
-| `covered:/heic-a-jpg/` | 5 |
 | `planned:format-pages` | 5 |
+| `covered:/heic-a-jpg/` | 4 |
+| `covered:/comprimir-imagen-50-kb/` | 3 |
+| `covered:/heic-a-pdf/` | 3 |
 | `planned:profile-hub` | 3 |
-| `covered:/comprimir-imagen-50-kb/` | 2 |
-| `covered:/heic-a-pdf/` | 2 |
 | `covered:/foto-visa-estados-unidos/` | 2 |
 | `planned:pdf-export` | 1 |
 | `covered:/comprimir-imagen-500-kb/` | 1 |

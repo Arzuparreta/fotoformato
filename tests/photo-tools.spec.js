@@ -266,6 +266,7 @@ test('publishes the Spanish tool pages with SEO metadata, structured data and va
   const pages = [
     ['/', 'Comprimir y convertir fotos', 'Comprimir y convertir imágenes online gratis | FotoFormato'],
     ['/heic-a-jpg/', 'Convertir HEIC a JPG', 'Convertir HEIC a JPG online gratis (sin subir fotos)'],
+    ['/redimensionar-imagen/', 'Cambiar tamaño de imagen', 'Redimensionar imagen online gratis (px o %, sin subirla)'],
     ['/foto-a-pdf/', 'Convertir foto a PDF', 'Convertir foto a PDF online gratis (JPG, PNG, HEIC)'],
     ['/heic-a-pdf/', 'Convertir HEIC a PDF', 'Convertir HEIC a PDF online gratis (fotos del iPhone)'],
     ['/comprimir-imagen/', 'Comprimir imagen', 'Comprimir imagen online gratis al peso exacto (KB / MB)'],
@@ -277,6 +278,7 @@ test('publishes the Spanish tool pages with SEO metadata, structured data and va
     ['/comprimir-imagen-2-mb/', 'Comprimir a 2 MB', 'Comprimir imagen a 2 MB online gratis (JPG, PNG, HEIC)'],
     ['/foto-perfil/github/', 'Foto de perfil · GitHub', 'Foto de perfil GitHub: recortar 500×500 online gratis'],
     ['/foto-perfil/linkedin/', 'Foto de perfil · LinkedIn', 'Foto de perfil LinkedIn: recortar 400×400 online gratis'],
+    ['/foto-perfil/whatsapp/', 'Foto de perfil · WhatsApp', 'Foto de perfil WhatsApp online gratis: completa sin recortar'],
     ['/foto-visa-estados-unidos/', 'Foto para visa de Estados Unidos', 'Foto para visa de Estados Unidos online gratis (DS-160)'],
     ['/foto-carnet/', 'Foto carnet 26 × 32 mm', 'Foto carnet online gratis: 26×32 mm para DNI e imprimir'],
     ['/foto-3x4/', 'Foto 3 × 4 cm', 'Foto 3x4 online gratis: recorta e imprime en 10×15'],
@@ -603,4 +605,73 @@ test('converts a photo or an iPhone HEIC to a one-page A4 or Letter PDF within a
   await expect(page.getByLabel('Página')).toBeHidden();
   await selectFormat(page, 'pdf');
   await expect(page.getByLabel('Página')).toBeVisible();
+});
+
+const near = (pixel, [r, g, b]) => pixel.slice(0, 3).every((value, index) => Math.abs(value - [r, g, b][index]) <= 8);
+
+test('fits the whole photo in the WhatsApp square with a blurred, white or no fill', async ({ page }) => {
+  await page.goto('/foto-perfil/whatsapp/');
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await expect(page.getByLabel('Foto completa', { exact: true })).toBeChecked();
+  await expect(page.locator('#circle-guide')).toBeVisible();
+  await expect(page.locator('#resize-action')).toBeHidden();
+  await prepare(page, 'Preparar para WhatsApp').click();
+  let photo = await downloadFile(page);
+  expect(photo.filename).toBe('sample-portrait-whatsapp.jpg');
+  let output = await pixels(page, photo, 'image/jpeg');
+  expect(output).toMatchObject({ width: 640, height: 640 });
+  expect(near(output.firstPixel, [255, 255, 255]) || near(output.firstPixel, [0, 0, 0])).toBe(false);
+
+  await page.getByLabel('Relleno de la foto completa').selectOption('#ffffff');
+  await prepare(page, 'Preparar para WhatsApp').click();
+  output = await pixels(page, await downloadFile(page), 'image/jpeg');
+  expect(near(output.firstPixel, [255, 255, 255])).toBe(true);
+
+  await page.getByLabel('Foto completa', { exact: true }).uncheck();
+  await expect(page.getByLabel('Relleno de la foto completa')).toBeHidden();
+  await prepare(page, 'Preparar para WhatsApp').click();
+  photo = await downloadFile(page);
+  output = await pixels(page, photo, 'image/jpeg');
+  expect(output).toMatchObject({ width: 640, height: 640 });
+  expect(near(output.firstPixel, [255, 255, 255])).toBe(false);
+});
+
+test('resizes by percentage or exact pixels, crops or pads a new proportion and warns when enlarging', async ({ page }) => {
+  await page.goto('/redimensionar-imagen/');
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await expect(page.locator('#resize-action')).toHaveAttribute('open', '');
+  await page.getByRole('button', { name: '50 %' }).click();
+  await expect(page.getByLabel('Ancho')).toHaveValue('768');
+  await expect(page.getByLabel('Alto')).toHaveValue('512');
+  await prepare(page, 'Cambiar tamaño').click();
+  expect(await pixels(page, await downloadFile(page), 'image/jpeg')).toMatchObject({ width: 768, height: 512 });
+
+  await page.getByRole('button', { name: '50 %' }).click();
+  await page.getByLabel('Ancho').fill('1000');
+  await expect(page.getByLabel('Alto')).toHaveValue('667');
+  await prepare(page, 'Cambiar tamaño').click();
+  expect(await pixels(page, await downloadFile(page), 'image/jpeg')).toMatchObject({ width: 1000, height: 667 });
+
+  await page.getByLabel('Mantener proporción').uncheck();
+  await page.getByLabel('Alto').fill('1000');
+  await expect(page.locator('#resize-note')).toContainText('se recorta');
+  await expect(page.getByRole('img', { name: 'Vista previa del recorte' })).toBeVisible();
+  await prepare(page, 'Cambiar tamaño').click();
+  let output = await pixels(page, await downloadFile(page), 'image/jpeg');
+  expect(output).toMatchObject({ width: 1000, height: 1000 });
+  expect(near(output.firstPixel, [0, 0, 0])).toBe(false);
+
+  await page.getByLabel('Foto completa', { exact: true }).check();
+  await page.getByLabel('Relleno de la foto completa').selectOption('#000000');
+  await prepare(page, 'Cambiar tamaño').click();
+  output = await pixels(page, await downloadFile(page), 'image/jpeg');
+  expect(output).toMatchObject({ width: 1000, height: 1000 });
+  expect(near(output.firstPixel, [0, 0, 0])).toBe(true);
+
+  await page.getByLabel('Mantener proporción').check();
+  await page.getByLabel('Ancho').fill('3000');
+  await expect(page.getByLabel('Alto')).toHaveValue('2000');
+  await expect(page.locator('#resize-note')).toContainText('Ampliar no añade detalle');
+  await prepare(page, 'Cambiar tamaño').click();
+  expect(await pixels(page, await downloadFile(page), 'image/jpeg')).toMatchObject({ width: 3000, height: 2000 });
 });

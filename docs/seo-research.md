@@ -30,6 +30,8 @@ Registro vivo de investigación de posicionamiento para **FotoFormato** (`https:
 | `/comprimir-imagen-2-mb/` (nueva) | Comprimir imagen a 2 MB online gratis (JPG, PNG, HEIC) | 178 |
 | `/foto-perfil/github/` | Foto de perfil GitHub: recortar 500×500 online gratis | 180 |
 | `/foto-perfil/linkedin/` | Foto de perfil LinkedIn: recortar 400×400 online gratis | 200 |
+| `/foto-perfil/whatsapp/` (nueva, D-2026-12-06-11) | Foto de perfil WhatsApp online gratis: completa sin recortar | 332 |
+| `/redimensionar-imagen/` (nueva, D-2026-12-06-11) | Redimensionar imagen online gratis (px o %, sin subirla) | 317 |
 | `/foto-visa-estados-unidos/` (nueva, D-2026-12-06-09) | Foto para visa de Estados Unidos online gratis (DS-160) | 311 |
 | `/foto-carnet/` (nueva, D-2026-12-06-09) | Foto carnet online gratis: 26×32 mm para DNI e imprimir | 296 |
 | `/foto-3x4/` (nueva, D-2026-12-06-09) | Foto 3x4 online gratis: recorta e imprime en 10×15 | 265 |
@@ -68,6 +70,16 @@ Exportación a PDF (2026-12-06, Chromium, una página con 1 cm de margen):
 | Foto de 9 MP | 500 KB | 500 KB | 3021 × 2013 px |
 | Foto de 9 MP | 200 KB (Carta) | 197 KB | 1720 × 1146 px |
 | `sample-portrait.heic` (308 KB) | sin límite | 298 KB | 1536 × 1024 px |
+
+Cambiar tamaño (2026-12-06, Chromium, JPG al 90 %, foto de 9 MP):
+
+| Tamaño | Píxeles | Peso |
+| --- | --- | --- |
+| 100 % | 3712 × 2474 | 1,98 MB |
+| 75 % | 2784 × 1856 | 1,03 MB |
+| 50 % | 1856 × 1237 | 488 KB |
+| 25 % | 928 × 619 | 136 KB |
+| WhatsApp, foto completa | 640 × 640 | 81 KB |
 
 ---
 
@@ -118,7 +130,7 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 | :---: | --- | --- | --- | --- |
 | 1 ✅ | `document-photos` | Presets de documento: proporción no cuadrada, mm → px, peso y formato a la vez + lámina imprimible 10 × 15 | «foto para visa americana» (600 × 600 px, ≤ 240 KB JPG), «foto 26x32» / «foto para la tie» / «foto para nie», «foto 3x4 online gratis», «foto para cv / hoja de vida», «foto tamaño carnet» | Pago puntual por lámina o foto verificada (vía más rápida a ingresos directos). **Hecho (D-2026-12-06-09):** visa EE. UU., carnet 26 × 32 mm y 3 × 4 cm con lámina. Pendiente: TIE/NIE, pasaporte y CV si GSC lo justifica. |
 | 2 ✅ | `pdf-export` | Exportar a PDF de una página | «convertir foto a pdf», «heic a pdf», «foto a pdf» | Más usos por visita. **Hecho (D-2026-12-06-10):** `/foto-a-pdf/` y `/heic-a-pdf/`, A4 o Carta, con peso máximo. Pendiente: varias fotos en un PDF (depende de lotes). |
-| 3 | `resize-whatsapp` | Redimensionar en px/% + modo con relleno (fondo difuminado o color) | «cambiar tamaño foto», «redimensionar imagen», «cambiar tamaño foto para perfil de whatsapp» | Recurrencia |
+| 3 ✅ | `resize-whatsapp` | Redimensionar en px/% + modo con relleno (fondo difuminado o color) | «cambiar tamaño foto», «redimensionar imagen», «cambiar tamaño foto para perfil de whatsapp» | Recurrencia. **Hecho (D-2026-12-06-11):** `/redimensionar-imagen/` (px, %, sin deformar) y `/foto-perfil/whatsapp/` (foto completa con relleno). |
 | 4 | `batch` | Varias fotos a la vez | «comprimir varias fotos» (sin evidencia en autocompletado todavía) | Base del plan Pro |
 | 5 | `i18n-pt-BR` | `/pt/` con `hreflang` | «comprimir imagem para 70k / 200kb / lattes», «foto 3x4 online grátis» | Más mercado; Brasil antes que inglés |
 | — | `i18n-en-US` | `/en/` | «compress image to 50kb…», «photo for passport» | RPM Tier-1; competencia más fuerte |
@@ -132,6 +144,12 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 ---
 
 ## 4. Registro de revisiones (Search Console + Umami + SERPs)
+
+### 2026-12-06 — Cambiar tamaño y foto de perfil de WhatsApp (D-2026-12-06-11)
+
+- **Qué se lanza:** sección «Cambiar tamaño» (px, %, mantener proporción, ampliar hasta 4096 px), «Foto completa» con relleno difuminado, blanco o negro, y las páginas `/redimensionar-imagen/` y `/foto-perfil/whatsapp/`.
+- **Demanda cubierta:** 29 sugerencias (16 de redimensionar en España, 13 de WhatsApp en España, México, Argentina y Colombia). Con esto quedan hechos los tres primeros elementos del backlog de producto; el siguiente es lotes (sin demanda en el autocompletado revisado) o `/pt/` (requiere validar volúmenes).
+- **Qué medir:** impresiones por página, uso de `fill` en WhatsApp y `resize` en el embudo.
 
 ### 2026-12-06 — Exportar a PDF (D-2026-12-06-10)
 

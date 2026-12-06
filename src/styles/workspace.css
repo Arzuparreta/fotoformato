@@ -488,6 +488,40 @@ canvas.panning {
   color: var(--ink-secondary);
 }
 
+.crop-whole {
+  width: 100%;
+  max-width: 24rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.whole-toggle,
+.keep-ratio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--ff-text-sm);
+  font-weight: 560;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.whole-toggle input,
+.keep-ratio input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--action-primary-bg);
+}
+
+.fill-select {
+  width: auto;
+  min-height: 2.1rem;
+  font-size: var(--ff-text-sm);
+}
+
 .crop-fine {
   width: 100%;
 }
@@ -519,6 +553,11 @@ canvas.panning {
   display: grid;
   gap: 0.95rem;
   min-width: 0;
+}
+
+/* No divider above the first section when the preset header is hidden. */
+.inspector > .preset-spec[hidden] + .preset-banner[hidden] + .inspector-disclosure {
+  border-top: 0;
 }
 
 .inspector > .inspector-disclosure:not([hidden]) + .inspector-disclosure,
@@ -770,6 +809,22 @@ canvas.panning {
 /* Crop & quality fields */
 .more-fields {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.resize-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 0.5rem;
+}
+
+.resize-times {
+  padding-bottom: 0.6rem;
+  color: var(--ink-muted);
+}
+
+#resize-note:empty {
+  display: none;
 }
 
 .field {

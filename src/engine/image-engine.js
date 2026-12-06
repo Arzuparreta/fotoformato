@@ -2,7 +2,7 @@ import { checkAbort } from './cancellation.js';
 import { PAGE_SIZES } from './pdf.js';
 import { formats, identify } from './formats.js';
 import { assertImageSize, MAX_EXPORT_EDGE, MAX_INPUT_BYTES } from './geometry.js';
-import { encodePhoto } from './encoding.js';
+import { encodePhoto, FILLS } from './encoding.js';
 
 function runWorker(createWorker, input, signal, transfer = []) {
   return new Promise((resolve) => {
@@ -184,6 +184,14 @@ export class ImageEngine {
     if (!Number.isInteger(settings.edge) || !Number.isInteger(settings.minEdge) ||
         settings.edge > MAX_EXPORT_EDGE || settings.minEdge < 1 || settings.minEdge > settings.edge) {
       throw new Error(`Elige dimensiones entre 1 y ${MAX_EXPORT_EDGE} píxeles.`);
+    }
+    const { width, height } = settings;
+    if ((width !== undefined || height !== undefined) &&
+        ![width, height].every((side) => Number.isInteger(side) && side >= 1 && side <= MAX_EXPORT_EDGE)) {
+      throw new Error(`Elige un ancho y un alto entre 1 y ${MAX_EXPORT_EDGE} píxeles.`);
+    }
+    if (settings.fill !== undefined && !FILLS.includes(settings.fill)) {
+      throw new Error('Elige un relleno válido para la foto completa.');
     }
     if (settings.page !== undefined && !Object.prototype.hasOwnProperty.call(PAGE_SIZES, settings.page)) {
       throw new Error('Elige un tamaño de página A4 o Carta.');
