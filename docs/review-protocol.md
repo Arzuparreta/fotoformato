@@ -1,0 +1,76 @@
+# Protocolo de revisión automática de datos y estrategia
+
+Este es el procedimiento que ejecuta la **revisión programada cada 14 días** (decisión D-2026-12-06-08) y que cualquier agente puede lanzar a mano. Su objetivo: que los datos de `docs/data/` estén al día, que cada decisión de `docs/decisions.md` se evalúe en su fecha y que la estrategia cambie solo cuando los datos lo justifiquen.
+
+Una revisión **no implementa funcionalidades**. Refresca datos, evalúa, registra y propone. Los cambios de producto se abren como PRs separadas siguiendo `AGENTS.md`.
+
+## 0. Preparación
+
+1. `git fetch origin --prune` y trabajar en un worktree nuevo desde `origin/main` con rama `data/review-AAAA-MM-DD` (en T3 Code, con el worktree nativo; nunca en el checkout principal).
+2. `npm ci` y `npm run worktree:clean`.
+3. Leer `docs/data/action-board.md`, `docs/decisions.md`, `docs/seo-strategy.md` y la última entrada de `docs/seo-research.md` §4.
+
+## 1. Refrescar datos
+
+1. `npm run seo:sync` (Umami + nginx + autocompletado + competidores + tablero). Requiere acceso SSH a la VPS; si falla un paso, anotar cuál y seguir con el resto (`npm run telemetry:snapshot -- --write`, `npm run demand:snapshot -- --write`, `npm run seo:audit -- --competitors --write`).
+2. **Search Console** con el MCP `google-search-console`, propiedad `sc-domain:fotoformato.com`, últimos 28 días:
+   - `get_performance_overview` → `totals`.
+   - `get_search_analytics` con `dimensions=query` (`row_limit` 200) → `queries`.
+   - `get_search_analytics` con `dimensions=page` → `pages`.
+   - `get_search_analytics` con `dimensions=query,page` (`row_limit` 500) → `queryPages`.
+   - `batch_url_inspection` de todas las URLs indexables de `site/pages.js` → `indexing` (`inspected`, `indexed`, URLs no indexadas con su `coverage_state`).
+   - `get_sitemaps` → anotar estado y `indexed_urls` en `indexing.notes`.
+   - Escribir `docs/data/gsc-latest.json` con este formato (CTR como fracción, 0,025 = 2,5 %):
+
+     ```json
+     {
+       "capturedAt": "ISO-8601",
+       "source": "Search Console MCP (google-search-console), property sc-domain:fotoformato.com",
+       "startDate": "AAAA-MM-DD",
+       "endDate": "AAAA-MM-DD",
+       "totals": { "clicks": 0, "impressions": 0, "ctr": 0, "position": 0 },
+       "queries": [{ "key": "consulta", "clicks": 0, "impressions": 0, "ctr": 0, "position": 0 }],
+       "pages": [{ "key": "https://fotoformato.com/ruta/", "clicks": 0, "impressions": 0, "ctr": 0, "position": 0 }],
+       "queryPages": [{ "query": "consulta", "page": "https://fotoformato.com/ruta/", "clicks": 0, "impressions": 0, "ctr": 0, "position": 0 }],
+       "indexing": { "inspected": 0, "indexed": 0, "lastCrawled": "AAAA-MM-DD", "notes": "" }
+     }
+     ```
+   - Si el MCP no está disponible, dejar el archivo anterior y anotarlo en el registro de la revisión.
+3. `npm run seo:report` para regenerar `docs/data/action-board.md` con Search Console incluido.
+4. `npm run build && npm run seo:audit -- --live` para comprobar que producción sirve lo que dice `site/pages.js`.
+
+## 2. Evaluar decisiones vencidas
+
+Para cada decisión listada en la sección 2 del tablero (`Evaluar` ≤ hoy y estado `pendiente` o `aplazada`):
+
+1. Calcular la métrica de éxito de esa decisión con los datos recién capturados. Citar la fuente exacta (archivo y campo, o herramienta MCP).
+2. Si la muestra no llega a los umbrales (≥ 100 impresiones en GSC, ≥ 30 visitas desde buscadores en Umami), estado `aplazada` y nueva fecha de evaluación (+14 o +28 días).
+3. Si hay muestra: `confirmada`, `ajustada` (con la nueva regla) o `revertida` (enlazando la decisión que la sustituye). Escribir el **Resultado** con números.
+4. Nunca borrar el texto original de una decisión.
+
+## 3. Buscar señales nuevas
+
+Revisar, en este orden, y convertir cada hallazgo en una decisión nueva en `docs/decisions.md` o en una línea del backlog de `docs/seo-research.md` §3:
+
+1. **Indexación:** URLs no indexadas o que pierden la indexación (`indexing`), errores del sitemap.
+2. **Canibalización:** consultas con dos URLs nuestras con ≥ 10 impresiones (el tablero las lista).
+3. **CTR bajo:** páginas con ≥ 100 impresiones, posición ≤ 15 y CTR < 2,5 % → proponer nuevo `<title>`/`meta description` comparando con `docs/data/competitors-latest.json`.
+4. **Consultas en posiciones 5–20 con ≥ 100 impresiones:** decidir si merecen sección en la guía de su página o página propia.
+5. **Demanda:** búsquedas `gap` y cambios del autocompletado (`docs/data/demand-latest.json` → `changes`). Clasificarlas en `scripts/demand-snapshot.mjs` (regla `RULES`) para que la siguiente captura ya las trate como cubiertas, planificadas o fuera de alcance.
+6. **Embudo (solo con ≥ 30 visitas desde buscadores por página):** `download_click / pageview` < 25 % o `file_fail`/`export_fail` > 5 % → tarea de UX o motor, no de SEO.
+7. **Rastreo:** Bingbot y bots de IA en nginx tras los despliegues (IndexNow, D-2026-12-06-06); 404 legítimos.
+8. **Competencia:** cambios de títulos, idiomas o monetización en `competitors-latest.json` que afecten a la estrategia.
+
+## 4. Registrar y entregar
+
+1. Añadir una entrada nueva y fechada al principio de `docs/seo-research.md` §4 con: fuentes refrescadas (y las que fallaron), números clave (impresiones, clics, visitas desde buscadores, URLs indexadas), decisiones evaluadas y su resultado, señales nuevas y qué se propone.
+2. Si una señal cambia el orden del backlog o una regla, actualizar `docs/seo-strategy.md` y registrar la decisión en `docs/decisions.md`.
+3. Commit (sin ninguna línea de atribución a asistentes de IA), push y PR contra `main` titulada `data: revisión AAAA-MM-DD`. En la descripción, un resumen de 5–10 líneas en lenguaje claro para el fundador: qué ha pasado, qué se ha decidido y qué necesita de él (si algo).
+4. La PR solo toca `docs/` y, si hace falta reclasificar demanda, `scripts/demand-snapshot.mjs`. Debe pasar `npm run build`, `npm run seo:audit` y `npm test -- --project=chromium`.
+
+## 5. Lo que una revisión nunca hace
+
+- Inventar volúmenes de búsqueda o posiciones. El autocompletado prueba existencia, no volumen.
+- Cambiar títulos, descripciones o URLs por debajo de los umbrales de ruido.
+- Desplegar a producción: eso solo ocurre al mergear en `main`.
+- Visitar producción sin `?notrack`.

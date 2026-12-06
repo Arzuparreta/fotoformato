@@ -88,6 +88,17 @@
 }
 
 /* ── Single-Screen Workbench ───────────────────────────────────────────── */
+.site-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The tool always owns the first screen; the page guide starts below it. */
+.site-main:has(.page-guide) .workbench {
+  min-height: calc(100dvh - 3.5rem - 1px);
+}
+
 .workbench {
   flex: 1;
   display: flex;
@@ -859,6 +870,65 @@ canvas.panning {
 
 .upload-link {
   width: 100%;
+}
+
+/* ── Page Guide (below the first screen) ───────────────────────────────── */
+.page-guide {
+  width: min(100% - 2rem, 46rem);
+  padding-block: 2.5rem 3rem;
+  border-top: 1px solid var(--border-default);
+  color: var(--ink-secondary);
+  font-size: var(--ff-text-md);
+  line-height: var(--ff-leading-relaxed);
+}
+
+.guide-section + .guide-section {
+  margin-top: 2rem;
+}
+
+.page-guide h2 {
+  margin: 0 0 0.6rem;
+  font-family: var(--ff-font-display);
+  font-size: var(--ff-text-lg);
+  line-height: var(--ff-leading-snug);
+  letter-spacing: var(--ff-tracking-snug);
+  color: var(--ink-primary);
+}
+
+.page-guide p,
+.page-guide ul,
+.page-guide ol {
+  margin: 0 0 0.75rem;
+}
+
+.page-guide ul,
+.page-guide ol {
+  padding-left: 1.25rem;
+}
+
+.page-guide li + li {
+  margin-top: 0.3rem;
+}
+
+.page-guide a {
+  color: var(--brand-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-default);
+}
+
+.faq-item summary {
+  cursor: pointer;
+  padding: 0.75rem 0;
+  font-weight: 620;
+  color: var(--ink-primary);
+}
+
+.faq-item p {
+  margin: 0 0 0.85rem;
 }
 
 /* ── Minimal Utility Footer ────────────────────────────────────────────── */

@@ -8,6 +8,11 @@ Este documento explica qué medimos, dónde viven los datos y cómo los leen tan
 - **Sin contenido de imagen.** Nunca enviamos nombres de archivo, bytes exactos, dimensiones, metadatos ni el contenido de la foto. Solo página, resultado y tramos de tamaño.
 - **La IP no se almacena en Umami ni se exporta en snapshots.** Los scripts de telemetría solo extraen conteos agregados (nunca IPs, sesiones individuales ni PII).
 - **Mínimo y útil.** Cada evento existe para responder una pregunta concreta del embudo.
+- **Sin tráfico propio.** El script de Umami solo cuenta visitas en `fotoformato.com` (`data-domains`), así que previews, `localhost` y copias no ensucian los datos. Para que tus visitas a producción tampoco cuenten, abre **una vez por navegador** `https://fotoformato.com/?notrack`: guarda `umami.disabled` en ese navegador y deja de enviar eventos. `?track` lo vuelve a activar. Los agentes que abran producción con `preview_*` o Playwright deben empezar por `?notrack` (decisión D-2026-12-06-05).
+
+## Qué cuenta como dato de SEO
+
+En un sitio nuevo, las visitas directas son sobre todo del fundador, agentes y navegadores automatizados (2026-12-06: 101 de 107 pageviews). **La métrica de SEO es `totals.organic_pageviews`** y la tabla `organicByPage` de `docs/data/telemetry-latest.json`: visitas cuyo referrer es un buscador (Google, Bing, DuckDuckGo, Yahoo, Ecosia, Yandex, Qwant, Brave, Startpage) o un buscador con IA (ChatGPT, Perplexity, Copilot). El umbral de 30 visitas de `docs/seo-strategy.md` §4 se aplica a estas visitas, no al total.
 
 ## Componentes y acceso para agentes
 
@@ -16,10 +21,11 @@ Este documento explica qué medimos, dónde viven los datos y cómo los leen tan
 | L1 · Log del servidor | nginx (`/var/log/nginx/fotoformato/access.log*`) + GoAccess | Rastreadores (`Googlebot`, `Bingbot`, IA), `404`s, códigos HTTP, tráfico real | `npm run telemetry:snapshot -- --write` → `docs/data/telemetry-latest.json` |
 | L2 · Analítica | Umami self-hosted (`umami-db-1` en el VPS) | Visitantes, origen, dispositivo, país (España vs LATAM vs Tier-1) | `npm run telemetry:snapshot -- --write` → `docs/data/telemetry-latest.json` |
 | L3 · Embudo de uso | Eventos en `src/telemetry.js` | `pageview` → `file_selected` → `export_ok` → `download_click` y errores | `npm run telemetry:snapshot -- --write` + `npm run seo:report` |
-| L4 · Posicionamiento | Google Search Console (+ Bing Webmaster Tools) | Consultas, impresiones, clics, CTR, posición | GSC MCP (`mcp-gsc`) o CSVs en `docs/data/gsc/` leídos por `npm run seo:report` |
+| L4 · Posicionamiento | Google Search Console (+ Bing Webmaster Tools) | Consultas, impresiones, clics, CTR, posición, indexación | MCP `google-search-console` → `docs/data/gsc-latest.json` (formato en `docs/review-protocol.md`) o CSVs en `docs/data/gsc/` |
+| L4b · Demanda | Autocompletado de Google por mercado (`scripts/demand-snapshot.mjs`) | Qué búsquedas existen y cuáles cubrimos, planificamos o no hemos decidido | `npm run demand:snapshot -- --write` → `docs/data/demand-latest.json` |
 | L5 · Competencia y On-Page | `scripts/seo-audit.mjs` | Cumplimiento SEO de `dist/`, producción y benchmark en vivo de competidores | `npm run seo:audit` / `npm run seo:audit -- --competitors --write` |
 
-> **Comando único para agentes:** `npm run seo:sync` refresca Umami + nginx + competidores y regenera `docs/data/action-board.md` con indicaciones concretas para UX y SEO.
+> **Comando único para agentes:** `npm run seo:sync` refresca Umami + nginx + demanda + competidores y regenera `docs/data/action-board.md` con indicaciones concretas para UX y SEO. Search Console se añade desde el MCP siguiendo `docs/review-protocol.md`.
 
 ## Esquema de eventos
 
@@ -48,7 +54,7 @@ visita ──► file_selected ──► export_ok ──► download_click
                  └──► file_fail
 ```
 
-La **conversión real es `download_click / visitas` por página**. Las tres preguntas en orden:
+La **conversión real es `download_click / visitas` por página**, medida sobre visitas desde buscadores. Las tres preguntas en orden:
 
 1. **¿Me rastrean y me encuentran?** → Logs de bots en nginx + Search Console (impresiones sin marca por página).
 2. **¿Me eligen?** → CTR en Search Console. Impresiones altas + CTR bajo = problema de `<title>`/`meta description`/intención.

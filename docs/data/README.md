@@ -9,12 +9,14 @@ Esta carpeta almacena instantáneas agregadas (sin IPs, sin nombres de archivo n
 | `action-board.md` | `npm run seo:report` | **Tablero principal de decisiones UX ↔ SEO.** Traduce los datos reales en indicaciones concretas para agentes de SEO y de UX. |
 | `telemetry-latest.json` | `npm run telemetry:snapshot -- --write` | Embudo real de Umami por página, motivos de fallo, presets, Core Web Vitals, países/dispositivos y rastreadores (Googlebot, Bingbot, IA) + 404s de nginx. |
 | `competitors-latest.json` | `npm run seo:audit -- --competitors --write` | Foto en vivo de `<title>`, `<h1>`, idiomas (`hreflang`), palabras, schema y señales de monetización de los competidores de referencia. |
-| `gsc/*.csv` | Exportación manual desde Search Console (o GSC MCP) | Consultas, páginas, impresiones, clics, CTR y posición real en Google. |
+| `demand-latest.json` | `npm run demand:snapshot -- --write` | Autocompletado de Google en 6 mercados (es-ES, es-MX, es-CO, es-AR, pt-BR, en-US), cada sugerencia clasificada en `covered`, `planned`, `gap` u `off-topic`, recuento por elemento del backlog y cambios desde la captura anterior. Prueba de existencia, no volumen. |
+| `gsc-latest.json` | El agente de revisión desde el MCP `google-search-console` (`docs/review-protocol.md`) | Totales, consultas, páginas, consulta × página (canibalización) e indexación por URL. Fuente preferente de Search Console para `seo:report`. |
+| `gsc/*.csv` | Exportación manual desde Search Console | Alternativa a `gsc-latest.json` cuando no hay MCP. |
 
 ## Comandos rápidos
 
 ```sh
-# 1. Refrescar todo de golpe (Umami + nginx + competidores + tablero de acciones)
+# 1. Refrescar todo de golpe (Umami + nginx + autocompletado + competidores + tablero de acciones)
 npm run seo:sync
 
 # 2. Solo auditoría SEO local de dist/ (útil antes de cada PR)

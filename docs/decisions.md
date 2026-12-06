@@ -1,0 +1,101 @@
+# Registro de decisiones (estrategia, SEO, UX y motor)
+
+Cada decisión importante queda aquí con **la evidencia que la justificó, la hipótesis, la métrica que dirá si funcionó y la fecha en la que hay que evaluarla**. Así ningún agente repite un debate ya cerrado y ninguna estrategia se queda sin comprobar.
+
+`npm run seo:report` lee este archivo y lista en `docs/data/action-board.md` las decisiones cuya fecha de evaluación ya ha llegado y siguen `pendiente`. La revisión automática (`docs/review-protocol.md`) las evalúa con los datos de ese momento.
+
+## Cómo añadir o evaluar una decisión
+
+- Identificador `D-AAAA-MM-DD-NN` (fecha de la decisión + número del día). No se borra ninguna entrada: si una decisión se revierte, se marca `revertida` y se enlaza la nueva.
+- Los campos en negrita **Evaluar** (fecha `AAAA-MM-DD`) y **Estado** (`pendiente`, `confirmada`, `revertida`, `ajustada`, `aplazada`) los lee `scripts/seo-report.mjs`: mantén ese formato exacto.
+- Al evaluar: escribe el resultado con números y fuente bajo **Resultado**, cambia **Estado** y, si hace falta seguir midiendo, pon una nueva fecha en **Evaluar**.
+- Respeta los umbrales de ruido de `docs/seo-strategy.md` §4: si en la fecha no hay muestra suficiente, el estado pasa a `aplazada` con nueva fecha; nunca se decide con ruido.
+
+---
+
+### D-2026-12-06-01 · Contenido útil y específico bajo el editor en cada página
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-01-15
+- **Decisión:** cada página indexable lleva bajo la herramienta 200–400 palabras específicas de su búsqueda (para qué sirve ese límite, qué resultado real da el motor, pasos y 2–3 FAQs visibles con `FAQPage` idéntico). Sustituye a la regla anterior «cero texto y cero FAQs», que copiaba a iLoveIMG.
+- **Evidencia (2026-12-06):** producción tenía ~150–160 palabras por página y las 4 páginas de KB solo se diferenciaban en el número. Los competidores que ganan en búsquedas de KB exactos tienen texto: `imgsmaller` ~2.446 palabras, `11zon` ~1.017, `compress2go` ~1.556 (`docs/data/competitors-latest.json`). iLoveIMG posiciona con ~230 palabras gracias a una autoridad de dominio que FotoFormato no tiene.
+- **Hipótesis:** con contenido distinto, Google muestra cada URL para su propia consulta (p. ej. `/comprimir-imagen-100-kb/` para «comprimir imagen a 100 kb») en lugar de agruparlas o no mostrar ninguna.
+- **Métrica de éxito:** en Search Console, cada página de KB recibe impresiones de consultas que contienen su número, y ninguna consulta de KB se reparte entre dos URLs nuestras. La herramienta sigue ocupando la primera pantalla (test E2E).
+- **Guardarraíl automático:** `npm run seo:audit` falla si una guía baja de 180 palabras, si las FAQs visibles no coinciden con `FAQPage` o si dos guías comparten más del 35 % del texto.
+- **Resultado:** —
+
+### D-2026-12-06-02 · El motor reduce píxeles antes de bajar la calidad por debajo de 0,6
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-02-01
+- **Decisión:** `src/engine/encoding.js` ya no baja la calidad JPG/WebP hasta 0,1 para conservar todos los píxeles. Mantiene la calidad ≥ 0,6 y reduce la resolución hasta que cabe; solo baja de 0,6 si las dimensiones mínimas obligatorias (presets) no permiten reducir más. La búsqueda binaria pasa de 4 a 5 pasos para aprovechar el límite.
+- **Evidencia (2026-12-06, foto de cámara 3712 × 2474 px, 4 MB):**
+
+  | Límite | Antes | Después |
+  | --- | --- | --- |
+  | 50 KB | 49,4 KB · 1688 × 1125 px a calidad ~0,1 (bloques visibles) | 49,8 KB · 790 × 527 px a calidad ≥ 0,6 |
+  | 100 KB | 86,0 KB · 2387 × 1591 px | 99,3 KB · 1131 × 754 px |
+  | 200 KB | 174,7 KB · 3712 × 2474 px a calidad mínima | 196 KB · 1721 × 1147 px |
+  | 500 KB | 477 KB · 3712 × 2474 px | 499 KB · 3023 × 2015 px |
+
+  Antes se desaprovechaba hasta un 24 % del límite (152 de 200 KB con la foto de ejemplo); ahora se usa el 97–99 %.
+- **Hipótesis:** una foto más pequeña y limpia se percibe mejor que una grande llena de artefactos; menos usuarios repiten la exportación o abandonan antes de descargar.
+- **Métrica de éxito:** con ≥ 30 `export_ok` con límite, `download_click / export_ok` ≥ 70 % y `ms` p75 de `export_ok` < 3.000 ms.
+- **Resultado:** —
+
+### D-2026-12-06-03 · Formato automático según transparencia real, no según extensión
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-02-01
+- **Decisión:** al abrir una imagen PNG/WebP/AVIF/GIF/TIFF el motor comprueba si tiene píxeles transparentes (`source.hasAlpha`). Con límite de peso, una imagen sin transparencia se guarda en JPG; solo las que tienen transparencia van a WebP (antes, cualquier PNG con límite salía en WebP).
+- **Evidencia:** los formularios aceptan JPG con mucha más frecuencia que WebP; un PNG de captura o foto sin transparencia no necesita WebP.
+- **Métrica de éxito:** `export_ok` con `format=webp` cae a < 10 % del total con límite, sin aumento de `export_fail`.
+- **Resultado:** —
+
+### D-2026-12-06-04 · Nuevas páginas `/comprimir-imagen-50-kb/` y `/comprimir-imagen-2-mb/`
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-03-06
+- **Decisión:** abrir dos URLs de límite exacto con guía propia; añadir el chip «50 KB» en el editor.
+- **Evidencia (autocompletado de Google, 2026-12-06, `docs/data/demand-latest.json`):** «comprimir imagen a 50 kb» es la **primera** sugerencia de «comprimir imagen a» en España; «comprimir imagen a 2mb» y «comprimir imagen a 2mb gratis» aparecen en España.
+- **Hipótesis:** son intenciones con la misma solución que las páginas existentes y competencia similar; con guía específica posicionan antes que una búsqueda genérica.
+- **Métrica de éxito:** ≥ 100 impresiones en GSC por página en 90 días. Si a los 90 días tienen < 20 impresiones, revisar título/guía antes de abrir más páginas de tamaño (5 MB, 10 MB).
+- **Resultado:** —
+
+### D-2026-12-06-05 · Excluir tráfico propio y medir el SEO solo con visitas orgánicas
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-01-06
+- **Decisión:** el script de Umami lleva `data-domains="fotoformato.com"` (no cuenta previews, localhost ni copias) y cualquier visita con `?notrack` desactiva la analítica en ese navegador (`localStorage['umami.disabled']`; `?track` la reactiva). `telemetry:snapshot` añade `organicByPage` y `totals.organic_pageviews` (referrer de Google, Bing, DuckDuckGo, Ecosia, ChatGPT, Perplexity…).
+- **Evidencia (2026-12-06):** 101 de 107 pageviews en Umami eran directas desde EE. UU., Francia y Corea en Chrome de escritorio (navegadores automatizados, agentes y el fundador); solo 6 venían de google.com.
+- **Regla para agentes y fundador:** abrir producción siempre con `https://fotoformato.com/?notrack` una vez por navegador. Las herramientas `preview_*` y Playwright contra producción también.
+- **Métrica de éxito:** en la siguiente revisión, < 20 % de pageviews directas desde países sin mercado objetivo.
+- **Resultado:** —
+
+### D-2026-12-06-06 · IndexNow en cada despliegue
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-01-06
+- **Decisión:** clave pública en `public/<clave>.txt`; `deploy.yml` ejecuta `scripts/indexnow.mjs` tras verificar producción (no bloqueante). `verify-deploy.mjs` comprueba que la clave se sirve.
+- **Evidencia:** Bingbot solo había hecho 5 peticiones (`/`, `/robots.txt`, `/sitemap.xml`) frente a 129 de Googlebot. El índice de Bing alimenta Copilot y ChatGPT Search.
+- **Métrica de éxito:** Bingbot rastrea las URLs nuevas en < 7 días tras un despliegue (logs de nginx).
+- **Pendiente del fundador:** dar de alta `https://fotoformato.com` en Bing Webmaster Tools (se puede importar desde Search Console) para ver impresiones de Bing.
+- **Resultado:** —
+
+### D-2026-12-06-07 · Orden del backlog: documentos > PDF > redimensionar/WhatsApp > lotes; pt-BR antes que inglés
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-01-20
+- **Decisión:** el siguiente trabajo de producto es, en este orden: (1) presets de documento con proporción no cuadrada, mm → px, KB y lámina imprimible (visa EE. UU., 26 × 32 mm DNI/TIE/NIE, 3 × 4); (2) exportar a PDF; (3) redimensionar en px/% y modo con relleno para WhatsApp; (4) procesamiento por lotes. El primer idioma nuevo es portugués de Brasil, antes que inglés.
+- **Evidencia (autocompletado, 2026-12-06):** sugerencias únicas por elemento del backlog: documentos 98, pt-BR 50, inglés 40, redimensionar/WhatsApp 34, PDF 10 (`docs/data/demand-latest.json` → `summary.byTarget`). Ejemplos: «foto para la tie», «foto para nie», «foto 26x32 mm» (ES), «foto para visa americana», «foto 3x4 online gratis» (CO), «comprimir imagem para 70k», «comprimir imagem para lattes», «foto 3x4 online grátis» (BR), «convertir foto a pdf», «heic a pdf». Lotes no aparece en el autocompletado de las semillas revisadas.
+- **Límite de la evidencia:** el autocompletado demuestra que la búsqueda existe, no su volumen, y el conteo depende de las semillas elegidas. Antes de lanzar pt-BR, validar volúmenes con Keyword Planner o DataForSEO.
+- **Métrica de éxito:** cada vertical lanzada consigue ≥ 100 impresiones en GSC en 90 días.
+- **Resultado:** —
+
+### D-2026-12-06-08 · Revisión automática quincenal de datos y estrategia
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-02-01
+- **Decisión:** una tarea programada ejecuta `docs/review-protocol.md` cada 14 días: refresca datos (`npm run seo:sync`, Search Console vía MCP), evalúa las decisiones vencidas de este archivo, registra la revisión en `docs/seo-research.md` y abre una PR con los cambios de datos y documentación.
+- **Métrica de éxito:** cada revisión deja una entrada fechada en `docs/seo-research.md` §4 y ninguna decisión pasa más de 14 días vencida sin evaluar.
+- **Resultado:** —

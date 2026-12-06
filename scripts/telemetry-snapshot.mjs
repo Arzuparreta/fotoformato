@@ -124,6 +124,22 @@ function collectUmami(windowDays) {
     LIMIT 20
   `);
 
+  // Organic search is the only traffic that measures SEO. Direct visits in an
+  // early-stage site are mostly the founder, agents and automated browsers.
+  const organicByPage = queryUmamiJson(`
+    SELECT
+      url_path AS path,
+      COALESCE(NULLIF(TRIM(referrer_domain), ''), '(direct)') AS referrer,
+      COUNT(*) AS pageviews,
+      COUNT(DISTINCT session_id) AS visitors
+    FROM website_event
+    WHERE website_id = ${w} AND event_type = 1 AND created_at >= ${since}
+      AND referrer_domain ~* '(^|\\.)(google|bing|duckduckgo|yahoo|ecosia|yandex|qwant|brave|startpage|chatgpt|openai|perplexity|copilot)\\.'
+    GROUP BY 1, 2
+    ORDER BY pageviews DESC
+    LIMIT 50
+  `);
+
   const failures = queryUmamiJson(`
     SELECT
       e.event_name AS event,
@@ -169,7 +185,8 @@ function collectUmami(windowDays) {
     ORDER BY 1
   `);
 
-  return { totals, byPage, countries, devices, referrers, failures, presets, webVitals };
+  totals.organic_pageviews = organicByPage.reduce((sum, row) => sum + Number(row.pageviews || 0), 0);
+  return { totals, byPage, organicByPage, countries, devices, referrers, failures, presets, webVitals };
 }
 
 function collectNginxLogs() {
@@ -270,6 +287,7 @@ function main() {
   console.log(
     `  Umami Totals: pageviews=${umami.totals.pageviews ?? 0}, visitors=${umami.totals.visitors ?? 0}, file_selected=${umami.totals.file_selected ?? 0}, export_ok=${umami.totals.export_ok ?? 0}, download_click=${umami.totals.download_click ?? 0}, fails=${(umami.totals.file_fail ?? 0) + (umami.totals.export_fail ?? 0)}`,
   );
+  console.log(`  Organic search pageviews (Google, Bing, DuckDuckGo, AI search…): ${umami.totals.organic_pageviews ?? 0}`);
   console.log(`  Nginx Requests (fotoformato.com): ${nginx.totalRequests} across ${nginx.logFilesRead} log file(s)`);
   const crawlerNames = Object.keys(nginx.crawlers);
   if (crawlerNames.length) {

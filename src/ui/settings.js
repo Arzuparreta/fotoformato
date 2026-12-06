@@ -262,7 +262,7 @@ export class ExportSettings {
     this.renderFormatPicker();
 
     const format = this.selectedFormat;
-    const hasAlpha = alphaFormats.includes(this.sourceFormat);
+    const hasAlpha = this.sourceAlpha;
     this.form.querySelector('#format-note').textContent = this.lockedFormat
       ? ''
       : formatCaveat(format, hasAlpha);
@@ -303,6 +303,7 @@ export class ExportSettings {
 
   setSource(source) {
     this.sourceFormat = source?.format;
+    this.sourceAlpha = source ? (source.hasAlpha ?? alphaFormats.includes(source.format)) : false;
     this.sourceBytes = source?.file.size;
     this.updateDetails();
   }
@@ -310,10 +311,11 @@ export class ExportSettings {
   get autoFormat() {
     if (this.lockedFormat) return this.lockedFormat;
     if (this.preset.id === 'custom') {
-      if (this.limitBytes && alphaFormats.includes(this.sourceFormat)) return 'webp';
+      if (this.limitBytes && this.sourceAlpha) return 'webp';
+      if (this.limitBytes && alphaFormats.includes(this.sourceFormat)) return 'jpeg';
       return this.allowed.includes(this.sourceFormat) ? this.sourceFormat : 'jpeg';
     }
-    if (alphaFormats.includes(this.sourceFormat) && this.allowed.includes('png')) return 'png';
+    if (this.sourceAlpha && this.allowed.includes('png')) return 'png';
     return this.allowed[0];
   }
 

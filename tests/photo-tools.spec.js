@@ -267,10 +267,12 @@ test('publishes the Spanish tool pages with SEO metadata, structured data and va
     ['/', 'Comprimir y convertir fotos', 'Comprimir y convertir imágenes online gratis | FotoFormato'],
     ['/heic-a-jpg/', 'Convertir HEIC a JPG', 'Convertir HEIC a JPG online gratis (sin subir fotos)'],
     ['/comprimir-imagen/', 'Comprimir imagen', 'Comprimir imagen online gratis al peso exacto (KB / MB)'],
+    ['/comprimir-imagen-50-kb/', 'Comprimir a 50 KB', 'Comprimir imagen a 50 KB online gratis (JPG, PNG, HEIC)'],
     ['/comprimir-imagen-100-kb/', 'Comprimir a 100 KB', 'Comprimir imagen a 100 KB online gratis (JPG, PNG, HEIC)'],
     ['/comprimir-imagen-200-kb/', 'Comprimir a 200 KB', 'Comprimir imagen a 200 KB online gratis (JPG, PNG, HEIC)'],
     ['/comprimir-imagen-500-kb/', 'Comprimir a 500 KB', 'Comprimir imagen a 500 KB online gratis (JPG, PNG, HEIC)'],
     ['/comprimir-imagen-1-mb/', 'Comprimir a menos de 1 MB', 'Comprimir imagen a menos de 1 MB online gratis'],
+    ['/comprimir-imagen-2-mb/', 'Comprimir a 2 MB', 'Comprimir imagen a 2 MB online gratis (JPG, PNG, HEIC)'],
     ['/foto-perfil/github/', 'Foto de perfil · GitHub', 'Foto de perfil GitHub: recortar 500×500 online gratis'],
     ['/foto-perfil/linkedin/', 'Foto de perfil · LinkedIn', 'Foto de perfil LinkedIn: recortar 400×400 online gratis'],
   ];
@@ -291,7 +293,12 @@ test('publishes the Spanish tool pages with SEO metadata, structured data and va
     expect(jsonLdMatch).not.toBeNull();
     const graph = JSON.parse(jsonLdMatch[1])['@graph'];
     expect(graph.some((node) => Array.isArray(node['@type']) && node['@type'].includes('WebApplication'))).toBe(true);
-    expect(graph.some((node) => node['@type'] === 'FAQPage')).toBe(false);
+    const faq = graph.find((node) => node['@type'] === 'FAQPage');
+    expect(faq?.mainEntity.length).toBeGreaterThanOrEqual(2);
+    expect(html).toContain('<article class="ff-container-narrow page-guide" id="guide">');
+    for (const question of faq.mainEntity) {
+      expect(html).toContain(`<summary>${question.name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')}</summary>`);
+    }
     if (path === '/') {
       expect(graph.some((node) => node['@type'] === 'WebSite')).toBe(true);
     } else {
@@ -385,17 +392,19 @@ test('starts with the GitHub crop and exports a compatible profile photo from HE
 
 test('preloads exact byte limits on dedicated compression pages and exports within them', async ({ page }) => {
   const cases = [
+    ['/comprimir-imagen-50-kb/', 'Comprimir a 50 KB', '50', 'KB', '[data-limit-kb="50"]', 50_000],
     ['/comprimir-imagen-100-kb/', 'Comprimir a 100 KB', '100', 'KB', '[data-limit-kb="100"]', 100_000],
     ['/comprimir-imagen-200-kb/', 'Comprimir a 200 KB', '200', 'KB', '[data-limit-kb="200"]', 200_000],
     ['/comprimir-imagen-500-kb/', 'Comprimir a 500 KB', '500', 'KB', '[data-limit-kb="500"]', 500_000],
     ['/comprimir-imagen-1-mb/', 'Comprimir a menos de 1 MB', '1', 'MB', '#under-megabyte', 999_999],
+    ['/comprimir-imagen-2-mb/', 'Comprimir a 2 MB', '2', 'MB', null, 2_000_000],
   ];
   for (const [path, action, value, unit, chipSelector, maxBytes] of cases) {
     await page.goto(path);
     await input(page).setInputFiles('public/sample-portrait.jpg');
     await expect(page.getByLabel('Límite de peso')).toHaveValue(value);
     await expect(page.getByLabel('Unidad del límite')).toHaveValue(unit);
-    await expect(page.locator(chipSelector)).toHaveAttribute('aria-pressed', 'true');
+    if (chipSelector) await expect(page.locator(chipSelector)).toHaveAttribute('aria-pressed', 'true');
     await prepare(page, action).click();
     const result = await downloadFile(page);
     expect(result.bytes.length).toBeLessThanOrEqual(maxBytes);
@@ -418,7 +427,7 @@ test('starts with the LinkedIn crop and exports a 400x400 profile photo from HEI
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
 });
 
-test('stays single-screen pure utility with zero unnecessary copy and clean before/after readout', async ({ page }) => {
+test('keeps the tool as the whole first screen and puts the page guide below it', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
   await expect(page.locator('.page-subtitle')).toHaveCount(0);
@@ -433,7 +442,11 @@ test('stays single-screen pure utility with zero unnecessary copy and clean befo
     'Gratis y sin registro',
     'Sin marca de agua',
   ]);
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(800);
+  // The tool owns the first screen; the guide starts at or below the fold.
+  const choose = await page.getByRole('button', { name: 'Elegir foto', exact: true }).boundingBox();
+  expect(choose.y + choose.height).toBeLessThanOrEqual(800);
+  expect((await page.locator('#guide').boundingBox()).y).toBeGreaterThanOrEqual(799);
+  await expect(page.locator('#guide h2').first()).toBeVisible();
 
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/comprimir-imagen-200-kb/');
@@ -462,4 +475,48 @@ test('stays single-screen pure utility with zero unnecessary copy and clean befo
   await expect(page.locator('#export-savings')).toContainText(/^−\d+%$/);
   await expect(page.locator('#export-status')).toContainText(/^JPG · \d+ × \d+ px$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});
+
+test('compresses to a small limit by reducing pixels instead of destroying quality', async ({ page }) => {
+  await page.goto('/comprimir-imagen-50-kb/');
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await prepare(page, 'Comprimir a 50 KB').click();
+  const jpg = await downloadFile(page);
+  expect(jpg.bytes.length).toBeLessThanOrEqual(50_000);
+  // Uses most of the budget instead of leaving a quarter unused.
+  expect(jpg.bytes.length).toBeGreaterThan(40_000);
+  const { width, height } = await pixels(page, jpg, 'image/jpeg');
+  expect(width).toBeLessThan(1536);
+  expect(width / height).toBeCloseTo(1536 / 1024, 1);
+});
+
+test('saves an opaque PNG as JPG under a byte limit and keeps WebP for real transparency', async ({ page }) => {
+  await page.goto('/comprimir-imagen-200-kb/');
+  const opaque = await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 120;
+    canvas.height = 80;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#336699';
+    ctx.fillRect(0, 0, 120, 80);
+    return canvas.toDataURL('image/png').split(',')[1];
+  });
+  await input(page).setInputFiles({ name: 'opaque.png', mimeType: 'image/png', buffer: Buffer.from(opaque, 'base64') });
+  await prepare(page, 'Comprimir a 200 KB').click();
+  expect((await downloadFile(page)).filename).toBe('opaque.jpg');
+
+  await input(page).setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: await transparentPng(page) });
+  await prepare(page, 'Comprimir a 200 KB').click();
+  expect((await downloadFile(page)).filename).toBe('logo.webp');
+});
+
+test('?notrack disables analytics in this browser and ?track enables it again', async ({ page }) => {
+  await page.goto('/?notrack');
+  expect(await page.evaluate(() => localStorage.getItem('umami.disabled'))).toBe('1');
+  await page.goto('/comprimir-imagen/');
+  expect(await page.evaluate(() => localStorage.getItem('umami.disabled'))).toBe('1');
+  await page.goto('/?track');
+  expect(await page.evaluate(() => localStorage.getItem('umami.disabled'))).toBeNull();
+  const html = await (await page.request.get('/')).text();
+  expect(html).toContain('data-domains="fotoformato.com"');
 });

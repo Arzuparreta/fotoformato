@@ -16,7 +16,11 @@ Antes de proponer o ejecutar cambios importantes, consulta el tablero vivo y los
 
 | Archivo | Qué contiene | Cuándo leerlo / actualizarlo |
 | --- | --- | --- |
-| `docs/data/action-board.md` | **Tablero automático de decisiones UX ↔ SEO** generado desde Umami, nginx, competidores y Search Console. | **Leer siempre al empezar**; regenerar con `npm run seo:sync` o `npm run seo:report`. |
+| `docs/data/action-board.md` | **Tablero automático de decisiones UX ↔ SEO** generado desde Umami, nginx, demanda, competidores, Search Console y las decisiones con evaluación vencida. | **Leer siempre al empezar**; regenerar con `npm run seo:sync` o `npm run seo:report`. |
+| `docs/decisions.md` | **Registro de decisiones:** evidencia, hipótesis, métrica de éxito, fecha de evaluación y resultado de cada decisión de estrategia, SEO, UX o motor. | Leer antes de proponer algo que pueda estar ya decidido. **Toda decisión nueva se registra aquí.** |
+| `docs/review-protocol.md` | Procedimiento de la revisión automática cada 14 días (datos → evaluación de decisiones → registro → PR). | Al ejecutar una revisión o cambiar las fuentes de datos. |
+| `docs/data/demand-latest.json` | Autocompletado de Google en 6 mercados, clasificado en cubierto / planificado / sin decisión / fuera de alcance, con cambios desde la captura anterior. | Refrescar con `npm run demand:snapshot -- --write`. Prueba de existencia, no volumen. |
+| `docs/data/gsc-latest.json` | Search Console: totales, consultas, páginas, consulta × página e indexación. | Lo escribe el agente desde el MCP `google-search-console` (formato en `docs/review-protocol.md`). |
 | `docs/data/telemetry-latest.json` | Instantánea agregada (sin IPs ni PII) del embudo en Umami, Web Vitals, países y rastreadores (`Googlebot`, `Bingbot`, 404s) en nginx. | Refrescar con `npm run telemetry:snapshot -- --write`. |
 | `docs/data/competitors-latest.json` | Benchmark en vivo (títulos, idiomas, palabras, schema, monetización) de 16 competidores líderes. | Refrescar con `npm run seo:audit -- --competitors --write`. |
 | `docs/seo-strategy.md` | Estrategia viva de producto, SEO, monetización y reglas de decisión UX ↔ SEO. | Cuando cambie la dirección del producto, el enfoque de monetización o las reglas UX ↔ SEO. |
@@ -30,8 +34,11 @@ Antes de proponer o ejecutar cambios importantes, consulta el tablero vivo y los
 Cualquier agente puede consultar los datos en vivo sin abrir paneles manuales:
 
 ```sh
-# Refrescar todo: Umami + nginx bots + competidores + regenerar docs/data/action-board.md
+# Refrescar todo: Umami + nginx bots + autocompletado + competidores + regenerar docs/data/action-board.md
 npm run seo:sync
+
+# Solo demanda (autocompletado de Google por mercado)
+npm run demand:snapshot -- --write
 
 # Solo telemetría en vivo del VPS (últimos 30 días o --days 7)
 npm run telemetry:snapshot -- --write
@@ -46,25 +53,29 @@ npm run seo:audit -- --live
 npm run seo:report
 ```
 
-- **Google Search Console:** si está configurado un servidor MCP de Search Console (p. ej. `mcp-gsc`), consultarlo directamente; si no, leer los CSVs que haya en `docs/data/gsc/` (ver `docs/data/README.md`).
+- **Google Search Console:** MCP `google-search-console`, propiedad `sc-domain:fotoformato.com`. Volcar los datos en `docs/data/gsc-latest.json` (formato en `docs/review-protocol.md`) y ejecutar `npm run seo:report`. Sin MCP: CSVs en `docs/data/gsc/`.
+- **Visitar producción sin ensuciar la analítica:** abrir primero `https://fotoformato.com/?notrack` en ese navegador (también con `preview_*` o Playwright). Las visitas a previews y `localhost` ya no cuentan (`data-domains`).
+- **La métrica de SEO en Umami son las visitas desde buscadores** (`totals.organic_pageviews`, `organicByPage`), no el total de pageviews.
 - **Volúmenes de búsqueda / competencia profunda:** si está configurado **DataForSEO MCP** (o **Ahrefs MCP**), usarlo para validar volúmenes reales antes de abrir nuevas verticales o idiomas.
 
 ## 4. Cómo se orquestan UX y SEO (sin fricción)
 
 ### Si trabajas en UX, UI o refactor del código
 Tienes libertad para mejorar o reescribir el editor, pero sigue estas reglas:
-1. **Lee `docs/data/action-board.md`, `docs/seo-research.md` y `docs/design-system.md` antes de empezar:** ahí están las prioridades de UX respaldadas por demanda real (p. ej. procesamiento por lotes/batch, redimensionar/recortar, modo «sin recortar con relleno» para WhatsApp, foto carnet/DNI), cualquier caída real de conversión en Umami y los primitivos visuales «Revelado» que debes reutilizar.
+1. **Lee `docs/data/action-board.md`, `docs/decisions.md`, `docs/seo-research.md` y `docs/design-system.md` antes de empezar:** ahí están las prioridades respaldadas por demanda real (orden vigente, D-2026-12-06-07: 1. presets de documento + lámina imprimible, 2. exportar a PDF, 3. redimensionar px/% + relleno para WhatsApp, 4. lotes; después `/pt/`), cualquier caída real de conversión y los primitivos visuales «Revelado» que debes reutilizar.
 2. **Mantén las URLs públicas coherentes:** si renombras o eliminas una ruta publicada, añade redirección `301` y actualiza `site/pages.js`, `sitemap.xml` y `docs/seo-research.md`.
-3. **Conserva los invariantes SEO validados por `npm run seo:audit`:** `<title>` ≤ 60 caracteres con `online gratis`, `<h1>` único, sin `<h2>` ocultos dentro del editor, Open Graph, JSON-LD (`WebApplication` + `BreadcrumbList` + `FAQPage`), atajos contextuales y FAQs debajo del editor.
+3. **Conserva los invariantes SEO validados por `npm run seo:audit`:** `<title>` ≤ 60 caracteres con `online gratis`, `<h1>` único, sin `<h2>` ocultos dentro del editor, Open Graph, JSON-LD (`WebApplication` + `BreadcrumbList` + `FAQPage`), atajos contextuales y **guía propia debajo del editor** (`site/content.js`): la herramienta ocupa la primera pantalla; debajo, ≥ 180 palabras específicas de esa búsqueda con FAQs visibles idénticas a `FAQPage`, y menos de un 35 % de texto compartido con cualquier otra guía. Las cifras de las guías salen de mediciones reales del motor (`benchmark` en `site/content.js` y `docs/seo-research.md` §1).
 4. **Precarga real por página:** cada ruta dedicada debe abrir el editor ya configurado para esa tarea.
 5. **No rompas la privacidad ni el embudo mínimo:** nunca subir fotos a servidor ni enviar nombres de archivo, metadatos o bytes exactos en telemetría; conservar `file_selected`, `export_ok`, `download_click`, `file_fail` y `export_fail`.
+6. **Registra la decisión:** si tu cambio altera el comportamiento del motor, la UX de forma visible, una regla o el orden del backlog, añade una entrada en `docs/decisions.md` con evidencia, hipótesis, métrica de éxito y fecha de evaluación.
 
 ### Si trabajas en SEO, keywords o analítica
 1. **Empieza siempre con datos vivos:** ejecuta `npm run seo:sync` (o lee `docs/data/`) antes de proponer cambios. Nunca inventes volúmenes ni suposiciones.
 2. **Aplica las reglas de decisión de `docs/seo-strategy.md` (sección 4):** respeta los umbrales de ruido (`≥ 100` impresiones en GSC, `≥ 30` pageviews en Umami).
 3. **Alinea el backlog SEO con la UX real:** no abras páginas para intenciones que la UX todavía no resuelve bien; anótalas primero como prerequisito de UX en `docs/seo-research.md`.
 4. **Cero spam / cero páginas clónicas / cero reseñas falsas:** prioriza huecos reales donde el editor aporte ventaja clara y nunca añadas `AggregateRating` sin reseñas reales.
-5. **Mantén al día `docs/seo-research.md` y `docs/data/action-board.md`** con fecha y evidencia verificable.
+5. **Mantén al día `docs/seo-research.md`, `docs/decisions.md` y `docs/data/action-board.md`** con fecha y evidencia verificable. Las revisiones periódicas siguen `docs/review-protocol.md`.
+6. **El autocompletado prueba que una búsqueda existe, no su volumen.** Para abrir verticales o idiomas, validar volúmenes con Keyword Planner o DataForSEO.
 
 ## 5. Flujo de trabajo con worktrees y PRs (trabajo en paralelo)
 
@@ -87,20 +98,24 @@ La codebase se desarrolla principalmente con agentes y **las Pull Requests son e
 - **Sitio en vivo:** `https://fotoformato.com` desplegado en VPS propio (`84.247.161.82`) con `nginx`. Los despliegues siguen releases atómicos en `/var/www/fotoformato/releases/<release>` apuntados por el symlink `/var/www/fotoformato/current`.
 - **CI y despliegue (GitHub Actions):** las PRs son el árbol de trabajo y **nunca despliegan**. `.github/workflows/ci.yml` ejecuta `build + seo:audit + Playwright (Chromium)` en cada PR (un push nuevo a la misma PR cancela la ejecución anterior). `.github/workflows/deploy.yml` solo se dispara con push a `main` (mergear una PR o push directo) o a mano (`workflow_dispatch`, solo despliega si se lanza sobre `main`): reutiliza el mismo job de `ci.yml`, despliega de forma atómica con el usuario dedicado `fotoformato` (`VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS`) y ejecuta `scripts/verify-deploy.mjs` contra `https://fotoformato.com` (comprobando `release.json` exacto del commit, todas las rutas/SEO, bundles JS/CSS, tipos MIME, redirecciones, 404 y proxy de Umami). Si la verificación en vivo falla, hace rollback automático al release anterior y falla el check.
 - **nginx (`/etc/nginx/sites-available/fotoformato`):** el `mime.types` de nginx 1.24 de Ubuntu no conoce `.webmanifest`; el bloque `location = /manifest.webmanifest` fija `application/manifest+json` (lo comprueba `verify-deploy.mjs`).
-- **Google Search Console:** Registrado y activo para `https://fotoformato.com/` (`sitemap.xml` enviado en verde).
-- **Analítica:** Umami self-hosted first-party (`fotoformato.com/m/script.js`), sin cookies + logs de nginx (`/var/log/nginx/fotoformato/access.log`) + GoAccess.
+- **Google Search Console:** Registrado y activo (`sc-domain:fotoformato.com`, `sitemap.xml` en verde, todas las URLs indexadas a 2026-12-06).
+- **IndexNow:** clave pública en `public/<clave>.txt`; `deploy.yml` ejecuta `scripts/indexnow.mjs` tras verificar producción (no bloqueante). Bing Webmaster Tools pendiente de alta por el fundador.
+- **Revisión automática:** tarea programada cada 14 días que ejecuta `docs/review-protocol.md` y abre una PR `data: revisión AAAA-MM-DD`.
+- **Analítica:** Umami self-hosted first-party (`fotoformato.com/m/script.js`, `data-domains="fotoformato.com"`, exclusión con `?notrack`), sin cookies + logs de nginx (`/var/log/nginx/fotoformato/access.log`) + GoAccess.
 
 ## 7. Arquitectura actual y comandos
 
 *(Esta estructura puede cambiar conforme el fundador refactorice la codebase; actualizar esta sección si cambia significativamente).*
 
-- `site/pages.js` y `site/page.html`: Generación de páginas estáticas, metadatos SEO, Open Graph, JSON-LD, FAQs, enlaces internos y `dist/sitemap.xml`.
+- `site/pages.js` y `site/page.html`: Generación de páginas estáticas, metadatos SEO, Open Graph, JSON-LD, enlaces internos y `dist/sitemap.xml`. Cada ruta necesita además un `index.html` mínimo en su carpeta de la raíz del repo (entrada de Vite).
+- `site/content.js`: guías y FAQs de cada página (renderizadas bajo el editor y en `FAQPage`) y la tabla `benchmark` de mediciones reales del motor.
 - `src/presets.js`: Presets de foto de perfil (GitHub, Instagram, LinkedIn, Discord, X, Facebook, TikTok, YouTube, WhatsApp, Telegram).
 - `src/engine/`: Motor de decodificación/codificación en cliente (`image-engine.js`, `formats.js`, `encoding.js`, `geometry.js`, `heif.js`, workers).
 - `src/styles/` y `src/style.css`: Sistema de diseño «Revelado» (`tokens.css`, `primitives.css`, `workspace.css`).
 - `src/ui/` y `src/main.js`: Interfaz del editor y flujo de descarga.
 - `src/telemetry.js`: Eventos de Umami y Web Vitals.
-- `scripts/seo-audit.mjs`, `scripts/telemetry-snapshot.mjs`, `scripts/seo-report.mjs`: Sistema de auditoría SEO, telemetría en vivo y tablero UX ↔ SEO.
+- `scripts/seo-audit.mjs`, `scripts/telemetry-snapshot.mjs`, `scripts/demand-snapshot.mjs`, `scripts/seo-report.mjs`: auditoría SEO (incluidas guías, FAQs y duplicados), telemetría en vivo, demanda del autocompletado y tablero UX ↔ SEO.
+- `scripts/indexnow.mjs`: aviso de URLs a Bing/IndexNow tras cada despliegue.
 - `.github/workflows/ci.yml`: checks de cada PR (reutilizable). `scripts/verify-deploy.mjs` y `.github/workflows/deploy.yml`: despliegue a la VPS solo en push a `main`, con verificación estricta en vivo y rollback automático.
 - `scripts/cleanup-worktrees.mjs`: Limpieza segura de worktrees locales ya mergeados.
 - `tests/photo-tools.spec.js`: Suite E2E con Playwright.
@@ -116,7 +131,9 @@ npm test -- --project=chromium  # Suite rápida en Chromium
 npm run seo:audit               # Auditoría SEO de dist/ (-- --live / -- --competitors --write)
 npm run telemetry:snapshot      # Telemetría en vivo de Umami + bots nginx (-- --write)
 npm run seo:report              # Regenera docs/data/action-board.md
-npm run seo:sync                # Ejecuta snapshot + competidores + tablero de golpe
+npm run demand:snapshot         # Autocompletado de Google por mercado (-- --write)
+npm run seo:sync                # Ejecuta telemetría + demanda + competidores + tablero de golpe
+npm run indexnow                # Avisa a Bing/IndexNow de las URLs indexables (-- --dry-run)
 npm run deploy:verify           # Verifica producción en vivo (páginas, SEO, assets, redirects, 404, Umami)
 npm run worktree:clean          # Limpia worktrees locales ya mergeados (-- --dry-run)
 ```

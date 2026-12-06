@@ -118,6 +118,12 @@ jobs:
             --dist "./dist" \
             --retries 6
 
+      - name: Notify search engines via IndexNow (Bing, Copilot, ChatGPT Search)
+        id: indexnow
+        # Informational: a failed ping must never roll back a verified release.
+        continue-on-error: true
+        run: node scripts/indexnow.mjs
+
       - name: Roll back to previous release if live verification failed
         id: rollback
         if: failure() && steps.switch.outcome == 'success' && steps.switch.outputs.previous_release != ''
@@ -186,6 +192,7 @@ jobs:
             echo "- **Release:** \`${RELEASE_ID}\`"
             echo "- **Symlink switch:** \`${{ steps.switch.outcome }}\`"
             echo "- **Live verification:** \`${{ steps.verify.outcome }}\`"
+            echo "- **IndexNow:** \`${{ steps.indexnow.outcome }}\`"
             if [ "${{ steps.rollback.outcome }}" != "skipped" ]; then
               echo "- **Automatic rollback:** \`${{ steps.rollback.outcome }}\` -> \`${{ steps.switch.outputs.previous_release }}\`"
             fi

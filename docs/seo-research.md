@@ -6,34 +6,45 @@ Registro vivo de investigación de posicionamiento para **FotoFormato** (`https:
 
 ---
 
-## 1. Estado actual y señales verificadas (2026-12-06)
+## 1. Estado actual y señales verificadas (2026-12-06, tarde)
 
-### Indexación y rastreo en vivo
-- **Comprobación `site:fotoformato.com` (2026-12-06):** `0` resultados indexados todavía en Google (esperable: las 9 URLs se desplegaron el 2026-12-05).
-- **Rastreo real en nginx (`docs/data/telemetry-latest.json`, 2026-12-05/06):** **Googlebot ya está rastreando** (`31` peticiones registradas en `/`, `/robots.txt` y assets). **Bingbot:** `0` peticiones aún (pendiente dar de alta Bing Webmaster Tools / IndexNow).
-- **404 real detectado en logs:** `/favicon.ico` (`7` hits 404) → corregido en esta rama añadiendo `public/favicon.ico` (48×48 px, tamaño recomendado por Google Search).
-- **Telemetría Umami (últimos 30 días):** `9` pageviews, `8` visitantes, `0` descargas, `0` fallos. Core Web Vitals iniciales en verde: **LCP p75 = 1172 ms**, **INP p75 = 16 ms**. Aún muy por debajo del umbral estadístico (`30` pageviews/página).
+### Indexación y rastreo
+- **Search Console (MCP, inspección de URLs, 2026-12-06):** las **9 URLs** publicadas entonces están `Submitted and indexed`, rastreadas el 2026-12-06. Sitemap válido (descargado 2026-12-05 21:46). Rendimiento 28 días: **0 impresiones, 0 clics** (los datos llegan con 2–3 días de retraso). Captura en `docs/data/gsc-latest.json`.
+- **nginx (30 días):** Googlebot 129 peticiones (todas las rutas), Applebot 24, Bingbot 5 (`/`, `/robots.txt`, `/sitemap.xml`), OAI-SearchBot/GPTBot 4 (`/robots.txt`). 404 legítimos: `/favicon.ico` (antiguo, ya corregido) y `/favicon.png` (5, corregido en esta rama).
+- **Umami (30 días):** 107 pageviews y 28 sesiones, pero **101 son directas** desde EE. UU., Francia y Corea en Chrome de escritorio (navegadores automatizados, agentes y el fundador). Solo **6 visitas vienen de google.com** y 3 sesiones son de España. No hay muestra de usuarios reales (D-2026-12-06-05).
 
-### Inventario de URLs públicas actuales y mejoras SEO aplicadas (2026-12-06)
-Definidas en `site/pages.js`, auditadas con `npm run seo:audit` e incluidas en `dist/sitemap.xml`:
-- `/` — `Comprimir y convertir imágenes online gratis | FotoFormato` (58c)
-- `/heic-a-jpg/` — `Convertir HEIC a JPG online gratis (sin subir fotos)` (52c)
-- `/comprimir-imagen/` — `Comprimir imagen online gratis al peso exacto (KB / MB)` (55c)
-- `/comprimir-imagen-100-kb/` — `Comprimir imagen a 100 KB online gratis (JPG, PNG, HEIC)` (56c)
-- `/comprimir-imagen-200-kb/` — `Comprimir imagen a 200 KB online gratis (JPG, PNG, HEIC)` (56c)
-- `/comprimir-imagen-500-kb/` — `Comprimir imagen a 500 KB online gratis (JPG, PNG, HEIC)` (56c)
-- `/comprimir-imagen-1-mb/` — `Comprimir imagen a menos de 1 MB online gratis` (46c)
-- `/foto-perfil/github/` — `Foto de perfil GitHub: recortar 500×500 online gratis` (53c)
-- `/foto-perfil/linkedin/` — `Foto de perfil LinkedIn: recortar 400×400 online gratis` (55c)
-- `/privacidad/` — `noindex` (legal)
-- `/compress-image/` — Redirección `301` heredada a `/comprimir-imagen/?size=200`
+### Inventario de URLs públicas (definidas en `site/pages.js`, auditadas por `npm run seo:audit`)
 
-**Mejoras técnicas implementadas (2026-12-06):**
-- `<title>` desacoplado de `<h1>`, ≤ 60 caracteres, incluyendo `online gratis` y sinónimos/diferenciales reales.
-- Corregido el bug de `<h2 id="crop-title">` oculto dentro del formulario (ahora `<p class="crop-title">`).
-- Añadido Open Graph completo + Twitter Cards + `public/og-image.png` (1200×630) + `public/favicon.ico` (48×48).
-- Añadido JSON-LD `WebApplication`/`SoftwareApplication` (`price: "0"`), `BreadcrumbList` y `FAQPage` sincronizado con el HTML visible (sin `AggregateRating` inventado).
-- Añadidos atajos de enlazado contextual bajo el editor + ~420–480 palabras útiles con pasos y 3 FAQs por página.
+| URL | `<title>` | Guía (palabras) |
+| --- | --- | ---: |
+| `/` | Comprimir y convertir imágenes online gratis \| FotoFormato | 303 |
+| `/heic-a-jpg/` | Convertir HEIC a JPG online gratis (sin subir fotos) | 309 |
+| `/comprimir-imagen/` | Comprimir imagen online gratis al peso exacto (KB / MB) | 272 |
+| `/comprimir-imagen-50-kb/` (nueva) | Comprimir imagen a 50 KB online gratis (JPG, PNG, HEIC) | 302 |
+| `/comprimir-imagen-100-kb/` | Comprimir imagen a 100 KB online gratis (JPG, PNG, HEIC) | 289 |
+| `/comprimir-imagen-200-kb/` | Comprimir imagen a 200 KB online gratis (JPG, PNG, HEIC) | 271 |
+| `/comprimir-imagen-500-kb/` | Comprimir imagen a 500 KB online gratis (JPG, PNG, HEIC) | 255 |
+| `/comprimir-imagen-1-mb/` | Comprimir imagen a menos de 1 MB online gratis | 248 |
+| `/comprimir-imagen-2-mb/` (nueva) | Comprimir imagen a 2 MB online gratis (JPG, PNG, HEIC) | 204 |
+| `/foto-perfil/github/` | Foto de perfil GitHub: recortar 500×500 online gratis | 208 |
+| `/foto-perfil/linkedin/` | Foto de perfil LinkedIn: recortar 400×400 online gratis | 243 |
+
+Además: `/privacidad/` (`noindex`) y `/compress-image/` (301 a `/comprimir-imagen/?size=200`).
+
+### Mediciones del motor (fuente de las cifras de las guías)
+
+Medido el 2026-12-06 en Chromium con una foto de cámara de 3712 × 2474 px (9 MP, 4,0 MB, Wikimedia Commons «17 Years of Sekar Jepun 2014-11-01 05.jpg»), exportando a JPG con el motor de D-2026-12-06-02:
+
+| Límite | Resultado | Dimensiones |
+| --- | --- | --- |
+| 50 KB | 49,8 KB | 790 × 527 px |
+| 100 KB | 99,3 KB | 1131 × 754 px |
+| 200 KB | 196 KB | 1721 × 1147 px |
+| 500 KB | 499 KB | 3023 × 2015 px |
+| 1 MB | 975 KB | 3712 × 2474 px |
+| 2 MB | 1,98 MB | 3712 × 2474 px |
+
+Si cambia el motor, repetir la medición y actualizar `site/content.js` (`benchmark`) y esta tabla.
 
 ---
 
@@ -65,36 +76,52 @@ Datos capturados en vivo mediante `npm run seo:audit -- --competitors --write` (
 
 ## 3. Backlog priorizado (UX ↔ SEO alineado)
 
-### A. Acciones de distribución e infraestructura (inmediatas, sin esperar código)
-- [ ] **Desplegar esta PR a producción** para que Googlebot (ya activo en los logs) indexe los nuevos títulos, FAQs, schema, OG y `favicon.ico`.
-- [ ] **Solicitar indexación manual** en Google Search Console para las 9 URLs canónicas tras el despliegue.
-- [ ] **Dar de alta Bing Webmaster Tools** (gratis) → activa IndexNow y da visibilidad en Bing, Copilot y ChatGPT Search.
-- [ ] **Conectar datos de búsqueda reales:** instalar `mcp-gsc` (Search Console MCP) o exportar CSVs a `docs/data/gsc/`; opcionalmente **DataForSEO MCP** (pago por uso) para validar volúmenes exactos antes de abrir nuevas verticales.
-- [ ] **Salir de 0 backlinks:** alta en **AlternativeTo**, enlace desde perfil/proyectos del fundador y post técnico cuando la UX de lotes/herramientas esté redonda.
+Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs` para clasificar la demanda; el tablero cuenta cuántas sugerencias del autocompletado tiene cada uno (`docs/data/action-board.md` §7). Orden decidido en D-2026-12-06-07.
 
-### B. Capacidades de UX prioritarias (desbloquean el siguiente salto de SEO y monetización)
+### A. Distribución e infraestructura
 
-| Prioridad | Capacidad UX | Qué desbloquea en SEO | Qué desbloquea en ingresos |
-| :---: | --- | --- | --- |
-| 1 | **Procesamiento por lotes (batch)** (varias fotos a la vez + descarga individual o ZIP opcional) | Intenciones de alto volumen: «comprimir varias fotos a la vez», «convertir varios HEIC a JPG». | Palanca natural para futuro plan Pro (ej. gratis hasta N fotos / lote grande Pro) sin romper el uso gratuito. |
-| 2 | **Herramienta dedicada de Redimensionar (px / %) y Recortar** | Landings de alta demanda: `/redimensionar-imagen/` («cambiar tamaño foto online gratis») y `/recortar-imagen/`. | Mayor recurrencia y páginas vistas por sesión. |
-| 3 | **Modo «sin recortar con relleno»** (fondo difuminado o color sólido en 1:1) | Desbloquea `/foto-perfil/whatsapp/` atacando la intención real verificada en SERP. | Diferenciador UX real frente a recortadores básicos. |
-| 4 | **Vertical de Foto Carnet / DNI / Pasaporte (26×32 mm España, 3×4 cm LATAM + lámina 10×15 / A6)** | Intenciones locales con alta urgencia y menos dominio de gigantes globales: `foto carnet online`, `foto dni online`. | **Vía más rápida a ingresos directos** (pago puntual 2 €–5 € por lámina lista para imprimir / fondo blanco local). |
+- [x] Contenido propio bajo el editor, `FAQPage` coherente y control de duplicados (D-2026-12-06-01).
+- [x] IndexNow en cada despliegue (D-2026-12-06-06).
+- [x] Medición sin tráfico propio + métrica de visitas desde buscadores (D-2026-12-06-05).
+- [x] Revisión automática cada 14 días (D-2026-12-06-08, `docs/review-protocol.md`).
+- [ ] **Fundador:** alta en Bing Webmaster Tools (importar desde Search Console).
+- [ ] **Fundador:** decidir si el repositorio puede ser público (enlaces desde GitHub y comunidades técnicas).
+- [ ] Enlaces: AlternativeTo, perfil de GitHub del fundador; Product Hunt cuando salga la foto de documento.
+- [ ] Volúmenes reales: Keyword Planner (gratis con cuenta de Google Ads) o DataForSEO MCP antes de abrir `/pt/`.
 
-### C. Siguientes páginas SEO (cuando corresponda)
-- **Sin dependencia fuerte de UX (candidatas rápidas tras validar indexación del Lote 1):**
-  - `/webp-a-jpg/` y `/png-a-jpg/` (el motor ya convierte estos formatos; comprobar primero en GSC/Keyword Planner si hay hueco real frente a iLoveIMG/Convertio).
-  - `/comprimir-imagen-50-kb/` (validar primero calidad real y si GSC muestra demanda en KB bajos).
-- **Dependientes de UX (solo lanzar cuando la UX del apartado B esté lista):**
-  - `/redimensionar-imagen/` y `/recortar-imagen/`
-  - `/foto-perfil/whatsapp/` (tras modo «sin recortar con relleno»)
-  - `/foto-carnet/` y `/foto-dni/` (tras guía biométrica + lámina imprimible)
-- **Expansión internacional (`/en/` y `/pt/` con `hreflang`):**
-  - Preparar arquitectura i18n en `site/pages.js` y lanzar `/en/` sobre las 4–5 páginas que primero demuestren tracción y buena conversión en español (clave para multiplicar RPM 4x–6x).
+### B. Capacidades de producto (en este orden)
+
+| # | Id | Capacidad | Qué desbloquea en SEO | Qué desbloquea en ingresos |
+| :---: | --- | --- | --- | --- |
+| 1 | `document-photos` | Presets de documento: proporción no cuadrada, mm → px, peso y formato a la vez + lámina imprimible 10 × 15 | «foto para visa americana» (600 × 600 px, ≤ 240 KB JPG), «foto 26x32» / «foto para la tie» / «foto para nie», «foto 3x4 online gratis», «foto para cv / hoja de vida», «foto tamaño carnet» | Pago puntual por lámina o foto verificada (vía más rápida a ingresos directos) |
+| 2 | `pdf-export` | Exportar a PDF de una página | «convertir foto a pdf», «heic a pdf», «foto a pdf» | Más usos por visita |
+| 3 | `resize-whatsapp` | Redimensionar en px/% + modo con relleno (fondo difuminado o color) | «cambiar tamaño foto», «redimensionar imagen», «cambiar tamaño foto para perfil de whatsapp» | Recurrencia |
+| 4 | `batch` | Varias fotos a la vez | «comprimir varias fotos» (sin evidencia en autocompletado todavía) | Base del plan Pro |
+| 5 | `i18n-pt-BR` | `/pt/` con `hreflang` | «comprimir imagem para 70k / 200kb / lattes», «foto 3x4 online grátis» | Más mercado; Brasil antes que inglés |
+| — | `i18n-en-US` | `/en/` | «compress image to 50kb…», «photo for passport» | RPM Tier-1; competencia más fuerte |
+
+### C. Páginas candidatas sin trabajo de motor
+
+- [`size-pages`] `/comprimir-imagen-5-mb/` y `/comprimir-imagen-10-mb/` (aparecen en el autocompletado de España y México). Abrir solo si las páginas de 50 KB y 2 MB consiguen impresiones (D-2026-12-06-04).
+- [`format-pages`] «convertir foto a jpg», «convertir foto a png», «heic a png», «heic a webp», `/webp-a-jpg/`, `/png-a-jpg/`: el motor ya lo hace; validar volumen antes y escribir guías propias.
+- [`profile-hub`] página índice de fotos de perfil (Instagram, X, Discord, TikTok, YouTube…), solo si GSC muestra consultas de perfil genéricas.
 
 ---
 
 ## 4. Registro de revisiones (Search Console + Umami + SERPs)
+
+### 2026-12-06 — Estrategia v2: contenido propio, motor más limpio, medición sin ruido y revisión automática
+
+- **Fuentes:** Search Console MCP (9/9 URLs indexadas, 0 impresiones en 28 días), Umami y nginx en vivo (`telemetry-latest.json`), autocompletado de Google en 6 mercados (`demand-latest.json`: 344 sugerencias), HTML de producción (`/comprimir-imagen-200-kb/` con 162 palabras, sin `<h2>` ni `FAQPage`).
+- **Problemas encontrados:**
+  1. Las reglas escritas se contradecían: `seo-strategy.md` pedía «cero texto y cero FAQs», `AGENTS.md` y este documento pedían FAQs y ~450 palabras, y producción no cumplía ninguna de las dos.
+  2. Las 4 páginas de KB eran casi idénticas (solo cambiaba el número).
+  3. El motor bajaba la calidad hasta 0,1 antes de reducir píxeles y desaprovechaba hasta un 24 % del límite.
+  4. Un PNG sin transparencia comprimido con límite salía en WebP.
+  5. 101 de 107 visitas eran tráfico propio o automatizado.
+  6. No había plan de enlaces ni de Bing.
+- **Decisiones (detalle en `docs/decisions.md`):** D-2026-12-06-01 a D-2026-12-06-08.
+- **Qué medir en la próxima revisión:** impresiones por página en GSC (primeras consultas), rastreo de Bingbot tras el despliegue con IndexNow, visitas desde buscadores.
 
 ### 2026-12-06 — Identidad de marca «Revelado» y señales de confianza en la primera pantalla
 - **Search Console (MCP `google-search-console`, propiedad `sc-domain:fotoformato.com`, 2026-11-08 → 2026-12-06):** `0` clics, `0` impresiones, sin consultas. Muestra insuficiente → según la sección 4 de `docs/seo-strategy.md` **no se tocan `<title>` ni `meta description`**; el trabajo se centra en UX y en señales que afectan al clic y a la vuelta atrás desde Google.
@@ -132,9 +159,6 @@ Datos capturados en vivo mediante `npm run seo:audit -- --competitors --write` (
 
 ---
 
-## 5. Cómo actualizar este documento en cada revisión (cada 2–4 semanas o tras despliegues)
+## 5. Cómo actualizar este documento
 
-1. Ejecutar `npm run seo:sync` para refrescar `docs/data/telemetry-latest.json`, `docs/data/competitors-latest.json` y `docs/data/action-board.md`.
-2. Si hay datos nuevos de Google Search Console (vía GSC MCP o CSVs en `docs/data/gsc/`), volver a ejecutar `npm run seo:report`.
-3. Comprobar `site:fotoformato.com` en búsqueda web y anotar una nueva entrada con fecha en la sección 4 sin borrar el histórico.
-4. Aplicar las reglas de decisión de `docs/seo-strategy.md` (sección 4) para abrir tareas concretas de UX o de SEO.
+Seguir `docs/review-protocol.md` (se ejecuta automáticamente cada 14 días). Cada revisión añade una entrada fechada al principio de la sección 4 sin borrar el histórico.

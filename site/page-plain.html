@@ -11,7 +11,8 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="canonical" href="{{canonical}}">
     <title>{{title}}</title>
-    <script defer src="/m/script.js" data-website-id="{{websiteId}}" data-auto-track="true"></script>
+    <script>try{var s=location.search;if(/[?&]notrack(=|&|$)/.test(s))localStorage.setItem('umami.disabled','1');if(/[?&]track(=|&|$)/.test(s))localStorage.removeItem('umami.disabled')}catch(e){}</script>
+    <script defer src="/m/script.js" data-domains="fotoformato.com" data-website-id="{{websiteId}}" data-auto-track="true"></script>
     <script type="module" src="/src/plain.js"></script>
   </head>
   <body>
