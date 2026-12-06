@@ -130,7 +130,7 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
 - [x] Revisión automática cada 14 días (D-2026-12-06-08, `docs/review-protocol.md`).
 - [x] Search Console y Lighthouse móvil automáticos en `npm run seo:sync` (D-2026-12-06-14).
 - [ ] **Fundador:** alta en Bing Webmaster Tools (importar desde Search Console) y crear una clave en *Configuración → Acceso a la API*. Con la clave: script `bing:snapshot` que llame directamente a `GetQueryStats` / `GetKeywordStats` (impresiones reales de Bing por consulta), sin instalar free-seo-mcp (D-2026-12-06-14).
-- [ ] **Fundador:** publicar la app OAuth de Google Cloud (En producción) para que los tokens no caduquen a los 7 días, reautorizar el MCP (`reauthenticate`) y crear el token de escritura con `npm run gsc:sitemap -- --authorize` (D-2026-12-06-14).
+- [x] App OAuth de Google Cloud publicada (En producción, sin logotipo para no requerir verificación de marca), token del MCP renovado con `npm run gsc:authorize -- --readonly` y token de escritura creado con `npm run gsc:authorize -- --write` (2026-12-06, D-2026-12-06-14).
 - [ ] **Fundador:** si `gsc-latest.json` sigue con URLs «Google no reconoce esta URL» en la próxima revisión, pedir la indexación de esas URLs en Search Console → *Inspección de URLs* (ninguna API lo permite).
 - [ ] **Fundador:** decidir si el repositorio puede ser público (enlaces desde GitHub y comunidades técnicas).
 - [ ] Enlaces: AlternativeTo, perfil de GitHub del fundador; Product Hunt cuando salga la foto de documento.
@@ -167,6 +167,8 @@ Los identificadores entre corchetes son los que usa `scripts/demand-snapshot.mjs
   - **Crawl4AI MCP:** no se instala. `seo-audit.mjs --competitors` ya extrae títulos, idiomas, palabras, schema y monetización de los 16 competidores; si alguno necesitara JavaScript, se usa Playwright, que ya está en el repositorio.
   - **Lighthouse:** sí, como script del repositorio (`scripts/lighthouse-audit.mjs`) y no como MCP, para que lo ejecute cualquier agente y la revisión programada.
 - **Regla añadida:** Google Trends y el autocompletado no son volúmenes; ninguna cifra derivada de ellos cuenta como volumen (`AGENTS.md` §4, `docs/data/README.md`).
+- **Sitemap reenviado** con `npm run gsc:sitemap -- --if-stale` el 2026-12-06 a las 21:55 UTC: Google tenía una copia con 4 URLs (leída el 2026-12-05) y el sitemap en vivo tiene 25. Queda `pending` hasta que Google lo lea; la siguiente ejecución no lo reenvía mientras siga pendiente.
+- **Autorización OAuth sin navegador en el ordenador:** la herramienta `reauthenticate` del MCP no puede abrir el navegador desde el proceso del MCP y borra el token antes de fallar (se restauró desde una copia). `npm run gsc:authorize` imprime la URL; si el navegador está en otro equipo, la redirección a `127.0.0.1` falla allí y basta con hacer `curl` de esa dirección en el ordenador.
 - **Incidencia:** desde la máquina del fundador, `www.imgsmaller.com`, `compressimage.io` y `heic.digital` no responden (ni por IPv4 ni por IPv6), así que se conserva la captura de competidores del 2026-12-05 (16/16).
 
 ### 2026-12-06 — Portugués de Brasil (D-2026-12-06-13)

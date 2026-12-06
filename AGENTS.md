@@ -128,7 +128,7 @@ La codebase se desarrolla principalmente con agentes y **las Pull Requests son e
 - `src/styles/` y `src/style.css`: Sistema de diseño «Revelado» (`tokens.css`, `primitives.css`, `workspace.css`).
 - `src/ui/` y `src/main.js`: Interfaz del editor y flujo de descarga.
 - `src/telemetry.js`: Eventos de Umami y Web Vitals.
-- `scripts/seo-audit.mjs`, `scripts/telemetry-snapshot.mjs`, `scripts/demand-snapshot.mjs`, `scripts/gsc-snapshot.mjs`, `scripts/gsc-sitemap.mjs`, `scripts/lighthouse-audit.mjs`, `scripts/seo-report.mjs`: auditoría SEO (incluidas guías, FAQs y duplicados), telemetría en vivo, demanda del autocompletado, Search Console (lectura y reenvío del sitemap), Lighthouse móvil y tablero UX ↔ SEO.
+- `scripts/seo-audit.mjs`, `scripts/telemetry-snapshot.mjs`, `scripts/demand-snapshot.mjs`, `scripts/gsc-snapshot.mjs`, `scripts/gsc-sitemap.mjs`, `scripts/gsc-authorize.mjs`, `scripts/lighthouse-audit.mjs`, `scripts/seo-report.mjs`: auditoría SEO (incluidas guías, FAQs y duplicados), telemetría en vivo, demanda del autocompletado, Search Console (lectura y reenvío del sitemap), Lighthouse móvil y tablero UX ↔ SEO.
 - `scripts/indexnow.mjs`: aviso de URLs a Bing/IndexNow tras cada despliegue.
 - `.github/workflows/ci.yml`: checks de cada PR (reutilizable). `scripts/verify-deploy.mjs` y `.github/workflows/deploy.yml`: despliegue a la VPS solo en push a `main`, con verificación estricta en vivo y rollback automático.
 - `scripts/cleanup-worktrees.mjs`: Limpieza segura de worktrees locales ya mergeados.
@@ -147,7 +147,8 @@ npm run telemetry:snapshot      # Telemetría en vivo de Umami + bots nginx (-- 
 npm run seo:report              # Regenera docs/data/action-board.md
 npm run demand:snapshot         # Autocompletado de Google por mercado (-- --write)
 npm run gsc:snapshot            # Search Console: rendimiento, países, indexación por URL (-- --write)
-npm run gsc:sitemap             # Reenvía sitemap.xml a Search Console (-- --if-stale / --dry-run / --authorize)
+npm run gsc:sitemap             # Reenvía sitemap.xml a Search Console (-- --if-stale / --dry-run)
+npm run gsc:authorize           # Consentimiento OAuth de Google: -- --write (token del sitemap) / -- --readonly (token del MCP)
 npm run perf:audit              # Lighthouse móvil de las rutas indexables (-- --write / --local / --routes)
 npm run seo:sync                # Ejecuta telemetría + demanda + competidores + Search Console + Lighthouse + tablero
 npm run indexnow                # Avisa a Bing/IndexNow de las URLs indexables (-- --dry-run)

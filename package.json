@@ -21,7 +21,8 @@
     "indexnow": "node scripts/indexnow.mjs",
     "gsc:snapshot": "node scripts/gsc-snapshot.mjs",
     "perf:audit": "node scripts/lighthouse-audit.mjs",
-    "gsc:sitemap": "node scripts/gsc-sitemap.mjs"
+    "gsc:sitemap": "node scripts/gsc-sitemap.mjs",
+    "gsc:authorize": "node scripts/gsc-authorize.mjs"
   },
   "dependencies": {
     "@jsquash/avif": "^2.1.1",

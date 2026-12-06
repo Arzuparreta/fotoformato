@@ -17,7 +17,7 @@
  *   GSC_SITE_URL                   Search Console property (default sc-domain:fotoformato.com)
  *
  * Usage:
- *   node scripts/gsc-sitemap.mjs --authorize   # one-time browser consent, saves the write token (mode 600)
+ *   npm run gsc:authorize -- --write           # one-time browser consent that creates the write token
  *   node scripts/gsc-sitemap.mjs               # show Google's view of the sitemap and resubmit it
  *   node scripts/gsc-sitemap.mjs --if-stale    # resubmit only if Google's copy is outdated
  *   node scripts/gsc-sitemap.mjs --dry-run     # decide and print, never submit
@@ -25,19 +25,15 @@
  * Without a write token it prints how to create one and exits 0 (1 with --strict).
  */
 
-import { spawn } from 'node:child_process';
-import { createHash, randomBytes } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { createServer } from 'node:http';
+import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 
 const CONFIG_DIR = join(homedir(), '.config', 'fotoformato');
 const CLIENT_FILE = process.env.GSC_OAUTH_CLIENT_SECRETS_FILE || join(CONFIG_DIR, 'gsc-oauth.json');
 const TOKEN_FILE = process.env.GSC_WRITE_TOKEN_FILE || join(CONFIG_DIR, 'gsc-write-token.json');
 const SITE_URL = process.env.GSC_SITE_URL || 'sc-domain:fotoformato.com';
 const SITEMAP_URL = 'https://fotoformato.com/sitemap.xml';
-const SCOPE = 'https://www.googleapis.com/auth/webmasters';
 const API = 'https://www.googleapis.com/webmasters/v3';
 // A sitemap Google has not read for this long is resubmitted by --if-stale.
 const STALE_DAYS = 7;
@@ -67,90 +63,9 @@ function readClient() {
   };
 }
 
-const base64url = (buffer) => buffer.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-
-async function authorize() {
-  const client = readClient();
-  const verifier = base64url(randomBytes(48));
-  const challenge = base64url(createHash('sha256').update(verifier).digest());
-  const state = base64url(randomBytes(16));
-
-  const server = createServer();
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const redirectUri = `http://127.0.0.1:${server.address().port}/`;
-
-  const url = new URL(client.authUri);
-  url.search = new URLSearchParams({
-    client_id: client.clientId,
-    redirect_uri: redirectUri,
-    response_type: 'code',
-    scope: SCOPE,
-    access_type: 'offline',
-    prompt: 'consent',
-    state,
-    code_challenge: challenge,
-    code_challenge_method: 'S256',
-  }).toString();
-
-  console.log('Open this URL, sign in with the Search Console owner account and accept:\n');
-  console.log(`  ${url}\n`);
-  try {
-    spawn(process.platform === 'darwin' ? 'open' : 'xdg-open', [url.toString()], { stdio: 'ignore', detached: true })
-      .on('error', () => {})
-      .unref();
-  } catch {
-    // no browser opener: the URL above is enough
-  }
-
-  const code = await new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('No answer from the browser in 5 minutes.')), 5 * 60 * 1000);
-    server.on('request', (req, res) => {
-      const params = new URL(req.url, redirectUri).searchParams;
-      if (!params.has('code') && !params.has('error')) {
-        res.writeHead(404).end();
-        return;
-      }
-      const ok = params.get('state') === state && params.has('code');
-      res.writeHead(ok ? 200 : 400, { 'content-type': 'text/plain; charset=utf-8' });
-      res.end(ok ? 'FotoFormato: autorización recibida. Puedes cerrar esta pestaña.' : `Error: ${params.get('error') ?? 'state mismatch'}`);
-      clearTimeout(timer);
-      if (ok) resolve(params.get('code'));
-      else reject(new Error(`Authorization failed: ${params.get('error') ?? 'state mismatch'}`));
-    });
-  }).finally(() => server.close());
-
-  const response = await fetch(client.tokenUri, {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      grant_type: 'authorization_code',
-      code,
-      code_verifier: verifier,
-      redirect_uri: redirectUri,
-      client_id: client.clientId,
-      client_secret: client.clientSecret,
-    }),
-  });
-  const token = await response.json();
-  if (!response.ok || !token.refresh_token) {
-    throw new Error(`Token exchange failed (HTTP ${response.status}): ${token.error ?? ''} ${token.error_description ?? 'no refresh_token returned'}`);
-  }
-  if (!String(token.scope ?? '').split(' ').includes(SCOPE)) {
-    throw new Error(`Google granted "${token.scope}" instead of ${SCOPE}. Accept the Search Console permission on the consent screen.`);
-  }
-  mkdirSync(dirname(TOKEN_FILE), { recursive: true });
-  writeFileSync(TOKEN_FILE, `${JSON.stringify({
-    refresh_token: token.refresh_token,
-    scope: token.scope,
-    token_uri: client.tokenUri,
-    created: new Date().toISOString(),
-  }, null, 2)}\n`, { mode: 0o600 });
-  console.log(`Saved write token to ${TOKEN_FILE} (mode 600).`);
-}
-
 async function accessToken() {
   if (!existsSync(TOKEN_FILE)) {
-    stop(`No write token at ${TOKEN_FILE}. Run once: npm run gsc:sitemap -- --authorize`);
+    stop(`No write token at ${TOKEN_FILE}. Run once: npm run gsc:authorize -- --write`);
   }
   const client = readClient();
   const saved = JSON.parse(readFileSync(TOKEN_FILE, 'utf8'));
@@ -166,7 +81,7 @@ async function accessToken() {
   });
   const body = await response.json().catch(() => ({}));
   if (!response.ok || !body.access_token) {
-    stop(`Token refresh failed (HTTP ${response.status} ${body.error ?? ''}). If it says invalid_grant, the token expired or was revoked: run npm run gsc:sitemap -- --authorize`);
+    stop(`Token refresh failed (HTTP ${response.status} ${body.error ?? ''}). If it says invalid_grant, the token expired or was revoked: run npm run gsc:authorize -- --write`);
   }
   return body.access_token;
 }
@@ -203,11 +118,6 @@ function staleReason(entry, liveCount) {
 }
 
 async function main() {
-  if (args.has('--authorize')) {
-    await authorize();
-    return;
-  }
-
   const token = await accessToken();
   const sitePath = `/sites/${encodeURIComponent(SITE_URL)}/sitemaps/${encodeURIComponent(SITEMAP_URL)}`;
   const [entry, liveCount] = await Promise.all([api(token, 'GET', sitePath), liveUrlCount()]);
