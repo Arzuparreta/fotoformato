@@ -470,14 +470,21 @@ export const guides = {
   '/foto-carnet/': {
     sections: [
       {
-        title: 'Medidas de la foto del DNI',
-        body: `<p>El <a href="https://www.boe.es/eli/es/rd/2025/04/01/255" rel="noopener">Real Decreto 255/2025</a>, que regula el DNI, pide una fotografía reciente en color de 32 × 26 mm (32 de alto y 26 de ancho), con fondo uniforme blanco y liso, tomada de frente, con la cabeza descubierta y sin gafas de cristales oscuros. Algunas oficinas pueden hacer la foto en el momento; si la tuya no, tienes que llevarla impresa.</p>
-<p>Esta página recorta la foto en esa proporción y la guarda a 307 × 378 px, que es 26 × 32 mm a 300 ppp, la resolución de una copia fotográfica.</p>`,
+        title: 'Medidas de la foto carné (DNI, pasaporte, TIE y NIE)',
+        body: `<p>El <a href="https://www.boe.es/eli/es/rd/2025/04/01/255" rel="noopener">Real Decreto 255/2025</a>, que regula el DNI en España, pide una fotografía reciente en color de 32 × 26 mm (32 de alto y 26 de ancho), con fondo uniforme blanco y liso, tomada de frente, con la cabeza descubierta y sin gafas de cristales oscuros. Es la misma medida oficial usada para foto carné de pasaporte, TIE y NIE. Algunas comisarías hacen la foto en el momento; si la tuya no, hay que llevarla impresa.</p>
+<p>Esta página recorta la foto en esa proporción y la guarda en JPG a 307 × 378 px (26 × 32 mm a 300 ppp), lista para imprimir o subir a trámites digitales.</p>`,
       },
       {
-        title: 'Imprimir la foto sin ir a un fotomatón',
-        body: `<p>Después de preparar la foto, pulsa «Lámina 10 × 15 cm para imprimir». Descargas una imagen de 10 × 15 cm con 12 copias a tamaño real y una línea fina de corte. Imprímela como una foto normal de 10 × 15 en una tienda de fotos o en una máquina de autoservicio y recorta las copias.</p>
-<p>Al imprimir, no uses opciones como «ajustar a la página» o «sin bordes»: cambian la escala y las fotos dejarían de medir 26 × 32 mm.</p>`,
+        title: 'Imprimir la lámina 10 × 15 o elegir otro formato oficial',
+        body: `<p>Después de preparar la foto, pulsa «Lámina 10 × 15 cm para imprimir». Descargas una imagen de 10 × 15 cm con 12 copias de 26 × 32 mm a tamaño real y líneas finas de corte para imprimir en cualquier tienda o quiosco fotográfico (sin «ajustar a la página» ni «sin bordes» para no alterar la escala).</p>
+<table>
+<thead><tr><th>Trámite / tamaño</th><th>Medidas</th><th>Píxeles (300 ppp)</th><th>Copias en 10 × 15</th></tr></thead>
+<tbody>
+<tr><td>DNI, pasaporte, TIE, NIE</td><td>26 × 32 mm</td><td>307 × 378 px</td><td>12 copias</td></tr>
+<tr><td><a href="/foto-3x4/">Foto 3 × 4 cm</a></td><td>30 × 40 mm</td><td>354 × 472 px</td><td>8 copias</td></tr>
+<tr><td><a href="/foto-visa-estados-unidos/">Visa EE. UU. (DS-160)</a></td><td>51 × 51 mm</td><td>600–1200 px (≤ 240 KB)</td><td>2 copias</td></tr>
+</tbody>
+</table>`,
       },
     ],
     faqs: [
@@ -486,8 +493,8 @@ export const guides = {
         a: 'Sí. Al elegir una foto aparece la casilla «Fondo blanco» bajo la vista previa. Todo el recorte de silueta se calcula en tu navegador sin enviar la imagen fuera; aun así, el mejor acabado sale frente a un muro liso con luz frontal y sin sombras.',
       },
       {
-        q: '¿Sirve para otros trámites además del DNI?',
-        a: 'Sirve para cualquier trámite que pida una foto de 26 × 32 mm (o 32 × 26 mm). Si te piden 3 × 4 cm, usa la página de foto 3x4.',
+        q: '¿Sirve para pasaporte, TIE, NIE y otros trámites además del DNI?',
+        a: 'Sí. Sirve para cualquier trámite en España que pida foto carné o de 26 × 32 mm (32 × 26 mm), como el DNI, el pasaporte, la TIE, el NIE o un carné de transporte. Si te piden 3 × 4 cm, usa la página de foto 3x4.',
       },
       {
         q: '¿Puedo enviarla por internet en vez de imprimirla?',
@@ -500,7 +507,7 @@ export const guides = {
     sections: [
       {
         title: 'Foto 3 × 4 cm en píxeles',
-        body: `<p>3 × 4 cm (3 de ancho por 4 de alto) es una de las medidas de foto de documento más buscadas en Colombia y Brasil: «foto 3x4» aparece entre las primeras sugerencias de Google en los dos países. A 300 ppp, la resolución de una copia fotográfica, son 354 × 472 px, que es lo que descarga esta página.</p>
+        body: `<p>3 × 4 cm (3 de ancho por 4 de alto) es la medida estándar para documentos académicos, hojas de vida o currículum, carnés escolares y formularios de matrícula en Colombia y Latinoamérica. A 300 ppp, la resolución de una copia fotográfica, son 354 × 472 px, que es lo que descarga esta página.</p>
 <p>El recorte ya está fijado en esa proporción. Mueve y amplía la foto hasta que la cabeza llene el óvalo discontinuo, centrada y con algo de espacio por encima.</p>`,
       },
       {
@@ -599,19 +606,19 @@ export const guides = {
   '/pt/comprimir-imagem-70-kb/': {
     sections: [
       {
-        title: 'O que cabe em 70 KB',
-        body: `<p>«Comprimir imagem para 70k» está entre as primeiras sugestões do Google no Brasil. Medimos com uma foto de câmera de 3712 × 2474 px (9 megapixels, 4 MB): o FotoFormato a deixou com 69,6 KB e 946 × 631 px em JPG. Com a foto de exemplo do site (1536 × 1024 px), saiu com 69,1 KB e 976 × 651 px.</p>
-<p>Cerca de 950 px no lado maior é suficiente para um rosto ou um documento ser lido em uma tela, mas não para imprimir em tamanho grande.</p>`,
+        title: 'O que cabe em 70 KB (Currículo Lattes e formulários)',
+        body: `<p>70 KB é o limite máximo de foto exigido pela Plataforma Lattes (Currículo Lattes do CNPq) e por vários editais acadêmicos e concursos no Brasil. Medimos com uma foto de câmera de 3712 × 2474 px (9 megapixels, 4 MB): o FotoFormato a deixou com 69,6 KB e 946 × 631 px em JPG. Com a foto de exemplo do site (1536 × 1024 px), saiu com 69,1 KB e 976 × 651 px.</p>
+<p>Cerca de 950 px no lado maior é suficiente para um rosto ou um documento ser lido em uma tela, sem os blocos de compressão pesada.</p>`,
       },
       {
-        title: 'Se a foto for para um documento',
-        body: `<p>Quando o formulário também pede uma proporção, como 3 × 4, recorte antes de comprimir: em «Recorte e qualidade» escolha a proporção, ou use a página de <a href="/pt/foto-3x4/">foto 3x4</a>, que já sai com 354 × 472 px e cerca de 50 a 60 KB, abaixo de 70 KB sem precisar comprimir mais. Uma foto recortada só no rosto tem menos pixels para guardar e fica mais nítida no mesmo limite.</p>`,
+        title: 'Se a foto for para o Lattes ou documento 3x4',
+        body: `<p>Quando o formulário também pede uma proporção específica, como 3 × 4 ou quadrada para perfil, recorte antes de comprimir: em «Recorte e qualidade» escolha a proporção, ou use a página de <a href="/pt/foto-3x4/">foto 3x4</a>, que já sai com 354 × 472 px e cerca de 50 a 60 KB, abaixo dos 70 KB do Currículo Lattes sem precisar comprimir mais. Uma foto recortada só no rosto tem menos pixels para guardar e fica mais nítida no mesmo limite.</p>`,
       },
     ],
     faqs: [
       {
-        q: 'O formulário diz 70 KB: o arquivo vai passar?',
-        a: 'Sim. O FotoFormato conta 1 KB = 1000 bytes e o arquivo fica um pouco abaixo de 70 000 bytes, então passa também nos formulários que contam 1 KB = 1024 bytes.',
+        q: 'O arquivo serve para o Currículo Lattes (70 KB)?',
+        a: 'Sim. O FotoFormato conta 1 KB = 1000 bytes e deixa o JPG logo abaixo de 70 000 bytes, então passa tanto no Currículo Lattes (CNPq) quanto em formulários que contam 1 KB = 1024 bytes.',
       },
       {
         q: 'Funciona com foto do iPhone em HEIC?',
@@ -684,7 +691,7 @@ export const guides = {
     sections: [
       {
         title: 'Foto 3x4 em pixels',
-        body: `<p>3 × 4 cm (3 de largura por 4 de altura) é a medida de foto de documento mais procurada no Brasil: «foto 3x4» aparece entre as primeiras sugestões do Google. A 300 dpi, a resolução de uma cópia fotográfica, são 354 × 472 px, que é o que esta página baixa.</p>
+        body: `<p>3 × 4 cm (3 de largura por 4 de altura) é o padrão brasileiro para RG, carteira de trabalho, matrícula escolar, concursos públicos e currículo. A 300 dpi, a resolução de uma cópia fotográfica, são 354 × 472 px, que é o que esta página baixa.</p>
 <p>O recorte já está nessa proporção. Mova e amplie a foto até a cabeça preencher o oval tracejado, centralizada e com um pouco de espaço acima.</p>`,
       },
       {
@@ -732,6 +739,159 @@ export const guides = {
       {
         q: 'E se eu preferir recortar a foto?',
         a: 'Desmarque «Foto inteira» e use o zoom para enquadrar só a parte que você quer dentro do círculo.',
+      },
+    ],
+  },
+
+  // English (/en/). Same real engine measurements and official requirements.
+  '/en/': {
+    sections: [
+      {
+        title: 'Everything FotoFormato prepares in one workspace',
+        body: `<p>FotoFormato gets a photo ready to upload elsewhere in a single pass: convert file formats, hit an exact KB or MB target, resize pixel dimensions, and crop to platform or document rules right in the same screen.</p>
+<ul>
+<li><a href="/en/compress-image/">Compress images to a KB or MB limit</a> for upload forms, job portals, or strict web attachments without guesswork.</li>
+<li><a href="/en/heic-to-jpg/">Convert iPhone HEIC photos to JPG</a> when desktop software or websites refuse Apple’s High Efficiency format.</li>
+<li><a href="/en/photo-to-pdf/">Convert single photos or batches into a PDF</a> sized for A4 or US Letter paper with optional file-size control.</li>
+<li><a href="/en/us-visa-photo/">Format a US visa (DS-160) photo</a> at 600–1200 px square, JPG under 240 KB, plus a 4 × 6 in printable sheet.</li>
+</ul>`,
+      },
+      {
+        title: 'Private by architecture: works offline too',
+        body: `<p>Every decode, resize, crop, PDF wrap, and ZIP archive runs inside your browser with WebAssembly and HTML5 Canvas. Photos, filenames, and EXIF GPS location never leave your device, and exported files strip source metadata automatically. Once loaded, core tools also keep working offline in airplane mode.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'Which image formats can I open and save?',
+        a: 'Open JPG, PNG, iPhone HEIC/HEIF, WebP, AVIF, GIF, BMP, or TIFF files. Export as JPG, PNG, WebP, AVIF, still GIF, BMP, TIFF, single or multi-page PDF, or a batch ZIP of up to 30 photos.',
+      },
+      {
+        q: 'Does FotoFormato upload my photos to a server?',
+        a: 'No. Processing happens locally in browser memory. Nothing is stored or seen by any server, no account is needed, and downloads carry zero watermarks.',
+      },
+      {
+        q: 'How does it handle transparent PNG images under a file-size limit?',
+        a: 'In Auto mode, images with real transparent pixels switch to WebP under a weight limit to keep transparency; opaque PNG screenshots switch to JPG for maximum compatibility.',
+      },
+    ],
+  },
+
+  '/en/heic-to-jpg/': {
+    sections: [
+      {
+        title: 'Why iPhones save photos as HEIC and when JPG is needed',
+        body: `<p>Since iOS 11, Apple devices save camera shots in HEIC (HEIF container) whenever "High Efficiency" storage is enabled. While HEIC keeps smaller files on your phone, Windows viewers, government upload portals, and older CMS forms regularly reject <code>.heic</code> attachments.</p>
+<p>This converter decodes HEIC locally in your browser using WebAssembly and outputs a standard JPG with high visual fidelity. Unlike cloud converters, personal documents and ID snapshots never touch an external server, and EXIF metadata such as GPS coordinates is omitted.</p>`,
+      },
+      {
+        title: 'Convert to JPG and hit a KB target together',
+        body: `<p>Many forms that reject HEIC also enforce a strict upload cap. Instead of running two separate tools, type a limit in KB or MB before exporting — or jump straight to <a href="/en/compress-image/">exact image compression</a> or <a href="/en/photo-to-pdf/">photo to PDF</a>. You can also drop up to 30 HEIC files at once and download all converted JPGs inside a single ZIP archive.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I convert HEIC to JPG on Windows without installing codecs?',
+        a: 'Yes. Open this page in Edge, Chrome, or Firefox, select your HEIC file or drop up to 30 photos, and download standard JPGs without installing Microsoft Store extensions.',
+      },
+      {
+        q: 'Does converting HEIC to JPG reduce picture quality?',
+        a: 'By default JPG exports at 90% quality, preserving full resolution. Quality or dimensions only drop if you specify a strict KB or MB limit.',
+      },
+      {
+        q: 'How do I stop my iPhone from shooting in HEIC?',
+        a: 'On iPhone go to Settings → Camera → Formats and pick "Most Compatible". Future camera photos save as JPG, while existing HEIC files can be converted here anytime.',
+      },
+    ],
+  },
+
+  '/en/compress-image/': {
+    sections: [
+      {
+        title: 'Clean compression without blocky artifacts',
+        body: `<p>Ordinary compressors crush JPEG quality down to 10% just to keep huge 12-megapixel dimensions, leaving heavy color banding and blocks around faces or text. FotoFormato protects visual clarity by keeping compression quality at or above 60%, shrinking pixel dimensions when necessary, and binary-searching to land within 97–99% of your byte target.</p>
+<p>Testing a real 9 MP camera photo (3712 × 2474 px, 4.0 MB) produced these JPG results:</p>
+<ul>
+<li>50 KB limit: 49.8 KB at 790 × 527 px.</li>
+<li>100 KB limit: 99.3 KB at 1131 × 754 px.</li>
+<li>200 KB limit: 196 KB at 1721 × 1147 px.</li>
+<li>500 KB limit: 499 KB at 3023 × 2015 px.</li>
+<li>Under 1 MB: 975 KB at full 3712 × 2474 px resolution.</li>
+</ul>`,
+      },
+      {
+        title: 'Decimal KB/MB and batch compression',
+        body: `<p>Because upload validators sometimes treat 1 KB as 1000 bytes and others as 1024 bytes, FotoFormato enforces 1 KB = 1000 bytes and 1 MB = 1,000,000 bytes (with the "Under 1 MB" preset capped at 999,999 bytes). Need to shrink multiple files? Drop up to 30 images at once; each output respects your limit and downloads in a single ZIP.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'What if I just want a smaller photo without picking a number?',
+        a: 'Click "Half size" to automatically target 50% of the current file weight, or adjust exact width and height in pixels under Resize.',
+      },
+      {
+        q: 'Can I compress iPhone HEIC files directly to KB?',
+        a: 'Yes. HEIC inputs automatically export as JPG when a size limit is set, saving a step compared to standalone HEIC converters.',
+      },
+      {
+        q: 'Does compressing remove photo location metadata?',
+        a: 'Yes. Re-encoding on canvas strips GPS coordinates, camera serial details, and EXIF headers from every exported image.',
+      },
+    ],
+  },
+
+  '/en/photo-to-pdf/': {
+    sections: [
+      {
+        title: 'Exact PDF layout without re-encoding bloat',
+        body: `<p>FotoFormato places each photo centered with a clean 1 cm margin on A4 (210 × 297 mm) or US Letter (216 × 279 mm) pages, automatically matching portrait or landscape orientation. Rather than inflating files inside bulky PDF wrappers, the JPEG stream embeds directly via DCTDecode, adding less than 1 KB of PDF overhead.</p>
+<p>Measurements with our 9 MP camera sample (4.0 MB): unrestricted Letter or A4 output weighs 1.98 MB at full resolution; capped at 1 MB it outputs 975 KB; capped at 200 KB it outputs 197 KB at 1720 × 1146 px (around 170 ppi on US Letter, clearly legible for scanned paperwork).</p>`,
+      },
+      {
+        title: 'Combine up to 30 photos into one PDF under a weight cap',
+        body: `<p>Select or drag multiple JPG, PNG, or <a href="/en/heic-to-jpg/">iPhone HEIC</a> photos together to build a single multi-page PDF locally. If a government or HR portal enforces a total PDF limit (such as 1 MB or 2 MB), enter that cap once and the engine budgets bytes across all pages automatically.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should I choose A4 or US Letter?',
+        a: 'Pick US Letter for United States, Canada, and most Americas print/filing workflows; pick A4 for Europe, UK, Australia, and international forms.',
+      },
+      {
+        q: 'Is scanned text inside the PDF searchable?',
+        a: 'No. This creates an image-based PDF 1.4 without OCR text layers, keeping file sizes small and preventing accidental text corruption.',
+      },
+      {
+        q: 'Does the generated PDF keep EXIF or author metadata?',
+        a: 'No. No author tag, creation app signature, camera model, or GPS coordinates are written into the PDF.',
+      },
+    ],
+  },
+
+  '/en/us-visa-photo/': {
+    sections: [
+      {
+        title: 'Official DS-160 digital photo specifications',
+        body: `<p>According to the <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html" rel="noopener">U.S. Department of State</a>, digital photos uploaded to the DS-160 or Diversity Visa form must be a color square JPG between 600 × 600 px and 1200 × 1200 px, weighing 240 KB or less.</p>
+<p>This tool locks those rules in advance: square 1:1 crop, JPG output, minimum 600 px edge, and 240 KB limit. Testing a 9 MP portrait produced a sharp 1200 × 1200 px JPG at 239 KB. Use the dashed oval guide to keep your head (chin to top of hair) at roughly 50–69% of image height.</p>`,
+      },
+      {
+        title: '2 × 2 inch printable sheet on 4 × 6 photo paper',
+        body: `<p>Need physical copies for a consulate interview? After preparing your digital photo, click "4 × 6 in printable sheet" to download a 10 × 15 cm (4 × 6 in) 300 ppi sheet containing 2 exact 2 × 2 inch (51 × 51 mm) photos with thin cut guides. Print at any pharmacy or photo kiosk without "fit to page" scaling.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'Does FotoFormato replace the background with white?',
+        a: 'Yes. Once your photo is open, check "White background" below the preview. Background removal runs locally in your browser without uploading files, though starting from an evenly lit portrait against a clean wall produces the sharpest cutout.',
+      },
+      {
+        q: 'Can I wear eyeglasses in a US visa photo?',
+        a: 'No. Since November 1, 2016, eyeglasses are not allowed in US visa or passport photos except for rare documented medical reasons.',
+      },
+      {
+        q: 'Why does the DS-160 tool save 1200 × 1200 px instead of 600 × 600 px?',
+        a: 'The Department of State accepts any square dimension from 600 × 600 up to 1200 × 1200 px under 240 KB. Choosing the largest size that fits 240 KB preserves maximum facial detail.',
       },
     ],
   },

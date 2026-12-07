@@ -324,9 +324,21 @@ test('publishes the Spanish tool pages with SEO metadata, structured data and va
     }
     expect(sitemap).toContain(`<loc>${canonical}</loc>`);
   }
-  expect(sitemap.match(/<loc>/g)).toHaveLength(pages.length + portuguesePages.length);
+  expect(sitemap.match(/<loc>/g)).toHaveLength(pages.length + portuguesePages.length + englishPages.length);
   expect((await page.request.get('/og-image.jpg')).ok()).toBe(true);
   expect((await page.request.get('/favicon.ico')).ok()).toBe(true);
+  const llms = await page.request.get('/llms.txt');
+  expect(llms.ok()).toBe(true);
+  const llmsText = await llms.text();
+  expect(llmsText).toContain('https://fotoformato.com/foto-carnet/');
+  expect(llmsText).toContain('https://fotoformato.com/pt/comprimir-imagem-70-kb/');
+  const carnetHtml = await (await page.request.get('/foto-carnet/')).text();
+  expect(carnetHtml).toContain('TIE');
+  expect(carnetHtml).toContain('NIE');
+  expect(carnetHtml).toContain('pasaporte');
+  expect(carnetHtml).toContain('<table>');
+  const lattesHtml = await (await page.request.get('/pt/comprimir-imagem-70-kb/')).text();
+  expect(lattesHtml).toContain('Currículo Lattes');
   expect(await (await page.request.get('/robots.txt')).text()).toContain('Sitemap: https://fotoformato.com/sitemap.xml');
   expect((await page.request.get('/ruta-inexistente/')).status()).toBe(404);
 });
@@ -453,7 +465,7 @@ test('keeps the tool as the whole first screen and puts the page guide below it'
   await expect(page.locator('.faq-list')).toHaveCount(0);
   await expect(page.locator('.app-trust')).toHaveCount(0);
   await expect(page.locator('#plan-summary')).toHaveCount(0);
-  await expect(page.locator('#quick-links')).toHaveCount(0);
+  await expect(page.locator('#quick-links a')).toHaveCount(7);
   await expect(page.locator('.format-ticket')).toHaveText(/JPG · PNG · HEIC\s*a\s*Lista para subir/);
   await expect(page.locator('#trust-row li')).toHaveText([
     'Tus fotos no salen de tu dispositivo',
@@ -469,7 +481,7 @@ test('keeps the tool as the whole first screen and puts the page guide below it'
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/comprimir-imagen-200-kb/');
   await expect(page.locator('.app-nav')).toBeVisible();
-  await expect(page.locator('.app-nav a')).toHaveCount(3);
+  await expect(page.locator('.app-nav a')).toHaveCount(6);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
 
   const [picker] = await Promise.all([
@@ -776,6 +788,11 @@ test('publishes the Brazilian Portuguese pages with hreflang to their Spanish ve
 const spanishLeftovers = /\b(Elegir|Elige|Descargar|Cambiar|Procesando|Límite|Calidad|Ninguno|Quitar|Mantener|Ancho|Alto|Tamaño|Fondo|Vista previa|Hasta|Garantías|arrastra|Probar|seleccionadas|No se pudo|ppp)\b/;
 
 test('shows the editor in Portuguese, including the text it writes while working', async ({ page }) => {
+  await page.goto('/pt/');
+  await expect(page.locator('.app-nav a')).toHaveCount(5);
+  await expect(page.locator('#quick-links a')).toHaveCount(5);
+  expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
+
   await page.goto('/pt/comprimir-imagem-70-kb/');
   expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
 
@@ -906,4 +923,146 @@ test('applies optional local white background only on document presets without e
   await prepare(page, 'Preparar foto carnet').click();
   const restored = await sampleCornerAndCenter(page, await downloadFile(page), 'image/jpeg');
   expect(Math.min(...restored.topLeft.slice(0, 3))).toBeLessThan(235);
+});
+
+// [path, h1, title, Spanish version]
+const englishPages = [
+  ['/en/', 'Compress and convert photos', 'Compress & convert images online free | FotoFormato', '/'],
+  ['/en/heic-to-jpg/', 'Convert HEIC to JPG', 'Convert HEIC to JPG online free (no file upload)', '/heic-a-jpg/'],
+  ['/en/compress-image/', 'Compress image', 'Compress image online free to exact KB or MB size', '/comprimir-imagen/'],
+  ['/en/photo-to-pdf/', 'Convert photo to PDF', 'Convert photo to PDF online free (JPG, PNG, HEIC)', '/foto-a-pdf/'],
+  ['/en/us-visa-photo/', 'US visa photo (DS-160)', 'US visa photo online free (DS-160 600×600 & print)', '/foto-visa-estados-unidos/'],
+];
+
+test('publishes the English pages with symmetric 3-way hreflang and valid sitemap', async ({ page }) => {
+  const sitemap = await (await page.request.get('/sitemap.xml')).text();
+  for (const [path, heading, title, spanish] of englishPages) {
+    const html = await (await page.request.get(path)).text();
+    expect(html).toContain('<html lang="en">');
+    expect(html).toContain('<meta property="og:locale" content="en_US">');
+    expect(html).toContain(`<h1>${heading}</h1>`);
+    expect(html).toContain(`<title>${title}</title>`);
+    expect(title.length).toBeLessThanOrEqual(60);
+    expect(html).toContain('<h2>Frequently asked questions</h2>');
+    expect(sitemap).toContain(`<loc>https://fotoformato.com${path}</loc>`);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
+    const app = graph.find((node) => Array.isArray(node['@type']) && node['@type'].includes('WebApplication'));
+    expect(app.inLanguage).toBe('en');
+
+    const spanishHtml = await (await page.request.get(spanish)).text();
+    const expected = [
+      `<link rel="alternate" hreflang="es" href="https://fotoformato.com${spanish}">`,
+      `<link rel="alternate" hreflang="en" href="https://fotoformato.com${path}">`,
+      `<link rel="alternate" hreflang="x-default" href="https://fotoformato.com${spanish}">`,
+    ];
+    const ptCounterpart = portuguesePages.find(([, , , esPath]) => esPath === spanish)?.[0];
+    if (ptCounterpart) {
+      expected.push(`<link rel="alternate" hreflang="pt-BR" href="https://fotoformato.com${ptCounterpart}">`);
+    }
+    for (const link of expected) {
+      expect(html).toContain(link);
+      expect(spanishHtml).toContain(link);
+    }
+    if (ptCounterpart) {
+      const ptHtml = await (await page.request.get(ptCounterpart)).text();
+      for (const link of expected) expect(ptHtml).toContain(link);
+    }
+  }
+});
+
+test('shows the editor in English, including dynamic messages and batch outputs', async ({ page }) => {
+  await page.goto('/en/heic-to-jpg/');
+  expect(await page.locator('.brand').innerText()).toBe('FotoFormato');
+  expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
+  await page.getByRole('button', { name: 'Try example' }).click();
+  await expect(page.getByText('Example photo', { exact: true })).toBeVisible();
+  await expect(prepare(page, 'Convert to JPG')).toBeEnabled();
+  await prepare(page, 'Convert to JPG').click();
+  const jpgLink = page.getByRole('link', { name: 'Download photo', exact: true });
+  await expect(jpgLink).toBeVisible();
+  expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
+
+  await page.goto('/en/us-visa-photo/');
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await expect(page.locator('#white-bg-row')).toContainText('White background');
+  await prepare(page, 'Prepare visa photo').click();
+  await expect(page.getByRole('button', { name: '4 × 6 in printable sheet' })).toBeVisible();
+  await expect(page.locator('#preset-spec-note')).toHaveText('Square 600–1200 px · JPG · Max 240 KB');
+  expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
+
+  await page.goto('/en/photo-to-pdf/');
+  await input(page).setInputFiles(['public/sample-portrait.jpg', 'public/sample-portrait.heic']);
+  await expect(page.locator('#batch-note')).toContainText('2 photos selected');
+  await prepare(page, 'Prepare 2 photos').click();
+  await expect(page.getByRole('link', { name: 'Download PDF (2 pages)' })).toBeVisible();
+  expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
+});
+
+test('keeps working offline after the Service Worker installs', async ({ page, context }) => {
+  const swResponse = await page.request.get('/sw.js');
+  expect(swResponse.ok()).toBe(true);
+  await page.goto('/en/');
+  await page.waitForFunction(async () => {
+    const reg = await navigator.serviceWorker?.ready;
+    return Boolean(reg && navigator.serviceWorker.controller);
+  });
+
+  await context.setOffline(true);
+  try {
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Compress and convert photos' })).toBeVisible();
+    await input(page).setInputFiles('public/sample-portrait.jpg');
+    await prepare(page, 'Prepare photo').click();
+    const link = page.getByRole('link', { name: 'Download photo', exact: true });
+    await expect(link).toBeVisible();
+    const [file] = await Promise.all([page.waitForEvent('download'), link.click()]);
+    const bytes = await readFile(await file.path());
+    expect([...bytes.subarray(0, 3)]).toEqual([255, 216, 255]);
+  } finally {
+    await context.setOffline(false);
+  }
+});
+
+test('keeps the primary CTA sticky inside the mobile viewport without horizontal overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/foto-carnet/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await expect(prepare(page, 'Preparar foto carnet')).toBeInViewport();
+  await prepare(page, 'Preparar foto carnet').click();
+  await expect(download(page)).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});
+
+test('reports Web Vitals at most once on page hide instead of per interaction', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__umamiEvents = [];
+    window.umami = {
+      track: (name, data) => window.__umamiEvents.push({ name, data }),
+    };
+  });
+  await page.goto('/');
+  await openExample(page);
+  await page.getByRole('button', { name: 'La mitad' }).click();
+  await prepare(page).click();
+  await expect(download(page)).toBeVisible();
+
+  const beforeHide = await page.evaluate(() =>
+    window.__umamiEvents.filter((e) => ['lcp', 'cls', 'inp'].includes(e.name)),
+  );
+  expect(beforeHide).toEqual([]);
+
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event('pagehide'));
+    window.dispatchEvent(new Event('pagehide'));
+  });
+
+  const afterHide = await page.evaluate(() =>
+    window.__umamiEvents.filter((e) => ['lcp', 'cls', 'inp'].includes(e.name)),
+  );
+  const counts = afterHide.reduce((acc, e) => ({ ...acc, [e.name]: (acc[e.name] ?? 0) + 1 }), {});
+  expect(counts.cls).toBe(1);
+  expect(counts.lcp ?? 0).toBeLessThanOrEqual(1);
+  expect(counts.inp ?? 0).toBeLessThanOrEqual(1);
 });

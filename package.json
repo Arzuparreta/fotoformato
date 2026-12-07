@@ -25,7 +25,8 @@
     "gsc:authorize": "node scripts/gsc-authorize.mjs",
     "bing:snapshot": "node scripts/bing-webmaster.mjs snapshot",
     "bing:sitemap": "node scripts/bing-webmaster.mjs sitemap",
-    "bing:keywords": "node scripts/bing-webmaster.mjs keywords"
+    "bing:keywords": "node scripts/bing-webmaster.mjs keywords",
+    "bing:urls": "node scripts/bing-webmaster.mjs urls"
   },
   "dependencies": {
     "@jsquash/avif": "^2.1.1",

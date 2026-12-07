@@ -303,7 +303,13 @@ async function loadExample(url, signal) {
 
 mountIcons(document);
 const workspace = document.querySelector('#workspace');
-// /pt/ pages: the editor writes Spanish text; translate it as it appears.
-if (document.documentElement.lang !== 'es') translateLive(workspace);
+// Localized pages (/pt/, /en/): the editor writes Spanish text; translate it as it appears.
+if (document.documentElement.lang !== 'es') translateLive(workspace, document.documentElement.lang);
 new Workspace(workspace);
 initWebVitals();
+
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}

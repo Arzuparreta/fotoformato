@@ -316,7 +316,7 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lig
   // Always include baseline UX priorities while organic traffic is below the statistical threshold
   const organicPvs = Number(telemetry?.umami?.totals?.organic_pageviews ?? 0);
   if (organicPvs < MIN_UMAMI_PAGEVIEWS) {
-    uxActions.push(`**Tráfico orgánico por debajo del umbral estadístico (${organicPvs}/${MIN_UMAMI_PAGEVIEWS} visitas desde buscadores):** no optimizar conversión por ruido. Seguir el orden del backlog decidido en \`docs/decisions.md\` (D-2026-12-06-07): 1. presets de documento + lámina imprimible, 2. exportar a PDF, 3. redimensionar px/% + relleno WhatsApp, 4. lotes.`);
+    uxActions.push(`**Tráfico orgánico por debajo del umbral estadístico (${organicPvs}/${MIN_UMAMI_PAGEVIEWS} visitas desde buscadores):** no optimizar conversión por ruido. Capacidades clave de \`D-2026-12-06-07\` y \`/pt/\` ya desplegadas; priorizar distribución/enlaces externos y las decisiones activas en \`docs/decisions.md\`.`);
   }
 
   const demandSummary = demand?.summary;
@@ -361,9 +361,9 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lig
     lines.push(
       '## 6. Embudo real por página (Umami)',
       '',
-      '| Ruta | Pageviews | Visitantes | Archivo abierto | Export OK | Descargas | Conversión |',
-      '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
-      ...telemetry.umami.byPage.map((r) => `| \`${r.path}\` | ${r.pageviews} | ${r.visitors} | ${r.file_selected} | ${r.export_ok} | ${r.download_click} | ${r.conversionRate ?? 0}% |`),
+      '| Ruta | Pageviews | Visitantes | Archivo abierto | Export OK | Descargas | Compartidos | Conversión |',
+      '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+      ...telemetry.umami.byPage.map((r) => `| \`${r.path}\` | ${r.pageviews} | ${r.visitors} | ${r.file_selected} | ${r.export_ok} | ${r.download_click} | ${r.share_click ?? 0} | ${r.conversionRate ?? 0}% |`),
       '',
     );
   }
@@ -381,15 +381,31 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lig
     );
   }
 
-  if (telemetry?.umami?.organicByPage?.length) {
-    lines.push(
-      '## 8. Visitas desde buscadores por página (Umami)',
-      '',
-      '| Ruta | Buscador | Pageviews | Visitantes |',
-      '| --- | --- | ---: | ---: |',
-      ...telemetry.umami.organicByPage.map((r) => `| \`${r.path}\` | ${r.referrer} | ${r.pageviews} | ${r.visitors} |`),
-      '',
-    );
+  const searchReferrerRe = /(^|\.)(google|bing|duckduckgo|yahoo|ecosia|yandex|qwant|brave|startpage|chatgpt|openai|perplexity|copilot)\./i;
+  const externalReferrers = (telemetry?.umami?.referrers ?? [])
+    .filter((r) => r.referrer && r.referrer !== '(direct)' && r.referrer !== 'fotoformato.com' && !searchReferrerRe.test(r.referrer));
+  if (telemetry?.umami?.organicByPage?.length || externalReferrers.length) {
+    lines.push('## 8. Orígenes de tráfico (Umami)', '');
+    if (telemetry?.umami?.organicByPage?.length) {
+      lines.push(
+        '### Visitas desde buscadores por página',
+        '',
+        '| Ruta | Buscador | Pageviews | Visitantes |',
+        '| --- | --- | ---: | ---: |',
+        ...telemetry.umami.organicByPage.map((r) => `| \`${r.path}\` | ${r.referrer} | ${r.pageviews} | ${r.visitors} |`),
+        '',
+      );
+    }
+    if (externalReferrers.length) {
+      lines.push(
+        '### Canales externos (no buscadores)',
+        '',
+        '| Origen | Pageviews |',
+        '| --- | ---: |',
+        ...externalReferrers.map((r) => `| \`${r.referrer}\` | ${r.pageviews} |`),
+        '',
+      );
+    }
   }
 
   if (gsc.queries.length || gsc.pages.length) {

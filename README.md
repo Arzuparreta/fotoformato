@@ -1,76 +1,79 @@
 # FotoFormato
 
-FotoFormato converts, crops and compresses one image at a time in the browser. Choose or drop a file, paste an image, or open the example. The editor combines format, file size and crop in one export and shows the resulting format, dimensions and size before downloading.
+**[FotoFormato](https://fotoformato.com/)** converts, crops, resizes, and compresses photos directly in your browser — with zero server uploads, no account required, no watermarks, and full offline support via a built-in Service Worker.
 
-[Positioning and monetization strategy (Spanish)](docs/seo-strategy.md) ·
+Choose, drop, or paste one photo (or a batch of up to 30), set a target KB/MB size, output format, crop, or document preset, and export in a single step. Everything runs client-side with HTML5 Canvas, Web Workers, and WebAssembly; source metadata and EXIF/GPS tags are stripped automatically on export.
+
+[Positioning & monetization strategy (Spanish)](docs/seo-strategy.md) ·
 [Decision log (Spanish)](docs/decisions.md) ·
 [Automatic review protocol (Spanish)](docs/review-protocol.md) ·
-[Verifiable SEO research & backlog (Spanish)](docs/seo-research.md) ·
-[Telemetry and metrics (Spanish)](docs/telemetry.md)
+[SEO research & backlog (Spanish)](docs/seo-research.md) ·
+[Telemetry & metrics (Spanish)](docs/telemetry.md)
+
+## Pages & preloaded workflows
+
+### English (`/en/`)
+
+| Page | Preloaded workflow |
+| --- | --- |
+| [`/en/`](https://fotoformato.com/en/) | General workspace |
+| [`/en/heic-to-jpg/`](https://fotoformato.com/en/heic-to-jpg/) | iPhone HEIC/HEIF to JPG with optional size limit |
+| [`/en/compress-image/`](https://fotoformato.com/en/compress-image/) | Compress to an exact decimal KB or MB limit (`< 1 MB` = `999,999` bytes) |
+| [`/en/photo-to-pdf/`](https://fotoformato.com/en/photo-to-pdf/) | One or multiple photos into A4 or US Letter PDF with optional weight cap |
+| [`/en/us-visa-photo/`](https://fotoformato.com/en/us-visa-photo/) | US visa (DS-160): 600–1200 px square JPG ≤ 240 KB, face oval guide, 4 × 6 in printable sheet (2 copies) |
+
+### Spanish (`/` — primary) & Portuguese (`/pt/`)
 
 | Page | Starting settings |
 | --- | --- |
-| `/` | General workspace |
-| `/heic-a-jpg/` | JPG output with an optional size limit |
-| `/foto-a-pdf/` | One-page PDF (A4 or Letter) from any supported photo, with an optional size limit |
-| `/heic-a-pdf/` | One-page PDF (A4 or Letter) from an iPhone HEIC, with an optional size limit |
-| `/comprimir-imagen/` | Custom KB or MB limit, with a shortcut for strictly under 1 MB |
-| `/comprimir-imagen-50-kb/` | Preloaded `50 KB` limit |
-| `/comprimir-imagen-100-kb/` | Preloaded `100 KB` limit |
-| `/comprimir-imagen-200-kb/` | Preloaded `200 KB` limit |
-| `/comprimir-imagen-500-kb/` | Preloaded `500 KB` limit |
-| `/comprimir-imagen-1-mb/` | Preloaded strictly under 1 MB (`999,999` bytes) limit |
-| `/comprimir-imagen-2-mb/` | Preloaded `2 MB` limit |
-| `/foto-perfil/github/` | Square crop with a circular guide and a GitHub-compatible output |
-| `/foto-perfil/linkedin/` | Square crop (`400 × 400 px`) with a circular guide and a LinkedIn-compatible output |
-| `/foto-perfil/whatsapp/` | Square `640 × 640 px` with **Foto completa** on: the whole photo inside the square, padded with a blurred copy, white or black |
-| `/redimensionar-imagen/` | **Cambiar tamaño** open: width × height in px, keep proportion, 25/50/75 % shortcuts |
-| `/foto-visa-estados-unidos/` | US visa (DS-160) photo: square, 600–1200 px, JPG ≤ 240 KB, face guide, 10 × 15 print sheet |
-| `/foto-carnet/` | 26 × 32 mm document photo (Spanish DNI): `307 × 378 px` JPG, face guide, 10 × 15 print sheet with 12 copies |
-| `/foto-3x4/` | 3 × 4 cm document photo: `354 × 472 px` JPG, face guide, 10 × 15 print sheet with 8 copies |
+| `/` · `/pt/` | General workspace |
+| `/heic-a-jpg/` · `/pt/converter-heic-para-jpg/` | JPG output with optional size limit |
+| `/foto-a-pdf/` · `/pt/foto-para-pdf/` | One-page or multi-page PDF (A4 or Letter) with optional size limit |
+| `/heic-a-pdf/` | One-page or multi-page PDF directly from iPhone HEIC |
+| `/comprimir-imagen/` · `/pt/comprimir-imagem/` | Custom KB or MB limit + shortcut strictly under 1 MB |
+| `/comprimir-imagen-50-kb/` … `/comprimir-imagen-2-mb/` · `/pt/comprimir-imagem-70-kb/` | Preloaded exact KB/MB targets (`50`, `70`, `100`, `200`, `500 KB`, `< 1 MB`, `2 MB`) |
+| `/redimensionar-imagen/` | Width × height in px or 25/50/75 % shortcuts without stretching |
+| `/foto-perfil/github/` · `/foto-perfil/linkedin/` | Square avatar crops (`500 × 500`, `400 × 400 px`) with circular guide |
+| `/foto-perfil/whatsapp/` · `/pt/foto-perfil-whatsapp/` | Square `640 × 640 px` with **Fit whole photo** padded with blur, white, or black |
+| `/foto-visa-estados-unidos/` | US visa (DS-160) photo + `10 × 15 cm` printable sheet |
+| `/foto-carnet/` | `26 × 32 mm` (Spanish DNI/passport/TIE/NIE): `307 × 378 px` JPG + `10 × 15 cm` sheet (12 copies) |
+| `/foto-3x4/` · `/pt/foto-3x4/` | `3 × 4 cm` document photo (`354 × 472 px` JPG) + `10 × 15 cm` sheet (8 copies) |
 
-## Formats and limits
+## Formats, limits & offline mode
 
 | Direction | Formats |
 | --- | --- |
 | Open | JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, HEIC / HEIF |
-| Save | JPG, PNG, WebP, AVIF, still GIF, BMP, TIFF, PDF (one page) |
+| Save | JPG, PNG, WebP, AVIF, still GIF, BMP, TIFF, PDF (one or multi-page), batch ZIP (up to 30) |
 
-The workspace accepts files up to 50 MB and images up to 64 megapixels. The longest output edge is capped at 4096 px. Exports rasterize one still image and omit source metadata. JPG, BMP and PDF put white behind transparent pixels. GIF supports binary transparency and up to 256 colors. TIFF output is uncompressed. PDF output is one A4 or Letter page, oriented like the photo, with the photo centred inside a 10 mm margin; the photo is embedded as the engine's JPG without re-encoding ([pdf.js](src/engine/pdf.js)), so byte limits work as for JPG and the PDF carries no metadata. An exact size (**Cambiar tamaño**, width × height up to 4096 px, enlarging included) fixes the output pixels; a different proportion crops instead of stretching. **Foto completa** lets the crop zoom out below 1 until it contains the whole photo and fills the rest with a blurred copy (downscaled to 24 px and scaled back up, so it looks the same in every browser and in workers), white or black. Size limits use decimal KB and MB (1,000 and 1,000,000 bytes). The «Menos de 1 MB» shortcut sets a maximum of 999,999 bytes. When needed, the engine lowers quality for lossy formats down to 0.6, then reduces dimensions while keeping that quality, and binary-searches the quality that uses most of the limit (97–99 % in measurements). It only goes below 0.6 when a preset's minimum size prevents shrinking further, and reports an error if it still cannot meet the limit.
-
-The recommended format keeps a supported source format or uses JPG for HEIC. With a custom size limit it uses WebP only for sources that actually contain transparent pixels; opaque PNG, WebP, AVIF, GIF or TIFF sources are saved as JPG. A profile preset chooses from its own supported formats.
+- **Privacy & zero uploads:** Accepts files up to 50 MB and 64 MP (longest output edge 4096 px). Exports strip EXIF/GPS metadata. Transparent inputs stay WebP under a size limit; opaque PNG/WebP/TIFF inputs switch to JPG when a byte limit is active.
+- **Quality-first compression:** Encodes at quality `>= 0.6` and shrinks pixels first before dropping quality, binary-searching to land within 97–99% of the requested KB/MB limit without blocky artifacts.
+- **Offline PWA (`sw.js`):** Production builds generate `/sw.js` precaching the app shell (CSS + core JS) and caching on-demand WASM codecs as they are used, so visited tools keep working offline in airplane mode without touching analytics (`/m/`).
 
 ## Architecture
 
-- [Format registry](src/engine/formats.js) detects the file by its bytes and declares the available readers, writers and quality controls. Native browser APIs handle common formats. HEIF, TIFF, AVIF and WebP fallbacks load on demand.
-- [Image engine](src/engine/image-engine.js) opens a source and exports it from one request containing format, crop, quality, dimensions and byte limit. [Geometry](src/engine/geometry.js) provides the same crop to the preview and exporter. [Encoding](src/engine/encoding.js) handles resizing, alpha and byte limits for every request. Workers keep fallback decoding and repeated encodes off the main thread where supported. The same operations can run on a document canvas.
-- [Profile presets](src/presets.js) describe square framing, formats and size defaults for GitHub, Instagram, LinkedIn, Discord, X, Facebook, TikTok, YouTube, WhatsApp and Telegram. Published limits link to their sources. Other dimensions are labeled as suggestions. Document presets (`documentPresets`) add a non-square ratio, pixel sizes computed from millimetres at 300 ppi, a fixed JPG format and byte limit, an oval face guide and the printed size used by the [print sheet](src/engine/print-sheet.js), which lays out as many real-size copies as fit on a 10 × 15 cm JPG at 300 ppi. The engine receives the resulting generic export request.
-- Brazilian Portuguese pages live under `/pt/`. The interface is written in Spanish and [i18n.js](src/i18n.js) translates it: at build time for the static HTML of `/pt/` pages, and in the browser for the text the editor writes later. Each `/pt/` page links to its Spanish version with `hreflang`.
-- Several photos (up to 30) can be chosen or dropped at once. The first one is shown and edited; the same settings apply to all (crop centred on the others, auto format and percentages per photo). They download as a [ZIP](src/engine/zip.js) (stored, not recompressed) or, with PDF, as one multi-page PDF where the weight limit covers the whole file.
-- [Workspace](src/main.js) coordinates the photo stage, export settings and download components in [src/ui](src/ui). Starting a new job or editing a setting discards any stale export. Changing platforms keeps the same image and crop position. Returning to **Personalizado** restores the custom export settings.
-- [Site pages](site/pages.js) generate the Spanish HTML, route metadata and sitemap from a shared [template](site/page.html). [Page guides](site/content.js) hold the per-page text and FAQs rendered below the tool and in `FAQPage` JSON-LD. Vite bundles static files and targets ES module browsers down to Chrome 87, Edge 88, Firefox 78 and Safari/iOS 14 at the syntax level. Canvas feature detection covers missing worker APIs. The original `/compress-image/` URL redirects to `/comprimir-imagen/?size=200`.
+- [Format registry](src/engine/formats.js): byte-sniffing file identification and codec definitions.
+- [Image engine](src/engine/image-engine.js), [Geometry](src/engine/geometry.js), and [Encoding](src/engine/encoding.js): unified crop, resize, blur padding, and size-limit search across Web Workers and main-thread Canvas fallback.
+- [PDF](src/engine/pdf.js), [ZIP](src/engine/zip.js), and [Print sheet](src/engine/print-sheet.js): zero-dependency binary builders (`DCTDecode` JPEG-in-PDF, uncompressed ZIP, `300 ppi` `10 × 15 cm` cut sheets).
+- [Presets](src/presets.js): social avatars (`presets`) and official 300 ppi document specs (`documentPresets`).
+- [i18n](src/i18n.js) & [Site builder](site/pages.js): static HTML generation from [page.html](site/page.html) + [content.js](site/content.js), symmetric `hreflang`, JSON-LD (`WebApplication`, `BreadcrumbList`, `FAQPage`), `sitemap.xml`, and `sw.js`.
 
-## Run locally
+## Run locally & test
 
-Use Node.js 20.19+ on the Node 20 line, or Node.js 22.12 or later.
+Requires Node.js `^20.19.0` or `>=22.12.0`:
 
 ```sh
 npm ci
-npm run dev
+npm run dev       # Local Vite dev server (port 5174)
+npm run build     # Static build + sitemap.xml + sw.js in dist/
+npm run seo:audit # Verify SEO invariants across all built pages
+npm test          # Full Playwright suite (Chromium, Firefox, WebKit)
 ```
 
-Open `http://localhost:5174`. The development server also listens on IPv4 LAN interfaces. Run `npm run build` to produce the static site in `dist/`.
+Use `npm test -- --project=chromium` for fast Chromium runs (or set `CHROMIUM_PATH` to use a system Chromium binary).
 
-## Tests
+## License & third-party credits
 
-```sh
-npx playwright install chromium firefox webkit
-npm test
-```
-
-Playwright builds and serves the production output. The suite covers HEIC, format round-trips, exact file-size limits, crop adjustment, alpha handling, the canvas fallback, invalid file recovery and the legacy URL. Use `npm test -- --project=chromium` to run a single engine, or set `CHROMIUM_PATH` to use an installed Chromium binary. Mobile layout is exercised at a narrow viewport. Physical-device uploads are outside the automated suite.
-
-## Credits
-
-- [libheif-js](https://github.com/catdad-experiments/libheif-js) provides the LGPL-3.0 HEIF codec. [jSquash](https://github.com/jamsinclair/jSquash), [gifenc](https://github.com/mattdesl/gifenc) and [UTIF](https://github.com/photopea/UTIF.js) provide the optional AVIF, WebP, GIF and TIFF codecs. Brand icons come from [Simple Icons](https://simpleicons.org/) and the LinkedIn wordmark symbol is rendered locally.
-- The generated example portrait is available as [JPG](public/sample-portrait.jpg) and [HEIC](public/sample-portrait.heic).
+- Code in this repository is licensed under the [MIT License](LICENSE).
+- Third-party codecs and icons: [libheif-js](https://github.com/catdad-experiments/libheif-js) (LGPL-3.0, loaded lazily on demand for HEIC/HEIF), [jSquash](https://github.com/jamsinclair/jSquash) (Apache-2.0), [gifenc](https://github.com/mattdesl/gifenc) (MIT), [UTIF.js](https://github.com/photopea/UTIF.js) (MIT), and [Simple Icons](https://simpleicons.org/) (CC0-1.0).
+- Example portrait files: [JPG](public/sample-portrait.jpg) and [HEIC](public/sample-portrait.heic).
