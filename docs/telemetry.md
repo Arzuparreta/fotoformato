@@ -12,7 +12,7 @@ Este documento explica qué medimos, dónde viven los datos y cómo los leen tan
 
 ## Qué cuenta como dato de SEO
 
-En un sitio nuevo, las visitas directas son sobre todo del fundador, agentes y navegadores automatizados (2026-12-06: 101 de 107 pageviews). **La métrica de SEO es `totals.organic_pageviews`** y la tabla `organicByPage` de `docs/data/telemetry-latest.json`: visitas cuyo referrer es un buscador (Google, Bing, DuckDuckGo, Yahoo, Ecosia, Yandex, Qwant, Brave, Startpage) o un buscador con IA (ChatGPT, Perplexity, Copilot). El umbral de 30 visitas de `docs/seo-strategy.md` §4 se aplica a estas visitas, no al total.
+En un sitio nuevo, las visitas directas suelen corresponder al fundador, agentes y navegadores automatizados. **La métrica de SEO es `totals.organic_pageviews`** y la tabla `organicByPage` de `docs/data/telemetry-latest.json` (generado solo en local, ignorado por `.gitignore`): visitas cuyo referrer es un buscador (Google, Bing, DuckDuckGo, Yahoo, Ecosia, Yandex, Qwant, Brave, Startpage) o un buscador con IA (ChatGPT, Perplexity, Copilot). El umbral de 30 visitas definido en `docs/seo-strategy.md` (también local) se aplica a estas visitas, no al total.
 
 ## Componentes y acceso para agentes
 
@@ -27,7 +27,7 @@ En un sitio nuevo, las visitas directas son sobre todo del fundador, agentes y n
 | L4c · Rendimiento de laboratorio | Lighthouse móvil (`scripts/lighthouse-audit.mjs`, Chromium de Playwright) | Rendimiento, LCP, TBT, CLS y auditorías SEO/accesibilidad de cada ruta indexable, sin depender del tráfico | `npm run perf:audit -- --write` → `docs/data/lighthouse-latest.json` |
 | L5 · Competencia y On-Page | `scripts/seo-audit.mjs` | Cumplimiento SEO de `dist/`, producción y benchmark en vivo de competidores | `npm run seo:audit` / `npm run seo:audit -- --competitors --write` |
 
-> **Comando único para agentes:** `npm run seo:sync` refresca Umami + nginx + demanda + competidores + Search Console + Lighthouse y regenera `docs/data/action-board.md` con indicaciones concretas para UX y SEO.
+> **Comando único para agentes:** `npm run seo:sync` refresca Umami + nginx + demanda + competidores + Search Console + Lighthouse y regenera `docs/data/action-board.md` con indicaciones concretas para UX y SEO (todo en local, fuera de git).
 
 ## Esquema de eventos
 
@@ -72,13 +72,14 @@ La **conversión real es `(download_click + share_click) / visitas` por página*
 Si quieres abrir los paneles visuales desde tu máquina, ambos escuchan solo en local en el VPS vía túnel SSH:
 
 ```sh
+# Define FOTOFORMATO_VPS (p. ej. export FOTOFORMATO_VPS="$(cat ~/.config/fotoformato/vps-host)")
 # Umami (analítica y eventos)
-ssh -N -L 3000:127.0.0.1:3001 root@84.247.161.82
+ssh -N -L 3000:127.0.0.1:3001 "$FOTOFORMATO_VPS"
 # GoAccess (informe del log)
-ssh -N -L 7890:127.0.0.1:7890 root@84.247.161.82
+ssh -N -L 7890:127.0.0.1:7890 "$FOTOFORMATO_VPS"
 ```
 
-Abre `http://localhost:3000` (Umami) o `http://localhost:7890` (GoAccess). La contraseña de administrador de Umami está en `/opt/umami/ADMIN_PASSWORD.txt` del VPS.
+Abre `http://localhost:3000` (Umami) o `http://localhost:7890` (GoAccess).
 
 ## Umbrales de lectura (evitar leer ruido)
 
@@ -93,6 +94,6 @@ Antes de esos umbrales, solo hay tres señales fiables: **¿rastrean los bots mi
 
 - **Log de nginx:** `/var/log/nginx/fotoformato/access.log` (formato combinado + `request_time` + host, rotación diaria, 90 días).
 - **Umami:** `/opt/umami/docker-compose.yml` + `.env`.
-- **Snapshot automatizado:** `scripts/telemetry-snapshot.mjs` usa SSH en modo solo lectura contra `FOTOFORMATO_VPS` (por defecto `root@84.247.161.82`).
+- **Snapshot automatizado:** `scripts/telemetry-snapshot.mjs` usa SSH en modo solo lectura contra `FOTOFORMATO_VPS` (o `~/.config/fotoformato/vps-host` si la variable de entorno no está definida).
 - **GoAccess:** cron diario escribe `/var/www/goaccess/report.html`.
 - **Sitio:** la lista de eventos está en `src/telemetry.js`.

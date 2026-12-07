@@ -3,3 +3,10 @@ dist/
 playwright-report/
 test-results/
 /.wrangler/
+
+# Local-only operational snapshots & business/strategy docs (kept locally, not published)
+docs/data/*
+!docs/data/README.md
+docs/seo-strategy.md
+docs/seo-research.md
+docs/decisions.md
