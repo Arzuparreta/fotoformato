@@ -38,8 +38,10 @@ Todos los eventos llevan `page` (la ruta actual, p. ej. `/heic-a-jpg/`). Umami a
 | `pageview` | (automático) | Al cargar cada página |
 | `file_selected` | `format`, `size`, `method` | Se abre una foto correctamente. `method`: `picker`, `drop`, `paste`, `sample` |
 | `file_fail` | `reason` | No se pudo abrir la foto (formato no soportado, corrupta, >50 MB) |
-| `export_ok` | `format`, `preset`, `size`, `limit`, `ms` y, cuando aplica, `batch` (`2-5` / `6-10` / `11+`, con `format` `zip` o `pdf`) y `failed` (fotos descartadas), `page` (`a4` / `letter`, solo PDF), `resize: true` (medidas exactas) y `fill` (`blur` / `white` / `black`, foto completa) | La exportación termina y muestra la descarga |
+| `export_ok` | `format`, `preset`, `size`, `limit`, `ms` y, cuando aplica, `batch` (`2-5` / `6-10` / `11+`, con `format` `zip` o `pdf`), `failed` (fotos descartadas), `page` (`a4` / `letter`, solo PDF), `resize: true` (medidas exactas), `fill` (`blur` / `white` / `black`, foto completa) y `whiteBg: true` (fondo blanco local) | La exportación termina y muestra la descarga |
 | `export_fail` | `reason` | La exportación falla |
+| `white_bg_ok` | `ms` | Se completa el fondo blanco local con MediaPipe |
+| `white_bg_fail` | `reason` | Falla el cálculo local del fondo blanco |
 | `download_click` | `format` | Se pulsa «Descargar foto» |
 | `share_click` | `format` | Se comparte la foto exportada desde «Compartir» (Web Share API: AirDrop, Quick Share, «Guardar imagen», apps). Solo se envía si el usuario completa el envío; cancelar el menú no cuenta. El botón solo aparece si el navegador puede compartir ese tipo de archivo. |
 | `batch_selected` | `count` (`2-5`, `6-10`, `11+`) | Se eligen varias fotos a la vez |

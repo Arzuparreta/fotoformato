@@ -71,6 +71,7 @@ const pt = {
     'Descargar foto': 'Baixar foto',
     Compartir: 'Compartilhar',
     'Procesando…': 'Processando…',
+    'Quitando fondo…': 'Removendo fundo…',
     'Lámina 10 × 15 cm para imprimir': 'Folha 10 × 15 cm para imprimir',
   })),
   patterns: [
@@ -91,6 +92,7 @@ const pt = {
     // Engine and file errors
     ['No se pudo compartir. Usa «Descargar».', 'Não foi possível compartilhar. Use «Baixar».'],
     ['No se pudo preparar ninguna de las fotos.', 'Não foi possível preparar nenhuma das fotos.'],
+    ['No se pudo quitar el fondo. Prueba con otra foto.', 'Não foi possível remover o fundo. Tente com outra foto.'],
     ['No se pudo cargar el ejemplo. Elige una foto para continuar.', 'Não foi possível carregar o exemplo. Escolha uma foto para continuar.'],
     [/^El navegador no pudo guardar la imagen en formato ([^.]+)\./, 'O navegador não conseguiu salvar a imagem no formato $1.'],
     ['El navegador no pudo dibujar la imagen.', 'O navegador não conseguiu desenhar a imagem.'],
@@ -200,6 +202,7 @@ const en = {
     'Descargar foto': 'Download photo',
     Compartir: 'Share',
     'Procesando…': 'Processing…',
+    'Quitando fondo…': 'Removing background…',
     'Lámina 10 × 15 cm para imprimir': '4 × 6 in printable sheet',
   })),
   patterns: [
@@ -227,6 +230,7 @@ const en = {
     // Engine and file errors
     ['No se pudo compartir. Usa «Descargar».', 'Could not share. Use "Download photo".'],
     ['No se pudo preparar ninguna de las fotos.', 'Could not prepare any of the photos.'],
+    ['No se pudo quitar el fondo. Prueba con otra foto.', 'Could not remove the background. Try another photo.'],
     ['No se pudo cargar el ejemplo. Elige una foto para continuar.', 'Could not load the example. Choose a photo to continue.'],
     [/^El navegador no pudo guardar la imagen en formato ([^.]+)\./, 'The browser could not save the image in $1 format.'],
     ['El navegador no pudo dibujar la imagen.', 'The browser could not draw the image.'],
