@@ -171,6 +171,34 @@ function collectUmami(windowDays) {
     LIMIT 20
   `);
 
+  const inputFormats = queryUmamiJson(`
+    SELECT
+      COALESCE(d.string_value, 'unknown') AS format,
+      COUNT(*) AS count
+    FROM website_event e
+    JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'format'
+    WHERE e.website_id = ${w}
+      AND e.event_name = 'file_selected'
+      AND e.created_at >= ${since}
+    GROUP BY 1
+    ORDER BY count DESC
+    LIMIT 20
+  `);
+
+  const outputFormats = queryUmamiJson(`
+    SELECT
+      COALESCE(d.string_value, 'unknown') AS format,
+      COUNT(*) AS count
+    FROM website_event e
+    JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'format'
+    WHERE e.website_id = ${w}
+      AND e.event_name = 'export_ok'
+      AND e.created_at >= ${since}
+    GROUP BY 1
+    ORDER BY count DESC
+    LIMIT 20
+  `);
+
   const webVitals = queryUmamiJson(`
     SELECT
       e.event_name AS metric,
@@ -188,7 +216,10 @@ function collectUmami(windowDays) {
   `);
 
   totals.organic_pageviews = organicByPage.reduce((sum, row) => sum + Number(row.pageviews || 0), 0);
-  return { totals, byPage, organicByPage, countries, devices, referrers, failures, presets, webVitals };
+  return {
+    totals, byPage, organicByPage, countries, devices, referrers,
+    failures, presets, inputFormats, outputFormats, webVitals,
+  };
 }
 
 function collectNginxLogs() {

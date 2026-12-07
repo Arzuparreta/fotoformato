@@ -50,28 +50,86 @@ export function exportFailReason(message) {
   return 'other';
 }
 
-// Report Core Web Vitals as anonymous events. Performance is part of the
-// product (HEIC decoding happens on-device), so LCP/INP/CLS explain abandonment.
+// Report Core Web Vitals once per page visit (on hide/unload) as anonymous
+// events. Performance is part of the product (HEIC decoding happens on-device),
+// so LCP/INP/CLS explain abandonment without spamming per-interaction events.
 export function initWebVitals() {
   if (typeof PerformanceObserver !== 'function') return;
   const send = (name, value) => event(name, { value: Math.round(value) });
-  try {
-    new PerformanceObserver((list) => {
-      for (const entry of list.getEntries()) send('lcp', entry.startTime);
-    }).observe({ type: 'largest-contentful-paint', buffered: true });
-  } catch {}
-  try {
-    new PerformanceObserver((list) => {
-      for (const entry of list.getEntries()) {
-        if (!entry.hadRecentInput) send('cls', entry.value * 1000);
+  const observers = [];
+  let lcp = null;
+  let clsObserved = false;
+  let clsMax = 0;
+  let clsSession = 0;
+  let clsEntries = [];
+  const interactions = new Map();
+  let flushed = false;
+
+  const observe = (options, handle) => {
+    try {
+      const observer = new PerformanceObserver((list) => handle(list.getEntries()));
+      observer.observe(options);
+      observers.push([observer, handle]);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  observe({ type: 'largest-contentful-paint', buffered: true }, (entries) => {
+    const last = entries.at(-1);
+    if (last) lcp = last.startTime;
+  });
+
+  clsObserved = observe({ type: 'layout-shift', buffered: true }, (entries) => {
+    for (const entry of entries) {
+      if (entry.hadRecentInput) continue;
+      const first = clsEntries[0];
+      const prev = clsEntries.at(-1);
+      if (first && prev && entry.startTime - prev.startTime < 1000 && entry.startTime - first.startTime < 5000) {
+        clsSession += entry.value;
+        clsEntries.push(entry);
+      } else {
+        clsSession = entry.value;
+        clsEntries = [entry];
       }
-    }).observe({ type: 'layout-shift', buffered: true });
-  } catch {}
-  try {
-    new PerformanceObserver((list) => {
-      for (const entry of list.getEntries()) send('inp', entry.duration);
-    }).observe({ type: 'event', buffered: true, durationThreshold: 16 });
-  } catch {}
+      if (clsSession > clsMax) clsMax = clsSession;
+    }
+  });
+
+  observe({ type: 'event', buffered: true, durationThreshold: 40 }, (entries) => {
+    for (const entry of entries) {
+      if (!entry.interactionId) continue;
+      const prev = interactions.get(entry.interactionId) ?? 0;
+      if (entry.duration > prev) interactions.set(entry.interactionId, entry.duration);
+    }
+  });
+
+  const flush = () => {
+    if (flushed) return;
+    flushed = true;
+    for (const [observer, handle] of observers) {
+      try {
+        const pending = observer.takeRecords?.();
+        if (pending?.length) handle(pending);
+      } catch {}
+      try {
+        observer.disconnect();
+      } catch {}
+    }
+    if (lcp !== null) send('lcp', lcp);
+    if (clsObserved) send('cls', clsMax * 1000);
+    if (interactions.size > 0) {
+      const durations = [...interactions.values()].sort((a, b) => b - a);
+      const inp = durations[Math.min(durations.length - 1, Math.floor(durations.length / 50))];
+      send('inp', inp);
+    }
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flush();
+  });
+  window.addEventListener('pagehide', flush);
 }
 
 // Flush anything queued before the tracker script finished loading.
