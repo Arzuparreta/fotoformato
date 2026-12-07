@@ -12,18 +12,35 @@
  *   node scripts/telemetry-snapshot.mjs --days 7     # Custom lookback window
  *
  * Env:
- *   FOTOFORMATO_VPS  SSH target (default: root@84.247.161.82)
+ *   FOTOFORMATO_VPS  SSH target (or ~/.config/fotoformato/vps-host)
  */
 
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WEBSITE_ID } from '../src/telemetry.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = join(ROOT, 'docs', 'data');
-const VPS = process.env.FOTOFORMATO_VPS || 'root@84.247.161.82';
+
+function resolveVpsTarget() {
+  const fromEnv = process.env.FOTOFORMATO_VPS?.trim();
+  if (fromEnv) return fromEnv;
+  const hostFile = join(homedir(), '.config', 'fotoformato', 'vps-host');
+  if (existsSync(hostFile)) {
+    const firstLine = readFileSync(hostFile, 'utf8')
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .find(Boolean);
+    if (firstLine) return firstLine;
+  }
+  console.error('Missing VPS SSH target. Set FOTOFORMATO_VPS=user@host or save it in ~/.config/fotoformato/vps-host (chmod 600).');
+  process.exit(1);
+}
+
+const VPS = resolveVpsTarget();
 
 const argv = process.argv.slice(2);
 const shouldWrite = argv.includes('--write');
@@ -303,7 +320,7 @@ function main() {
     nginx = collectNginxLogs();
   } catch (err) {
     console.error(`Unable to pull live telemetry from ${VPS}: ${err.message}`);
-    console.error('Make sure your SSH key can reach the VPS (or set FOTOFORMATO_VPS=user@host).');
+    console.error('Make sure your SSH key can reach the VPS (check FOTOFORMATO_VPS or ~/.config/fotoformato/vps-host).');
     process.exit(1);
   }
 

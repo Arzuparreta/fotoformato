@@ -1,6 +1,8 @@
 # Datos vivos de SEO y telemetría (`docs/data/`)
 
-Esta carpeta almacena instantáneas agregadas (sin IPs, sin nombres de archivo ni datos personales) que cualquier agente del repositorio puede leer o refrescar para tomar decisiones de UX y SEO basadas en rendimiento real.
+> **Solo en local (`.gitignore`):** este `README.md` está versionado como documentación del pipeline, mientras que las instantáneas generadas (`*.json`, `action-board.md` y `gsc/*.csv`) permanecen ignoradas por git en el entorno local para no publicar métricas operativas en el repositorio público.
+
+Esta carpeta almacena instantáneas agregadas (sin IPs, sin nombres de archivo ni datos personales) que cualquier agente del entorno local puede leer o refrescar para tomar decisiones de UX y SEO basadas en rendimiento real.
 
 ## Archivos
 

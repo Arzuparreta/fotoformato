@@ -4,11 +4,10 @@
 
 Choose, drop, or paste one photo (or a batch of up to 30), set a target KB/MB size, output format, crop, or document preset, and export in a single step. Everything runs client-side with HTML5 Canvas, Web Workers, and WebAssembly; source metadata and EXIF/GPS tags are stripped automatically on export.
 
-[Positioning & monetization strategy (Spanish)](docs/seo-strategy.md) ·
-[Decision log (Spanish)](docs/decisions.md) ·
-[Automatic review protocol (Spanish)](docs/review-protocol.md) ·
-[SEO research & backlog (Spanish)](docs/seo-research.md) ·
-[Telemetry & metrics (Spanish)](docs/telemetry.md)
+[Design system (Spanish)](docs/design-system.md) ·
+[Telemetry & metrics (Spanish)](docs/telemetry.md) ·
+[Data pipeline (Spanish)](docs/data/README.md) ·
+[Automatic review protocol (Spanish)](docs/review-protocol.md)
 
 ## Pages & preloaded workflows
 
@@ -53,7 +52,7 @@ Choose, drop, or paste one photo (or a batch of up to 30), set a target KB/MB si
 ## Architecture
 
 - [Format registry](src/engine/formats.js): byte-sniffing file identification and codec definitions.
-- [Image engine](src/engine/image-engine.js), [Geometry](src/engine/geometry.js), and [Encoding](src/engine/encoding.js): unified crop, resize, blur padding, and size-limit search across Web Workers and main-thread Canvas fallback.
+- [Image engine](src/engine/image-engine.js), [Geometry](src/engine/geometry.js), [Encoding](src/engine/encoding.js), and [White background](src/engine/background.js): unified crop, resize, blur padding, size-limit search across Web Workers/Canvas, and on-demand local portrait background removal via MediaPipe (`selfie_segmenter.tflite`, CPU delegate).
 - [PDF](src/engine/pdf.js), [ZIP](src/engine/zip.js), and [Print sheet](src/engine/print-sheet.js): zero-dependency binary builders (`DCTDecode` JPEG-in-PDF, uncompressed ZIP, `300 ppi` `10 × 15 cm` cut sheets).
 - [Presets](src/presets.js): social avatars (`presets`) and official 300 ppi document specs (`documentPresets`).
 - [i18n](src/i18n.js) & [Site builder](site/pages.js): static HTML generation from [page.html](site/page.html) + [content.js](site/content.js), symmetric `hreflang`, JSON-LD (`WebApplication`, `BreadcrumbList`, `FAQPage`), `sitemap.xml`, and `sw.js`.
@@ -75,5 +74,5 @@ Use `npm test -- --project=chromium` for fast Chromium runs (or set `CHROMIUM_PA
 ## License & third-party credits
 
 - Code in this repository is licensed under the [MIT License](LICENSE).
-- Third-party codecs and icons: [libheif-js](https://github.com/catdad-experiments/libheif-js) (LGPL-3.0, loaded lazily on demand for HEIC/HEIF), [jSquash](https://github.com/jamsinclair/jSquash) (Apache-2.0), [gifenc](https://github.com/mattdesl/gifenc) (MIT), [UTIF.js](https://github.com/photopea/UTIF.js) (MIT), and [Simple Icons](https://simpleicons.org/) (CC0-1.0).
+- Third-party codecs, models, and icons: [libheif-js](https://github.com/catdad-experiments/libheif-js) (LGPL-3.0, loaded lazily on demand for HEIC/HEIF), [MediaPipe Tasks Vision](https://developers.google.com/mediapipe) & `selfie_segmenter.tflite` (Apache-2.0, loaded lazily on demand for document white backgrounds), [jSquash](https://github.com/jamsinclair/jSquash) (Apache-2.0), [gifenc](https://github.com/mattdesl/gifenc) (MIT), [UTIF.js](https://github.com/photopea/UTIF.js) (MIT), and [Simple Icons](https://simpleicons.org/) (CC0-1.0).
 - Example portrait files: [JPG](public/sample-portrait.jpg) and [HEIC](public/sample-portrait.heic).

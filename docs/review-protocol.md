@@ -1,14 +1,16 @@
 # Protocolo de revisión automática de datos y estrategia
 
-Este es el procedimiento que ejecuta la **revisión programada cada 14 días** (decisión D-2026-12-06-08) y que cualquier agente puede lanzar a mano. Su objetivo: que los datos de `docs/data/` estén al día, que cada decisión de `docs/decisions.md` se evalúe en su fecha y que la estrategia cambie solo cuando los datos lo justifiquen.
+Este es el procedimiento que ejecuta la **revisión programada cada 14 días** y que cualquier agente en el entorno local puede lanzar a mano. Su objetivo: que los datos locales de `docs/data/` estén al día, que cada decisión de `docs/decisions.md` se evalúe en su fecha y que la estrategia cambie solo cuando los datos lo justifiquen.
 
-Una revisión **no implementa funcionalidades**. Refresca datos, evalúa, registra y propone. Los cambios de producto se abren como PRs separadas siguiendo `AGENTS.md`.
+Una revisión **no implementa funcionalidades**. Refresca datos locales, evalúa, registra y propone. Los cambios de producto se abren como PRs separadas siguiendo `AGENTS.md`.
+
+> **Archivos locales (`.gitignore`):** `docs/data/*` (excepto `docs/data/README.md`), `docs/decisions.md`, `docs/seo-research.md` y `docs/seo-strategy.md` viven solo en el checkout local y no se commitean al repositorio público.
 
 ## 0. Preparación
 
-1. `git fetch origin --prune` y trabajar en un worktree nuevo desde `origin/main` con rama `data/review-AAAA-MM-DD` (en T3 Code, con el worktree nativo; nunca en el checkout principal).
+1. `git fetch origin --prune` y verificar `main` (abrir worktree + rama `data/review-AAAA-MM-DD` solo si hará falta modificar algún archivo versionado como `scripts/demand-snapshot.mjs`; la actualización de los docs de negocio e instantáneas queda en el entorno local).
 2. `npm ci` y `npm run worktree:clean`.
-3. Leer `docs/data/action-board.md`, `docs/decisions.md`, `docs/seo-strategy.md` y la última entrada de `docs/seo-research.md` §4.
+3. Leer `docs/data/action-board.md`, `docs/decisions.md`, `docs/seo-strategy.md` y la última entrada de `docs/seo-research.md` §4 en local.
 
 ## 1. Refrescar datos
 
@@ -67,10 +69,9 @@ Revisar, en este orden, y convertir cada hallazgo en una decisión nueva en `doc
 
 ## 4. Registrar y entregar
 
-1. Añadir una entrada nueva y fechada al principio de `docs/seo-research.md` §4 con: fuentes refrescadas (y las que fallaron), números clave (impresiones, clics, visitas desde buscadores, URLs indexadas), decisiones evaluadas y su resultado, señales nuevas y qué se propone.
-2. Si una señal cambia el orden del backlog o una regla, actualizar `docs/seo-strategy.md` y registrar la decisión en `docs/decisions.md`.
-3. Commit (sin ninguna línea de atribución a asistentes de IA), push y PR contra `main` titulada `data: revisión AAAA-MM-DD`. En la descripción, un resumen de 5–10 líneas en lenguaje claro para el fundador: qué ha pasado, qué se ha decidido y qué necesita de él (si algo).
-4. La PR solo toca `docs/` y, si hace falta reclasificar demanda, `scripts/demand-snapshot.mjs`. Debe pasar `npm run build`, `npm run seo:audit` y `npm test -- --project=chromium`.
+1. Actualizar en local `docs/seo-research.md` §4 (con fuentes refrescadas, números clave, decisiones evaluadas, señales nuevas y propuestas), `docs/seo-strategy.md` y `docs/decisions.md` si procede, y dejar las instantáneas regeneradas en `docs/data/`.
+2. Como `docs/data/*`, `docs/decisions.md`, `docs/seo-research.md` y `docs/seo-strategy.md` están ignorados por `.gitignore`, **solo abrir PR (`data: revisión AAAA-MM-DD`) si la revisión modifica archivos versionados** (p. ej. `scripts/demand-snapshot.mjs` para reclasificar reglas `RULES`).
+3. Cuando exista esa PR con cambios versionados: commit sin líneas de atribución a asistentes de IA, push y verificar `npm run build`, `npm run seo:audit` y `npm test -- --project=chromium`. En la descripción, incluir un resumen de 5–10 líneas en lenguaje claro para el fundador.
 
 ## 5. Lo que una revisión nunca hace
 
