@@ -227,3 +227,18 @@ Cada decisión importante queda aquí con **la evidencia que la justificó, la h
 - **Métrica de éxito:** con ≥ 30 `export_ok` desde móvil, `share_click / (download_click + share_click)` ≥ 15 % en móvil y la conversión móvil no baja respecto a la anterior. Si `share_click` queda por debajo del 5 %, se retira el botón.
 - **Alternativa descartada por ahora:** transferencia móvil ↔ ordenador por QR con WebRTC (necesita servidor de señalización y, con TURN, pasar bytes cifrados por el VPS). Se reconsidera si `share_click` confirma la necesidad.
 - **Resultado:** —
+
+### D-2026-12-07-03 · Versión mínima en inglés (`/en/`), Service Worker offline y preparación open source
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-03-07
+- **Decisión:**
+  1. Abrir 5 páginas en inglés (`/en/`, `/en/heic-to-jpg/`, `/en/compress-image/`, `/en/photo-to-pdf/`, `/en/us-visa-photo/`) usando la misma arquitectura `src/i18n.js` multi-idioma (`translate(text, lang)`, `translateLive(root, lang)`), guías propias en `site/content.js` y `versions` compartido en `site/pages.js` para emitir `hreflang` simétrico entre `es`, `pt-BR`, `en` y `x-default`.
+  2. Emitir `/sw.js` en `site/pages.js` (`generateBundle`) precacheando únicamente el shell mínimo (CSS + JS principal + `export-worker`, sin precargar los WASM pesados) y cacheando bajo demanda el resto de assets/códecs; navegaciones *network-first* con fallback al shell del idioma correspondiente; nunca cachear `/m/` (Umami). Registro en `src/main.js` solo en producción.
+  3. Añadir licencia `MIT` (`LICENSE`) y actualizar `README.md` en inglés documentando rutas ES/PT/EN, modo offline y licencias de dependencias (`libheif-js` LGPL-3.0).
+- **Evidencia (2026-12-06 / 2026-12-07):**
+  - En `docs/data/bing-keywords-latest.json` (D-2026-12-06-15), `en-US` concentra de 10× a >30× más impresiones semanales que `es-ES` («heic to jpg» 3779 vs 119; «resize image» 949 vs 34; «passport photo» 542; «compress image» 210 vs 93; «photo to pdf» 104 vs 88).
+  - Con 0 backlinks externos, lanzar en Hacker News (`Show HN`), Reddit (`r/InternetIsBeautiful`, `r/privacy`, `r/selfhosted`) y Product Hunt exige interfaz en inglés y una prueba verificable diferencial (*funciona sin red / en modo avión* y código abierto auditado).
+- **Hipótesis:** los enlaces obtenidos con el lanzamiento técnico en inglés elevan la autoridad del dominio completo (`fotoformato.com`), acelerando la salida del *sandbox* también en español y portugués, y las 5 páginas `/en/` captan impresiones Tier-1 con mayor RPM futuro.
+- **Métrica de éxito:** (1) las 5 URLs `/en/` se indexan en Google sin conflictos de canónica; (2) ≥ 100 impresiones en GSC en `USA`/`GBR`/`CAN` en 90 días; (3) tras el lanzamiento técnico, aparición de dominios de referencia externos en Search Console / logs y crecimiento de rastreo orgánico.
+- **Resultado:** —

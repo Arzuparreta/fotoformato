@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { presets } from '../src/presets.js';
@@ -35,6 +36,16 @@ const languages = {
       ['/pt/comprimir-imagem/', 'Comprimir', '/pt/comprimir-imagem'],
       ['/pt/converter-heic-para-jpg/', 'iPhone para JPG', '/pt/converter-heic-para-jpg/'],
       ['/pt/foto-3x4/', 'Foto 3x4', '/pt/foto-3x4/'],
+    ],
+  },
+  en: {
+    htmlLang: 'en', locale: 'en_US', home: '/en/', homeName: 'Home', currency: 'USD',
+    faqTitle: 'Frequently asked questions', relatedLabel: 'Related tools', name: 'English',
+    nav: [
+      ['/en/compress-image/', 'Compress', ['/en/compress-image/']],
+      ['/en/heic-to-jpg/', 'HEIC to JPG', ['/en/heic-to-jpg/']],
+      ['/en/photo-to-pdf/', 'Photo to PDF', ['/en/photo-to-pdf/']],
+      ['/en/us-visa-photo/', 'US Visa Photo', ['/en/us-visa-photo/']],
     ],
   },
 };
@@ -419,6 +430,76 @@ const pages = [
     related: ['/pt/foto-3x4/', '/pt/comprimir-imagem/'],
   },
   {
+    path: '/en/',
+    lang: 'en',
+    alternate: '/',
+    title: 'Compress & convert images online free | FotoFormato',
+    heading: 'Compress and convert photos',
+    description: 'Compress photos to an exact KB or MB size, convert iPhone HEIC to JPG or PDF, and crop US visa photos. Free, online, and 100% private in your browser.',
+    action: 'Prepare photo',
+    ticket: ['JPG · PNG · HEIC', 'Ready to upload'],
+    related: ['/en/compress-image/', '/en/heic-to-jpg/', '/en/photo-to-pdf/', '/en/us-visa-photo/'],
+  },
+  {
+    path: '/en/heic-to-jpg/',
+    lang: 'en',
+    alternate: '/heic-a-jpg/',
+    name: 'HEIC to JPG',
+    shortName: 'HEIC to JPG',
+    footerName: 'HEIC to JPG',
+    title: 'Convert HEIC to JPG online free (no file upload)',
+    heading: 'Convert HEIC to JPG',
+    description: 'Convert iPhone HEIC or HEIF photos to JPG online for free without uploading files. Optionally compress to an exact KB or MB limit in one step.',
+    action: 'Convert to JPG',
+    ticket: ['HEIC', 'JPG'],
+    format: 'jpeg',
+    related: ['/en/photo-to-pdf/', '/en/compress-image/'],
+  },
+  {
+    path: '/en/compress-image/',
+    lang: 'en',
+    alternate: '/comprimir-imagen/',
+    name: 'Compress image',
+    shortName: 'Compress',
+    footerName: 'Compress',
+    title: 'Compress image online free to exact KB or MB size',
+    heading: 'Compress image',
+    description: 'Shrink JPG, PNG or iPhone photos to an exact KB or MB limit for online forms. Free, browser-based and private with zero server uploads.',
+    action: 'Compress photo',
+    ticket: ['JPG · PNG · HEIC', 'Exact file size'],
+    related: ['/en/heic-to-jpg/', '/en/photo-to-pdf/', '/en/us-visa-photo/'],
+  },
+  {
+    path: '/en/photo-to-pdf/',
+    lang: 'en',
+    alternate: '/foto-a-pdf/',
+    name: 'Photo to PDF',
+    shortName: 'Photo to PDF',
+    footerName: 'Photo to PDF',
+    title: 'Convert photo to PDF online free (JPG, PNG, HEIC)',
+    heading: 'Convert photo to PDF',
+    description: 'Turn one or multiple JPG, PNG or iPhone HEIC photos into an A4 or US Letter PDF online for free without uploading files. Set a max file size if needed.',
+    action: 'Convert to PDF',
+    ticket: ['JPG · PNG · HEIC', 'PDF'],
+    format: 'pdf',
+    related: ['/en/heic-to-jpg/', '/en/compress-image/'],
+  },
+  {
+    path: '/en/us-visa-photo/',
+    lang: 'en',
+    alternate: '/foto-visa-estados-unidos/',
+    name: 'US visa photo',
+    shortName: 'US Visa Photo',
+    footerName: 'US Visa Photo',
+    title: 'US visa photo online free (DS-160 600×600 & print)',
+    heading: 'US visa photo (DS-160)',
+    description: 'Prepare a digital DS-160 US visa photo: 600–1200 px square JPG under 240 KB with face oval guide and 4 × 6 in printable sheet. Free, no upload.',
+    action: 'Prepare visa photo',
+    ticket: ['Your photo', '600–1200 px · 240 KB'],
+    preset: 'visa-us',
+    related: ['/en/compress-image/', '/en/photo-to-pdf/'],
+  },
+  {
     path: '/privacidad/',
     title: 'Política de privacidad | FotoFormato',
     heading: 'Política de privacidad',
@@ -436,14 +517,21 @@ for (const page of pages) {
 
 const pagesByPath = new Map(pages.map((page) => [page.path, page]));
 
-// Language versions of the same page: { es: '/foto-3x4/', pt: '/pt/foto-3x4/' }.
+// Language versions grouped by canonical Spanish page so every localized page
+// emits symmetric hreflang links across all available languages + x-default.
+const versionGroups = new Map();
 for (const page of pages) {
   if (!page.alternate) continue;
   const spanish = pagesByPath.get(page.alternate);
   if (!spanish) throw new Error(`${page.path}: alternate ${page.alternate} does not exist`);
-  const versions = { es: spanish.path, [page.lang]: page.path };
-  page.versions = versions;
-  spanish.versions = { ...spanish.versions, ...versions };
+  const versions = versionGroups.get(spanish.path) ?? { es: spanish.path };
+  versions[page.lang] = page.path;
+  versionGroups.set(spanish.path, versions);
+}
+for (const versions of versionGroups.values()) {
+  for (const pagePath of Object.values(versions)) {
+    pagesByPath.get(pagePath).versions = versions;
+  }
 }
 
 const relativeHref = (root, path) => (path === '/' ? root : `${root}${path.slice(1)}`);
@@ -457,19 +545,22 @@ function renderAlternates(page) {
   return links.join('\n    ');
 }
 
-// Footer link to the same page in the other language, or to its home page.
+// Footer links to the other languages (same page if translated, otherwise home).
 function renderLanguageLink(page, root) {
-  const other = page.lang === 'es' ? 'pt' : 'es';
-  const path = page.versions?.[other] ?? languages[other].home;
-  const { htmlLang, name } = languages[other];
-  return `<a href="${relativeHref(root, path)}" hreflang="${htmlLang}" lang="${htmlLang}">${name}</a>`;
+  return Object.entries(languages)
+    .filter(([code]) => code !== page.lang)
+    .map(([code, { htmlLang, home, name }]) => {
+      const path = page.versions?.[code] ?? home;
+      return `<a href="${relativeHref(root, path)}" hreflang="${htmlLang}" lang="${htmlLang}">${name}</a>`;
+    })
+    .join('\n          ');
 }
 
 // Spanish template text → page language (static HTML, read by search engines).
-function translateTemplate(html) {
+function translateTemplate(html, lang) {
   return html
-    .replace(/>([^<>]+)</g, (_, text) => `>${translate(text)}<`)
-    .replace(/\b(aria-label|placeholder|alt|content)="([^"{}]*)"/g, (_, name, value) => `${name}="${escapeHtml(translate(value))}"`);
+    .replace(/>([^<>]+)</g, (_, text) => `>${translate(text, lang)}<`)
+    .replace(/\b(aria-label|placeholder|alt|content)="([^"{}]*)"/g, (_, name, value) => `${name}="${escapeHtml(translate(value, lang))}"`);
 }
 
 const rootLinks = (html, root) => html.replace(/href="\/([^"]*)"/g, (_, rest) => `href="${root}${rest}"`);
@@ -507,9 +598,10 @@ function renderRelatedTools(page, root) {
 
 function renderNavLinks(page, root) {
   return languages[page.lang].nav
-    .map(([targetPath, label, prefix]) => {
+    .map(([targetPath, label, prefixes]) => {
       const current = page.path === targetPath ? ' aria-current="page"' : '';
-      const active = page.path.startsWith(prefix) ? ' data-active="true"' : '';
+      const list = Array.isArray(prefixes) ? prefixes : [prefixes];
+      const active = list.some((prefix) => page.path.startsWith(prefix)) ? ' data-active="true"' : '';
       return `<a href="${root}${targetPath.slice(1)}"${current}${active}>${label}</a>`;
     })
     .join('\n          ');
@@ -610,13 +702,14 @@ export function sitePages() {
         const title = page.title ?? `${page.heading} | FotoFormato`;
         const canonical = origin + page.path;
         const isPresetPage = Boolean(page.preset);
-        const tr = (text) => (page.lang === 'es' ? text : translate(text));
+        const tr = (text) => (page.lang === 'es' ? text : translate(text, page.lang));
         // On the resize page the weight limit is secondary: it starts collapsed.
         const sizeCollapsed = isPresetPage || page.resize;
         const values = {
           ...page,
           root,
           home: relativeHref(root, language.home),
+          brandWord: 'Foto<span>Formato</span>',
           htmlLang: language.htmlLang,
           locale: language.locale,
           alternates: renderAlternates(page),
@@ -650,11 +743,11 @@ export function sitePages() {
             ? `<a id="upload-settings" class="ff-btn ff-btn-secondary ff-btn-sm upload-link" href="${github.upload}" hidden>Ir a los ajustes de GitHub</a>` : '',
         };
         const source = readFileSync(page.plain ? plainTemplate : template, 'utf8');
-        const localized = page.lang === 'es' ? source : translateTemplate(source);
+        const localized = page.lang === 'es' ? source : translateTemplate(source, page.lang);
         return localized.replace(/{{(\w+)}}/g, (_, key) => values[key] ?? '');
       },
     },
-    generateBundle() {
+    generateBundle(_, bundle) {
       const urls = pages
         .filter(({ noindex }) => !noindex)
         .map(({ path }) => `  <url><loc>${origin}${path}</loc></url>`);
@@ -668,6 +761,86 @@ export function sitePages() {
           '</urlset>',
           '',
         ].join('\n'),
+      });
+
+      // Collect core shell assets (CSS + main entry JS + static imports + export-worker)
+      // without precaching heavy on-demand WASM codecs or sample photos.
+      const shell = new Set(['/', '/en/', '/pt/', '/manifest.webmanifest', '/mark.svg']);
+      const visitChunk = (fileName) => {
+        const item = bundle[fileName];
+        if (!item || item.type !== 'chunk' || shell.has(`/${fileName}`)) return;
+        shell.add(`/${fileName}`);
+        for (const imported of item.imports ?? []) visitChunk(imported);
+      };
+      for (const [fileName, item] of Object.entries(bundle)) {
+        if (item.type === 'asset' && fileName.endsWith('.css')) shell.add(`/${fileName}`);
+        if (item.type === 'chunk' && (item.name === 'main' || item.name === 'plain')) visitChunk(fileName);
+        if (/^assets\/export-worker-.*\.js$/.test(fileName)) shell.add(`/${fileName}`);
+      }
+      const coreAssets = [...shell].sort();
+      const cacheVersion = createHash('sha256').update(coreAssets.join('|')).digest('hex').slice(0, 10);
+      const cacheName = `fotoformato-${cacheVersion}`;
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sw.js',
+        source: `const CACHE = ${JSON.stringify(cacheName)};
+const CORE_ASSETS = ${JSON.stringify(coreAssets)};
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('fotoformato-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/m/')) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put(request, copy));
+          }
+          return res;
+        })
+        .catch(async () => {
+          const cached = await caches.match(request, { ignoreSearch: true, ignoreVary: true });
+          if (cached) return cached;
+          if (url.pathname.startsWith('/en/')) return caches.match('/en/', { ignoreVary: true });
+          if (url.pathname.startsWith('/pt/')) return caches.match('/pt/', { ignoreVary: true });
+          return caches.match('/', { ignoreVary: true });
+        }),
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(request, { ignoreVary: true }).then((hit) => {
+      if (hit) return hit;
+      return fetch(request).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        }
+        return res;
+      });
+    }),
+  );
+});
+`,
       });
     },
   };

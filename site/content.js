@@ -735,4 +735,157 @@ export const guides = {
       },
     ],
   },
+
+  // English (/en/). Same real engine measurements and official requirements.
+  '/en/': {
+    sections: [
+      {
+        title: 'Everything FotoFormato prepares in one workspace',
+        body: `<p>FotoFormato gets a photo ready to upload elsewhere in a single pass: convert file formats, hit an exact KB or MB target, resize pixel dimensions, and crop to platform or document rules right in the same screen.</p>
+<ul>
+<li><a href="/en/compress-image/">Compress images to a KB or MB limit</a> for upload forms, job portals, or strict web attachments without guesswork.</li>
+<li><a href="/en/heic-to-jpg/">Convert iPhone HEIC photos to JPG</a> when desktop software or websites refuse Apple’s High Efficiency format.</li>
+<li><a href="/en/photo-to-pdf/">Convert single photos or batches into a PDF</a> sized for A4 or US Letter paper with optional file-size control.</li>
+<li><a href="/en/us-visa-photo/">Format a US visa (DS-160) photo</a> at 600–1200 px square, JPG under 240 KB, plus a 4 × 6 in printable sheet.</li>
+</ul>`,
+      },
+      {
+        title: 'Private by architecture: works offline too',
+        body: `<p>Every decode, resize, crop, PDF wrap, and ZIP archive runs inside your browser with WebAssembly and HTML5 Canvas. Photos, filenames, and EXIF GPS location never leave your device, and exported files strip source metadata automatically. Once loaded, core tools also keep working offline in airplane mode.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'Which image formats can I open and save?',
+        a: 'Open JPG, PNG, iPhone HEIC/HEIF, WebP, AVIF, GIF, BMP, or TIFF files. Export as JPG, PNG, WebP, AVIF, still GIF, BMP, TIFF, single or multi-page PDF, or a batch ZIP of up to 30 photos.',
+      },
+      {
+        q: 'Does FotoFormato upload my photos to a server?',
+        a: 'No. Processing happens locally in browser memory. Nothing is stored or seen by any server, no account is needed, and downloads carry zero watermarks.',
+      },
+      {
+        q: 'How does it handle transparent PNG images under a file-size limit?',
+        a: 'In Auto mode, images with real transparent pixels switch to WebP under a weight limit to keep transparency; opaque PNG screenshots switch to JPG for maximum compatibility.',
+      },
+    ],
+  },
+
+  '/en/heic-to-jpg/': {
+    sections: [
+      {
+        title: 'Why iPhones save photos as HEIC and when JPG is needed',
+        body: `<p>Since iOS 11, Apple devices save camera shots in HEIC (HEIF container) whenever "High Efficiency" storage is enabled. While HEIC keeps smaller files on your phone, Windows viewers, government upload portals, and older CMS forms regularly reject <code>.heic</code> attachments.</p>
+<p>This converter decodes HEIC locally in your browser using WebAssembly and outputs a standard JPG with high visual fidelity. Unlike cloud converters, personal documents and ID snapshots never touch an external server, and EXIF metadata such as GPS coordinates is omitted.</p>`,
+      },
+      {
+        title: 'Convert to JPG and hit a KB target together',
+        body: `<p>Many forms that reject HEIC also enforce a strict upload cap. Instead of running two separate tools, type a limit in KB or MB before exporting — or jump straight to <a href="/en/compress-image/">exact image compression</a> or <a href="/en/photo-to-pdf/">photo to PDF</a>. You can also drop up to 30 HEIC files at once and download all converted JPGs inside a single ZIP archive.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I convert HEIC to JPG on Windows without installing codecs?',
+        a: 'Yes. Open this page in Edge, Chrome, or Firefox, select your HEIC file or drop up to 30 photos, and download standard JPGs without installing Microsoft Store extensions.',
+      },
+      {
+        q: 'Does converting HEIC to JPG reduce picture quality?',
+        a: 'By default JPG exports at 90% quality, preserving full resolution. Quality or dimensions only drop if you specify a strict KB or MB limit.',
+      },
+      {
+        q: 'How do I stop my iPhone from shooting in HEIC?',
+        a: 'On iPhone go to Settings → Camera → Formats and pick "Most Compatible". Future camera photos save as JPG, while existing HEIC files can be converted here anytime.',
+      },
+    ],
+  },
+
+  '/en/compress-image/': {
+    sections: [
+      {
+        title: 'Clean compression without blocky artifacts',
+        body: `<p>Ordinary compressors crush JPEG quality down to 10% just to keep huge 12-megapixel dimensions, leaving heavy color banding and blocks around faces or text. FotoFormato protects visual clarity by keeping compression quality at or above 60%, shrinking pixel dimensions when necessary, and binary-searching to land within 97–99% of your byte target.</p>
+<p>Testing a real 9 MP camera photo (3712 × 2474 px, 4.0 MB) produced these JPG results:</p>
+<ul>
+<li>50 KB limit: 49.8 KB at 790 × 527 px.</li>
+<li>100 KB limit: 99.3 KB at 1131 × 754 px.</li>
+<li>200 KB limit: 196 KB at 1721 × 1147 px.</li>
+<li>500 KB limit: 499 KB at 3023 × 2015 px.</li>
+<li>Under 1 MB: 975 KB at full 3712 × 2474 px resolution.</li>
+</ul>`,
+      },
+      {
+        title: 'Decimal KB/MB and batch compression',
+        body: `<p>Because upload validators sometimes treat 1 KB as 1000 bytes and others as 1024 bytes, FotoFormato enforces 1 KB = 1000 bytes and 1 MB = 1,000,000 bytes (with the "Under 1 MB" preset capped at 999,999 bytes). Need to shrink multiple files? Drop up to 30 images at once; each output respects your limit and downloads in a single ZIP.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'What if I just want a smaller photo without picking a number?',
+        a: 'Click "Half size" to automatically target 50% of the current file weight, or adjust exact width and height in pixels under Resize.',
+      },
+      {
+        q: 'Can I compress iPhone HEIC files directly to KB?',
+        a: 'Yes. HEIC inputs automatically export as JPG when a size limit is set, saving a step compared to standalone HEIC converters.',
+      },
+      {
+        q: 'Does compressing remove photo location metadata?',
+        a: 'Yes. Re-encoding on canvas strips GPS coordinates, camera serial details, and EXIF headers from every exported image.',
+      },
+    ],
+  },
+
+  '/en/photo-to-pdf/': {
+    sections: [
+      {
+        title: 'Exact PDF layout without re-encoding bloat',
+        body: `<p>FotoFormato places each photo centered with a clean 1 cm margin on A4 (210 × 297 mm) or US Letter (216 × 279 mm) pages, automatically matching portrait or landscape orientation. Rather than inflating files inside bulky PDF wrappers, the JPEG stream embeds directly via DCTDecode, adding less than 1 KB of PDF overhead.</p>
+<p>Measurements with our 9 MP camera sample (4.0 MB): unrestricted Letter or A4 output weighs 1.98 MB at full resolution; capped at 1 MB it outputs 975 KB; capped at 200 KB it outputs 197 KB at 1720 × 1146 px (around 170 ppi on US Letter, clearly legible for scanned paperwork).</p>`,
+      },
+      {
+        title: 'Combine up to 30 photos into one PDF under a weight cap',
+        body: `<p>Select or drag multiple JPG, PNG, or <a href="/en/heic-to-jpg/">iPhone HEIC</a> photos together to build a single multi-page PDF locally. If a government or HR portal enforces a total PDF limit (such as 1 MB or 2 MB), enter that cap once and the engine budgets bytes across all pages automatically.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should I choose A4 or US Letter?',
+        a: 'Pick US Letter for United States, Canada, and most Americas print/filing workflows; pick A4 for Europe, UK, Australia, and international forms.',
+      },
+      {
+        q: 'Is scanned text inside the PDF searchable?',
+        a: 'No. This creates an image-based PDF 1.4 without OCR text layers, keeping file sizes small and preventing accidental text corruption.',
+      },
+      {
+        q: 'Does the generated PDF keep EXIF or author metadata?',
+        a: 'No. No author tag, creation app signature, camera model, or GPS coordinates are written into the PDF.',
+      },
+    ],
+  },
+
+  '/en/us-visa-photo/': {
+    sections: [
+      {
+        title: 'Official DS-160 digital photo specifications',
+        body: `<p>According to the <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html" rel="noopener">U.S. Department of State</a>, digital photos uploaded to the DS-160 or Diversity Visa form must be a color square JPG between 600 × 600 px and 1200 × 1200 px, weighing 240 KB or less.</p>
+<p>This tool locks those rules in advance: square 1:1 crop, JPG output, minimum 600 px edge, and 240 KB limit. Testing a 9 MP portrait produced a sharp 1200 × 1200 px JPG at 239 KB. Use the dashed oval guide to keep your head (chin to top of hair) at roughly 50–69% of image height.</p>`,
+      },
+      {
+        title: '2 × 2 inch printable sheet on 4 × 6 photo paper',
+        body: `<p>Need physical copies for a consulate interview? After preparing your digital photo, click "4 × 6 in printable sheet" to download a 10 × 15 cm (4 × 6 in) 300 ppi sheet containing 2 exact 2 × 2 inch (51 × 51 mm) photos with thin cut guides. Print at any pharmacy or photo kiosk without "fit to page" scaling.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'Does FotoFormato replace the background with white?',
+        a: 'No. Take the photo facing a window in front of a plain white or off-white wall with even lighting and no shadows behind your head.',
+      },
+      {
+        q: 'Can I wear eyeglasses in a US visa photo?',
+        a: 'No. Since November 1, 2016, eyeglasses are not allowed in US visa or passport photos except for rare documented medical reasons.',
+      },
+      {
+        q: 'Why does the DS-160 tool save 1200 × 1200 px instead of 600 × 600 px?',
+        a: 'The Department of State accepts any square dimension from 600 × 600 up to 1200 × 1200 px under 240 KB. Choosing the largest size that fits 240 KB preserves maximum facial detail.',
+      },
+    ],
+  },
 };

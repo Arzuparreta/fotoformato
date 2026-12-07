@@ -324,7 +324,7 @@ test('publishes the Spanish tool pages with SEO metadata, structured data and va
     }
     expect(sitemap).toContain(`<loc>${canonical}</loc>`);
   }
-  expect(sitemap.match(/<loc>/g)).toHaveLength(pages.length + portuguesePages.length);
+  expect(sitemap.match(/<loc>/g)).toHaveLength(pages.length + portuguesePages.length + englishPages.length);
   expect((await page.request.get('/og-image.jpg')).ok()).toBe(true);
   expect((await page.request.get('/favicon.ico')).ok()).toBe(true);
   expect(await (await page.request.get('/robots.txt')).text()).toContain('Sitemap: https://fotoformato.com/sitemap.xml');
@@ -834,4 +834,101 @@ test('shares the exported file with the Web Share API only when the browser can 
   await prepare(page, 'Preparar 2 fotos').click();
   await expect(page.getByRole('link', { name: 'Descargar ZIP (2 fotos)' })).toBeVisible();
   await expect(share).toBeHidden();
+});
+
+// [path, h1, title, Spanish version]
+const englishPages = [
+  ['/en/', 'Compress and convert photos', 'Compress & convert images online free | FotoFormato', '/'],
+  ['/en/heic-to-jpg/', 'Convert HEIC to JPG', 'Convert HEIC to JPG online free (no file upload)', '/heic-a-jpg/'],
+  ['/en/compress-image/', 'Compress image', 'Compress image online free to exact KB or MB size', '/comprimir-imagen/'],
+  ['/en/photo-to-pdf/', 'Convert photo to PDF', 'Convert photo to PDF online free (JPG, PNG, HEIC)', '/foto-a-pdf/'],
+  ['/en/us-visa-photo/', 'US visa photo (DS-160)', 'US visa photo online free (DS-160 600×600 & print)', '/foto-visa-estados-unidos/'],
+];
+
+test('publishes the English pages with symmetric 3-way hreflang and valid sitemap', async ({ page }) => {
+  const sitemap = await (await page.request.get('/sitemap.xml')).text();
+  for (const [path, heading, title, spanish] of englishPages) {
+    const html = await (await page.request.get(path)).text();
+    expect(html).toContain('<html lang="en">');
+    expect(html).toContain('<meta property="og:locale" content="en_US">');
+    expect(html).toContain(`<h1>${heading}</h1>`);
+    expect(html).toContain(`<title>${title}</title>`);
+    expect(title.length).toBeLessThanOrEqual(60);
+    expect(html).toContain('<h2>Frequently asked questions</h2>');
+    expect(sitemap).toContain(`<loc>https://fotoformato.com${path}</loc>`);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
+    const app = graph.find((node) => Array.isArray(node['@type']) && node['@type'].includes('WebApplication'));
+    expect(app.inLanguage).toBe('en');
+
+    const spanishHtml = await (await page.request.get(spanish)).text();
+    const expected = [
+      `<link rel="alternate" hreflang="es" href="https://fotoformato.com${spanish}">`,
+      `<link rel="alternate" hreflang="en" href="https://fotoformato.com${path}">`,
+      `<link rel="alternate" hreflang="x-default" href="https://fotoformato.com${spanish}">`,
+    ];
+    const ptCounterpart = portuguesePages.find(([, , , esPath]) => esPath === spanish)?.[0];
+    if (ptCounterpart) {
+      expected.push(`<link rel="alternate" hreflang="pt-BR" href="https://fotoformato.com${ptCounterpart}">`);
+    }
+    for (const link of expected) {
+      expect(html).toContain(link);
+      expect(spanishHtml).toContain(link);
+    }
+    if (ptCounterpart) {
+      const ptHtml = await (await page.request.get(ptCounterpart)).text();
+      for (const link of expected) expect(ptHtml).toContain(link);
+    }
+  }
+});
+
+test('shows the editor in English, including dynamic messages and batch outputs', async ({ page }) => {
+  await page.goto('/en/heic-to-jpg/');
+  expect(await page.locator('.brand').innerText()).toBe('FotoFormato');
+  expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
+  await page.getByRole('button', { name: 'Try example' }).click();
+  await expect(page.getByText('Example photo', { exact: true })).toBeVisible();
+  await expect(prepare(page, 'Convert to JPG')).toBeEnabled();
+  await prepare(page, 'Convert to JPG').click();
+  const jpgLink = page.getByRole('link', { name: 'Download photo', exact: true });
+  await expect(jpgLink).toBeVisible();
+  expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
+
+  await page.goto('/en/us-visa-photo/');
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await prepare(page, 'Prepare visa photo').click();
+  await expect(page.getByRole('button', { name: '4 × 6 in printable sheet' })).toBeVisible();
+  await expect(page.locator('#preset-spec-note')).toHaveText('Square 600–1200 px · JPG · Max 240 KB');
+  expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
+
+  await page.goto('/en/photo-to-pdf/');
+  await input(page).setInputFiles(['public/sample-portrait.jpg', 'public/sample-portrait.heic']);
+  await expect(page.locator('#batch-note')).toContainText('2 photos selected');
+  await prepare(page, 'Prepare 2 photos').click();
+  await expect(page.getByRole('link', { name: 'Download PDF (2 pages)' })).toBeVisible();
+  expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
+});
+
+test('keeps working offline after the Service Worker installs', async ({ page, context }) => {
+  const swResponse = await page.request.get('/sw.js');
+  expect(swResponse.ok()).toBe(true);
+  await page.goto('/en/');
+  await page.waitForFunction(async () => {
+    const reg = await navigator.serviceWorker?.ready;
+    return Boolean(reg && navigator.serviceWorker.controller);
+  });
+
+  await context.setOffline(true);
+  try {
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Compress and convert photos' })).toBeVisible();
+    await input(page).setInputFiles('public/sample-portrait.jpg');
+    await prepare(page, 'Prepare photo').click();
+    const link = page.getByRole('link', { name: 'Download photo', exact: true });
+    await expect(link).toBeVisible();
+    const [file] = await Promise.all([page.waitForEvent('download'), link.click()]);
+    const bytes = await readFile(await file.path());
+    expect([...bytes.subarray(0, 3)]).toEqual([255, 216, 255]);
+  } finally {
+    await context.setOffline(false);
+  }
 });
