@@ -498,13 +498,18 @@ canvas.panning {
   color: var(--ink-secondary);
 }
 
-.crop-whole {
+.crop-whole,
+.crop-bg {
   width: 100%;
   max-width: 24rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.75rem;
+}
+
+.crop-bg[hidden] {
+  display: none;
 }
 
 .whole-toggle,

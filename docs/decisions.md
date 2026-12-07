@@ -227,3 +227,14 @@ Cada decisión importante queda aquí con **la evidencia que la justificó, la h
 - **Métrica de éxito:** con ≥ 30 `export_ok` desde móvil, `share_click / (download_click + share_click)` ≥ 15 % en móvil y la conversión móvil no baja respecto a la anterior. Si `share_click` queda por debajo del 5 %, se retira el botón.
 - **Alternativa descartada por ahora:** transferencia móvil ↔ ordenador por QR con WebRTC (necesita servidor de señalización y, con TURN, pasar bytes cifrados por el VPS). Se reconsidera si `share_click` confirma la necesidad.
 - **Resultado:** —
+
+### D-2026-12-07-04 · Fondo blanco local en cliente para fotos de documento
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-03-07
+- **Decisión:** añadir la casilla opcional «Fondo blanco» en el editor cuando está activo un preset de documento (`framing.guide === 'face'` y no hay lote). Usa `@mediapipe/tasks-vision` (`ImageSegmenter` + `selfie_segmenter.tflite`, delegado `CPU`) con carga diferida bajo demanda desde archivos propios autoalojados (`/mediapipe/vision_wasm_internal.{js,wasm}` y `/models/selfie_segmenter.tflite`), sin peticiones a CDNs externos ni coste inicial de descarga si no se activa.
+- **Evidencia (2026-12-07):** en fotos de documento (`/foto-carnet/`, `/foto-3x4/`, `/foto-visa-estados-unidos/`, `/pt/foto-3x4/`), exigir pared blanca previa frena conversiones en móvil; hasta ahora las guías indicaban que no cambiábamos el fondo. Con segmentación 100 % en navegador se mantiene la promesa de privacidad (cero subidas) y coste marginal 0 €.
+- **Hipótesis:** ofrecer fondo blanco opcional con un clic aumenta la tasa de exportación en las páginas de foto de documento sin degradar LCP ni las visitas que no lo usan.
+- **Métrica de éxito:** carga inicial (sin activar la casilla) con cero peticiones a WASM/modelo y `LCP`/`INP` sin regresión; en las sesiones de documento con ≥ 30 exportaciones tras el despliegue, tasa de uso de `whiteBg: true` y conversión `(download_click + share_click) / visitas` igual o superior a la línea base, con baja proporción de `white_bg_fail`.
+- **Alternativa descartada por ahora:** segmentación en servidor o API de terceros (rompe el principio de no subir fotos y añade coste por imagen); aplicar por defecto en foto de perfil/lote (riesgo de artefactos en fondos complejos fuera de retratos frontales).
+- **Resultado:** —

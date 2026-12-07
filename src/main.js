@@ -13,10 +13,14 @@ import { PhotoStage } from './ui/photo-stage.js';
 class Workspace {
   constructor(root) {
     this.engine = new ImageEngine();
+    this.useWhiteBg = false;
+    this.whiteBgSource = null;
+    this.whiteBgRequest = null;
     this.stage = new PhotoStage(root, {
       open: (files, method) => this.openFiles(files, method),
       sample: () => this.open((signal) => loadExample(root.dataset.example, signal), true, 'sample'),
       adjust: () => this.settingsChanged(),
+      whiteBg: (enabled) => this.toggleWhiteBg(enabled),
     });
     const form = this.form = root.querySelector('#export-form');
     this.output = new OutputPanel(form.querySelector('#output'));
@@ -30,15 +34,73 @@ class Workspace {
     });
   }
 
+  activeSource() {
+    return this.useWhiteBg && this.whiteBgSource && this.settings.framing.guide === 'face' && !this.batch
+      ? this.whiteBgSource
+      : this.source;
+  }
+
   settingsChanged() {
     this.exportRequest?.abort();
+    const active = this.activeSource();
+    if (this.source && this.stage.source !== active) {
+      this.stage.setDisplaySource(active);
+    }
     this.form.hidden = !this.source;
-    this.output.clear(Boolean(this.source));
+    this.output.clear(Boolean(this.source) && !this.whiteBgRequest);
     this.stage.render(this.settings.framing);
+  }
+
+  async toggleWhiteBg(enabled) {
+    this.whiteBgRequest?.abort();
+    this.whiteBgRequest = null;
+    this.useWhiteBg = enabled;
+    if (!enabled || !this.source) {
+      this.stage.setWhiteBgState({ busy: false, status: '' });
+      this.settingsChanged();
+      return;
+    }
+    if (this.whiteBgSource) {
+      this.stage.setWhiteBgState({ busy: false, status: '' });
+      this.settingsChanged();
+      return;
+    }
+    const controller = new AbortController();
+    this.whiteBgRequest = controller;
+    const source = this.source;
+    this.stage.setWhiteBgState({ busy: true, status: 'Quitando fondo…' });
+    this.settingsChanged();
+    const started = performance.now();
+    try {
+      const { applyWhiteBackground } = await import('./engine/background.js');
+      const processed = await applyWhiteBackground(source, controller.signal);
+      if (controller.signal.aborted || this.source !== source) {
+        processed.close();
+        return;
+      }
+      this.whiteBgSource = processed;
+      this.whiteBgRequest = null;
+      event('white_bg_ok', { ms: Math.round(performance.now() - started) });
+      this.stage.setWhiteBgState({ busy: false, status: '' });
+      this.settingsChanged();
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      this.whiteBgRequest = null;
+      this.useWhiteBg = false;
+      const msg = error instanceof Error && error.message ? error.message : 'No se pudo quitar el fondo. Prueba con otra foto.';
+      event('white_bg_fail', { reason: exportFailReason(msg) });
+      this.stage.setWhiteBgState({ checked: false, busy: false, status: msg, error: true });
+      this.settingsChanged();
+    }
   }
 
   reset() {
     this.fileRequest?.abort();
+    this.whiteBgRequest?.abort();
+    this.whiteBgRequest = null;
+    this.useWhiteBg = false;
+    const previousWhiteBg = this.whiteBgSource;
+    this.whiteBgSource = null;
     this.batch = null;
     this.settings.batch = false;
     this.stage.setBatch(0);
@@ -49,6 +111,7 @@ class Workspace {
     this.stage.status('');
     this.settings.setSource(null);
     this.settingsChanged();
+    previousWhiteBg?.close();
     previous?.close();
   }
 
@@ -114,7 +177,7 @@ class Workspace {
     const request = this.settings.request(this.stage.crop, this.stage.fill);
     if (!request) return;
     const moveFocus = document.activeElement === this.output.button;
-    const { source } = this;
+    const source = this.activeSource();
     const { preset } = this.settings;
     this.exportRequest = new AbortController();
     const { signal } = this.exportRequest;
@@ -133,6 +196,7 @@ class Workspace {
         ...(request.page ? { page: request.page } : {}),
         ...(request.width ? { resize: true } : {}),
         ...(request.fill ? { fill: { blur: 'blur', '#ffffff': 'white', '#000000': 'black' }[request.fill] } : {}),
+        ...(source === this.whiteBgSource ? { whiteBg: true } : {}),
       });
       this.output.done(output, source, request.format, preset, moveFocus);
     } catch (error) {

@@ -835,3 +835,75 @@ test('shares the exported file with the Web Share API only when the browser can 
   await expect(page.getByRole('link', { name: 'Descargar ZIP (2 fotos)' })).toBeVisible();
   await expect(share).toBeHidden();
 });
+
+async function sampleCornerAndCenter(page, { bytes }, mime) {
+  return page.evaluate(async ({ data, mime }) => {
+    const image = new Image();
+    image.src = `data:${mime};base64,${data}`;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(image, 0, 0);
+    const pick = (x, y) => Array.from(ctx.getImageData(x, y, 1, 1).data);
+    return {
+      width: canvas.width,
+      height: canvas.height,
+      topLeft: pick(4, 4),
+      topRight: pick(canvas.width - 5, 4),
+      center: pick(Math.floor(canvas.width / 2), Math.floor(canvas.height / 2)),
+    };
+  }, { data: bytes.toString('base64'), mime });
+}
+
+test('applies optional local white background only on document presets without external requests', async ({ page }) => {
+  const requests = [];
+  page.on('request', (req) => requests.push(req.url()));
+
+  await page.goto('/');
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await expect(page.locator('#white-bg-row')).toBeHidden();
+
+  await page.goto('/foto-perfil/linkedin/');
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await expect(page.locator('#white-bg-row')).toBeHidden();
+
+  requests.length = 0;
+  await page.goto('/foto-carnet/');
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await expect(page.locator('#white-bg-row')).toBeVisible();
+  expect(requests.filter((u) => /mediapipe|selfie_segmenter/.test(u))).toEqual([]);
+
+  await prepare(page, 'Preparar foto carnet').click();
+  const original = await sampleCornerAndCenter(page, await downloadFile(page), 'image/jpeg');
+  expect(Math.min(...original.topLeft.slice(0, 3))).toBeLessThan(235);
+
+  const segmentRequests = [];
+  const capture = (req) => segmentRequests.push(req.url());
+  page.on('request', capture);
+  await page.locator('#white-bg').check();
+  await expect(page.locator('#white-bg')).toBeEnabled({ timeout: 20_000 });
+  await expect(page.locator('#white-bg-status')).toHaveText('', { timeout: 20_000 });
+  page.off('request', capture);
+
+  const hosts = segmentRequests.map((u) => new URL(u).hostname);
+  expect(hosts.every((h) => h === '127.0.0.1' || h === 'localhost')).toBe(true);
+  expect(segmentRequests.some((u) => u.includes('/mediapipe/vision_wasm_internal.wasm'))).toBe(true);
+  expect(segmentRequests.some((u) => u.includes('/models/selfie_segmenter.tflite'))).toBe(true);
+
+  await prepare(page, 'Preparar foto carnet').click();
+  const whitened = await sampleCornerAndCenter(page, await downloadFile(page), 'image/jpeg');
+  expect(whitened.topLeft[0]).toBeGreaterThanOrEqual(240);
+  expect(whitened.topLeft[1]).toBeGreaterThanOrEqual(240);
+  expect(whitened.topLeft[2]).toBeGreaterThanOrEqual(240);
+  expect(whitened.topRight[0]).toBeGreaterThanOrEqual(240);
+  expect(whitened.topRight[1]).toBeGreaterThanOrEqual(240);
+  expect(whitened.topRight[2]).toBeGreaterThanOrEqual(240);
+  expect(Math.min(...whitened.center.slice(0, 3))).toBeLessThan(220);
+
+  await page.locator('#white-bg').uncheck();
+  await prepare(page, 'Preparar foto carnet').click();
+  const restored = await sampleCornerAndCenter(page, await downloadFile(page), 'image/jpeg');
+  expect(Math.min(...restored.topLeft.slice(0, 3))).toBeLessThan(235);
+});

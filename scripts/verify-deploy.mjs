@@ -318,6 +318,9 @@ async function verifyStaticAndInfra(errors) {
     '/manifest.webmanifest',
     '/sample-portrait.heic',
     '/sample-portrait.jpg',
+    '/models/selfie_segmenter.tflite',
+    '/mediapipe/vision_wasm_internal.js',
+    '/mediapipe/vision_wasm_internal.wasm',
     // IndexNow ownership proof (scripts/indexnow.mjs).
     ...readdirSync(join(ROOT, 'public')).filter((name) => /^[0-9a-f]{32}\.txt$/.test(name)).map((name) => `/${name}`),
   ];

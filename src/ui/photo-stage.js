@@ -6,10 +6,11 @@ import { dimensions, formatSize, message } from './presentation.js';
 const clamp = (value) => Math.min(1, Math.max(0, value));
 
 export class PhotoStage {
-  constructor(root, { open, sample, adjust }) {
+  constructor(root, { open, sample, adjust, whiteBg }) {
     this.root = root;
     this.adjust = adjust;
     this.crop = centeredCrop;
+    this.batchCount = 0;
     for (const id of ['preview', 'file', 'zoom']) this[id] = this.find(id);
     this.emptyState = this.find('empty-state');
     this.quickLinks = this.find('quick-links');
@@ -20,6 +21,10 @@ export class PhotoStage {
     this.y = this.find('crop-y');
     this.wholeToggle = this.find('fit-whole');
     this.fillSelect = this.find('fill');
+    this.whiteBgRow = this.find('white-bg-row');
+    this.whiteBgToggle = this.find('white-bg');
+    this.whiteBgStatus = this.find('white-bg-status');
+    this.whiteBgToggle?.addEventListener('change', () => whiteBg?.(this.whiteBgToggle.checked));
     this.wholeToggle.checked = root.dataset.whole === 'true';
     this.fillSelect.hidden = !this.wholeToggle.checked;
     this.wholeToggle.addEventListener('change', () => {
@@ -108,9 +113,17 @@ export class PhotoStage {
     if (zoom !== this.crop.zoom || refit) this.setCrop({ ...(refit ? centeredCrop : this.crop), zoom }, false);
   }
 
+  paintStage(source) {
+    const scale = Math.min(1, 720 / Math.max(source.width, source.height));
+    this.stageCanvas.width = Math.max(1, Math.round(source.width * scale));
+    this.stageCanvas.height = Math.max(1, Math.round(source.height * scale));
+    paint(this.stageCanvas, source.image, { x: 0, y: 0, width: source.width, height: source.height });
+  }
+
   setSource(source, example = false) {
     this.source = source;
     const hasSource = Boolean(source);
+    this.setWhiteBgState({ checked: false, busy: false, status: '' });
     this.setCrop(centeredCrop, false);
     this.find('crop-controls').open = false;
     this.root.classList.toggle('has-source', hasSource);
@@ -129,10 +142,7 @@ export class PhotoStage {
       this.find('source-name').textContent = example ? 'Foto de ejemplo' : name;
       this.find('source-name').title = name;
       this.find('source-info').textContent = `${formatSize(size)} · ${dimensions(source)}`;
-      const scale = Math.min(1, 720 / Math.max(source.width, source.height));
-      this.stageCanvas.width = Math.max(1, Math.round(source.width * scale));
-      this.stageCanvas.height = Math.max(1, Math.round(source.height * scale));
-      paint(this.stageCanvas, source.image, { x: 0, y: 0, width: source.width, height: source.height });
+      this.paintStage(source);
     } else {
       this.preview.width = this.preview.height = 1;
       this.stageCanvas.width = this.stageCanvas.height = 1;
@@ -142,7 +152,24 @@ export class PhotoStage {
     }
   }
 
+  setDisplaySource(source) {
+    this.source = source;
+    this.fitSource = source;
+    this.lastPaint = null;
+    if (!source) return;
+    this.paintStage(source);
+    if (this.framing?.ratio) this.draw();
+  }
+
+  setWhiteBgState({ checked, busy, status = '', error = false } = {}) {
+    if (!this.whiteBgToggle) return;
+    if (typeof checked === 'boolean') this.whiteBgToggle.checked = checked;
+    this.whiteBgToggle.disabled = Boolean(busy);
+    if (this.whiteBgStatus) message(this.whiteBgStatus, status, error);
+  }
+
   setBatch(count, skipped) {
+    this.batchCount = count;
     const note = this.find('batch-note');
     note.hidden = !count;
     note.textContent = count
@@ -177,6 +204,9 @@ export class PhotoStage {
     }
     this.find('crop-preview').hidden = !hasCrop;
     this.stagePhoto.hidden = !this.source || hasCrop;
+    if (this.whiteBgRow) {
+      this.whiteBgRow.hidden = !(this.source && framing.guide === 'face' && !this.batchCount);
+    }
     this.find('circle-guide').hidden = framing.guide !== 'circle';
     const faceGuide = this.find('face-guide');
     faceGuide.hidden = framing.guide !== 'face';

@@ -448,7 +448,7 @@ export const guides = {
       {
         title: 'Cómo tiene que salir la cara',
         body: `<p>En la foto de 5 × 5 cm, la cabeza (de la barbilla a lo alto del pelo) mide entre 2,5 y 3,5 cm: algo más de la mitad del alto de la foto. El óvalo discontinuo del editor marca esa zona; mueve y amplía la foto hasta que tu cabeza lo llene.</p>
-<p>Desde el 1 de noviembre de 2016 no se aceptan gafas en las fotos de visado. El fondo tiene que ser blanco o casi blanco y sin sombras. FotoFormato no cambia el fondo, así que hazte la foto delante de una pared blanca con luz de frente.</p>`,
+<p>Desde el 1 de noviembre de 2016 no se admiten gafas en la foto del visado. El fondo debe verse liso, uniforme y sin sombras sobre la cara o detrás de los hombros. Si lo necesitas, marca «Fondo blanco» debajo de la vista previa: recorta la silueta directamente en tu dispositivo sin subir la imagen, aunque conviene partir de un retrato bien iluminado.</p>`,
       },
     ],
     faqs: [
@@ -483,7 +483,7 @@ export const guides = {
     faqs: [
       {
         q: '¿FotoFormato pone el fondo blanco?',
-        a: 'No. FotoFormato no cambia el fondo ni retoca la cara. Hazte la foto delante de una pared blanca, con luz de frente y sin sombras.',
+        a: 'Sí. Al elegir una foto aparece la casilla «Fondo blanco» bajo la vista previa. Todo el recorte de silueta se calcula en tu navegador sin enviar la imagen fuera; aun así, el mejor acabado sale frente a un muro liso con luz frontal y sin sombras.',
       },
       {
         q: '¿Sirve para otros trámites además del DNI?',
@@ -510,8 +510,8 @@ export const guides = {
     ],
     faqs: [
       {
-        q: '¿Puedo poner fondo blanco o azul?',
-        a: 'FotoFormato no cambia el fondo. Hazte la foto delante de una pared del color que te pidan, con luz de frente y sin sombras.',
+        q: '¿Puedo cambiar el fondo a blanco o a azul?',
+        a: 'Para dejar el fondo blanco marca «Fondo blanco» debajo del recorte: sustituye lo que haya detrás por blanco puro dentro del mismo navegador. Si la institución exige otro tono sólido como azul, saca la toma directamente ante una superficie de ese color.',
       },
       {
         q: '¿Cuánto pesa el archivo?',
@@ -695,7 +695,7 @@ export const guides = {
     faqs: [
       {
         q: 'Dá para colocar fundo branco?',
-        a: 'O FotoFormato não troca o fundo. Tire a foto na frente de uma parede clara e lisa, com luz de frente e sem sombras.',
+        a: 'Sim. Depois de abrir a imagem, marque «Fundo branco» abaixo da prévia. A remoção acontece só no navegador sem enviar arquivos, mas o recorte fica mais limpo em retratos com boa iluminação de frente e sem objetos atrás da cabeça.',
       },
       {
         q: 'Qual o tamanho do arquivo?',
