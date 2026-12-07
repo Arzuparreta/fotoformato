@@ -237,7 +237,7 @@ async function verifyPagesAndAssets(errors) {
       if (!schemaTypes.includes('WebApplication')) {
         errors.push(`Page ${def.path}: missing WebApplication schema`);
       }
-      if (def.path !== '/' && def.path !== '/pt/' && !schemaTypes.includes('BreadcrumbList')) {
+      if (def.path !== '/' && def.path !== '/pt/' && def.path !== '/en/' && !schemaTypes.includes('BreadcrumbList')) {
         errors.push(`Page ${def.path}: missing BreadcrumbList schema`);
       }
     }
@@ -317,6 +317,7 @@ async function verifyStaticAndInfra(errors) {
     '/logo.png',
     '/manifest.webmanifest',
     '/llms.txt',
+    '/sw.js',
     '/sample-portrait.heic',
     '/sample-portrait.jpg',
     // IndexNow ownership proof (scripts/indexnow.mjs).

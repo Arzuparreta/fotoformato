@@ -244,3 +244,18 @@ Cada decisión importante queda aquí con **la evidencia que la justificó, la h
 - **Hipótesis:** corregir la recolección de vitals elimina ruido en PostgreSQL/Umami; exponer las 6 verticales, chips desde portada y entidades clave mejora rastreo, reparto de autoridad interna y relevancia en Google/Bing/IA; la barra sticky en móvil mejora `download_click / file_selected` cuando llegue muestra suficiente.
 - **Métrica de éxito:** (1) en la siguiente captura de Umami tras el despliegue, ratio de eventos `inp` ≤ 1 por pageview; (2) Bingbot empieza a rastrear las 25 URLs enviadas con `SubmitUrlbatch` y `/llms.txt` recibe lecturas de bots IA; (3) con ≥ 30 `file_selected` móviles, tasa `(download_click + share_click) / file_selected` igual o superior a escritorio.
 - **Resultado:** —
+
+### D-2026-12-07-03 · Versión mínima en inglés (`/en/`), Service Worker offline y preparación open source
+
+- **Estado:** pendiente
+- **Evaluar:** 2027-03-07
+- **Decisión:**
+  1. Abrir 5 páginas en inglés (`/en/`, `/en/heic-to-jpg/`, `/en/compress-image/`, `/en/photo-to-pdf/`, `/en/us-visa-photo/`) usando la misma arquitectura `src/i18n.js` multi-idioma (`translate(text, lang)`, `translateLive(root, lang)`), guías propias en `site/content.js` y `versions` compartido en `site/pages.js` para emitir `hreflang` simétrico entre `es`, `pt-BR`, `en` y `x-default`.
+  2. Emitir `/sw.js` en `site/pages.js` (`generateBundle`) precacheando únicamente el shell mínimo (CSS + JS principal + `export-worker`, sin precargar los WASM pesados) y cacheando bajo demanda el resto de assets/códecs; navegaciones *network-first* con fallback al shell del idioma correspondiente; nunca cachear `/m/` (Umami). Registro en `src/main.js` solo en producción.
+  3. Añadir licencia `MIT` (`LICENSE`) y actualizar `README.md` en inglés documentando rutas ES/PT/EN, modo offline y licencias de dependencias (`libheif-js` LGPL-3.0).
+- **Evidencia (2026-12-06 / 2026-12-07):**
+  - En `docs/data/bing-keywords-latest.json` (D-2026-12-06-15), `en-US` concentra de 10× a >30× más impresiones semanales que `es-ES` («heic to jpg» 3779 vs 119; «resize image» 949 vs 34; «passport photo» 542; «compress image» 210 vs 93; «photo to pdf» 104 vs 88).
+  - Con 0 backlinks externos, lanzar en Hacker News (`Show HN`), Reddit (`r/InternetIsBeautiful`, `r/privacy`, `r/selfhosted`) y Product Hunt exige interfaz en inglés y una prueba verificable diferencial (*funciona sin red / en modo avión* y código abierto auditado).
+- **Hipótesis:** los enlaces obtenidos con el lanzamiento técnico en inglés elevan la autoridad del dominio completo (`fotoformato.com`), acelerando la salida del *sandbox* también en español y portugués, y las 5 páginas `/en/` captan impresiones Tier-1 con mayor RPM futuro.
+- **Métrica de éxito:** (1) las 5 URLs `/en/` se indexan en Google sin conflictos de canónica; (2) ≥ 100 impresiones en GSC en `USA`/`GBR`/`CAN` en 90 días; (3) tras el lanzamiento técnico, aparición de dominios de referencia externos en Search Console / logs y crecimiento de rastreo orgánico.
+- **Resultado:** —

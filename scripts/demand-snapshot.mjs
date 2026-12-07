@@ -54,7 +54,7 @@ export const MARKETS = [
     seeds: ['comprimir imagem para', 'foto 3x4', 'reduzir tamanho de foto', 'foto para', 'converter heic'],
   },
   {
-    id: 'en-US', hl: 'en', gl: 'us', live: false,
+    id: 'en-US', hl: 'en', gl: 'us', live: true, lang: 'en',
     seeds: ['compress image to', 'resize image to', 'photo for', 'heic to'],
   },
 ];
@@ -99,7 +99,7 @@ const RULES = [
 ];
 
 function sizePage(query, lang) {
-  const base = lang === 'pt' ? '/pt/comprimir-imagem' : '/comprimir-imagen';
+  const base = lang === 'pt' ? '/pt/comprimir-imagem' : lang === 'en' ? '/en/compress-image' : '/comprimir-imagen';
   const kb = query.match(/(\d+)\s?(kb|k)\b/);
   if (kb) return `${base}-${Number(kb[1])}-kb/`;
   const mb = query.match(/(\d+)\s?mb\b/);
@@ -125,7 +125,7 @@ export function classify(query, market) {
     if (rule.page) return pageResult(rule.page, market.lang);
     return { status: 'planned', target: rule.plan };
   }
-  if (/comprimir|reducir|reduzir|peso|bajar|diminuir/.test(q)) return pageResult('/comprimir-imagen/', market.lang);
+  if (/comprimir|reducir|reduzir|peso|bajar|diminuir|compress|shrink/.test(q)) return pageResult('/comprimir-imagen/', market.lang);
   return { status: 'gap', target: null };
 }
 
