@@ -17,6 +17,8 @@
  *   keywords   real weekly Bing impressions for exact queries (GetKeywordStats),
  *              by market. These ARE search volumes, for Bing only (not Google).
  *              --write merges them into docs/data/bing-keywords-latest.json.
+ *   urls       submit all indexable URLs to Bing via SubmitUrlbatch (within
+ *              GetUrlSubmissionQuota). Supports --dry-run.
  *
  * Key: BING_API_KEY or the file ~/.config/fotoformato/bing-api-key (mode 600),
  * created in Bing Webmaster Tools → Settings (gear) → API access. The key is
@@ -26,12 +28,14 @@
  *   node scripts/bing-webmaster.mjs snapshot [--write] [--days 28]
  *   node scripts/bing-webmaster.mjs sitemap [--if-stale] [--dry-run]
  *   node scripts/bing-webmaster.mjs keywords "comprimir imagen" "foto carnet" [--country es] [--language es-ES] [--write]
+ *   node scripts/bing-webmaster.mjs urls [--dry-run]
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sitePageDefinitions } from '../site/pages.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = join(ROOT, 'docs', 'data');
@@ -272,8 +276,30 @@ async function keywords(key) {
   }
 }
 
-const commands = { snapshot, sitemap, keywords };
-if (!commands[command]) stop('Usage: node scripts/bing-webmaster.mjs snapshot|sitemap|keywords [options]', 1);
+async function urls(key) {
+  const origin = SITE_URL.replace(/\/+$/, '');
+  const indexable = sitePageDefinitions.filter((page) => !page.noindex).map((page) => `${origin}${page.path}`);
+  const quota = await call(key, 'GetUrlSubmissionQuota', { siteUrl: SITE_URL });
+  const daily = Number(quota?.DailyQuota ?? indexable.length);
+  const monthly = Number(quota?.MonthlyQuota ?? indexable.length);
+  const allowance = Math.max(0, Math.min(daily, monthly, 500));
+  const urlList = indexable.slice(0, allowance);
+
+  console.log(`Indexable URLs: ${indexable.length} · Bing quota: ${daily}/día, ${monthly}/mes`);
+  if (flags.has('--dry-run')) {
+    console.log(`--dry-run: would submit ${urlList.length} URL(s) via SubmitUrlbatch.`);
+    return;
+  }
+  if (!urlList.length) {
+    console.warn('[bing-webmaster] Daily or monthly Bing URL submission quota is exhausted.');
+    return;
+  }
+  await call(key, 'SubmitUrlbatch', {}, { siteUrl: SITE_URL, urlList });
+  console.log(`Submitted ${urlList.length} URL(s) to Bing via SubmitUrlbatch.`);
+}
+
+const commands = { snapshot, sitemap, keywords, urls };
+if (!commands[command]) stop('Usage: node scripts/bing-webmaster.mjs snapshot|sitemap|keywords|urls [options]', 1);
 commands[command](apiKey()).catch((error) => {
   console.error(`[bing-webmaster] ${error.message}`);
   process.exit(strict || command !== 'snapshot' ? 1 : 0);
