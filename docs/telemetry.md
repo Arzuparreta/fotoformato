@@ -21,8 +21,8 @@ En un sitio nuevo, las visitas directas son sobre todo del fundador, agentes y n
 | L1 · Log del servidor | nginx (`/var/log/nginx/fotoformato/access.log*`) + GoAccess | Rastreadores (`Googlebot`, `Bingbot`, IA), `404`s, códigos HTTP, tráfico real | `npm run telemetry:snapshot -- --write` → `docs/data/telemetry-latest.json` |
 | L2 · Analítica | Umami self-hosted (`umami-db-1` en el VPS) | Visitantes, origen, dispositivo, país (España vs LATAM vs Tier-1) | `npm run telemetry:snapshot -- --write` → `docs/data/telemetry-latest.json` |
 | L3 · Embudo de uso | Eventos en `src/telemetry.js` | `pageview` → `file_selected` → `export_ok` → `download_click` y errores | `npm run telemetry:snapshot -- --write` + `npm run seo:report` |
-| L4 · Posicionamiento | Google Search Console | Consultas, impresiones, clics, CTR, posición, países, indexación por URL, sitemap | `npm run gsc:snapshot -- --write` → `docs/data/gsc-latest.json` (API con el token del MCP `google-search-console`; formato en `docs/review-protocol.md`) o CSVs en `docs/data/gsc/` |
-| L4 · Bing | Bing Webmaster Tools API (`scripts/bing-webmaster.mjs`) | Impresiones, clics, consultas y páginas en Bing; rastreo y sitemaps; volúmenes reales de Bing por consulta (`GetKeywordStats`) | `npm run bing:snapshot -- --write` → `docs/data/bing-latest.json`; `npm run bing:keywords -- … --write` → `docs/data/bing-keywords-latest.json` |
+| L4 · Posicionamiento | Google Search Console | Consultas, impresiones, clics, CTR, posición, países, indexación por URL, sitemap | `npm run gsc:snapshot -- --write` → `docs/data/gsc-latest.json` (`dataState: 'all'`, hasta ayer; `--final` para datos confirmados) o CSVs en `docs/data/gsc/` |
+| L4 · Bing | Bing Webmaster Tools API (`scripts/bing-webmaster.mjs`) | Impresiones, clics, consultas y páginas en Bing; rastreo y sitemaps; envío en lote (`SubmitUrlbatch`); volúmenes reales de Bing por consulta (`GetKeywordStats`) | `npm run bing:snapshot -- --write` → `docs/data/bing-latest.json`; `npm run bing:urls`; `npm run bing:keywords -- … --write` → `docs/data/bing-keywords-latest.json` |
 | L4b · Demanda | Autocompletado de Google por mercado (`scripts/demand-snapshot.mjs`) | Qué búsquedas existen y cuáles cubrimos, planificamos o no hemos decidido | `npm run demand:snapshot -- --write` → `docs/data/demand-latest.json` |
 | L4c · Rendimiento de laboratorio | Lighthouse móvil (`scripts/lighthouse-audit.mjs`, Chromium de Playwright) | Rendimiento, LCP, TBT, CLS y auditorías SEO/accesibilidad de cada ruta indexable, sin depender del tráfico | `npm run perf:audit -- --write` → `docs/data/lighthouse-latest.json` |
 | L5 · Competencia y On-Page | `scripts/seo-audit.mjs` | Cumplimiento SEO de `dist/`, producción y benchmark en vivo de competidores | `npm run seo:audit` / `npm run seo:audit -- --competitors --write` |
@@ -45,7 +45,7 @@ Todos los eventos llevan `page` (la ruta actual, p. ej. `/heic-a-jpg/`). Umami a
 | `batch_selected` | `count` (`2-5`, `6-10`, `11+`) | Se eligen varias fotos a la vez |
 | `print_sheet` | `preset`, `count` | Se descarga la lámina 10 × 15 cm de una foto de documento (`count` = copias en la lámina). Señal de interés para el futuro pago puntual por lámina. |
 | `preset_selected` | `preset` | Se elige un destino de perfil (GitHub, LinkedIn…) |
-| `lcp` / `inp` / `cls` | `value` | Core Web Vitals (rendimiento) |
+| `lcp` / `inp` / `cls` | `value` | Core Web Vitals (un único resumen por métrica al ocultarse la página en `visibilitychange`/`pagehide`; INP agrega el máximo por `interactionId` y reporta el p98) |
 
 **Bandas de tamaño** (`size`): `<100KB`, `100KB-1MB`, `1-5MB`, `5-50MB`, `>50MB`.
 

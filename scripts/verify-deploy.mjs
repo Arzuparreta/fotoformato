@@ -316,6 +316,7 @@ async function verifyStaticAndInfra(errors) {
     '/apple-touch-icon.png',
     '/logo.png',
     '/manifest.webmanifest',
+    '/llms.txt',
     '/sample-portrait.heic',
     '/sample-portrait.jpg',
     // IndexNow ownership proof (scripts/indexnow.mjs).

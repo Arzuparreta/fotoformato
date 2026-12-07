@@ -23,18 +23,23 @@ const languages = {
     htmlLang: 'es', locale: 'es_ES', home: '/', homeName: 'Inicio', currency: 'EUR',
     faqTitle: 'Preguntas frecuentes', relatedLabel: 'Atajos relacionados', name: 'Español',
     nav: [
-      ['/comprimir-imagen/', 'Comprimir', '/comprimir-imagen'],
-      ['/heic-a-jpg/', 'iPhone a JPG', '/heic-a-jpg/'],
-      ['/foto-perfil/linkedin/', 'Foto de perfil', '/foto-perfil/'],
+      ['/comprimir-imagen/', 'Comprimir', ['/comprimir-imagen']],
+      ['/heic-a-jpg/', 'HEIC a JPG', ['/heic-a-jpg/']],
+      ['/foto-a-pdf/', 'Foto a PDF', ['/foto-a-pdf/', '/heic-a-pdf/']],
+      ['/redimensionar-imagen/', 'Redimensionar', ['/redimensionar-imagen/']],
+      ['/foto-carnet/', 'Foto carnet', ['/foto-carnet/', '/foto-3x4/', '/foto-visa-estados-unidos/']],
+      ['/foto-perfil/whatsapp/', 'Perfil', ['/foto-perfil/']],
     ],
   },
   pt: {
     htmlLang: 'pt-BR', locale: 'pt_BR', home: '/pt/', homeName: 'Início', currency: 'BRL',
     faqTitle: 'Perguntas frequentes', relatedLabel: 'Atalhos relacionados', name: 'Português',
     nav: [
-      ['/pt/comprimir-imagem/', 'Comprimir', '/pt/comprimir-imagem'],
-      ['/pt/converter-heic-para-jpg/', 'iPhone para JPG', '/pt/converter-heic-para-jpg/'],
-      ['/pt/foto-3x4/', 'Foto 3x4', '/pt/foto-3x4/'],
+      ['/pt/comprimir-imagem/', 'Comprimir', ['/pt/comprimir-imagem']],
+      ['/pt/converter-heic-para-jpg/', 'HEIC para JPG', ['/pt/converter-heic-para-jpg/']],
+      ['/pt/foto-para-pdf/', 'Foto para PDF', ['/pt/foto-para-pdf/']],
+      ['/pt/foto-3x4/', 'Foto 3x4', ['/pt/foto-3x4/']],
+      ['/pt/foto-perfil-whatsapp/', 'WhatsApp', ['/pt/foto-perfil-whatsapp/']],
     ],
   },
 };
@@ -87,7 +92,7 @@ const pages = [
     description: 'Comprime imágenes a un peso exacto en KB o MB, convierte fotos del iPhone a JPG o recorta tu foto de perfil. Online, gratis y sin subir archivos.',
     action: 'Preparar foto',
     ticket: ['JPG · PNG · HEIC', 'Lista para subir'],
-    related: [],
+    related: ['/comprimir-imagen-100-kb/', '/comprimir-imagen-200-kb/', '/heic-a-jpg/', '/foto-a-pdf/', '/redimensionar-imagen/', '/foto-carnet/', '/foto-perfil/whatsapp/'],
   },
   {
     path: '/heic-a-jpg/',
@@ -326,7 +331,7 @@ const pages = [
     description: 'Reduza o tamanho de uma foto para os KB exatos, converta HEIC do iPhone para JPG ou PDF e faça foto 3x4. Online, grátis e sem enviar arquivos.',
     action: 'Preparar foto',
     ticket: ['JPG · PNG · HEIC', 'Pronta para enviar'],
-    related: [],
+    related: ['/pt/comprimir-imagem-70-kb/', '/pt/converter-heic-para-jpg/', '/pt/foto-para-pdf/', '/pt/foto-3x4/', '/pt/foto-perfil-whatsapp/'],
   },
   {
     path: '/pt/comprimir-imagem/',
@@ -350,7 +355,7 @@ const pages = [
     footerName: '70 KB',
     title: 'Comprimir imagem para 70 KB online grátis (JPG, PNG, HEIC)',
     heading: 'Comprimir imagem para 70 KB',
-    description: 'Deixe uma foto com 70 KB ou menos online e grátis, sem enviá-la a nenhum servidor. Converte fotos do iPhone para JPG e ajusta o tamanho em um só passo.',
+    description: 'Deixe sua foto com até 70 KB (como pede o Currículo Lattes) online e grátis, sem enviar arquivos. Converte HEIC do iPhone para JPG em um só passo.',
     action: 'Comprimir para 70 KB',
     ticket: ['JPG · PNG · HEIC', 'Máx. 70 KB'],
     limit: 70,
@@ -507,9 +512,10 @@ function renderRelatedTools(page, root) {
 
 function renderNavLinks(page, root) {
   return languages[page.lang].nav
-    .map(([targetPath, label, prefix]) => {
+    .map(([targetPath, label, prefixes]) => {
       const current = page.path === targetPath ? ' aria-current="page"' : '';
-      const active = page.path.startsWith(prefix) ? ' data-active="true"' : '';
+      const list = Array.isArray(prefixes) ? prefixes : [prefixes];
+      const active = list.some((prefix) => page.path.startsWith(prefix)) ? ' data-active="true"' : '';
       return `<a href="${root}${targetPath.slice(1)}"${current}${active}>${label}</a>`;
     })
     .join('\n          ');

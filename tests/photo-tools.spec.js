@@ -327,6 +327,18 @@ test('publishes the Spanish tool pages with SEO metadata, structured data and va
   expect(sitemap.match(/<loc>/g)).toHaveLength(pages.length + portuguesePages.length);
   expect((await page.request.get('/og-image.jpg')).ok()).toBe(true);
   expect((await page.request.get('/favicon.ico')).ok()).toBe(true);
+  const llms = await page.request.get('/llms.txt');
+  expect(llms.ok()).toBe(true);
+  const llmsText = await llms.text();
+  expect(llmsText).toContain('https://fotoformato.com/foto-carnet/');
+  expect(llmsText).toContain('https://fotoformato.com/pt/comprimir-imagem-70-kb/');
+  const carnetHtml = await (await page.request.get('/foto-carnet/')).text();
+  expect(carnetHtml).toContain('TIE');
+  expect(carnetHtml).toContain('NIE');
+  expect(carnetHtml).toContain('pasaporte');
+  expect(carnetHtml).toContain('<table>');
+  const lattesHtml = await (await page.request.get('/pt/comprimir-imagem-70-kb/')).text();
+  expect(lattesHtml).toContain('Currículo Lattes');
   expect(await (await page.request.get('/robots.txt')).text()).toContain('Sitemap: https://fotoformato.com/sitemap.xml');
   expect((await page.request.get('/ruta-inexistente/')).status()).toBe(404);
 });
@@ -453,7 +465,7 @@ test('keeps the tool as the whole first screen and puts the page guide below it'
   await expect(page.locator('.faq-list')).toHaveCount(0);
   await expect(page.locator('.app-trust')).toHaveCount(0);
   await expect(page.locator('#plan-summary')).toHaveCount(0);
-  await expect(page.locator('#quick-links')).toHaveCount(0);
+  await expect(page.locator('#quick-links a')).toHaveCount(7);
   await expect(page.locator('.format-ticket')).toHaveText(/JPG · PNG · HEIC\s*a\s*Lista para subir/);
   await expect(page.locator('#trust-row li')).toHaveText([
     'Tus fotos no salen de tu dispositivo',
@@ -469,7 +481,7 @@ test('keeps the tool as the whole first screen and puts the page guide below it'
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/comprimir-imagen-200-kb/');
   await expect(page.locator('.app-nav')).toBeVisible();
-  await expect(page.locator('.app-nav a')).toHaveCount(3);
+  await expect(page.locator('.app-nav a')).toHaveCount(6);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
 
   const [picker] = await Promise.all([
@@ -776,6 +788,11 @@ test('publishes the Brazilian Portuguese pages with hreflang to their Spanish ve
 const spanishLeftovers = /\b(Elegir|Elige|Descargar|Cambiar|Procesando|Límite|Calidad|Ninguno|Quitar|Mantener|Ancho|Alto|Tamaño|Fondo|Vista previa|Hasta|Garantías|arrastra|Probar|seleccionadas|No se pudo|ppp)\b/;
 
 test('shows the editor in Portuguese, including the text it writes while working', async ({ page }) => {
+  await page.goto('/pt/');
+  await expect(page.locator('.app-nav a')).toHaveCount(5);
+  await expect(page.locator('#quick-links a')).toHaveCount(5);
+  expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
+
   await page.goto('/pt/comprimir-imagem-70-kb/');
   expect(await page.locator('body').innerText()).not.toMatch(spanishLeftovers);
 
@@ -834,4 +851,48 @@ test('shares the exported file with the Web Share API only when the browser can 
   await prepare(page, 'Preparar 2 fotos').click();
   await expect(page.getByRole('link', { name: 'Descargar ZIP (2 fotos)' })).toBeVisible();
   await expect(share).toBeHidden();
+});
+
+test('keeps the primary CTA sticky inside the mobile viewport without horizontal overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/foto-carnet/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+
+  await input(page).setInputFiles('public/sample-portrait.jpg');
+  await expect(prepare(page, 'Preparar foto carnet')).toBeInViewport();
+  await prepare(page, 'Preparar foto carnet').click();
+  await expect(download(page)).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});
+
+test('reports Web Vitals at most once on page hide instead of per interaction', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__umamiEvents = [];
+    window.umami = {
+      track: (name, data) => window.__umamiEvents.push({ name, data }),
+    };
+  });
+  await page.goto('/');
+  await openExample(page);
+  await page.getByRole('button', { name: 'La mitad' }).click();
+  await prepare(page).click();
+  await expect(download(page)).toBeVisible();
+
+  const beforeHide = await page.evaluate(() =>
+    window.__umamiEvents.filter((e) => ['lcp', 'cls', 'inp'].includes(e.name)),
+  );
+  expect(beforeHide).toEqual([]);
+
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event('pagehide'));
+    window.dispatchEvent(new Event('pagehide'));
+  });
+
+  const afterHide = await page.evaluate(() =>
+    window.__umamiEvents.filter((e) => ['lcp', 'cls', 'inp'].includes(e.name)),
+  );
+  const counts = afterHide.reduce((acc, e) => ({ ...acc, [e.name]: (acc[e.name] ?? 0) + 1 }), {});
+  expect(counts.cls).toBe(1);
+  expect(counts.lcp ?? 0).toBeLessThanOrEqual(1);
+  expect(counts.inp ?? 0).toBeLessThanOrEqual(1);
 });

@@ -20,6 +20,7 @@
  *   node scripts/gsc-snapshot.mjs                 # print a summary
  *   node scripts/gsc-snapshot.mjs --write         # also save docs/data/gsc-latest.json
  *   node scripts/gsc-snapshot.mjs --days 7        # shorter window (default 28)
+ *   node scripts/gsc-snapshot.mjs --final         # confirmed data only (2-3 day lag)
  *   node scripts/gsc-snapshot.mjs --no-inspect    # skip URL Inspection (25 API calls)
  *   node scripts/gsc-snapshot.mjs --strict        # exit 1 instead of warning on errors
  *
@@ -43,10 +44,13 @@ const args = new Set(argv);
 const write = args.has('--write');
 const strict = args.has('--strict');
 const inspect = !args.has('--no-inspect');
+const finalOnly = args.has('--final');
 const daysIdx = argv.indexOf('--days');
 const DAYS = daysIdx >= 0 ? Math.max(1, Number(argv[daysIdx + 1]) || 28) : 28;
-// Final Search Console data lags 2–3 days; ending 3 days ago avoids partial days.
-const LAG_DAYS = 3;
+// Use dataState="all" up to yesterday by default (matches the GSC UI without
+// a 3-4 day blind spot); pass --final for confirmed-only data with 3-day lag.
+const DATA_STATE = finalOnly ? 'final' : 'all';
+const LAG_DAYS = finalOnly ? 3 : 1;
 
 const TOKEN_FILE = process.env.GSC_TOKEN_FILE || join(homedir(), '.config', 'mcp-gsc', 'token.json');
 const SITE_URL = process.env.GSC_SITE_URL || 'sc-domain:fotoformato.com';
@@ -125,6 +129,7 @@ async function searchAnalytics(token, startDate, endDate, dimensions, rowLimit =
     endDate,
     dimensions,
     rowLimit,
+    dataState: DATA_STATE,
   });
   return json.rows ?? [];
 }
@@ -197,6 +202,7 @@ async function main() {
   const snapshot = {
     capturedAt: new Date().toISOString(),
     source: `Search Console API (scripts/gsc-snapshot.mjs), property ${SITE_URL}`,
+    dataState: DATA_STATE,
     startDate,
     endDate,
     totals: metrics(totalsRows[0] ?? {}),

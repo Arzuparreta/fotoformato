@@ -470,14 +470,21 @@ export const guides = {
   '/foto-carnet/': {
     sections: [
       {
-        title: 'Medidas de la foto del DNI',
-        body: `<p>El <a href="https://www.boe.es/eli/es/rd/2025/04/01/255" rel="noopener">Real Decreto 255/2025</a>, que regula el DNI, pide una fotografía reciente en color de 32 × 26 mm (32 de alto y 26 de ancho), con fondo uniforme blanco y liso, tomada de frente, con la cabeza descubierta y sin gafas de cristales oscuros. Algunas oficinas pueden hacer la foto en el momento; si la tuya no, tienes que llevarla impresa.</p>
-<p>Esta página recorta la foto en esa proporción y la guarda a 307 × 378 px, que es 26 × 32 mm a 300 ppp, la resolución de una copia fotográfica.</p>`,
+        title: 'Medidas de la foto carné (DNI, pasaporte, TIE y NIE)',
+        body: `<p>El <a href="https://www.boe.es/eli/es/rd/2025/04/01/255" rel="noopener">Real Decreto 255/2025</a>, que regula el DNI en España, pide una fotografía reciente en color de 32 × 26 mm (32 de alto y 26 de ancho), con fondo uniforme blanco y liso, tomada de frente, con la cabeza descubierta y sin gafas de cristales oscuros. Es la misma medida oficial usada para foto carné de pasaporte, TIE y NIE. Algunas comisarías hacen la foto en el momento; si la tuya no, hay que llevarla impresa.</p>
+<p>Esta página recorta la foto en esa proporción y la guarda en JPG a 307 × 378 px (26 × 32 mm a 300 ppp), lista para imprimir o subir a trámites digitales.</p>`,
       },
       {
-        title: 'Imprimir la foto sin ir a un fotomatón',
-        body: `<p>Después de preparar la foto, pulsa «Lámina 10 × 15 cm para imprimir». Descargas una imagen de 10 × 15 cm con 12 copias a tamaño real y una línea fina de corte. Imprímela como una foto normal de 10 × 15 en una tienda de fotos o en una máquina de autoservicio y recorta las copias.</p>
-<p>Al imprimir, no uses opciones como «ajustar a la página» o «sin bordes»: cambian la escala y las fotos dejarían de medir 26 × 32 mm.</p>`,
+        title: 'Imprimir la lámina 10 × 15 o elegir otro formato oficial',
+        body: `<p>Después de preparar la foto, pulsa «Lámina 10 × 15 cm para imprimir». Descargas una imagen de 10 × 15 cm con 12 copias de 26 × 32 mm a tamaño real y líneas finas de corte para imprimir en cualquier tienda o quiosco fotográfico (sin «ajustar a la página» ni «sin bordes» para no alterar la escala).</p>
+<table>
+<thead><tr><th>Trámite / tamaño</th><th>Medidas</th><th>Píxeles (300 ppp)</th><th>Copias en 10 × 15</th></tr></thead>
+<tbody>
+<tr><td>DNI, pasaporte, TIE, NIE</td><td>26 × 32 mm</td><td>307 × 378 px</td><td>12 copias</td></tr>
+<tr><td><a href="/foto-3x4/">Foto 3 × 4 cm</a></td><td>30 × 40 mm</td><td>354 × 472 px</td><td>8 copias</td></tr>
+<tr><td><a href="/foto-visa-estados-unidos/">Visa EE. UU. (DS-160)</a></td><td>51 × 51 mm</td><td>600–1200 px (≤ 240 KB)</td><td>2 copias</td></tr>
+</tbody>
+</table>`,
       },
     ],
     faqs: [
@@ -486,8 +493,8 @@ export const guides = {
         a: 'No. FotoFormato no cambia el fondo ni retoca la cara. Hazte la foto delante de una pared blanca, con luz de frente y sin sombras.',
       },
       {
-        q: '¿Sirve para otros trámites además del DNI?',
-        a: 'Sirve para cualquier trámite que pida una foto de 26 × 32 mm (o 32 × 26 mm). Si te piden 3 × 4 cm, usa la página de foto 3x4.',
+        q: '¿Sirve para pasaporte, TIE, NIE y otros trámites además del DNI?',
+        a: 'Sí. Sirve para cualquier trámite en España que pida foto carné o de 26 × 32 mm (32 × 26 mm), como el DNI, el pasaporte, la TIE, el NIE o un carné de transporte. Si te piden 3 × 4 cm, usa la página de foto 3x4.',
       },
       {
         q: '¿Puedo enviarla por internet en vez de imprimirla?',
@@ -500,7 +507,7 @@ export const guides = {
     sections: [
       {
         title: 'Foto 3 × 4 cm en píxeles',
-        body: `<p>3 × 4 cm (3 de ancho por 4 de alto) es una de las medidas de foto de documento más buscadas en Colombia y Brasil: «foto 3x4» aparece entre las primeras sugerencias de Google en los dos países. A 300 ppp, la resolución de una copia fotográfica, son 354 × 472 px, que es lo que descarga esta página.</p>
+        body: `<p>3 × 4 cm (3 de ancho por 4 de alto) es la medida estándar para documentos académicos, hojas de vida o currículum, carnés escolares y formularios de matrícula en Colombia y Latinoamérica. A 300 ppp, la resolución de una copia fotográfica, son 354 × 472 px, que es lo que descarga esta página.</p>
 <p>El recorte ya está fijado en esa proporción. Mueve y amplía la foto hasta que la cabeza llene el óvalo discontinuo, centrada y con algo de espacio por encima.</p>`,
       },
       {
@@ -599,19 +606,19 @@ export const guides = {
   '/pt/comprimir-imagem-70-kb/': {
     sections: [
       {
-        title: 'O que cabe em 70 KB',
-        body: `<p>«Comprimir imagem para 70k» está entre as primeiras sugestões do Google no Brasil. Medimos com uma foto de câmera de 3712 × 2474 px (9 megapixels, 4 MB): o FotoFormato a deixou com 69,6 KB e 946 × 631 px em JPG. Com a foto de exemplo do site (1536 × 1024 px), saiu com 69,1 KB e 976 × 651 px.</p>
-<p>Cerca de 950 px no lado maior é suficiente para um rosto ou um documento ser lido em uma tela, mas não para imprimir em tamanho grande.</p>`,
+        title: 'O que cabe em 70 KB (Currículo Lattes e formulários)',
+        body: `<p>70 KB é o limite máximo de foto exigido pela Plataforma Lattes (Currículo Lattes do CNPq) e por vários editais acadêmicos e concursos no Brasil. Medimos com uma foto de câmera de 3712 × 2474 px (9 megapixels, 4 MB): o FotoFormato a deixou com 69,6 KB e 946 × 631 px em JPG. Com a foto de exemplo do site (1536 × 1024 px), saiu com 69,1 KB e 976 × 651 px.</p>
+<p>Cerca de 950 px no lado maior é suficiente para um rosto ou um documento ser lido em uma tela, sem os blocos de compressão pesada.</p>`,
       },
       {
-        title: 'Se a foto for para um documento',
-        body: `<p>Quando o formulário também pede uma proporção, como 3 × 4, recorte antes de comprimir: em «Recorte e qualidade» escolha a proporção, ou use a página de <a href="/pt/foto-3x4/">foto 3x4</a>, que já sai com 354 × 472 px e cerca de 50 a 60 KB, abaixo de 70 KB sem precisar comprimir mais. Uma foto recortada só no rosto tem menos pixels para guardar e fica mais nítida no mesmo limite.</p>`,
+        title: 'Se a foto for para o Lattes ou documento 3x4',
+        body: `<p>Quando o formulário também pede uma proporção específica, como 3 × 4 ou quadrada para perfil, recorte antes de comprimir: em «Recorte e qualidade» escolha a proporção, ou use a página de <a href="/pt/foto-3x4/">foto 3x4</a>, que já sai com 354 × 472 px e cerca de 50 a 60 KB, abaixo dos 70 KB do Currículo Lattes sem precisar comprimir mais. Uma foto recortada só no rosto tem menos pixels para guardar e fica mais nítida no mesmo limite.</p>`,
       },
     ],
     faqs: [
       {
-        q: 'O formulário diz 70 KB: o arquivo vai passar?',
-        a: 'Sim. O FotoFormato conta 1 KB = 1000 bytes e o arquivo fica um pouco abaixo de 70 000 bytes, então passa também nos formulários que contam 1 KB = 1024 bytes.',
+        q: 'O arquivo serve para o Currículo Lattes (70 KB)?',
+        a: 'Sim. O FotoFormato conta 1 KB = 1000 bytes e deixa o JPG logo abaixo de 70 000 bytes, então passa tanto no Currículo Lattes (CNPq) quanto em formulários que contam 1 KB = 1024 bytes.',
       },
       {
         q: 'Funciona com foto do iPhone em HEIC?',
@@ -684,7 +691,7 @@ export const guides = {
     sections: [
       {
         title: 'Foto 3x4 em pixels',
-        body: `<p>3 × 4 cm (3 de largura por 4 de altura) é a medida de foto de documento mais procurada no Brasil: «foto 3x4» aparece entre as primeiras sugestões do Google. A 300 dpi, a resolução de uma cópia fotográfica, são 354 × 472 px, que é o que esta página baixa.</p>
+        body: `<p>3 × 4 cm (3 de largura por 4 de altura) é o padrão brasileiro para RG, carteira de trabalho, matrícula escolar, concursos públicos e currículo. A 300 dpi, a resolução de uma cópia fotográfica, são 354 × 472 px, que é o que esta página baixa.</p>
 <p>O recorte já está nessa proporção. Mova e amplie a foto até a cabeça preencher o oval tracejado, centralizada e com um pouco de espaço acima.</p>`,
       },
       {
