@@ -724,6 +724,9 @@ export function sitePages() {
           titleAttr: escapeHtml(title),
           descriptionAttr: escapeHtml(page.description),
           canonical,
+          businessProfileVerification: page.path === '/'
+            ? '<meta name="business-profile-verification" content="OQi-UVzfYshu6IrQXfkxhygTb8xKKa1srKfBpMkTwXI">'
+            : '',
           navLinks: renderNavLinks(page, root),
           links: links.join('\n          '),
           relatedTools: renderRelatedTools(page, root),
