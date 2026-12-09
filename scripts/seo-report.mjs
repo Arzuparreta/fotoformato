@@ -293,6 +293,9 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lig
     if ((bing.crawl?.crawlErrors ?? 0) > 0) {
       seoActions.push(`**Errores de rastreo en Bing:** ${bing.crawl.crawlErrors} en el periodo (último día: ${bing.crawl.latest?.code4xx ?? 0} 4xx, ${bing.crawl.latest?.code5xx ?? 0} 5xx). Revisar en Bing Webmaster Tools → *Site Scan*.`);
     }
+    if ((bing.crawl?.crawledPages ?? 0) === 0 && liveIndexable > 0) {
+      seoActions.push(`**Bing no ha rastreado ninguna página:** \`bing-latest.json\` suma 0 páginas rastreadas en el periodo para ${liveIndexable} rutas indexables. Ejecutar \`npm run bing:urls\` una vez (cuota ${bing.quota?.daily ?? '—'}/día; consume la misma cola que la interfaz). Si ya se envió en la revisión anterior sin rutas nuevas, no repetir y listarlo para el fundador (regla en \`AGENTS.md\` §3).`);
+    }
   }
 
   // 5. Lighthouse lab data (mobile)
