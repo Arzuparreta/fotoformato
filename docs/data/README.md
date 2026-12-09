@@ -36,9 +36,10 @@ npm run telemetry:snapshot -- --days 7 --write
 # 5. Solo Search Console (28 días; --days 7, --no-inspect para no inspeccionar URLs)
 npm run gsc:snapshot -- --write
 
-# 6. Bing Webmaster Tools: datos del sitio, reenvío del sitemap y volúmenes por consulta
+# 6. Bing Webmaster Tools: datos del sitio, reenvío del sitemap, URLs nuevas y volúmenes por consulta
 npm run bing:snapshot -- --write
 npm run bing:sitemap -- --if-stale
+npm run bing:urls                # solo si hay URLs nuevas sin indexar; consume cuota
 npm run bing:keywords -- "comprimir imagem" "foto 3x4" --country br --language pt-BR --write
 
 # 7. Solo Lighthouse móvil (producción con ?notrack; --local contra vite preview de dist/; --routes /,/foto-carnet/)
@@ -56,6 +57,7 @@ npm run perf:audit -- --write
    - Dado de alta el 2026-12-06 (importado desde Search Console). Las URLs nuevas llegan a Bing por IndexNow en cada despliegue (`scripts/indexnow.mjs`).
    - Clave de API en `~/.config/fotoformato/bing-api-key` (permisos 600) o `BING_API_KEY`; se crea en Bing Webmaster Tools → engranaje (Configuración) → *Acceso a la API*. `scripts/bing-webmaster.mjs` nunca la imprime.
    - `npm run bing:snapshot -- --write` (lo ejecuta `seo:sync`), `npm run bing:sitemap -- --if-stale` (reenvía el sitemap si la copia de Bing tiene otro número de URLs o lleva más de 7 días sin leerse) y `npm run bing:keywords -- "consulta" … --country br --language pt-BR --write` (volúmenes reales de Bing por mercado).
+   - `npm run bing:urls` (SubmitUrlbatch) **solo cuando haga falta**: rutas publicadas después de `bing-latest.json.capturedAt` que no aparezcan en `pages`/`crawl`, o `crawl.crawledPages` en 0 tras varias revisiones. Envía todas las indexables hasta `quota.daily` y consume la cuota diaria/mensual (100/día, 2.300/mes), a diferencia de IndexNow. Regla completa en `AGENTS.md` §3.
 3. **Volúmenes exactos y dificultad de keywords (cuando se quiera escalar a nuevas verticales/idiomas):**
    - **Bing (gratis, ya activo):** `npm run bing:keywords` da impresiones semanales reales en Bing. Es la única cifra de volumen verificable sin coste; vale para ordenar intenciones y mercados, no como volumen de Google.
    - **DataForSEO MCP** (pago por uso, sin suscripción fija) o exportación CSV de **Google Keyword Planner** (gratis) para volúmenes de Google.
