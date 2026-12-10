@@ -12,7 +12,7 @@
 ## Herramientas en español (ES)
 
 - [Comprimir y convertir imágenes](https://fotoformato.com/): editor completo con límite en KB/MB, cambio de tamaño, conversión de formato, recorte, lotes de hasta 30 fotos y exportación a PDF.
-- [Comprimir imagen al peso exacto](https://fotoformato.com/comprimir-imagen/): reduce píxeles antes de bajar la calidad por debajo del 60 % para aprovechar el 97–99 % del límite sin bloques visibles.
+- [Comprimir imagen con un peso máximo](https://fotoformato.com/comprimir-imagen/): puede reducir las dimensiones para respetar el máximo en KB o MB.
 - [Comprimir imagen a 50 KB](https://fotoformato.com/comprimir-imagen-50-kb/): límite estricto de 50 KB para carnés, firmas y formularios oficiales.
 - [Comprimir imagen a 100 KB](https://fotoformato.com/comprimir-imagen-100-kb/): límite de 100 KB para formularios y trámites en línea.
 - [Comprimir imagen a 200 KB](https://fotoformato.com/comprimir-imagen-200-kb/): límite de 200 KB para solicitudes, portales de empleo y plataformas educativas.
@@ -34,7 +34,7 @@
 
 - [Comprimir e converter imagem](https://fotoformato.com/pt/): editor completo no navegador em português do Brasil, sem enviar arquivos.
 - [Reduzir tamanho de foto](https://fotoformato.com/pt/comprimir-imagem/): compressão exata em KB ou MB e em lote de até 30 fotos (ZIP ou PDF).
-- [Comprimir imagem para 70 KB (Currículo Lattes)](https://fotoformato.com/pt/comprimir-imagem-70-kb/): limite exato abaixo de 70 KB exigido pela Plataforma Lattes (CNPq) e concursos.
+- [Comprimir imagem para 70 KB (Currículo Lattes)](https://fotoformato.com/pt/comprimir-imagem-70-kb/): limite de até 70 KB exigido pela Plataforma Lattes (CNPq) e concursos.
 - [Converter HEIC para JPG](https://fotoformato.com/pt/converter-heic-para-jpg/): converte fotos HEIC do iPhone para JPG localmente.
 - [Converter foto para PDF](https://fotoformato.com/pt/foto-para-pdf/): transforma uma ou várias fotos em PDF A4 ou Carta com limite de peso opcional.
 - [Foto 3x4 online](https://fotoformato.com/pt/foto-3x4/): recorte 354 × 472 px (300 dpi) com folha 10 × 15 cm de 8 cópias para imprimir.

@@ -275,7 +275,7 @@ export class ExportSettings {
     this.limit.value = custom ? this.custom.limit : '';
     this.unit.value = custom ? this.custom.unit : 'KB';
     this.strictMegabyte = custom && Boolean(this.custom.strictMegabyte);
-    this.limit.placeholder = preset.limit ? `Máx. ${formatSize(preset.limit)}` : 'Límite exacto';
+    this.limit.placeholder = preset.limit ? `Máx. ${formatSize(preset.limit)}` : 'Límite de peso';
     this.quality.value = this.custom.quality;
     const radio = this.buttons.find(({ value }) => value === preset.id);
     if (radio) radio.checked = true;

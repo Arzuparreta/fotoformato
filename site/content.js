@@ -40,7 +40,7 @@ export const guides = {
         title: 'Qué puedes hacer con FotoFormato',
         body: `<p>FotoFormato prepara una foto para subirla a otro sitio en un solo paso: cambia el formato, ajusta el peso y recorta la imagen en la misma pantalla. Sirve para formularios con límite de KB, fotos del iPhone que una web no acepta y fotos de perfil con medidas fijas.</p>
 <ul>
-<li><a href="/comprimir-imagen/">Comprimir una imagen</a> al peso exacto que pide un formulario: <a href="/comprimir-imagen-50-kb/">50 KB</a>, <a href="/comprimir-imagen-100-kb/">100 KB</a>, <a href="/comprimir-imagen-200-kb/">200 KB</a>, <a href="/comprimir-imagen-500-kb/">500 KB</a>, <a href="/comprimir-imagen-1-mb/">menos de 1 MB</a> o <a href="/comprimir-imagen-2-mb/">2 MB</a>.</li>
+<li><a href="/comprimir-imagen/">Comprimir una imagen</a> al peso máximo que admite un formulario: <a href="/comprimir-imagen-50-kb/">50 KB</a>, <a href="/comprimir-imagen-100-kb/">100 KB</a>, <a href="/comprimir-imagen-200-kb/">200 KB</a>, <a href="/comprimir-imagen-500-kb/">500 KB</a>, <a href="/comprimir-imagen-1-mb/">menos de 1 MB</a> o <a href="/comprimir-imagen-2-mb/">2 MB</a>.</li>
 <li><a href="/heic-a-jpg/">Convertir fotos HEIC del iPhone a JPG</a> para webs y programas que no abren HEIC.</li>
 <li>Recortar una foto de perfil cuadrada para <a href="/foto-perfil/linkedin/">LinkedIn</a>, <a href="/foto-perfil/github/">GitHub</a> y otras redes, o meterla entera sin recortar para <a href="/foto-perfil/whatsapp/">WhatsApp</a>.</li>
 <li><a href="/redimensionar-imagen/">Cambiar el tamaño de una imagen</a> en píxeles o en porcentaje, sin deformarla.</li>
@@ -626,7 +626,7 @@ export const guides = {
       },
       {
         q: 'E se o limite for outro, como 50 ou 100 KB?',
-        a: 'Escreva o número em «Limite exato» ou use os botões de 50 KB e 100 KB. A página continua funcionando igual.',
+        a: 'Escreva o número em «Limite de tamanho» ou use os botões de 50 KB e 100 KB. A página continua funcionando igual.',
       },
     ],
   },
@@ -748,7 +748,7 @@ export const guides = {
     sections: [
       {
         title: 'Everything FotoFormato prepares in one workspace',
-        body: `<p>FotoFormato gets a photo ready to upload elsewhere in a single pass: convert file formats, hit an exact KB or MB target, resize pixel dimensions, and crop to platform or document rules right in the same screen.</p>
+        body: `<p>FotoFormato gets a photo ready to upload elsewhere in a single pass: convert file formats, fit a KB or MB limit, resize pixel dimensions, and crop to platform or document rules right in the same screen.</p>
 <ul>
 <li><a href="/en/compress-image/">Compress images to a KB or MB limit</a> for upload forms, job portals, or strict web attachments without guesswork.</li>
 <li><a href="/en/heic-to-jpg/">Convert iPhone HEIC photos to JPG</a> when desktop software or websites refuse Apple’s High Efficiency format.</li>
@@ -786,7 +786,7 @@ export const guides = {
       },
       {
         title: 'Convert to JPG and hit a KB target together',
-        body: `<p>Many forms that reject HEIC also enforce a strict upload cap. Instead of running two separate tools, type a limit in KB or MB before exporting — or jump straight to <a href="/en/compress-image/">exact image compression</a> or <a href="/en/photo-to-pdf/">photo to PDF</a>. You can also drop up to 30 HEIC files at once and download all converted JPGs inside a single ZIP archive.</p>`,
+        body: `<p>Many forms that reject HEIC also enforce a strict upload cap. Instead of running two separate tools, type a limit in KB or MB before exporting — or jump straight to <a href="/en/compress-image/">compression with a file size limit</a> or <a href="/en/photo-to-pdf/">photo to PDF</a>. You can also drop up to 30 HEIC files at once and download all converted JPGs inside a single ZIP archive.</p>`,
       },
     ],
     faqs: [
@@ -809,7 +809,7 @@ export const guides = {
     sections: [
       {
         title: 'Clean compression without blocky artifacts',
-        body: `<p>Ordinary compressors crush JPEG quality down to 10% just to keep huge 12-megapixel dimensions, leaving heavy color banding and blocks around faces or text. FotoFormato protects visual clarity by keeping compression quality at or above 60%, shrinking pixel dimensions when necessary, and binary-searching to land within 97–99% of your byte target.</p>
+        body: `<p>Ordinary compressors crush JPEG quality down to 10% just to keep huge 12-megapixel dimensions, leaving heavy color banding and blocks around faces or text. FotoFormato protects visual clarity by keeping compression quality at or above 60%, shrinking pixel dimensions when necessary, and looking for the best quality that fits the limit.</p>
 <p>Testing a real 9 MP camera photo (3712 × 2474 px, 4.0 MB) produced these JPG results:</p>
 <ul>
 <li>50 KB limit: 49.8 KB at 790 × 527 px.</li>

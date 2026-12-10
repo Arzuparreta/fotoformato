@@ -23,8 +23,8 @@ async function selectPreset(page, name) {
   await page.getByRole('radio', { name, exact: true }).check();
 }
 
-async function downloadFile(page) {
-  const [file] = await Promise.all([page.waitForEvent('download'), download(page).click()]);
+async function downloadFile(page, link = download(page)) {
+  const [file] = await Promise.all([page.waitForEvent('download'), link.click()]);
   return { bytes: await readFile(await file.path()), filename: file.suggestedFilename() };
 }
 
@@ -265,7 +265,7 @@ test('the legacy compression URL opens the same workspace with a size limit', as
 // [path, h1, title, Spanish version]
 const portuguesePages = [
   ['/pt/', 'Comprimir e converter fotos', 'Comprimir e converter imagem online grátis | FotoFormato', '/'],
-  ['/pt/comprimir-imagem/', 'Reduzir o tamanho da foto', 'Reduzir tamanho de foto online grátis (KB ou MB exato)', '/comprimir-imagen/'],
+  ['/pt/comprimir-imagem/', 'Reduzir o tamanho da foto', 'Reduzir foto online grátis com limite em KB ou MB', '/comprimir-imagen/'],
   ['/pt/comprimir-imagem-70-kb/', 'Comprimir imagem para 70 KB', 'Comprimir imagem para 70 KB online grátis (JPG, PNG, HEIC)', null],
   ['/pt/converter-heic-para-jpg/', 'Converter HEIC para JPG', 'Converter HEIC para JPG online grátis (sem enviar fotos)', '/heic-a-jpg/'],
   ['/pt/foto-para-pdf/', 'Converter foto para PDF', 'Converter foto para PDF online grátis (JPG, PNG, HEIC)', '/foto-a-pdf/'],
@@ -280,7 +280,7 @@ test('publishes the Spanish tool pages with SEO metadata, structured data and va
     ['/redimensionar-imagen/', 'Cambiar tamaño de imagen', 'Redimensionar imagen online gratis (px o %, sin subirla)'],
     ['/foto-a-pdf/', 'Convertir foto a PDF', 'Convertir foto a PDF online gratis (JPG, PNG, HEIC)'],
     ['/heic-a-pdf/', 'Convertir HEIC a PDF', 'Convertir HEIC a PDF online gratis (fotos del iPhone)'],
-    ['/comprimir-imagen/', 'Comprimir imagen', 'Comprimir imagen online gratis al peso exacto (KB / MB)'],
+    ['/comprimir-imagen/', 'Comprimir imagen', 'Comprimir imagen online gratis con límite en KB o MB'],
     ['/comprimir-imagen-50-kb/', 'Comprimir a 50 KB', 'Comprimir imagen a 50 KB online gratis (JPG, PNG, HEIC)'],
     ['/comprimir-imagen-100-kb/', 'Comprimir a 100 KB', 'Comprimir imagen a 100 KB online gratis (JPG, PNG, HEIC)'],
     ['/comprimir-imagen-200-kb/', 'Comprimir a 200 KB', 'Comprimir imagen a 200 KB online gratis (JPG, PNG, HEIC)'],
@@ -418,6 +418,25 @@ test('starts with the GitHub crop and exports a compatible profile photo from HE
   expect(await pixels(page, jpg, 'image/jpeg')).toMatchObject({ width: 500, height: 500 });
   await expect(settings).toHaveAttribute('href', 'https://github.com/settings/profile');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});
+
+test('describes a file size ceiling and downloads a photo below it', async ({ page }) => {
+  const cases = [
+    ['/comprimir-imagen/', 'Comprimir foto', 'Peso máximo'],
+    ['/pt/comprimir-imagem/', 'Comprimir foto', 'Tamanho máximo do arquivo'],
+    ['/en/compress-image/', 'Compress photo', 'Max file size'],
+  ];
+  for (const [path, action, ceiling] of cases) {
+    const response = await page.goto(path);
+    await expect(page.locator('.format-ticket')).toContainText(ceiling);
+    await input(page).setInputFiles('public/sample-portrait.jpg');
+    await expand(page, 'size-action');
+    await page.locator('#limit').fill('500');
+    await prepare(page, action).click();
+    const result = await downloadFile(page, page.locator('#download'));
+    expect(result.bytes.length).toBeLessThan(500_000);
+    expect(await response.text()).toMatch(/<title>[^<]*(?:límite|limite|limit)[^<]*<\/title>/i);
+  }
 });
 
 test('preloads exact byte limits on dedicated compression pages and exports within them', async ({ page }) => {
@@ -931,7 +950,7 @@ test('applies optional local white background only on document presets without e
 const englishPages = [
   ['/en/', 'Compress and convert photos', 'Compress & convert images online free | FotoFormato', '/'],
   ['/en/heic-to-jpg/', 'Convert HEIC to JPG', 'Convert HEIC to JPG online free (no file upload)', '/heic-a-jpg/'],
-  ['/en/compress-image/', 'Compress image', 'Compress image online free to exact KB or MB size', '/comprimir-imagen/'],
+  ['/en/compress-image/', 'Compress image', 'Compress image online free with a KB or MB limit', '/comprimir-imagen/'],
   ['/en/photo-to-pdf/', 'Convert photo to PDF', 'Convert photo to PDF online free (JPG, PNG, HEIC)', '/foto-a-pdf/'],
   ['/en/us-visa-photo/', 'US visa photo (DS-160)', 'US visa photo online free (DS-160 600×600 & print)', '/foto-visa-estados-unidos/'],
 ];
