@@ -436,6 +436,7 @@ test('preloads exact byte limits on dedicated compression pages and exports with
     await expect(page.getByLabel('Unidad del límite')).toHaveValue(unit);
     if (chipSelector) await expect(page.locator(chipSelector)).toHaveAttribute('aria-pressed', 'true');
     await prepare(page, action).click();
+    await expect(page.locator('#export-limit')).toContainText('Cumple el límite de peso');
     const result = await downloadFile(page);
     expect(result.bytes.length).toBeLessThanOrEqual(maxBytes);
   }
@@ -517,6 +518,7 @@ test('compresses to a small limit by reducing pixels instead of destroying quali
   expect(jpg.bytes.length).toBeGreaterThan(40_000);
   const { width, height } = await pixels(page, jpg, 'image/jpeg');
   expect(width).toBeLessThan(1536);
+  await expect(page.locator('#export-limit')).toHaveText(`Cumple el límite de peso · 1536 × 1024 px → ${width} × ${height} px`);
   expect(width / height).toBeCloseTo(1536 / 1024, 1);
 });
 

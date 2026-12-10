@@ -198,7 +198,7 @@ class Workspace {
         ...(request.fill ? { fill: { blur: 'blur', '#ffffff': 'white', '#000000': 'black' }[request.fill] } : {}),
         ...(source === this.whiteBgSource ? { whiteBg: true } : {}),
       });
-      this.output.done(output, source, request.format, preset, moveFocus);
+      this.output.done(output, source, request, preset, moveFocus);
     } catch (error) {
       if (!signal.aborted) {
         event('export_fail', { reason: exportFailReason(error.message) });

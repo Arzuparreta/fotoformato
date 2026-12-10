@@ -247,7 +247,7 @@ const pages = [
     footerName: '2 MB',
     title: 'Comprimir imagen a 2 MB online gratis (JPG, PNG, HEIC)',
     heading: 'Comprimir a 2 MB',
-    description: 'Deja una foto en 2 MB o menos online y gratis conservando su resolución. Convierte fotos del iPhone a JPG y reduce el peso sin subir archivos.',
+    description: 'Reduce una foto a 2 MB o menos online y gratis. Convierte fotos HEIC del iPhone a JPG en el mismo paso, sin subir archivos.',
     action: 'Comprimir a 2 MB',
     ticket: ['JPG · PNG · HEIC', 'Máx. 2 MB'],
     limit: 2,
