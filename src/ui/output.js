@@ -1,6 +1,7 @@
 import { formats } from '../engine/formats.js';
 import { buildPrintSheet } from '../engine/print-sheet.js';
 import { event } from '../telemetry.js';
+import { translate } from '../i18n.js';
 import { dimensions, formatSize, message } from './presentation.js';
 
 export class OutputPanel {
@@ -18,6 +19,7 @@ export class OutputPanel {
     this.after = panel.querySelector('#result-after');
     this.savings = panel.querySelector('#export-savings');
     this.status = panel.querySelector('#export-status');
+    this.limitStatus = panel.querySelector('#export-limit');
     this.sheetButton = panel.querySelector('#print-sheet');
     this.shareButton = panel.querySelector('#share');
     this.link.addEventListener('click', () => {
@@ -79,6 +81,8 @@ export class OutputPanel {
     this.linkLabel.textContent = 'Descargar foto';
     this.panel.classList.remove('ready', 'busy');
     message(this.status);
+    this.limitStatus.hidden = true;
+    this.limitStatus.textContent = '';
   }
 
   setBatch(count) {
@@ -148,7 +152,7 @@ export class OutputPanel {
     this.error.textContent = error.message;
   }
 
-  done(output, source, format, preset, moveFocus) {
+  done(output, source, { format, limit }, preset, moveFocus) {
     const { blob } = output;
     const base = source.file.name.replace(/\.[^.]*$/, '') || 'image';
     const suffix = preset.id === 'custom' ? '' : '-' + preset.id;
@@ -160,6 +164,15 @@ export class OutputPanel {
     this.before.textContent = formatSize(source.file.size);
     this.after.textContent = formatSize(blob.size);
     message(this.status, `${formats[format].label} · ${dimensions(output)}`);
+    if (Number.isFinite(limit) && blob.size <= limit) {
+      const confirmed = translate('Cumple el límite de peso', document.documentElement.lang);
+      const smaller = output.width <= source.width && output.height <= source.height &&
+        (output.width < source.width || output.height < source.height);
+      this.limitStatus.textContent = smaller
+        ? `${confirmed} · ${dimensions(source)} → ${dimensions(output)}`
+        : confirmed;
+      this.limitStatus.hidden = false;
+    }
     if (this.savings) {
       const pct = source.file.size > 0 ? Math.round((1 - blob.size / source.file.size) * 100) : 0;
       this.savings.textContent = pct >= 1 ? `−${pct}%` : '';

@@ -352,7 +352,7 @@ export const guides = {
       {
         title: 'Dejar una foto por debajo de 1 MB',
         body: `<p>«Máximo 1 MB» es un límite muy frecuente en registros, sedes electrónicas y plataformas de envío de documentos. Una foto de móvil actual suele pesar entre 2 y 5 MB, así que casi siempre hay que comprimirla.</p>
-<p>${measured(1000)} Con 1 MB normalmente basta con ajustar la compresión: la foto conserva su resolución completa.</p>`,
+<p>${measured(1000)} En esa prueba bastó con ajustar la compresión. Si la imagen necesita más reducción para caber en 1 MB, el editor puede reducir sus dimensiones.</p>`,
       },
       {
         title: 'Por qué el límite queda en 999 KB',
@@ -376,7 +376,7 @@ export const guides = {
       {
         title: 'Comprimir una imagen a 2 MB',
         body: `<p>2 MB es el límite de muchas plataformas para adjuntar fotos o documentos escaneados. Las fotos de los móviles recientes, sobre todo las de 48 o 50 megapíxeles, suelen pasar de ese peso.</p>
-<p>${measured(2000)} Con 2 MB la foto mantiene su resolución completa y la compresión apenas se nota.</p>
+<p>${measured(2000)} La foto de la prueba conservó sus dimensiones. Con otras imágenes, el editor puede reducir los píxeles para respetar el límite de 2 MB y muestra las dimensiones del resultado antes de descargar.</p>
 <p>Las fotos HEIC del iPhone se convierten a JPG en el mismo paso. Si la plataforma pide menos peso, usa <a href="/comprimir-imagen-1-mb/">menos de 1 MB</a> o <a href="/comprimir-imagen-500-kb/">500 KB</a>.</p>`,
       },
     ],
@@ -387,7 +387,7 @@ export const guides = {
       },
       {
         q: '¿Qué hago si la foto ya pesa menos de 2 MB?',
-        a: 'Puedes descargarla igual: FotoFormato la guarda con calidad alta sin reducirla más. Si solo necesitas cambiar el formato, elige el formato de salida que quieras.',
+        a: 'Si ya tiene el formato y las dimensiones que pide la plataforma, puedes usar el original. Si necesitas convertirla o recortarla, el archivo exportado sigue sujeto al límite de 2 MB.',
       },
     ],
   },
