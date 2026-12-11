@@ -103,7 +103,7 @@ const pages = [
     description: 'Comprime imágenes con un peso máximo en KB o MB, convierte fotos del iPhone a JPG o recorta tu foto de perfil. Online, gratis y sin subir archivos.',
     action: 'Preparar foto',
     ticket: ['JPG · PNG · HEIC', 'Lista para subir'],
-    related: ['/comprimir-imagen-100-kb/', '/comprimir-imagen-200-kb/', '/heic-a-jpg/', '/foto-a-pdf/', '/redimensionar-imagen/', '/foto-carnet/', '/foto-perfil/whatsapp/'],
+    related: ['/comprimir-imagen-2-mb/', '/foto-3x4/', '/heic-a-jpg/', '/foto-a-pdf/', '/redimensionar-imagen/', '/foto-carnet/', '/foto-perfil/whatsapp/'],
   },
   {
     path: '/heic-a-jpg/',

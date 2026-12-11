@@ -86,9 +86,10 @@ const RULES = [
   { re: /redimensionar|cambiar (el )?tamaño|resize|tamanho/, page: '/redimensionar-imagen/' },
   { re: /visa (americana|de estados unidos|estados unidos|usa|eeuu|ee\.? ?uu)|ds-?160/, page: '/foto-visa-estados-unidos/' },
   { re: /4 ?x ?4/, plan: 'document-photos' },
+  { re: /\bfoto tama[nñ]o a5\b/, plan: 'print-sizes' },
   { re: /carnet|\bdni\b|\btie\b|\bnie\b|26 ?x ?32|32 ?x ?26/, page: '/foto-carnet/' },
   {
-    re: /carnet|\bdni\b|pasaporte|passport|visa|\btie\b|\bnie\b|3x4|4x4|26x32|infantil|credencial|cartilla|titulo|título|green card|documento|curr[ií]culum|\bcv\b|hoja de vida|imprimir|10x15|postal|cartera|cuartilla|diploma|lattes|tama[nñ]os|tama[nñ]o normal/,
+    re: /carnet|\bdni\b|pasaporte|passaporte|passport|visa|\btie\b|\bnie\b|3x4|4x4|26x32|infantil|credencial|cartilla|titulo|título|green card|documento|curr[ií]culum|\bcv\b|hoja de vida|imprimir|10x15|postal|cartera|cuartilla|diploma|lattes|tama[nñ]os|tama[nñ]o normal/,
     plan: 'document-photos',
   },
   { re: /linkedin/, page: '/foto-perfil/linkedin/' },
