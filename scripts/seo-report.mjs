@@ -196,9 +196,11 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lig
     }
 
     const suspicious404 = (telemetry.nginx?.top404s || [])
-      .filter((x) => x.hits >= 3 && !/\.(php|env|git|asp|jsp|xmlrpc|wp-)|\/\.|__deploy-verify|^\/(auth|config\.(js|json)|login|admin|api)(\/|$)/i.test(x.path));
+      .filter((x) => x.hits >= 3 &&
+        !/\.(php|env|git|asp|jsp|xmlrpc)|\/\.|__deploy-verify|^\/(auth|config\.(js|json)|login|admin|api)(\/|$)/i.test(x.path) &&
+        !/\/wp-(admin|content|includes)(\/|$)/i.test(x.path));
     if (suspicious404.length) {
-      seoActions.push(`**Rutas 404 legítimas detectadas en nginx:** ${suspicious404.map((x) => `\`${x.path}\` (${x.hits})`).join(', ')}. Evaluar redirección 301 o nueva herramienta.`);
+      seoActions.push(`**Rutas 404 repetidas en nginx:** ${suspicious404.map((x) => `\`${x.path}\` (${x.hits})`).join(', ')}. Comprobar si corresponden a enlaces rotos antes de actuar.`);
     }
 
     const totalCountryViews = (countries || []).reduce((acc, c) => acc + Number(c.pageviews || 0), 0);
@@ -250,8 +252,9 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lig
         seoActions.push(`**Google aún no ha releído el sitemap:** \`${sm.path}\` figura con ${sm.submitted} URLs (última lectura ${sm.lastDownloaded?.slice(0, 10) ?? '—'}) y \`site/pages.js\` tiene ${indexableCount} indexables. Ejecutar \`npm run gsc:sitemap -- --if-stale\` para reenviarlo (necesita el token de escritura, ver \`docs/data/README.md\`).`);
       }
     }
-    if (gsc.totals && gsc.totals.impressions < MIN_GSC_IMPRESSIONS) {
-      seoActions.push(`**Search Console por debajo del umbral (${gsc.totals.impressions}/${MIN_GSC_IMPRESSIONS} impresiones en el periodo):** no tocar \`<title>\` ni \`meta description\` todavía.`);
+    const mostPageImpressions = Math.max(0, ...gsc.pages.map((p) => p.impressions));
+    if (gsc.pages.length && mostPageImpressions < MIN_GSC_IMPRESSIONS) {
+      seoActions.push(`**Search Console por debajo del umbral por página:** la URL con más impresiones tiene ${mostPageImpressions}/${MIN_GSC_IMPRESSIONS} en el periodo. Esperar más datos antes de cambiar el título o la descripción para mejorar el CTR.`);
     }
   }
 
@@ -294,7 +297,7 @@ function buildActionBoard(telemetry, competitors, gsc, demand, dueDecisions, lig
       seoActions.push(`**Errores de rastreo en Bing:** ${bing.crawl.crawlErrors} en el periodo (último día: ${bing.crawl.latest?.code4xx ?? 0} 4xx, ${bing.crawl.latest?.code5xx ?? 0} 5xx). Revisar en Bing Webmaster Tools → *Site Scan*.`);
     }
     if ((bing.crawl?.crawledPages ?? 0) === 0 && liveIndexable > 0) {
-      seoActions.push(`**Bing no ha rastreado ninguna página:** \`bing-latest.json\` suma 0 páginas rastreadas en el periodo para ${liveIndexable} rutas indexables. Ejecutar \`npm run bing:urls\` una vez (cuota ${bing.quota?.daily ?? '—'}/día; consume la misma cola que la interfaz). Si ya se envió en la revisión anterior sin rutas nuevas, no repetir y listarlo para el fundador (regla en \`AGENTS.md\` §3).`);
+      seoActions.push(`**Bing Webmaster Tools informa de 0 páginas rastreadas** para ${liveIndexable} rutas indexables. Contrastar nginx y el historial de envíos. Ejecutar \`npm run bing:urls\` solo con rutas nuevas o tras dos revisiones a cero si el lote aún no se ha enviado (regla en \`AGENTS.md\` §3).`);
     }
   }
 

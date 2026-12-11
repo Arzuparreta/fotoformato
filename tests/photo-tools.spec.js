@@ -259,7 +259,7 @@ test('the legacy compression URL opens the same workspace with a size limit', as
   await expect(page.getByRole('heading', { name: 'Comprimir imagen' })).toBeVisible();
   await input(page).setInputFiles('public/sample-portrait.jpg');
   await expect(page.getByLabel('Límite de peso')).toHaveValue('200');
-  await expect(page.locator('[data-limit-kb="200"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: '200 KB', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
 // [path, h1, title, Spanish version]
@@ -361,7 +361,8 @@ test('converts an HEIC to JPG under the chosen limit without switching tools', a
   await expect(page).toHaveURL('/heic-a-jpg/');
 });
 
-test('compresses strictly below 1 MB and accepts a custom MB limit', async ({ page }) => {
+test('compresses on mobile with the 1 MB and 2 MB shortcuts and a custom limit', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
   await page.addInitScript(() => {
     window.OffscreenCanvas = undefined;
     const toBlob = HTMLCanvasElement.prototype.toBlob;
@@ -397,6 +398,21 @@ test('compresses strictly below 1 MB and accepts a custom MB limit', async ({ pa
   expect((await downloadFile(page)).bytes.length).toBeLessThanOrEqual(35_000);
   await expect(page.locator('#export-status')).toContainText(/^JPG · \d+ × \d+ px$/);
   await expect(page.locator('#result-after')).toContainText('KB');
+
+  const twoMegabytes = page.getByRole('button', { name: '2 MB', exact: true });
+  await twoMegabytes.click();
+  await expect(twoMegabytes).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit).toHaveValue('MB');
+  await expect(limit).toHaveValue('2');
+  await prepare(page, 'Comprimir foto').click();
+  const photo = await downloadFile(page);
+  expect(photo.bytes.length).toBeGreaterThan(35_000);
+  expect(photo.bytes.length).toBeLessThanOrEqual(2_000_000);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+
+  await twoMegabytes.click();
+  await expect(twoMegabytes).toHaveAttribute('aria-pressed', 'false');
+  await expect(limit).toHaveValue('');
 });
 
 test('starts with the GitHub crop and exports a compatible profile photo from HEIC', async ({ page }) => {
@@ -408,6 +424,8 @@ test('starts with the GitHub crop and exports a compatible profile photo from HE
   await expect(page.locator('#preset-banner')).toBeHidden();
   await expect(page.getByRole('img', { name: 'Vista previa del recorte' })).toBeVisible();
   await expect(page.locator('#circle-guide')).toBeVisible();
+  await expand(page, 'size-action');
+  await expect(page.locator('[data-limit-amount="2"][data-limit-unit="MB"]')).toBeHidden();
   const settings = page.getByRole('link', { name: 'Ir a los ajustes de GitHub' });
   await expect(settings).toHaveCount(0);
   await prepare(page, 'Preparar para GitHub').click();
@@ -441,19 +459,19 @@ test('describes a file size ceiling and downloads a photo below it', async ({ pa
 
 test('preloads exact byte limits on dedicated compression pages and exports within them', async ({ page }) => {
   const cases = [
-    ['/comprimir-imagen-50-kb/', 'Comprimir a 50 KB', '50', 'KB', '[data-limit-kb="50"]', 50_000],
-    ['/comprimir-imagen-100-kb/', 'Comprimir a 100 KB', '100', 'KB', '[data-limit-kb="100"]', 100_000],
-    ['/comprimir-imagen-200-kb/', 'Comprimir a 200 KB', '200', 'KB', '[data-limit-kb="200"]', 200_000],
-    ['/comprimir-imagen-500-kb/', 'Comprimir a 500 KB', '500', 'KB', '[data-limit-kb="500"]', 500_000],
-    ['/comprimir-imagen-1-mb/', 'Comprimir a menos de 1 MB', '1', 'MB', '#under-megabyte', 999_999],
-    ['/comprimir-imagen-2-mb/', 'Comprimir a 2 MB', '2', 'MB', null, 2_000_000],
+    ['/comprimir-imagen-50-kb/', 'Comprimir a 50 KB', '50', 'KB', '50 KB', 50_000],
+    ['/comprimir-imagen-100-kb/', 'Comprimir a 100 KB', '100', 'KB', '100 KB', 100_000],
+    ['/comprimir-imagen-200-kb/', 'Comprimir a 200 KB', '200', 'KB', '200 KB', 200_000],
+    ['/comprimir-imagen-500-kb/', 'Comprimir a 500 KB', '500', 'KB', '500 KB', 500_000],
+    ['/comprimir-imagen-1-mb/', 'Comprimir a menos de 1 MB', '1', 'MB', 'Menos de 1 MB', 999_999],
+    ['/comprimir-imagen-2-mb/', 'Comprimir a 2 MB', '2', 'MB', '2 MB', 2_000_000],
   ];
-  for (const [path, action, value, unit, chipSelector, maxBytes] of cases) {
+  for (const [path, action, value, unit, chipLabel, maxBytes] of cases) {
     await page.goto(path);
     await input(page).setInputFiles('public/sample-portrait.jpg');
     await expect(page.getByLabel('Límite de peso')).toHaveValue(value);
     await expect(page.getByLabel('Unidad del límite')).toHaveValue(unit);
-    if (chipSelector) await expect(page.locator(chipSelector)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: chipLabel, exact: true })).toHaveAttribute('aria-pressed', 'true');
     await prepare(page, action).click();
     await expect(page.locator('#export-limit')).toContainText('Cumple el límite de peso');
     const result = await downloadFile(page);
@@ -486,6 +504,8 @@ test('keeps the tool as the whole first screen and puts the page guide below it'
   await expect(page.locator('.app-trust')).toHaveCount(0);
   await expect(page.locator('#plan-summary')).toHaveCount(0);
   await expect(page.locator('#quick-links a')).toHaveCount(7);
+  await expect(page.locator('#quick-links').getByRole('link', { name: '2 MB', exact: true })).toHaveAttribute('href', './comprimir-imagen-2-mb/');
+  await expect(page.locator('#quick-links').getByRole('link', { name: 'Foto 3x4', exact: true })).toHaveAttribute('href', './foto-3x4/');
   await expect(page.locator('.format-ticket')).toHaveText(/JPG · PNG · HEIC\s*a\s*Lista para subir/);
   await expect(page.locator('#trust-row li')).toHaveText([
     'Tus fotos no salen de tu dispositivo',
@@ -497,6 +517,10 @@ test('keeps the tool as the whole first screen and puts the page guide below it'
   expect(choose.y + choose.height).toBeLessThanOrEqual(800);
   expect((await page.locator('#guide').boundingBox()).y).toBeGreaterThanOrEqual(799);
   await expect(page.locator('#guide h2').first()).toBeVisible();
+
+  await page.locator('#quick-links').getByRole('link', { name: 'Foto 3x4', exact: true }).click();
+  await expect(page).toHaveURL('/foto-3x4/');
+  await expect(page.getByRole('heading', { name: 'Foto 3 × 4 cm', level: 1 })).toBeVisible();
 
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/comprimir-imagen-200-kb/');

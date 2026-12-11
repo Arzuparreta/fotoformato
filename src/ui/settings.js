@@ -35,7 +35,11 @@ export class ExportSettings {
     this.halfButton = form.querySelector('#half-size');
     this.underMegabyteButton = form.querySelector('#under-megabyte');
     this.clearLimitButton = form.querySelector('#clear-limit');
-    this.kbButtons = [...form.querySelectorAll('[data-limit-kb]')];
+    this.limitChoices = Array.from(form.querySelectorAll('[data-limit-amount]'), (button) => {
+      const { limitAmount, limitUnit } = button.dataset;
+      const amount = Number(limitAmount);
+      return { button, amount, unit: limitUnit, bytes: amount * bytesPerUnit[limitUnit] };
+    });
     this.formatLocked = form.querySelector('#format-locked');
     this.formatPicker = form.querySelector('#format-picker');
     this.formatPrimary = form.querySelector('#format-primary');
@@ -84,11 +88,10 @@ export class ExportSettings {
       if (this.sizeAction.dataset.alwaysOpen === 'true') clickEvent.preventDefault();
     });
 
-    for (const button of this.kbButtons) {
-      const kb = Number(button.dataset.limitKb);
+    for (const { button, amount, unit, bytes } of this.limitChoices) {
       button.addEventListener('click', () => {
-        const selected = !this.strictMegabyte && this.limitBytes === kb * bytesPerUnit.KB;
-        this.setLimit(selected ? '' : kb, 'KB');
+        const selected = !this.strictMegabyte && this.limitBytes === bytes;
+        this.setLimit(selected ? '' : amount, unit);
       });
     }
     this.halfButton.addEventListener('click', () => {
@@ -385,10 +388,9 @@ export class ExportSettings {
     // "La mitad" depends on one photo's weight; with several photos it would mislead.
     this.halfButton.hidden = Boolean(this.batch);
     this.halfButton.setAttribute('aria-pressed', String(half > 0 && this.limitBytes === half));
-    for (const button of this.kbButtons) {
-      const kbBytes = Number(button.dataset.limitKb) * bytesPerUnit.KB;
-      button.hidden = this.maximumLimit < kbBytes;
-      button.setAttribute('aria-pressed', String(!this.strictMegabyte && this.limitBytes === kbBytes));
+    for (const { button, bytes } of this.limitChoices) {
+      button.hidden = this.maximumLimit < bytes;
+      button.setAttribute('aria-pressed', String(!this.strictMegabyte && this.limitBytes === bytes));
     }
     this.underMegabyteButton.hidden = this.maximumLimit <= underMegabyte;
     this.underMegabyteButton.setAttribute('aria-pressed', String(this.strictMegabyte));
