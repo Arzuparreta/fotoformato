@@ -76,21 +76,33 @@ const privacyContent = `
   cambiar el ajuste de perfil) y métricas de rendimiento. Estos eventos no incluyen nunca el
   contenido de la imagen, los nombres de archivo ni tamaños exactos.</p>
 
-  <h2>4. Base jurídica</h2>
+  <h2>4. Publicidad</h2>
+  <p>FotoFormato es gratuito y se financia con anuncios de Google AdSense. El código de Google
+  se carga desde <code>pagead2.googlesyndication.com</code> y puede usar cookies o almacenamiento
+  local de tu navegador para mostrar anuncios, limitar cuántas veces ves el mismo y medir su
+  rendimiento. Google no recibe tus fotos: siguen procesándose solo en tu dispositivo.</p>
+  <p>Si estás en el Espacio Económico Europeo, el Reino Unido o Suiza, verás un aviso de
+  consentimiento de Google antes de que se usen cookies para anuncios personalizados, y puedes
+  rechazarlos o cambiar tu elección en cualquier momento. Más información sobre cómo usa Google
+  los datos en <a href="https://policies.google.com/technologies/ads" rel="noopener">policies.google.com/technologies/ads</a>;
+  puedes desactivar la personalización en <a href="https://myadcenter.google.com" rel="noopener">myadcenter.google.com</a>.</p>
+
+  <h2>5. Base jurídica</h2>
   <p>El interés legítimo de operar y mejorar el servicio (artículo 6.1.f del RGPD) ampara el
   registro técnico del servidor. La analítica, al ser anónima y no usar cookies, se basa en el
-  mismo interés y no permite identificarte.</p>
+  mismo interés y no permite identificarte. Las cookies publicitarias de Google en el Espacio
+  Económico Europeo, el Reino Unido y Suiza se basan en tu consentimiento (artículo 6.1.a del RGPD).</p>
 
-  <h2>5. No compartimos tus datos</h2>
-  <p>No vendemos ni cedemos datos a terceros. No utilizamos publicidad ni píxeles de seguimiento
-  de terceros.</p>
+  <h2>6. Con quién se comparten datos</h2>
+  <p>No vendemos ni cedemos datos a terceros. La única excepción es Google, que recibe los datos
+  técnicos de tu navegador necesarios para mostrar los anuncios descritos en el apartado 4.</p>
 
-  <h2>6. Tus derechos</h2>
+  <h2>7. Tus derechos</h2>
   <p>Puedes solicitar el acceso, la rectificación, la supresión, la limitación o la oposición al
   tratamiento de tus datos personales, así como la portabilidad, dirigiéndote al responsable del
   tratamiento. Tienes derecho a reclamar ante la autoridad de control de protección de datos.</p>
 
-  <h2>7. Contacto</h2>
+  <h2>8. Contacto</h2>
   <p>Para cualquier cuestión sobre esta política o el ejercicio de tus derechos, escribe a
   <a href="mailto:rubenpenarubio02@gmail.com">rubenpenarubio02@gmail.com</a>.</p>
 `;

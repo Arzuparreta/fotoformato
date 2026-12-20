@@ -42,4 +42,4 @@
 
 ## Legal
 
-- [Política de privacidad](https://fotoformato.com/privacidad/): sin cookies publicitarias ni almacenamiento de imágenes.
+- [Política de privacidad](https://fotoformato.com/privacidad/): analítica sin cookies, anuncios de Google AdSense con consentimiento en el EEE y sin almacenamiento de imágenes.
