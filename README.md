@@ -37,6 +37,9 @@ Choose, drop, or paste one photo (or a batch of up to 30), set a target KB/MB si
 | `/foto-visa-estados-unidos/` | US visa (DS-160) photo + `10 × 15 cm` printable sheet |
 | `/foto-carnet/` | `26 × 32 mm` (Spanish DNI/passport/TIE/NIE): `307 × 378 px` JPG + `10 × 15 cm` sheet (12 copies) |
 | `/foto-3x4/` · `/pt/foto-3x4/` | `3 × 4 cm` document photo (`354 × 472 px` JPG) + `10 × 15 cm` sheet (8 copies) |
+| `/foto-4x4/` | `4 × 4 cm` square document photo (`472 × 472 px` JPG) + `10 × 15 cm` sheet (6 copies) |
+| `/foto-tamano-infantil/` | Mexico's `tamaño infantil` `2.5 × 3 cm` (`300 × 360 px` JPG, max 40 KB, SRE spec) + sheet (12 copies) |
+| `/foto-tamano-pasaporte/` | `3.5 × 4.5 cm` for Mexico's `credencial`, Canada and Schengen visas (`420 × 540 px` JPG, max 50 KB) + sheet (6 copies) |
 
 ## Formats, limits & offline mode
 

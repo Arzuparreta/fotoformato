@@ -85,7 +85,9 @@ const RULES = [
   { re: /(reduzir|diminuir) (o )?tamanho/, page: '/comprimir-imagen/' },
   { re: /redimensionar|cambiar (el )?tamaño|resize|tamanho/, page: '/redimensionar-imagen/' },
   { re: /visa (americana|de estados unidos|estados unidos|usa|eeuu|ee\.? ?uu)|ds-?160/, page: '/foto-visa-estados-unidos/' },
-  { re: /4 ?x ?4/, plan: 'document-photos' },
+  { re: /4 ?x ?4/, page: '/foto-4x4/' },
+  { re: /infantil/, page: '/foto-tamano-infantil/' },
+  { re: /tama[nñ]o (pasaporte|credencial)|para credencial|35 ?x ?45|schengen|visa (canadiense|de canad[aá]|para canad[aá]|espa[nñ]ola)/, page: '/foto-tamano-pasaporte/' },
   { re: /\bfoto tama[nñ]o a5\b/, plan: 'print-sizes' },
   { re: /carnet|\bdni\b|\btie\b|\bnie\b|26 ?x ?32|32 ?x ?26/, page: '/foto-carnet/' },
   {
