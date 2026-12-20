@@ -1122,3 +1122,25 @@ test('reports Web Vitals at most once on page hide instead of per interaction', 
   expect(counts.lcp ?? 0).toBeLessThanOrEqual(1);
   expect(counts.inp ?? 0).toBeLessThanOrEqual(1);
 });
+
+test('places the single ad slot below the editor, before the guide, and hides it until Google fills it', async ({ page }) => {
+  for (const [path, label] of [['/foto-carnet/', 'Publicidad'], ['/pt/foto-3x4/', 'Publicidade'], ['/en/us-visa-photo/', 'Advertisement']]) {
+    await page.goto(path);
+    const slot = page.locator('aside.ad-slot');
+    await expect(slot).toHaveCount(1);
+    await expect(slot).toHaveAttribute('aria-label', label);
+    await expect(slot.locator('ins.adsbygoogle[data-ad-slot="1081285282"]')).toHaveCount(1);
+    const order = await page.evaluate(() => {
+      const ad = document.querySelector('aside.ad-slot');
+      const follows = (a, b) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+      return {
+        afterEditor: follows(document.querySelector('#workspace'), ad),
+        insideEditor: Boolean(ad.closest('#workspace')),
+        beforeGuide: follows(ad, document.querySelector('#guide')),
+      };
+    });
+    expect(order).toEqual({ afterEditor: true, insideEditor: false, beforeGuide: true });
+    // AdSense is blocked in tests, so the slot must not show an empty labelled box.
+    await expect(slot.locator('.ad-label')).toBeHidden();
+  }
+});

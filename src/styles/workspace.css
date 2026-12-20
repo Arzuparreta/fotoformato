@@ -961,6 +961,35 @@ canvas.panning {
   width: 100%;
 }
 
+/* ── Ad slot (below the editor, D-2026-12-20-01) ───────────────────────── */
+/* The slot keeps its width so AdSense can size the ad, but takes no space
+   and shows no label until Google actually fills it. */
+.ad-slot {
+  padding-inline: 1rem;
+}
+
+.ad-label {
+  display: none;
+  margin: 0 0 0.5rem;
+  font-size: var(--ff-text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.ad-slot:has(ins[data-ad-status="filled"]) {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--border-default);
+}
+
+.ad-slot:has(ins[data-ad-status="filled"]) .ad-label {
+  display: block;
+}
+
+.ad-slot ins.adsbygoogle[data-ad-status="unfilled"] {
+  display: none !important;
+}
+
 /* ── Page Guide (below the first screen) ───────────────────────────────── */
 .page-guide {
   width: min(100% - 2rem, 46rem);

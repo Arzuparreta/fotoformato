@@ -13,6 +13,7 @@ const pt = {
     'Herramientas de foto': 'Ferramentas de foto',
     'Atajos relacionados': 'Atalhos relacionados',
     Privacidad: 'Privacidade',
+    Publicidad: 'Publicidade',
     'Activa JavaScript para usar FotoFormato.': 'Ative o JavaScript para usar o FotoFormato.',
     'FotoFormato: comprime, convierte y recorta tus fotos sin subirlas': 'FotoFormato: comprima, converta e recorte suas fotos sem enviá-las',
     // Drop zone
@@ -129,6 +130,7 @@ const en = {
     'Herramientas de foto': 'Photo tools',
     'Atajos relacionados': 'Related tools',
     Privacidad: 'Privacy',
+    Publicidad: 'Advertisement',
     'Activa JavaScript para usar FotoFormato.': 'Enable JavaScript to use FotoFormato.',
     'FotoFormato: comprime, convierte y recorta tus fotos sin subirlas': 'FotoFormato: compress, convert and crop your photos without uploading them',
     // Drop zone
