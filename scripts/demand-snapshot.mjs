@@ -68,7 +68,7 @@ const versionsOf = new Map(sitePageDefinitions.map(({ path, versions }) => [path
 // backlog of docs/seo-research.md (section 3) with the same id.
 const RULES = [
   {
-    re: /compartir|pareja|describir|dibujar|desenhar|fondo de pantalla|papel de parede|texto|\bmp4\b|v[ií]deo|cerca de m|perto de mim|near me|precio|valor|forest|baggu|forensics|locket|destacad|grupo|instagram|tiktok|renewal|requirements|requisitos|formats|converter$/,
+    re: /compartir|pareja|describir|dibujar|dibujo|desenhar|desenho|manga|anime|caricatura|\bword\b|fondo de pantalla|papel de parede|texto|\bmp4\b|v[ií]deo|cerca de m|perto de mim|near me|precio|valor|forest|baggu|forensics|locket|destacad|grupo|instagram|tiktok|renewal|requirements|requisitos|formats|converter$/,
     off: true,
   },
   // Local intent (a studio or pharmacy in a city), not an online tool.
@@ -88,7 +88,8 @@ const RULES = [
   { re: /4 ?x ?4/, page: '/foto-4x4/' },
   { re: /infantil/, page: '/foto-tamano-infantil/' },
   { re: /tama[nñ]o (pasaporte|credencial)|para credencial|35 ?x ?45|schengen|visa (canadiense|de canad[aá]|para canad[aá]|espa[nñ]ola)/, page: '/foto-tamano-pasaporte/' },
-  { re: /\bfoto tama[nñ]o a5\b/, plan: 'print-sizes' },
+  // Photo printed on a whole sheet (A5 in es-ES, letter/"carta" in es-MX).
+  { re: /\bfoto tama[nñ]o (a5|carta)\b/, plan: 'print-sizes' },
   { re: /carnet|\bdni\b|\btie\b|\bnie\b|26 ?x ?32|32 ?x ?26/, page: '/foto-carnet/' },
   {
     re: /carnet|\bdni\b|pasaporte|passaporte|passport|visa|\btie\b|\bnie\b|3x4|4x4|26x32|infantil|credencial|cartilla|titulo|título|green card|documento|curr[ií]culum|\bcv\b|hoja de vida|imprimir|10x15|postal|cartera|cuartilla|diploma|lattes|tama[nñ]os|tama[nñ]o normal/,
