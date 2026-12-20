@@ -1,6 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 
+// Keep the suite hermetic: Google AdSense is third-party and is not under test.
+test.beforeEach(async ({ page }) => {
+  await page.route(/googlesyndication\.com|doubleclick\.net|googleadservices\.com/, (route) => route.abort());
+});
+
 const input = (page) => page.locator('#file');
 const prepare = (page, name = 'Preparar foto') => page.getByRole('button', { name, exact: true });
 const download = (page) => page.getByRole('link', { name: 'Descargar foto', exact: true });
