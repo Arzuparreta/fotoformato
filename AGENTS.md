@@ -133,7 +133,7 @@ La codebase se desarrolla principalmente con agentes y **las Pull Requests son e
 
 - `site/pages.js` y `site/page.html`: Generación de páginas estáticas, metadatos SEO, Open Graph, JSON-LD, enlaces internos y `dist/sitemap.xml`. Cada ruta necesita además un `index.html` mínimo en su carpeta de la raíz del repo (entrada de Vite).
 - `site/content.js`: guías y FAQs de cada página (renderizadas bajo el editor y en `FAQPage`) y la tabla `benchmark` de mediciones reales del motor.
-- `src/presets.js`: Presets de foto de perfil (GitHub, Instagram, LinkedIn, Discord, X, Facebook, TikTok, YouTube, WhatsApp, Telegram) y de documento (`documentPresets`: visa EE. UU., carnet 26 × 32 mm, 3 × 4 cm, con tamaño de impresión).
+- `src/presets.js`: Presets de foto de perfil (GitHub, Instagram, LinkedIn, Discord, X, Facebook, TikTok, YouTube, WhatsApp, Telegram) y de documento (`documentPresets`: visa EE. UU., carnet 26 × 32 mm, 3 × 4 cm, 4 × 4 cm, tamaño infantil 2,5 × 3 cm y tamaño pasaporte 3,5 × 4,5 cm, con tamaño de impresión).
 - `src/engine/pdf.js`: PDF de una página (A4 o Carta) que envuelve el JPG del motor sin recodificarlo; formato de salida `pdf` en `formats.js`.
 - `src/i18n.js`: diccionario español → portugués de Brasil. `site/pages.js` lo aplica al HTML de las páginas con `lang: 'pt'` y `src/main.js` traduce en vivo el texto que escribe el editor. Las páginas `/pt/` enlazan a su versión en español (`alternate`) con `hreflang`. Todo texto nuevo de la interfaz necesita su traducción aquí.
 - `src/engine/zip.js`: ZIP sin recompresión para descargar varias fotos a la vez (hasta 30, `prepareBatch` en `src/main.js`).

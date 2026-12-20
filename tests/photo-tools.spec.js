@@ -293,6 +293,9 @@ test('publishes the Spanish tool pages with SEO metadata, structured data and va
     ['/foto-visa-estados-unidos/', 'Foto para visa de Estados Unidos', 'Foto para visa de Estados Unidos online gratis (DS-160)'],
     ['/foto-carnet/', 'Foto carnet 26 × 32 mm', 'Foto carnet online gratis: 26×32 mm para DNI e imprimir'],
     ['/foto-3x4/', 'Foto 3 × 4 cm', 'Foto 3x4 online gratis: recorta e imprime en 10×15'],
+    ['/foto-4x4/', 'Foto 4 × 4 cm', 'Foto 4x4 online gratis: recorta e imprime en 10×15'],
+    ['/foto-tamano-infantil/', 'Foto tamaño infantil 2,5 × 3 cm', 'Foto tamaño infantil online gratis: 2,5×3 cm y 40 KB'],
+    ['/foto-tamano-pasaporte/', 'Foto tamaño pasaporte 3,5 × 4,5 cm', 'Foto tamaño pasaporte online gratis: 3,5×4,5 cm'],
   ];
   const sitemap = await (await page.request.get('/sitemap.xml')).text();
   for (const [path, heading, title] of pages) {
@@ -601,6 +604,9 @@ test('prepares document photos with exact size, weight and a printable 10x15 she
     ['/foto-visa-estados-unidos/', 'Preparar foto para la visa', 'visa-us', { width: 1024, height: 1024 }, 240_000, { width: 1181, height: 1772 }],
     ['/foto-carnet/', 'Preparar foto carnet', 'carnet-es', { width: 307, height: 378 }, null, { width: 1181, height: 1772 }],
     ['/foto-3x4/', 'Preparar foto 3x4', 'foto-3x4', { width: 354, height: 472 }, null, { width: 1772, height: 1181 }],
+    ['/foto-4x4/', 'Preparar foto 4x4', 'foto-4x4', { width: 472, height: 472 }, null, { width: 1181, height: 1772 }],
+    ['/foto-tamano-infantil/', 'Preparar foto infantil', 'infantil-mx', { width: 300, height: 360 }, 40_000, { width: 1181, height: 1772 }],
+    ['/foto-tamano-pasaporte/', 'Preparar foto pasaporte', 'pasaporte-35x45', { width: 420, height: 540 }, 50_000, { width: 1181, height: 1772 }],
   ];
   for (const [path, action, id, size, maxBytes, sheetSize] of cases) {
     await page.goto(path);

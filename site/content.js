@@ -45,7 +45,7 @@ export const guides = {
 <li>Recortar una foto de perfil cuadrada para <a href="/foto-perfil/linkedin/">LinkedIn</a>, <a href="/foto-perfil/github/">GitHub</a> y otras redes, o meterla entera sin recortar para <a href="/foto-perfil/whatsapp/">WhatsApp</a>.</li>
 <li><a href="/redimensionar-imagen/">Cambiar el tamaño de una imagen</a> en píxeles o en porcentaje, sin deformarla.</li>
 <li>Convertir una foto o un HEIC del iPhone a PDF A4 o Carta: <a href="/foto-a-pdf/">foto a PDF</a> y <a href="/heic-a-pdf/">HEIC a PDF</a>.</li>
-<li>Preparar fotos de documento con medidas exactas: <a href="/foto-visa-estados-unidos/">visa de Estados Unidos</a>, <a href="/foto-carnet/">foto carnet 26 × 32 mm</a> y <a href="/foto-3x4/">foto 3 × 4 cm</a>, con lámina de 10 × 15 cm para imprimir.</li>
+<li>Preparar fotos de documento con medidas exactas: <a href="/foto-visa-estados-unidos/">visa de Estados Unidos</a>, <a href="/foto-carnet/">foto carnet 26 × 32 mm</a>, <a href="/foto-3x4/">foto 3 × 4 cm</a>, <a href="/foto-4x4/">foto 4 × 4 cm</a>, <a href="/foto-tamano-infantil/">tamaño infantil</a> y <a href="/foto-tamano-pasaporte/">tamaño pasaporte 3,5 × 4,5 cm</a>, con lámina de 10 × 15 cm para imprimir.</li>
 </ul>`,
       },
       {
@@ -482,6 +482,9 @@ export const guides = {
 <tbody>
 <tr><td>DNI, pasaporte, TIE, NIE</td><td>26 × 32 mm</td><td>307 × 378 px</td><td>12 copias</td></tr>
 <tr><td><a href="/foto-3x4/">Foto 3 × 4 cm</a></td><td>30 × 40 mm</td><td>354 × 472 px</td><td>8 copias</td></tr>
+<tr><td><a href="/foto-4x4/">Foto 4 × 4 cm</a></td><td>40 × 40 mm</td><td>472 × 472 px</td><td>6 copias</td></tr>
+<tr><td><a href="/foto-tamano-infantil/">Tamaño infantil (México)</a></td><td>25 × 30 mm</td><td>300 × 360 px (≤ 40 KB)</td><td>12 copias</td></tr>
+<tr><td><a href="/foto-tamano-pasaporte/">Tamaño pasaporte, visa Canadá y Schengen</a></td><td>35 × 45 mm</td><td>420 × 540 px (≤ 50 KB)</td><td>6 copias</td></tr>
 <tr><td><a href="/foto-visa-estados-unidos/">Visa EE. UU. (DS-160)</a></td><td>51 × 51 mm</td><td>600–1200 px (≤ 240 KB)</td><td>2 copias</td></tr>
 </tbody>
 </table>`,
@@ -525,8 +528,96 @@ export const guides = {
         a: 'En nuestras pruebas, entre 47 y 61 KB en JPG, así que también sirve para subirla a formularios con límite de 100 KB.',
       },
       {
-        q: '¿Y si me piden 4 × 4 cm o 26 × 32 mm?',
-        a: 'Para 26 × 32 mm usa la página de foto carnet. Para otras medidas, usa el recorte de «Recorte y calidad» en el compresor general.',
+        q: '¿Y si me piden 4 × 4 cm, 3,5 × 4,5 cm o 26 × 32 mm?',
+        a: 'Cada medida tiene su página con el recorte fijado: foto 4x4, foto tamaño pasaporte (3,5 × 4,5 cm), foto tamaño infantil (2,5 × 3 cm) y foto carnet (26 × 32 mm).',
+      },
+    ],
+  },
+
+  '/foto-4x4/': {
+    sections: [
+      {
+        title: 'Foto 4 × 4 cm: cuadrada y a 472 × 472 px',
+        body: `<p>La foto 4 × 4 cm es cuadrada, a diferencia de la 3 × 4 o la de pasaporte, que son verticales. Es una medida habitual en credenciales, carnés universitarios y de obra social y fichas de inscripción en Latinoamérica. A 300 ppp, la resolución de una copia fotográfica, son 472 × 472 px, que es lo que descarga esta página en JPG.</p>
+<p>Como la foto es cuadrada, queda más espacio a los lados de los hombros que en una vertical. El óvalo del editor marca una cabeza de unos 2,8 cm de alto, centrada y con aire por encima del pelo; si la institución indica otra altura, ajústala con el zoom.</p>`,
+      },
+      {
+        title: 'Seis copias en una foto de 10 × 15',
+        body: `<p>En una hoja de 10 × 15 cm caben 6 copias de 4 × 4 cm (2 columnas y 3 filas) con 2 mm entre ellas para cortar. Al pulsar «Lámina 10 × 15 cm para imprimir» descargas esa hoja a 300 ppp y la imprimes como una foto normal en una tienda o máquina de revelado, sin «ajustar a la página» para que cada copia mida exactamente 4 cm.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Puedo usar una foto 3 × 4 si me piden 4 × 4?',
+        a: 'No conviene: la 3 × 4 es vertical y la 4 × 4 es cuadrada, así que al pegarla o subirla quedaría deformada o recortada. Esta página recorta directamente a cuadrado.',
+      },
+      {
+        q: '¿Cuánto pesa el archivo para subirlo a un formulario?',
+        a: 'Con nuestra foto de ejemplo, el JPG de 472 × 472 px pesa 58 KB. Si el formulario pide menos, baja la calidad en «Recorte y calidad» o fija un peso máximo.',
+      },
+      {
+        q: '¿Puedo poner el fondo blanco?',
+        a: 'Sí. Marca «Fondo blanco» bajo la vista previa: la silueta se recorta en tu navegador y lo de detrás pasa a blanco. Funciona mejor con un retrato de frente y bien iluminado.',
+      },
+    ],
+  },
+
+  '/foto-tamano-infantil/': {
+    sections: [
+      {
+        title: 'Medidas de la foto tamaño infantil en México',
+        body: `<p>Las <a href="https://consulmex.sre.gob.mx/dallas/images/pdf/recomendaciones.pdf" rel="noopener">recomendaciones de digitalización de la Secretaría de Relaciones Exteriores</a> fijan la foto infantil en 2,5 × 3 cm (1 × 1,2 pulgadas): vertical, 2,5 de ancho por 3 de alto. Digitalizada a 300 ppp son 300 × 360 px, en JPG con compresión media y unos 40 KB en color (30 KB en blanco y negro).</p>
+<p>Esta página aplica esas tres condiciones a la vez: recorta a 2,5 × 3, exporta 300 × 360 px y no deja pasar el archivo de 40 KB. Con nuestra foto de ejemplo, el resultado pesó 32 KB.</p>`,
+      },
+      {
+        title: 'Escuela, SEP y trámites: impresa o en archivo',
+        body: `<p>Es el tamaño que piden muchas inscripciones escolares, certificados de estudios y credenciales; el <a href="https://www.ipn.mx/assets/files/cecyt19/docs/2025/Estudiantes/Inscripcion%20Modalidad%20Escolarizada/instrucciones-fotografias.pdf" rel="noopener">instructivo de inscripción del IPN</a>, por ejemplo, la pide a color y con fondo blanco. Si te la piden impresa, «Lámina 10 × 15 cm para imprimir» coloca 12 copias en una foto normal de 10 × 15, lista para revelar sin ir a un estudio.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Cuánto mide la foto infantil en pulgadas?',
+        a: '1 × 1,2 pulgadas, que equivalen a 2,5 × 3 cm. En píxeles a 300 ppp, 300 × 360 px.',
+      },
+      {
+        q: '¿Me la aceptan en blanco y negro?',
+        a: 'La SRE contempla ambas versiones con las mismas medidas. FotoFormato la guarda en color; si tu escuela la pide en blanco y negro, confírmalo antes, porque la mayoría de instructivos actuales la piden a color.',
+      },
+      {
+        q: '¿Qué diferencia hay con la foto tamaño credencial o pasaporte?',
+        a: 'La infantil mide 2,5 × 3 cm. La de credencial o pasaporte es más grande, 3,5 × 4,5 cm, y tiene su propia página con 420 × 540 px y 50 KB.',
+      },
+    ],
+  },
+
+  '/foto-tamano-pasaporte/': {
+    sections: [
+      {
+        title: 'Qué trámites usan 3,5 × 4,5 cm',
+        body: `<p>3,5 × 4,5 cm (1,4 × 1,8 pulgadas) es la medida vertical más extendida para documentos de viaje:</p>
+<ul>
+<li><strong>México, tamaño credencial o pasaporte:</strong> la <a href="https://consulmex.sre.gob.mx/dallas/images/pdf/recomendaciones.pdf" rel="noopener">SRE</a> la digitaliza a 420 × 540 px, JPG y 50 KB.</li>
+<li><strong>Visa de Canadá:</strong> el <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/temporary-resident-visa-application-photograph-specifications.html" rel="noopener">IRCC</a> pide dos fotos idénticas de al menos 35 × 45 mm, con la cabeza de 31 a 36 mm de la barbilla a la coronilla, fondo blanco o claro y de menos de seis meses.</li>
+<li><strong>Visado Schengen (España y resto de la UE):</strong> 35 × 45 mm de frente y sin gafas de sol, según el <a href="https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/photo.html" rel="noopener">Código de visados (Reglamento 810/2009)</a>.</li>
+</ul>`,
+      },
+      {
+        title: 'Cómo encaja la cabeza',
+        body: `<p>El óvalo del editor ocupa el 75 % del alto, unos 34 mm en la copia impresa: dentro del margen de 31–36 mm de Canadá. Al revelar la lámina 10 × 15 salen 6 copias, el triple de las dos que pide Canadá. El archivo sale a 420 × 540 px y como máximo 50 KB (48 KB con nuestra foto de ejemplo), así que también sirve para formularios con límite bajo.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Sirve para la visa de Estados Unidos?',
+        a: 'No. La visa de EE. UU. pide una foto cuadrada de 5 × 5 cm (600 a 1200 px y 240 KB). Usa la página de foto para visa de Estados Unidos.',
+      },
+      {
+        q: '¿Es lo mismo tamaño pasaporte que tamaño credencial?',
+        a: 'En México sí: la SRE llama «credencial» a la foto de 3,5 × 4,5 cm y es la que se conoce como tamaño pasaporte. La foto infantil, de 2,5 × 3 cm, es otra medida.',
+      },
+      {
+        q: '¿La puedo hacer con el celular?',
+        a: 'Sí. Hazla de frente, a la altura de los ojos, con luz de ventana y sin sombras. Si la pared no es lisa, marca «Fondo blanco» y FotoFormato sustituye el fondo en el propio teléfono.',
       },
     ],
   },

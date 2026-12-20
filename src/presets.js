@@ -77,6 +77,29 @@ export const documentPresets = [
     face: 0.7, print: { width: 30, height: 40 },
     notes: `3 × 4 cm · ${ppi300(30)} × ${ppi300(40)} px a 300 ppp`,
   },
+  {
+    id: 'foto-4x4', name: 'Foto 4 × 4 cm', document: true,
+    ratio: 1, ratioLabel: '4 × 4 cm', edge: ppi300(40), minEdge: ppi300(40), formats: ['jpeg'],
+    face: 0.7, print: { width: 40, height: 40 },
+    notes: `4 × 4 cm · ${ppi300(40)} × ${ppi300(40)} px a 300 ppp`,
+  },
+  // Mexico's "tamaño infantil" and "tamaño credencial" (also called pasaporte):
+  // pixels and byte limits from the SRE digitisation spec (Atención en el
+  // Exterior), which scans at 300 ppi and rounds to 300 × 360 and 420 × 540 px.
+  {
+    id: 'infantil-mx', name: 'Foto tamaño infantil 2,5 × 3 cm', document: true,
+    ratio: 25 / 30, ratioLabel: '2,5 × 3 cm', edge: 360, minEdge: 360, limit: 40_000, formats: ['jpeg'],
+    face: 0.7, print: { width: 25, height: 30 },
+    notes: '2,5 × 3 cm · 300 × 360 px · JPG · Máx. 40 KB',
+    help: 'https://consulmex.sre.gob.mx/dallas/images/pdf/recomendaciones.pdf',
+  },
+  {
+    id: 'pasaporte-35x45', name: 'Foto tamaño pasaporte 3,5 × 4,5 cm', document: true,
+    ratio: 35 / 45, ratioLabel: '3,5 × 4,5 cm', edge: 540, minEdge: 540, limit: 50_000, formats: ['jpeg'],
+    face: 0.75, print: { width: 35, height: 45 },
+    notes: '3,5 × 4,5 cm · 420 × 540 px · JPG · Máx. 50 KB',
+    help: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/temporary-resident-visa-application-photograph-specifications.html',
+  },
 ];
 
 export const allPresets = [...presets, ...documentPresets];
